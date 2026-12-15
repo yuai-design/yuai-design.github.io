@@ -1,0 +1,23 @@
+component Filter {
+  state filter : String = ""
+  state showCount : Bool = true
+
+  fun render() {
+    <Column>
+      <Input value={filter} a11y-label="Search"
+        onInput={v => filter = v} />
+      // An empty search includes every task.
+      {if filter == "" {
+        <Text>"All tasks"</Text>
+      } else {
+        <Text>"Search: #{filter}"</Text>
+      }}
+      {if showCount && filter != "" {
+        <Text>"#{filter.length} characters"</Text>
+      }}
+      <Button onClick={showCount = !showCount}>
+        {showCount ? "Hide count" : "Show count"}
+      </Button>
+    </Column>
+  }
+}

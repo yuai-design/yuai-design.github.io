@@ -1,0 +1,31 @@
+target compact = form(mobile) || width < 640px
+
+component Status {
+  state live : Bool = true
+
+  style pill(active: Bool, size: Int = 14) {
+    font-size: #{size}px;
+    color: #{active ? "green" : "gray"};
+    padding: 8px;
+
+    when target {
+      compact => { padding: 4px; }
+      scheme(dark) => { background: #182520; }
+      port(web) && supports(hover) => {
+        cursor: pointer;
+      }
+      port(tui) => { border: single; }
+    }
+  }
+
+  fun render {
+    <Button::pill(live) onClick={live = !live}>
+      {when target {
+        port(tui) => <Span>"[sync] "</Span>
+        width >= 640 => <Span>"Sync is "</Span>
+        _ => <Span>"Sync "</Span>
+      }}
+      {live ? "on" : "off"}
+    </Button>
+  }
+}

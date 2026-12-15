@@ -23,6 +23,8 @@ component Reader {
   }
 
   style menu {
+    max-height: calc(100vh - 4rem);
+    overflow-y: auto;
     gap: 0.25rem;
     font-size: 0.94rem;
     font-weight: 600;
@@ -70,9 +72,15 @@ component Reader {
         <Column::menu a11y-role="navigation" a11y-label="Documentation">
           <Link::chapter(page == "Getting started") href={page == "Getting started" ? "./" : "../"}>"Getting started"</Link>
           <Link::chapter(page == "Language") href={page == "Getting started" ? "./language/" : "../language/"}>"Language"</Link>
+          <Link::chapter(page == "Components") href={page == "Getting started" ? "./components/" : "../components/"}>"Components"</Link>
+          <Link::chapter(page == "Styling") href={page == "Getting started" ? "./styling/" : "../styling/"}>"Styling"</Link>
+          <Link::chapter(page == "Modules") href={page == "Getting started" ? "./modules/" : "../modules/"}>"Modules"</Link>
           <Link::chapter(page == "Sources and ports") href={page == "Getting started" ? "./sources-and-ports/" : "../sources-and-ports/"}>"Sources and ports"</Link>
+          <Link::chapter(page == "Streams") href={page == "Getting started" ? "./streams/" : "../streams/"}>"Streams"</Link>
           <Link::chapter(page == "Testing") href={page == "Getting started" ? "./testing/" : "../testing/"}>"Testing"</Link>
+          <Link::chapter(page == "Tooling") href={page == "Getting started" ? "./tooling/" : "../tooling/"}>"Tooling"</Link>
           <Link::chapter(page == "Rendering") href={page == "Getting started" ? "./rendering/" : "../rendering/"}>"Rendering"</Link>
+          <Link::chapter(page == "Hosts") href={page == "Getting started" ? "./hosts/" : "../hosts/"}>"Hosts"</Link>
         </Column>
         <Column::article a11y-role="main">
           <Heading::title>{page}</Heading>

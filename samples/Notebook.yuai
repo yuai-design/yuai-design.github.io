@@ -1,0 +1,36 @@
+component Sheet {
+  property title : String
+  property openLabel : String = "Show"
+  state open : Bool = false
+
+  fun render {
+    <Column>
+      <Heading>{title}</Heading>
+      <Button onClick={open = !open}>
+        {open ? "Hide" : openLabel}
+      </Button>
+      {if open { <slot /> }}
+    </Column>
+  }
+}
+
+component Main {
+  state note : String = ""
+  state saved : String = ""
+
+  fun render {
+    <Column>
+      <Sheet title="Packing">
+        <Form onSubmit={saved = note}>
+          <Input a11y-label="Packing note"
+            a11y-hint="Add a reminder"
+            value={note} onInput={v => note = v} />
+          <Button type="submit">"Keep"</Button>
+        </Form>
+      </Sheet>
+      <Sheet title="Preview" openLabel="Read">
+        <Text a11y-live="polite">{saved}</Text>
+      </Sheet>
+    </Column>
+  }
+}

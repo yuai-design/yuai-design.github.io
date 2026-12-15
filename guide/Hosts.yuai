@@ -1,0 +1,24 @@
+component Hosts {
+  fun render {
+    <Reader page="Hosts" previous="Rendering" back="../rendering/" following="Playground" onward="../../#live-demo">
+      <Text>"The VM turns one input into one output batch. The host owns the network, storage and device controls. This boundary lets the same compiled view run in a browser, a terminal or a native application."</Text>
+      <Heading>"Start and dispatch"</Heading>
+      <Text>"Load the "<Term>".ybc"</Term>" bundle and initialize a VM with a route and target. A route has a path and params. A target carries port, form, scheme, width and capabilities. Process the initial batch before waiting for input."</Text>
+      <Text>"Send "<Term>"user_event"</Term>" with node_id, event and payload. Send "<Term>"data_result"</Term>" with demand_id or "<Term>"command_result"</Term>" with command_id, each with ok and value. Use "<Term>"route_changed"</Term>" with route and "<Term>"target_changed"</Term>" with target when the host environment changes."</Text>
+      <Text>"Each batch contains "<Term>"patches"</Term>", "<Term>"demands"</Term>" and "<Term>"commands"</Term>". Apply patches in order. Drivers can replace a root or node, append a child, remove a node, set text and set or remove attributes and style properties. Resolve subscriptions, refreshes and writes outside the VM and feed replies back through dispatch."</Text>
+      <Heading>"Switch devices"</Heading>
+      <Text>"Dispatch this event to AdaptiveCard from Styling. The heading changes to iOS material. The host can now read the matching corner radius and material from the rendered node."</Text>
+      <CodeWindow filename="target_changed.json" sample="target" />
+      <Heading>"Hydrate a page"</Heading>
+      <Text>"Load the Wasm module and fetch app.ybc. Decode the base64 contents of "<Term>"yuai-snapshot"</Term>" into bytes. Pass the bundle and snapshot to "<Term>"YuaiVm.restore"</Term>" and bind events to the existing data-y anchors. Apply patches returned by "<Term>"dispatch"</Term>" to the mounted tree."</Text>
+      <Text>"For a fresh Wasm VM, read "<Term>"take_initial_output"</Term>" once. A restored VM has no initial batch. Reconnect live listeners in the host. Use "<Term>"set_target"</Term>" for device changes. Wasm also exposes bundle CSS and manifest extraction, HTML, SSR and TUI rendering, snapshot operations and optional source compilation."</Text>
+      <Heading>"Draw native controls"</Heading>
+      <Text>"With the C ABI, call "<Term>"yuai_vm_init"</Term>" or "<Term>"yuai_vm_restore"</Term>". Send JSON through "<Term>"yuai_vm_dispatch"</Term>". A declarative driver can instead redraw after dispatch using "<Term>"yuai_vm_tree_json"</Term>". It returns nodes, static styles and active demands. Combine each node’s style ID with its evaluated properties."</Text>
+      <Text>"Use "<Term>"yuai_vm_snapshot"</Term>" for bytes. Check for null returns. Release strings with "<Term>"yuai_string_free"</Term>", byte buffers with "<Term>"yuai_bytes_free"</Term>" using their returned length and the handle with "<Term>"yuai_vm_free"</Term>". Compiler-enabled builds expose "<Term>"yuai_compile"</Term>"."</Text>
+      <Heading>"Save and verify state"</Heading>
+      <Text>"A "<Term>".ysnap"</Term>" stores route, target, instance state, cached results, active demands, the rendered tree and the next command ID. Restore with the matching bundle. Handlers are rebuilt and outstanding command tracking is cleared. Finish pending writes or track them separately in the host."</Text>
+      <Text>"For a snapshot returned by an untrusted client, keep a secret on the server. Rust’s "<Term>"snapshot_signed"</Term>" prefixes the payload with a 32-byte HMAC-SHA256 tag. Use "<Term>"restore_signed"</Term>" to verify before loading, or "<Term>"verify_signed"</Term>" to retrieve verified bytes. The C equivalents for signing and verification are "<Term>"yuai_snapshot_sign"</Term>" and "<Term>"yuai_snapshot_verify"</Term>"."</Text>
+      <Text>"Signing detects tampering. The content stays readable and an old valid snapshot can be replayed. Enforce freshness and authorization in the host. Static builds embed an unsigned snapshot."</Text>
+    </Reader>
+  }
+}

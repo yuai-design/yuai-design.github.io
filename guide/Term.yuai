@@ -1,0 +1,12 @@
+component Term {
+  style inline {
+    font-family: ui-monospace, SFMono-Regular, monospace;
+    font-size: 0.9em;
+    color: var(--kicker);
+    overflow-wrap: anywhere;
+  }
+
+  fun render {
+    <Span::inline><slot /></Span>
+  }
+}

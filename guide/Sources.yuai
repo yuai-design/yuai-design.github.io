@@ -1,6 +1,6 @@
 component Sources {
   fun render {
-    <Reader page="Sources and ports" previous="Language" back="../language/" following="Testing" onward="../testing/">
+    <Reader page="Sources and ports" previous="Modules" back="../modules/" following="Streams" onward="../streams/">
       <Text>"A task shared between devices needs a home outside the view. A source names what the UI can ask for. Ports carry messages between the Yuai virtual machine and the host that does the work."</Text>
       <Heading>"Move ownership to the host"</Heading>
       <Text>"Save this version as SharedTask.yuai. The schema describes one task. The query reads it and the command requests a change by ID. The command declares a task on success and a string on failure."</Text>
@@ -12,7 +12,13 @@ component Sources {
       <Text>"On success, invalidates [current] requests a refresh of the active query. The next data result supplies the updated task. A failed command does not trigger this refresh. The Failed branch above handles query errors."</Text>
       <Heading>"Bind your own data"</Heading>
       <Text>"Inspect the contract below. Use its schemas and source signatures to implement current and toggle in your host. The same interface can point to an in-memory store in a test and a database in production."</Text>
+      <Text>"The first command prints the spec. Run the second if you have the TypeScript plugin on PATH."</Text>
       <CodeWindow filename="Terminal" sample="spec" />
+      <Heading>"Read the contract"</Heading>
+      <Text>"A plugin reads one JSON contract on standard input and writes generated code to standard output. Use "<Term>"-o"</Term>" to save either spec or codegen output. Both commands accept source or a compiled bundle."</Text>
+      <Text>"Look for "<Term>"spec_version"</Term>", "<Term>"entry"</Term>", "<Term>"requires"</Term>", "<Term>"schemas"</Term>" and "<Term>"sources"</Term>". Each source separates queries, streams and commands. Parameters carry a name, type, optional flag and default. Commands also list invalidations."</Text>
+      <Text>"The generator recognizes ID, String, Int, Float, Bool and Unit. Other plain names refer to schemas. Compose them with "<Term>"List(TaskData)"</Term>", "<Term>"Option(String)"</Term>" or "<Term>"Result(TaskData, String)"</Term>". The spec represents these as nested type objects."</Text>
+      <Text>"Call operations with named arguments. A literal default makes a parameter optional. The VM sends only the arguments written at the call site, so apply omitted defaults in the host. Keep commands in event handlers. Rendering should only describe what the view needs."</Text>
     </Reader>
   }
 }

@@ -1,0 +1,28 @@
+use travel::{MapKey, Compass}
+use notes::Caption
+
+module travel {
+  component MapKey {
+    fun render { <Text>"Trail map"</Text> }
+  }
+  component Compass {
+    fun render { <Text>"North up"</Text> }
+  }
+}
+
+module notes {
+  component Caption {
+    fun render { <Text>"Updated today"</Text> }
+  }
+}
+
+component Main {
+  fun render {
+    <Column>
+      <MapKey />
+      <Compass />
+      <Caption />
+      <travel::Compass />
+    </Column>
+  }
+}

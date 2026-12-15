@@ -1,15 +1,20 @@
 component Language {
   fun render {
-    <Reader page="Language" previous="Getting started" back="../" following="Sources and ports" onward="../sources-and-ports/">
-      <Text>"Read a component from its inputs down to its view. In this example one Boolean controls both the appearance of the title and the action the button offers."</Text>
-      <CodeWindow filename="Task.yuai" sample="task" />
-      <Heading>"Who owns the value?"</Heading>
-      <Text>"A property is supplied by a parent component. State belongs to the component itself. Here, done is local state of type Bool, initially false. That makes it useful for a prototype. A saved task needs a source of truth that outlives this view."</Text>
-      <Heading>"Describe the view"</Heading>
-      <Text>"The render function arranges Text and Button vertically in a Column. Quoted text is literal. Braces introduce an expression. The conditional inside the button picks Reopen when done is true and Finish otherwise."</Text>
-      <Heading>"Respond to a click"</Heading>
-      <Text>"The onClick handler flips done. The next render reads that value twice. It picks a button label and passes done to the scoped label style as complete. The style interpolates a text decoration, so both changes follow the same event."</Text>
-      <Text>"The double colon attaches a style to the opening tag. Close it with just the primitive name. You can use the same style on several elements inside this component."</Text>
+    <Reader page="Language" previous="Getting started" back="../" following="Components" onward="../components/">
+      <Text>"Type a search term. The input stores it, the label repeats it and a separate condition decides whether to count its characters."</Text>
+      <CodeWindow filename="Filter.yuai" sample="filter" />
+      <Heading>"Choose a branch"</Heading>
+      <Text>"Braces switch from markup to an expression or a control block. An "<Term>"if"</Term>" can render several nodes and the "<Term>"else"</Term>" is optional. For a single value, use "<Term>"condition ? yes : no"</Term>". Only the selected branch runs."</Text>
+      <Text>"Compare ordinary values with "<Term>"=="</Term>" or "<Term>"!="</Term>". Yuai reserves "<Term>"when"</Term>" for a source call or the current target. The grammar has no enum declaration or general value match."</Text>
+      <Heading>"Read an expression"</Heading>
+      <Text>"Use double quotes for strings. In the search label, a hash introduces the expression in braces. Each keystroke updates the text in place. A standalone expression such as "<Term>"{filter}"</Term>" also renders text. A line comment starts with "<Term>"//"</Term>"."</Text>
+      <Text>"Literals include integers, decimals, "<Term>"true"</Term>", "<Term>"false"</Term>" and "<Term>"null"</Term>". Lists and records arrive from the host. Use a dot to read fields, including "<Term>".length"</Term>" on strings and lists. A missing field yields null, which displays as empty text."</Text>
+      <Text>"From tightest to loosest, expressions support field access, "<Term>"!"</Term>", then "<Term>"+"</Term>" and "<Term>"-"</Term>", equality, "<Term>"&&"</Term>", "<Term>"||"</Term>" and the ternary. Group with parentheses. Both operands of a logical operator run. Zero, empty strings, empty collections, false and null are false in a condition."</Text>
+      <CodeWindow filename="Counter.yuai" sample="counter" />
+      <Text>"Addition sums numbers and otherwise joins their display strings. Subtraction works on two integers or two floats. Leave spaces around subtraction because identifiers can contain hyphens."</Text>
+      <Heading>"Keep an item’s identity"</Heading>
+      <CodeWindow filename="TodoList.yuai" sample="todo" />
+      <Text>"The Ready branch binds a list. Each iteration introduces "<Term>"todo"</Term>" and can render several nodes. Both "<Term>"of"</Term>" and "<Term>"in"</Term>" are accepted. A stable "<Term>"key todo.id"</Term>" ties nested component state to that item across reordering. Without a key the VM uses the index."</Text>
     </Reader>
   }
 }

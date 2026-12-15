@@ -51,6 +51,8 @@
   display: grid;
 }
 .y-Reader-menu {
+  max-height: calc(100vh - 4rem);
+  overflow-y: auto;
   gap: 0.25rem;
   font-size: 0.94rem;
   font-weight: 600;
@@ -82,4 +84,10 @@
   font-size: 0.98rem;
   font-weight: bold;
   color: var(--kicker);
+}
+.y-Term-inline {
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.9em;
+  color: var(--kicker);
+  overflow-wrap: anywhere;
 }

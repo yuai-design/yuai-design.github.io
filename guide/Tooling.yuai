@@ -1,0 +1,19 @@
+component Tooling {
+  fun render {
+    <Reader page="Tooling" previous="Testing" back="../testing/" following="Rendering" onward="../rendering/">
+      <Text>"Before shipping a component to another device, check the names it depends on and then try the actual view. Use Status.yuai from Styling for the first three commands."</Text>
+      <CodeWindow filename="Terminal" sample="tools" />
+      <Heading>"Check source or bytecode"</Heading>
+      <Text>"The compiler infers "<Term>"requires"</Term>" from the view and base styles. Each registered port supplies its own "<Term>"provides"</Term>" set. These are capability records, not declarations you write in a component."</Text>
+      <Text>"On a single source file, "<Term>"check"</Term>" parses and structurally checks the component. It flags an incompatible base style as E0102 and a conditional style as E0103. It tests conditional arms against representative targets, so also exercise narrow widths and alternate schemes yourself."</Text>
+      <Text>"On a compiled bundle, "<Term>"check"</Term>" compares recorded base style names and events with the selected ports and reports E0101. Tags appear in the manifest but this check does not test them. Conditional style rules need the source check."</Text>
+      <Heading>"Preview a repair"</Heading>
+      <Text>"Move cursor out of the web rule in Status and into the base style. Check web and TUI again. Only web provides cursor. Run "<Term>"yuai fix"</Term>" to print a rewrite with a port guard. Review it before passing "<Term>"--write"</Term>" to modify the file. If no requested port provides a property, choose a replacement yourself."</Text>
+      <Heading>"Work in an editor"</Heading>
+      <Text>"The last command starts a language server on standard input and output. Configure your editor to launch it. It publishes diagnostics on open and change, offers hover information for schemas, sources and components and can suggest a target-scoping code action. Without a target list it checks all four ports."</Text>
+      <Text>"For syntax highlighting, "<Term>"tokenize"</Term>" returns an ordered JSON array of kind and text pairs. Use "<Term>"--lang sh"</Term>" for shell commands. Tokenization preserves presentation and does not validate the program."</Text>
+      <Heading>"Preview a change"</Heading>
+      <Text>"Run "<Term>"yuai dev ./SharedTask.yuai -d data.json --port 3000"</Term>" from the task directory. The server reads fixtures at startup and watches the entry file. It tries to restore a snapshot after recompiling and starts fresh if restoration fails. Restart after editing fixtures. Use a host harness to test writes."</Text>
+    </Reader>
+  }
+}

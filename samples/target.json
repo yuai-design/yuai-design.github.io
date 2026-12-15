@@ -1,0 +1,10 @@
+{
+  "type": "target_changed",
+  "target": {
+    "port": "ios",
+    "form": "mobile",
+    "scheme": "dark",
+    "width": 390,
+    "capabilities": ["touch"]
+  }
+}

@@ -1,7 +1,7 @@
 component Testing {
   fun render {
-    <Reader page="Testing" previous="Sources and ports" back="../sources-and-ports/" following="Rendering" onward="../rendering/">
-      <Text>"Test the view and the write separately. Start with the SharedTask component from the previous chapter. You can exercise its read path without a running service."</Text>
+    <Reader page="Testing" previous="Streams" back="../streams/" following="Tooling" onward="../tooling/">
+      <Text>"Test the view and the write separately. Start with the SharedTask component from Sources and ports. You can exercise its read path without a running service."</Text>
       <Heading>"Supply a known answer"</Heading>
       <Text>"Save this fixture beside SharedTask.yuai. Its key names the source and query. The value has the shape of TaskData."</Text>
       <CodeWindow filename="data.json" sample="fixture" />
@@ -10,6 +10,10 @@ component Testing {
       <Heading>"Test the command at the port"</Heading>
       <Text>"For an interaction test, start a fresh VM with the same target and data. In your host test harness, dispatch a click for the rendered button and inspect the output commands. Expect one Tasks.toggle with id 7 as a string. No database is needed."</Text>
       <Text>"Reply with a successful CommandResult using the emitted command ID. Assert that the output includes a refresh for Tasks.current. Supply the refreshed task with done set to true and check the button label. Repeat with a failed command and check that no refresh was requested."</Text>
+      <Heading>"Make the replay deterministic"</Heading>
+      <Text>"Keep the bundle, route, target and input sequence fixed. Capture the initial output and each dispatch result. Compare patches, demands and commands separately. Read node IDs from the rendered tree and demand and command IDs from their output batches."</Text>
+      <Text>"For argument-specific fixtures, "<Term>"yuai render"</Term>" looks up the full demand ID first, then falls back to Source.operation. A missing fixture leaves a fresh demand pending. The CLI resolves up to eight rounds of subscriptions. To test errors or multiple stream updates, dispatch events directly."</Text>
+      <Text>"Try the Presence example with two successful updates, a failed result and a recovery. Change rooms and assert one unsubscribe for the previous ID. Restore a snapshot with the same bundle and repeat an input to test that handlers are rebound."</Text>
     </Reader>
   }
 }

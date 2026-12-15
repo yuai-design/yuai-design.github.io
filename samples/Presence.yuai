@@ -1,0 +1,25 @@
+source Team {
+  stream online(room: String = "dock") : Int
+  command join(room: String) : Result(Unit, String)
+    invalidates [online]
+}
+
+component Presence {
+  state room : String = "dock"
+
+  fun render {
+    <Column>
+      <Input a11y-label="Room" value={room}
+        onInput={v => room = v} />
+      {when Team.online(room: room) {
+        Pending => <Text>"Connecting..."</Text>
+        Failed(err) => <Text>{err}</Text>
+        Stale(n) => <Text>"Updating from #{n}..."</Text>
+        Ready(n) => <Text>"#{n} online"</Text>
+      }}
+      <Button onClick={Team.join(room: room)}>
+        "Join"
+      </Button>
+    </Column>
+  }
+}

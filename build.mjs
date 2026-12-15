@@ -25,8 +25,10 @@ function samples(path, data, files) {
     const key = `CodeSamples.tokens(${JSON.stringify({ name })})`;
     const input = "samples/" + file;
     const lang = file.split(".").pop();
-    data[key] = lang === "json" ? [{ kind: "text", text: read(input) }]
-      : JSON.parse(execFileSync(cli, ["tokenize", input, "--lang", lang]));
+    if (lang === "yuai") execFileSync(cli, ["check", input, "--targets", "web,ios,macos,tui"]);
+    // JSON strings and numbers share the Yuai token palette.
+    if (lang === "json") JSON.parse(read(input));
+    data[key] = JSON.parse(execFileSync(cli, ["tokenize", input, "--lang", lang === "json" ? "yuai" : lang]));
   }
   writeJSON(path, data);
 }
@@ -53,15 +55,32 @@ build("site/Main.yuai", ".", "site/data.json", "Yuai — A language for UI",
 
 const fixtures = stage + "/data.json";
 samples(fixtures, {}, {
+  filter: "Filter.yuai",
+  notebook: "Notebook.yuai",
+  modules: "Modules.yuai",
+  status: "Status.yuai",
+  presence: "Presence.yuai",
+  live: "live.json", click: "click.json", command: "command.json", target: "target.json",
+  tools: "tools.sh",
+  todo: "TodoList.yuai",
+  host: "build-host.sh",
+  adaptive: "AdaptiveCard.yuai",
+  counter: "Counter.yuai",
   install: "install.sh", task: "Task.yuai", preview: "preview.sh", shared: "SharedTask.yuai",
   spec: "spec.sh", fixture: "data.json", test: "test.sh", render: "render.sh", static: "static.sh",
 });
 for (const [entry, slug, title, description] of [
   ["Start", "", "Getting started", "Install Yuai and run your first interactive component."],
-  ["Language", "language", "Language", "Learn how state, scoped styles and event handlers describe a view."],
-  ["Sources", "sources-and-ports", "Sources and ports", "Trace a query and a command between a component and its host."],
-  ["Testing", "testing", "Testing", "Render fixture data and test command output without a database."],
-  ["Rendering", "rendering", "Rendering", "Check target capabilities, render bytecode and build a static page."],
+  ["Language", "language", "Language", "Read expressions, branch on values and render keyed lists."],
+  ["Composition", "components", "Components", "Pass properties, compose slots and handle accessible input."],
+  ["Styling", "styling", "Styling", "Apply scoped styles and adapt rules to the host target."],
+  ["Modules", "modules", "Modules", "Organize components with directories, inline modules and imports."],
+  ["Sources", "sources-and-ports", "Sources and ports", "Define schemas, queries and commands and generate host contracts."],
+  ["Streams", "streams", "Streams", "Subscribe to live data, refresh stale values and release subscriptions."],
+  ["Testing", "testing", "Testing", "Replay deterministic reads and writes with fixtures and events."],
+  ["Tooling", "tooling", "Tooling", "Check capabilities, fix styles and configure development tools."],
+  ["Rendering", "rendering", "Rendering", "Compile bytecode and publish server-rendered views with Wasm hydration."],
+  ["Hosts", "hosts", "Hosts", "Drive the VM through patches, native bindings and signed snapshots."],
 ]) {
   build(`${stage}/${entry}.yuai`, slug ? "docs/" + slug : "docs", fixtures, title + " — Yuai Docs", description);
 }

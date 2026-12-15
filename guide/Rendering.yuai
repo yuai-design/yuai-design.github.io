@@ -1,6 +1,6 @@
 component Rendering {
   fun render {
-    <Reader page="Rendering" previous="Testing" back="../testing/" following="Playground" onward="../../#live-demo">
+    <Reader page="Rendering" previous="Tooling" back="../tooling/" following="Hosts" onward="../hosts/">
       <Text>"The same task can appear as a web button or a terminal control. A renderer interprets the view for its target. The source still reads a task and accepts its ID."</Text>
       <Heading>"Check the target, then compile"</Heading>
       <Text>"From the folder containing SharedTask.yuai and data.json, check the component against three sets of capabilities. Compile it once and render the resulting bytecode in the terminal."</Text>
@@ -12,6 +12,10 @@ component Rendering {
       <Heading>"Make it interactive"</Heading>
       <Text>"A static page has no click handler running yet. Supply a browser module with --hydrate-script when building. That module must load the VM, restore the bundle and snapshot, connect DOM events and apply patches. For SharedTask it must also answer the query and handle the command."</Text>
       <Link href="https://github.com/yuai-design/yuai-design.github.io/blob/main/hydrate.mjs">"Read the Playground’s browser host ↗"</Link>
+      <Heading>"Set the render environment"</Heading>
+      <CodeWindow filename="Terminal" sample="host" />
+      <Text>"The first command emits an HTML fragment with styles and a base64 snapshot. Form, logical width and scheme are independent overrides. The web default is desktop, light and 1280 wide. TUI starts at terminal, dark and 80. Add "<Term>"--no-color"</Term>" for plain terminal output."</Text>
+      <Text>"The second command embeds a module reference in the document. Supply that file and its dependencies in dist. The build uses a desktop web target and resolves fixtures before writing the initial HTML. A snapshot contains the data rendered at build time, so publish only public fixture data."</Text>
     </Reader>
   }
 }

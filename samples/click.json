@@ -1,0 +1,6 @@
+{
+  "type": "user_event",
+  "node_id": 5,
+  "event": "click",
+  "payload": null
+}

@@ -1,0 +1,22 @@
+component Streams {
+  fun render {
+    <Reader page="Streams" previous="Sources and ports" back="../sources-and-ports/" following="Testing" onward="../testing/">
+      <Text>"A room’s headcount can change while nobody touches the screen. Declare a stream when the host should keep delivering values for the same subscription."</Text>
+      <CodeWindow filename="Presence.yuai" sample="presence" />
+      <Heading>"Open a subscription"</Heading>
+      <Text>"A query and a stream use the same "<Term>"when"</Term>" syntax. The VM emits "<Term>"subscribe"</Term>" with kind query or stream, a source, operation name in the query field, arguments and a demand ID. A query usually gets one reply. For a stream, open a listener and reuse its ID."</Text>
+      <Text>"The ID combines the source and operation with the supplied arguments in sorted JSON form. Two visible calls with identical arguments share a demand. Always echo the ID you receive."</Text>
+      <Heading>"Send a value"</Heading>
+      <CodeWindow filename="data_result.json" sample="live" />
+      <Text>"Dispatch this event for the initial dock subscription. Expect 4 online. Send the same event with value 5 and the text becomes 5 online. Each success replaces the cached value. To display a running history, send a list or keep history in the host."</Text>
+      <Text>"Before the first result, "<Term>"Pending"</Term>" shows the connection message. A reply with ok set to false sends the display string of value to "<Term>"Failed(err)"</Term>". Another successful result can restore "<Term>"Ready(n)"</Term>". Missing branches render nothing, with one exception for stale data."</Text>
+      <Heading>"Refresh after a write"</Heading>
+      <Text>"In this example the Join button has node ID 5. Dispatch the click below after the first data result. Read the returned command’s source, command name and arguments. A fresh VM issues command ID 1 here. Use the actual IDs from your render and command in an application."</Text>
+      <CodeWindow filename="user_event.json" sample="click" />
+      <CodeWindow filename="command_result.json" sample="command" />
+      <Text>"Join emits a command. On success, "<Term>"invalidates [online]"</Term>" refreshes every active online demand on Team, across argument values. A ready value moves to "<Term>"Stale(n)"</Term>" until the next result. Without a Stale branch, Ready keeps showing the old value. A command can list several query or stream names separated by commas."</Text>
+      <Heading>"Release the listener"</Heading>
+      <Text>"Change the room. The VM subscribes to the new ID and emits "<Term>"unsubscribe"</Term>" for the old one once no visible call uses it. Cancel the old listener and ignore late replies. The VM retains cached values, so revisiting a room can show its last result while the listener reconnects."</Text>
+    </Reader>
+  }
+}

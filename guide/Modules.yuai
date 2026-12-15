@@ -1,0 +1,16 @@
+component Modules {
+  fun render {
+    <Reader page="Modules" previous="Styling" back="../styling/" following="Sources and ports" onward="../sources-and-ports/">
+      <Text>"A namespace comes from a directory or an inline module. Start with one file, then move definitions without changing their callers."</Text>
+      <CodeWindow filename="Modules.yuai" sample="modules" />
+      <Heading>"Choose the entry"</Heading>
+      <Text>"The compiler prefers the first Main or App in the entry file’s outer module, then its first component. Keep each standalone example in a separate directory. A file build recursively reads the entry directory and its descendants."</Text>
+      <Heading>"Import a name"</Heading>
+      <Text>"Use "<Term>"use notes::Caption"</Term>" for one symbol, "<Term>"use travel::{MapKey, Compass}"</Term>" for a group or "<Term>"use travel::*"</Term>" for every member. A missing named import is a compile error. The last compass shows how a qualified name works without an import."</Text>
+      <Heading>"Split the file"</Heading>
+      <Text>"Save the example as Main.yuai. Move MapKey into "<Term>"travel/Key.yuai"</Term>" and Compass into "<Term>"travel/Compass.yuai"</Term>". Remove the entire inline travel block from Main. Keep the imports and the notes module. Run "<Term>"yuai render ./Main.yuai"</Term>" and expect the same four lines."</Text>
+      <Text>"The folder supplies travel regardless of the filenames. Siblings see each other directly. A deeper folder such as travel/icons becomes "<Term>"travel::icons"</Term>". Use lowercase namespace segments and uppercase component names to distinguish qualified calls from style references."</Text>
+      <Text>"For a project with several files, compile the entry and check the resulting bundle. Source-mode check and fix read only the named file."</Text>
+    </Reader>
+  }
+}
