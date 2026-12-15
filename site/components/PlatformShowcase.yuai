@@ -1,5 +1,3 @@
-import { SectionCard } from "./SectionCard.yuai"
-
 component PlatformShowcase {
   state activeTarget : String = "web"
 

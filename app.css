@@ -1,19 +1,32 @@
-.y-Navbar-nav {
+.y-Main-shell {
   display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  padding: 1rem 0;
+  flex-direction: column;
+  gap: 2.75rem;
 }
-.y-Navbar-brand {
-  font-size: 1.55rem;
+.y-BenefitsExplorer-card {
+  padding: 1.5rem;
+  border-radius: 18px;
+  background: rgba(6, 24, 28, 0.8);
+  border: 1px solid rgba(244, 194, 88, 0.18);
+}
+.y-BenefitsExplorer-tag {
+  color: #ff8066;
+  font-size: 0.76rem;
   font-weight: bold;
-  color: #f4c258;
 }
-.y-Navbar-links {
-  display: flex;
-  flex-direction: row;
-  gap: 1.5rem;
+.y-BenefitsExplorer-title {
+  font-size: 1.15rem;
+  font-weight: bold;
+  color: #fffaf0;
+}
+.y-BenefitsExplorer-body {
+  color: #b4d6d3;
+  font-size: 0.95rem;
+}
+.y-Footer-footer {
+  padding: 1.5rem 0 0.5rem;
+  color: #88b5b2;
+  font-size: 0.9rem;
 }
 .y-Hero-banner {
   padding: 3.75rem 3rem;
@@ -39,6 +52,68 @@
   display: flex;
   flex-direction: row;
   gap: 0.9rem;
+}
+.y-Navbar-nav {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 0;
+}
+.y-Navbar-brand {
+  font-size: 1.55rem;
+  font-weight: bold;
+  color: #f4c258;
+}
+.y-Navbar-links {
+  display: flex;
+  flex-direction: row;
+  gap: 1.5rem;
+}
+.y-PlatformShowcase-tabRow {
+  display: flex;
+  flex-direction: row;
+  gap: 0.65rem;
+}
+.y-PlatformShowcase-tabBtn {
+  padding: 0.6rem 1.2rem;
+  border-radius: 999px;
+  font-weight: bold;
+  background: var(--y-background);
+  color: var(--y-color);
+  border: var(--y-border);
+}
+.y-PlatformShowcase-panel {
+  padding: 1.75rem;
+  border-radius: 18px;
+  background: rgba(4, 17, 20, 0.88);
+  border: 1px solid rgba(34, 211, 197, 0.3);
+  color: #e6f7f5;
+}
+.y-PlatformShowcase-panelTitle {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #22d3c5;
+}
+.y-QuickStart-sdkCard {
+  padding: 1.25rem;
+  border-radius: 16px;
+  background: rgba(6, 24, 28, 0.84);
+  border: 1px solid rgba(34, 211, 197, 0.22);
+}
+.y-QuickStart-tag {
+  color: #ff8066;
+  font-size: 0.76rem;
+  font-weight: bold;
+}
+.y-QuickStart-title {
+  font-size: 1.15rem;
+  font-weight: bold;
+  color: #fffaf0;
+}
+.y-QuickStart-body {
+  color: #b4d6d3;
+  font-size: 0.95rem;
 }
 .y-SectionCard-card {
   padding: 2.5rem;
@@ -98,79 +173,4 @@
 .y-WeatherDemo-details {
   color: #b4d6d3;
   font-size: 0.95rem;
-}
-.y-PlatformShowcase-tabRow {
-  display: flex;
-  flex-direction: row;
-  gap: 0.65rem;
-}
-.y-PlatformShowcase-tabBtn {
-  padding: 0.6rem 1.2rem;
-  border-radius: 999px;
-  font-weight: bold;
-  background: var(--y-background);
-  color: var(--y-color);
-  border: var(--y-border);
-}
-.y-PlatformShowcase-panel {
-  padding: 1.75rem;
-  border-radius: 18px;
-  background: rgba(4, 17, 20, 0.88);
-  border: 1px solid rgba(34, 211, 197, 0.3);
-  color: #e6f7f5;
-}
-.y-PlatformShowcase-panelTitle {
-  font-size: 1.2rem;
-  font-weight: bold;
-  color: #22d3c5;
-}
-.y-BenefitsExplorer-card {
-  padding: 1.5rem;
-  border-radius: 18px;
-  background: rgba(6, 24, 28, 0.8);
-  border: 1px solid rgba(244, 194, 88, 0.18);
-}
-.y-BenefitsExplorer-tag {
-  color: #ff8066;
-  font-size: 0.76rem;
-  font-weight: bold;
-}
-.y-BenefitsExplorer-title {
-  font-size: 1.15rem;
-  font-weight: bold;
-  color: #fffaf0;
-}
-.y-BenefitsExplorer-body {
-  color: #b4d6d3;
-  font-size: 0.95rem;
-}
-.y-QuickStart-sdkCard {
-  padding: 1.25rem;
-  border-radius: 16px;
-  background: rgba(6, 24, 28, 0.84);
-  border: 1px solid rgba(34, 211, 197, 0.22);
-}
-.y-QuickStart-tag {
-  color: #ff8066;
-  font-size: 0.76rem;
-  font-weight: bold;
-}
-.y-QuickStart-title {
-  font-size: 1.15rem;
-  font-weight: bold;
-  color: #fffaf0;
-}
-.y-QuickStart-body {
-  color: #b4d6d3;
-  font-size: 0.95rem;
-}
-.y-Footer-footer {
-  padding: 1.5rem 0 0.5rem;
-  color: #88b5b2;
-  font-size: 0.9rem;
-}
-.y-Main-shell {
-  display: flex;
-  flex-direction: column;
-  gap: 2.75rem;
 }

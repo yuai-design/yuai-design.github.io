@@ -1,5 +1,4 @@
-import { Benefit, Benefits } from "../sources.yuai"
-import { SectionCard } from "./SectionCard.yuai"
+use Benefits
 
 component BenefitsExplorer {
   state filter : String = ""

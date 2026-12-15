@@ -1,10 +1,4 @@
-import { Navbar } from "./components/Navbar.yuai"
-import { Hero } from "./components/Hero.yuai"
-import { WeatherDemo } from "./components/WeatherDemo.yuai"
-import { PlatformShowcase } from "./components/PlatformShowcase.yuai"
-import { BenefitsExplorer } from "./components/BenefitsExplorer.yuai"
-import { QuickStart } from "./components/QuickStart.yuai"
-import { Footer } from "./components/Footer.yuai"
+use components::{Navbar, Hero, WeatherDemo, PlatformShowcase, BenefitsExplorer, QuickStart}
 
 component Main {
   style shell {
@@ -21,7 +15,7 @@ component Main {
       <PlatformShowcase />
       <BenefitsExplorer />
       <QuickStart />
-      <Footer />
+      <components::Footer />
     </Column>
   }
 }
