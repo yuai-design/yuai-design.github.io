@@ -27,8 +27,8 @@ component Footer {
 
   fun render {
     <Column::footer>
-      <Text::signature>"To us, Yuai means "<Span::accent>"friendship."</Span></Text>
-      <Text::story>"Agree on the shape of a forecast and you can build the weather card while a teammate connects the data. Neither of you has to wait for the other."</Text>
+      <Text::signature>"Yuai means "<Span::accent>"love and friendship."</Span></Text>
+      <Text::story>"Build interfaces you love alongside teammates you trust. Agree on the shape of the data once, and every platform and backend can move forward together without waiting on each other."</Text>
       <Text>"Built with Yuai   ·   Static HTML + Wasm   ·   © Yuai Design"</Text>
     </Column>
   }
