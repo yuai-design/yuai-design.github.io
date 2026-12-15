@@ -123,12 +123,6 @@ li p + p { margin-top: .45rem; }
   background-image: radial-gradient(var(--dots) .85px, transparent 1px);
   background-size: 12px 12px;
 }
-.y-WeatherPreview-wrap .y-WeatherPreview-card {
-  background-image: var(--island);
-  background-repeat: no-repeat;
-  background-size: 45%;
-  background-position: right 5% center;
-}
 .y-WeatherPreview-temp { margin: .8rem 0; }
 .y-WeatherPreview-meta { margin-top: .65rem; }
 .y-Playground-codePane { scrollbar-color: #547078 transparent; }
@@ -184,7 +178,7 @@ li p + p { margin-top: .45rem; }
   .y-Playground-ideWindow .y-Playground-titleBar { padding: 0; }
   .y-Playground-tabs .y-Playground-fileTab { width: 50%; padding: .85rem .2rem; font-size: .76rem; }
   .y-Playground-codePane .y-Playground-code { padding: 1rem; font-size: .76rem; }
-  .y-WeatherPreview-wrap .y-WeatherPreview-card { padding: 1.15rem; background-size: 39%; }
+  .y-WeatherPreview-wrap .y-WeatherPreview-card { padding: 1.15rem; }
   .y-WeatherPreview-card .y-WeatherPreview-title { font-size: 1.2rem; }
   .y-WeatherPreview-card .y-WeatherPreview-temp { font-size: 2.5rem; }
   .y-Main-shell .y-SectionCard-card { padding: 2.75rem 0; }
