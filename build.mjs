@@ -58,6 +58,8 @@ build("site/Main.yuai", ".", "site/data.json", "Yuai — A language for UI",
 
 const fixtures = stage + "/data.json";
 samples(fixtures, {}, {
+  memory: "Memory.yuai", panel: "Panel.yuai", chart: "Chart.yuai",
+  collect: "Collect.yuai", metrics: "Metrics.yuai", patch: "patch.json",
   filter: "Filter.yuai",
   notebook: "Notebook.yuai",
   modules: "Modules.yuai",

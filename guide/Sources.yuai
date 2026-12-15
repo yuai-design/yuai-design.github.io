@@ -10,6 +10,14 @@ component Sources {
       <Heading>"Follow a write"</Heading>
       <Text>"Clicking Finish sends a user event into the VM. Out comes a toggle command with the task ID. The host performs the write and returns a CommandResult with the command ID. These two IDs serve different purposes. One identifies the record, the other pairs a reply with a request."</Text>
       <Text>"On success, invalidates [current] requests a refresh of the active query. The next data result supplies the updated task. A failed command does not trigger this refresh. The Failed branch above handles query errors."</Text>
+      <Heading>"Observe a command"</Heading>
+      <CodeWindow filename="Collect.yuai" sample="collect" />
+      <Text>"Calling "<Term>"Runtime.gc(pid: 9)"</Term>" starts a write. Reading "<Term>"when Runtime.gc"</Term>" observes its state without starting another one. The state belongs to the source and command name. It starts Idle, becomes Running and ends in Succeeded or Failed."</Text>
+      <Text>"Use "<Term>"ok"</Term>" and "<Term>"err"</Term>" on the call for work specific to that request. Here a failure value with code and message fields supplies both the status line and the notice. The host returns the whole value with the command ID."</Text>
+      <Heading>"Ask a port to draw a chart"</Heading>
+      <CodeWindow filename="Chart.yuai" sample="chart" />
+      <Text>"A source supplies the buffer. A widget describes what the host can draw with it. Declare properties, defaults and events on the widget. The garnet port advertises the chart and maps Heading to Text. A port without the chart renders the fallback automatically."</Text>
+      <Text>"Choose your own port name, form and capabilities. List the primitives, widgets, styles and events its driver implements. The manifest describes that driver. The host supplies the drawing code."</Text>
       <Heading>"Bind your own data"</Heading>
       <Text>"Inspect the contract below. Use its schemas and source signatures to implement current and toggle in your host. The same interface can point to an in-memory store in a test and a database in production."</Text>
       <Text>"The first command prints the spec. Run the second if you have the TypeScript plugin on PATH."</Text>
@@ -17,7 +25,7 @@ component Sources {
       <Heading>"Read the contract"</Heading>
       <Text>"A plugin reads one JSON contract on standard input and writes generated code to standard output. Use "<Term>"-o"</Term>" to save either spec or codegen output. Both commands accept source or a compiled bundle."</Text>
       <Text>"Look for "<Term>"spec_version"</Term>", "<Term>"entry"</Term>", "<Term>"requires"</Term>", "<Term>"schemas"</Term>" and "<Term>"sources"</Term>". Each source separates queries, streams and commands. Parameters carry a name, type, optional flag and default. Commands also list invalidations."</Text>
-      <Text>"The generator recognizes ID, String, Int, Float, Bool and Unit. Other plain names refer to schemas. Compose them with "<Term>"List(TaskData)"</Term>", "<Term>"Option(String)"</Term>" or "<Term>"Result(TaskData, String)"</Term>". The spec represents these as nested type objects."</Text>
+      <Text>"Use ID, String, Int, Float, Bool and Unit for common values or name a schema. For binary data choose Bytes or a host-owned Handle. Check how your binding generator maps them. Compose them with "<Term>"List(TaskData)"</Term>", "<Term>"Option(String)"</Term>" or "<Term>"Result(TaskData, String)"</Term>". The spec represents these as nested type objects."</Text>
       <Text>"Call operations with named arguments. A literal default makes a parameter optional. The VM sends only the arguments written at the call site, so apply omitted defaults in the host. Keep commands in event handlers. Rendering should only describe what the view needs."</Text>
     </Reader>
   }

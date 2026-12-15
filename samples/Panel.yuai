@@ -1,0 +1,38 @@
+component Panel {
+  property title : String
+  event pick(name: String)
+
+  fun render {
+    <Column>
+      <slot name="header" />
+      <Button tooltip="Select panel"
+        onClick={emit pick(title)}>{title}</Button>
+      <slot />
+    </Column>
+  }
+}
+
+component Main {
+  state picked : String = "Overview"
+  state open : Bool = false
+
+  fun render {
+    <Column>
+      <Host onShortcut("mod+k")={open = true} />
+      <Panel title="Heap" onPick={n => {
+        let label = n.trim();
+        picked = label; open = true
+      }}>
+        <Slot name="header"><Heading>"Memory"</Heading></Slot>
+        <Text>"Inspect usage"</Text>
+      </Panel>
+      {if open {
+        <Layer kind="modal">
+          <Host onShortcut("escape")={open = false} />
+          <ScrollView><Text>{picked}</Text></ScrollView>
+          <Button onClick={open = false}>"Close"</Button>
+        </Layer>
+      }}
+    </Column>
+  }
+}

@@ -7,14 +7,19 @@ component Composition {
       <Text>"A "<Term>"property"</Term>" names an input. The caller must supply title. Leaving out openLabel selects its default, while the second sheet overrides it. Use quoted strings for text and braces for expressions, including Boolean and numeric values."</Text>
       <Text>"A "<Term>"state"</Term>" declaration initializes once per instance. Its initializer can read incoming properties. A later property change does not reset existing state. An omitted state initializer starts at null. Omitting a type annotation on either declaration records Any."</Text>
       <Text>"The compiler checks missing and unknown properties, style argument counts and operation signatures. It does not prove every expression has the declared type. Validate incoming data in the host."</Text>
-      <Heading>"Fill the slot"</Heading>
-      <Text>"The self-closing "<Term>"<slot />"</Term>" renders the caller’s children at that position. A sheet with no children inserts nothing. There is one unnamed slot. The form still reads and writes Main’s state, even inside Sheet."</Text>
-      <Text>"A component can define "<Term>"fun render"</Term>" with or without empty parentheses. This is the only supported function. Extract another component for reusable markup and put effectful helpers in the host."</Text>
+      <Heading>"Fill a slot"</Heading>
+      <Text>"The self-closing "<Term>"<slot />"</Term>" renders the caller’s children at that position. A sheet with no children inserts nothing. The form still reads and writes Main’s state, even inside Sheet."</Text>
+      <Heading>"Name a slot and send an event"</Heading>
+      <CodeWindow filename="Panel.yuai" sample="panel" />
+      <Text>"Panel puts the caller’s capitalized "<Term>"Slot"</Term>" in the matching lowercase "<Term>"slot"</Term>". Its other children fill the default slot. Both keep the caller’s scope."</Text>
+      <Text>"Declare "<Term>"event pick(name: String)"</Term>" on the child. A click runs "<Term>"emit pick(title)"</Term>". The parent receives the title through "<Term>"onPick"</Term>", trims it in a local binding and updates two pieces of state. Separate statements with semicolons."</Text>
+      <Heading>"Listen beyond the component"</Heading>
+      <Text>"The first Host listens for Mod+K while the view is mounted. The second listens for Escape only while the modal is open. The host interprets the shortcut and sends the matching listener ID back to the VM."</Text>
       <Heading>"Choose a primitive"</Heading>
       <Text>"Group content with "<Term>"Box"</Term>", stack it with "<Term>"Column"</Term>" or arrange it horizontally with "<Term>"Row"</Term>". Use "<Term>"Heading"</Term>", "<Term>"Text"</Term>", "<Term>"Span"</Term>" and "<Term>"Code"</Term>" for text, "<Term>"Link"</Term>" with href for navigation and "<Term>"List"</Term>" with "<Term>"Item"</Term>" for collections."</Text>
-      <Text>"Use "<Term>"Form"</Term>", "<Term>"Input"</Term>" and "<Term>"Button"</Term>" for interaction. Attach events and styles to the primitive inside a component. A component call passes properties and children and does not forward event bindings or a style reference."</Text>
-      <Heading>"Handle one event"</Heading>
-      <Text>"An event handler evaluates one expression, assigns state or invokes a command. The optional arrow parameter receives the host payload. For example, "<Term>"onInput"</Term>" receives the typed string here. A host must forward submit for "<Term>"onSubmit"</Term>" to run. The dev preview forwards click and input only."</Text>
+      <Text>"Use "<Term>"Form"</Term>", "<Term>"Input"</Term>" and "<Term>"Button"</Term>" for interaction. Attach events and styles to the primitive inside a component. Expose a component event for callers who need to respond."</Text>
+      <Heading>"Handle input"</Heading>
+      <Text>"The optional arrow parameter receives the host payload. For example, "<Term>"onInput"</Term>" receives the typed string in the notebook. A host must forward submit for "<Term>"onSubmit"</Term>" to run. The dev preview forwards click and input only."</Text>
       <Text>"The compiler lowercases the name after on. All four built-in ports advertise click, input and submit. Web and macOS add focus, blur, hover and key. TUI also advertises key. Check which events your host actually delivers."</Text>
       <Heading>"Describe the control"</Heading>
       <Text>"On the web, "<Term>"a11y-role"</Term>" becomes role, "<Term>"a11y-label"</Term>" becomes aria-label, "<Term>"a11y-hint"</Term>" becomes aria-description and "<Term>"a11y-live"</Term>" becomes aria-live. Give the input a name and reserve live announcements for updates worth interrupting the reader for."</Text>

@@ -75,8 +75,10 @@ component PresencePreview {
           Stale(n) => <Text::count>"#{n} online (refreshing…)"</Text>
           Ready(n) => <Text::count>"#{n} online"</Text>
         }}
-        <Text::meta>"Host pushes live ticks on the active subscription. Switching rooms unsubscribes the old listener; Join invalidates it."</Text>
         <Button::action onClick={Team.join(room: room)}>"Join ##{room}"</Button>
+        {when Team.online(room: room).window(3) {
+          Ready(xs) => <Text::meta>"Recent counts  "{xs.join(" / ")}</Text>
+        }}
       </Column>
     </Column>
   }

@@ -4,16 +4,18 @@ component Styling {
       <Text>"A sync button has two independent inputs. Its color follows local state. Padding and the label adapt to the device."</Text>
       <CodeWindow filename="Status.yuai" sample="status" />
       <Heading>"Bind a scoped style"</Heading>
-      <Text>"Declare "<Term>"style"</Term>" inside the component. Separate declarations with semicolons. Attach one style with "<Term>"::pill(live)"</Term>" on the opening primitive and close with the primitive name alone. Another component can define its own pill."</Text>
+      <Text>"Declare "<Term>"style"</Term>" inside the component. Separate declarations with semicolons. Compose styles with "<Term>"::base::pill(live)"</Term>" on the opening primitive and close with the primitive name alone. Another component can define its own pill."</Text>
       <Text>"Arguments are positional. The first supplies active and the second defaults to 14. Try "<Term>"::pill(live, 18)"</Term>". Interpolation can choose the entire color value or insert just a number before a unit. The VM reevaluates dynamic values as state changes."</Text>
       <Heading>"Layer rules or choose a view"</Heading>
       <Text>"Inside a style, every matching "<Term>"when target"</Term>" rule applies in order. Later matches win for the same property. A compact dark target gets both smaller padding and a dark background. An underscore matches everything, even after another match."</Text>
       <Text>"Inside render, the first matching arm wins. Each arm produces one node, so wrap siblings in a Column or Row. Put "<Term>"_"</Term>" last for a fallback. No match produces no nodes."</Text>
       <Heading>"Describe a target"</Heading>
       <Text>"Name a reusable predicate with "<Term>"target"</Term>". Test "<Term>"port(web)"</Term>", "<Term>"form(tablet)"</Term>", "<Term>"scheme(dark)"</Term>" or "<Term>"supports(touch)"</Term>". Width accepts an unsigned integer with optional px and only the comparisons "<Term>"<"</Term>" and "<Term>">="</Term>". Combine tests with "<Term>"!"</Term>", "<Term>"&&"</Term>", "<Term>"||"</Term>" and parentheses."</Text>
-      <Text>"A capability describes the device. "<Term>"supports(hover)"</Term>" can match while the pointer is elsewhere. Yuai has no style pseudo-state syntax. For a changing interaction, have the host send an event and drive a style parameter from state."</Text>
+      <Heading>"Respond to interaction"</Heading>
+      <Text>"A target with "<Term>"supports(hover)"</Term>" has a pointer capable of hovering. The "<Term>"hover"</Term>" arm inside "<Term>"when state"</Term>" applies while the pointer is over the button. Use "<Term>"focus"</Term>" to give keyboard users a visible border."</Text>
+      <Text>"The web renderer maps hover, focus, active and disabled to "<Term>":hover"</Term>", "<Term>":focus-visible"</Term>", "<Term>":active"</Term>" and "<Term>":disabled"</Term>". The rules describe appearance. The control still needs to be disabled for the last rule to match."</Text>
       <Heading>"Start with shared properties"</Heading>
-      <Text>"All four registries accept padding, gap, border, color, background, font-weight, font-size, text-decoration, display, flex-direction, width and height. Support for a name does not guarantee identical layout or units."</Text>
+      <Text>"The four built-in ports accept padding, gap, border, color, background, font-weight, font-size, text-decoration, display, flex-direction, width and height. Support for a name does not guarantee identical layout or units."</Text>
       <CodeWindow filename="AdaptiveCard.yuai" sample="adaptive" />
       <Text>"Web, iOS and macOS add corner-radius and opacity. Web and macOS also accept cursor. Web adds margin, border-radius, align-items, justify-content, box-shadow, backdrop-filter, transition, grid-template-columns, z-index and outline."</Text>
       <Text>"Both Apple ports add tint. iOS also offers material, safe-area and haptic. macOS adds window-material, focus-ring and control-size. Terminal rules can use border-style, title-align and dim."</Text>

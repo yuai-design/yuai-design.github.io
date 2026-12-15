@@ -3,6 +3,16 @@ target compact = form(mobile) || width < 640px
 component Status {
   state live : Bool = true
 
+  style base {
+    font-weight: bold;
+    when state {
+      hover => { background: #e3eadb; }
+      focus => { border: 2px solid green; }
+      active => { background: #b2dab4; }
+      disabled => { color: gray; }
+    }
+  }
+
   style pill(active: Bool, size: Int = 14) {
     font-size: #{size}px;
     color: #{active ? "green" : "gray"};
@@ -19,7 +29,7 @@ component Status {
   }
 
   fun render {
-    <Button::pill(live) onClick={live = !live}>
+    <Button::base::pill(live) onClick={live = !live}>
       {when target {
         port(tui) => <Span>"[sync] "</Span>
         width >= 640 => <Span>"Sync is "</Span>

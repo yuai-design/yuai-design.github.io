@@ -8,8 +8,16 @@ component Streams {
       <Text>"The ID combines the source and operation with the supplied arguments in sorted JSON form. Two visible calls with identical arguments share a demand. Always echo the ID you receive."</Text>
       <Heading>"Send a value"</Heading>
       <CodeWindow filename="data_result.json" sample="live" />
-      <Text>"Dispatch this event for the initial dock subscription. Expect 4 online. Send the same event with value 5 and the text becomes 5 online. Each success replaces the cached value. To display a running history, send a list or keep history in the host."</Text>
-      <Text>"Before the first result, "<Term>"Pending"</Term>" shows the connection message. A reply with ok set to false sends the display string of value to "<Term>"Failed(err)"</Term>". Another successful result can restore "<Term>"Ready(n)"</Term>". Missing branches render nothing, with one exception for stale data."</Text>
+      <Text>"Dispatch this event for the initial dock subscription. Expect 4 online. Send the same event with value 5 and the text becomes 5 online. The plain call shows the latest count. The window below Join keeps the last three readings for this room."</Text>
+      <Text>"Before the first result, "<Term>"Pending"</Term>" shows the connection message. A reply with ok set to false sends the original error value to "<Term>"Failed(err)"</Term>". Another successful result can restore "<Term>"Ready(n)"</Term>". Missing branches render nothing, with one exception for stale data."</Text>
+      <Heading>"Read one stream several ways"</Heading>
+      <CodeWindow filename="Metrics.yuai" sample="metrics" />
+      <Text>"Chain a combinator onto the stream call inside "<Term>"when"</Term>". The four CPU views share one host subscription. Send 20, 85 and 40. The latest value is 40, the two-item window holds 85 and 40, and the fold keeps the peak of 85."</Text>
+      <Text>"The fold starts at zero and passes the accumulator and each reading to the reducer. "<Term>".collect()"</Term>" retains all three readings. Prefer "<Term>".window(N)"</Term>" for a long-running feed with a fixed display size."</Text>
+      <Heading>"Apply a patch by ID"</Heading>
+      <CodeWindow filename="patch.json" sample="patch" />
+      <Text>"The fibers stream has its own demand. With "<Term>".keyed(\"id\")"</Term>", remove drops matching IDs first. Each upsert then replaces a matching row or adds a new one. The loop uses the same ID to preserve the rendered row."</Text>
+      <Text>"Send "<Term>"InputEvent::StreamDelta"</Term>" with a demand ID, operation and value. Replace sets the raw value and a replacement list resets a collection or window. Append adds one item to the raw list. Patch delivers edits for a keyed view. Delta delivers one new value, such as a CPU reading."</Text>
       <Heading>"Refresh after a write"</Heading>
       <Text>"In this example the Join button has node ID 5. Dispatch the click below after the first data result. Read the returned command’s source, command name and arguments. A fresh VM issues command ID 1 here. Use the actual IDs from your render and command in an application."</Text>
       <CodeWindow filename="user_event.json" sample="click" />

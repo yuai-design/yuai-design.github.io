@@ -1,0 +1,24 @@
+enum Severity { Info, Warn, Critical }
+
+fun formatKb(bytes: Int) : String {
+  let kb = bytes / 1024;
+  "#{kb} KB"
+}
+
+component Main {
+  state severity : String = "Critical"
+
+  fun render {
+    <Column>
+      <Text>"#{Route.path} #{Route.params.pid}"</Text>
+      {let sizes = [1024, 4096];
+        <Text>{formatKb(sizes[1])}</Text>
+      }
+      {when severity {
+        Critical => <Text>"Free up memory"</Text>
+        Warn => <Text>"Watch usage"</Text>
+        _ => <Text>"Within budget"</Text>
+      }}
+    </Column>
+  }
+}

@@ -20,6 +20,9 @@ component Presence {
       <Button onClick={Team.join(room: room)}>
         "Join"
       </Button>
+      {when Team.online(room: room).window(3) {
+        Ready(xs) => <Text>"Recent counts  "{xs.join(" / ")}</Text>
+      }}
     </Column>
   }
 }

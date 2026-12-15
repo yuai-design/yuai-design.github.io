@@ -140,7 +140,7 @@ component Playground {
           </Box>
 
           <Column::previewPane>
-            <Text::previewHeader>{activeTab == "island-weather" ? "LIVE QUERY · PICK AN ISLAND" : activeTab == "presence" ? "LIVE STREAM · SWITCH ROOMS OR JOIN" : activeTab == "todo-list" ? "COMMAND & INVALIDATION · TOGGLE A TASK" : activeTab == "notebook" ? "MODULES, PROPS & SLOTS · EDIT & SAVE" : "TARGET PREDICATES · SWITCH PLATFORM"}</Text>
+            <Text::previewHeader>{activeTab == "island-weather" ? "LIVE QUERY · PICK AN ISLAND" : activeTab == "presence" ? "STREAM WINDOW · SWITCH ROOMS OR JOIN" : activeTab == "todo-list" ? "COMMAND & INVALIDATION · TOGGLE A TASK" : activeTab == "notebook" ? "MODULES, PROPS & SLOTS · EDIT & SAVE" : "TARGET PREDICATES · SWITCH PLATFORM"}</Text>
             {if activeTab == "island-weather" {
               <WeatherPreview />
             }}

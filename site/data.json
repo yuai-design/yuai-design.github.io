@@ -1643,7 +1643,91 @@
     },
     {
       "kind": "plain",
-      "text": "\n    "
+      "text": "\n      {"
+    },
+    {
+      "kind": "kw",
+      "text": "when"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "ty",
+      "text": "Team"
+    },
+    {
+      "kind": "plain",
+      "text": "."
+    },
+    {
+      "kind": "fn",
+      "text": "online"
+    },
+    {
+      "kind": "plain",
+      "text": "(room: room)."
+    },
+    {
+      "kind": "fn",
+      "text": "window"
+    },
+    {
+      "kind": "plain",
+      "text": "("
+    },
+    {
+      "kind": "num",
+      "text": "3"
+    },
+    {
+      "kind": "plain",
+      "text": ") {\n        "
+    },
+    {
+      "kind": "ty",
+      "text": "Ready"
+    },
+    {
+      "kind": "plain",
+      "text": "(xs) => "
+    },
+    {
+      "kind": "tag",
+      "text": "<Text>"
+    },
+    {
+      "kind": "str",
+      "text": "\"Recent counts  \""
+    },
+    {
+      "kind": "plain",
+      "text": "{xs."
+    },
+    {
+      "kind": "fn",
+      "text": "join"
+    },
+    {
+      "kind": "plain",
+      "text": "("
+    },
+    {
+      "kind": "str",
+      "text": "\" / \""
+    },
+    {
+      "kind": "plain",
+      "text": ")}"
+    },
+    {
+      "kind": "tag",
+      "text": "</Text>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n      }}\n    "
     },
     {
       "kind": "tag",

@@ -1,0 +1,25 @@
+source Runtime {
+  command gc(pid: Int) : Result(String, Any)
+}
+
+component Main {
+  state notice : String = ""
+
+  fun render {
+    <Column>
+      <Button onClick={
+        Runtime.gc(pid: 9) {
+          ok(msg) => { notice = msg }
+          err(e) => { notice = e.message }
+        }
+      }>"Collect garbage"</Button>
+      {when Runtime.gc {
+        Idle => <Text>"Waiting"</Text>
+        Running => <Text>"Collecting..."</Text>
+        Succeeded(v) => <Text>"Complete"</Text>
+        Failed(e) => <Text>"Error #{e.code}"</Text>
+      }}
+      <Text>{notice}</Text>
+    </Column>
+  }
+}

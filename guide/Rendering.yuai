@@ -6,6 +6,9 @@ component Rendering {
       <Text>"From the folder containing SharedTask.yuai and data.json, check the component against three sets of capabilities. Compile it once and render the resulting bytecode in the terminal."</Text>
       <CodeWindow filename="Terminal" sample="render" />
       <Text>"The compiler writes SharedTask.ybc, SharedTask.css and SharedTask.manifest.json in build. The terminal driver prints a single view. A capability check can flag unsupported styles, but you still need to try the layout on the devices you care about."</Text>
+      <Heading>"Render a layer"</Heading>
+      <Text>"Use "<Term>"Layer"</Term>" with kind modal, popover, tooltip or toast to describe an overlay. The HTML renderer gives it a fixed container covering the viewport. The host handles placement, focus and dismissal. For a simple control hint, "<Term>"tooltip"</Term>" becomes the HTML title attribute."</Text>
+      <Text>"Both "<Term>"ScrollView"</Term>" and "<Term>"VirtualList"</Term>" render as scroll containers on the web. Constrain their height to see scrolling. A driver that virtualizes rows must decide which ones to mount."</Text>
       <Heading>"Publish a static view"</Heading>
       <CodeWindow filename="Terminal" sample="static" />
       <Text>"Open dist/index.html to inspect the task with its fixture data. The directory also contains app.css, app.ybc and app.spec.json. The HTML includes a snapshot of the VM at build time."</Text>

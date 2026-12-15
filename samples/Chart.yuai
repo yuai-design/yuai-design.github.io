@@ -1,0 +1,32 @@
+port garnet {
+  form: desktop
+  capabilities: [hover, gpu_canvas]
+  provides primitives { Column, Text }
+  provides widgets { TimeSeriesChart }
+  provides styles { padding, color }
+  provides events { click, hover }
+  normalizes { Heading => Text }
+}
+
+widget TimeSeriesChart {
+  property data : Handle
+  property yUnit : String = "%"
+  event onHover(point: Any)
+  fallback { <Text>"Chart unavailable"</Text> }
+}
+
+source Telemetry {
+  query buffer(pid: Int) : Handle
+}
+
+component Main {
+  fun render {
+    <Column>
+      <Heading>"CPU usage"</Heading>
+      {when Telemetry.buffer(pid: 42) {
+        Pending => <Text>"Loading..."</Text>
+        Ready(buf) => <TimeSeriesChart data={buf} />
+      }}
+    </Column>
+  }
+}

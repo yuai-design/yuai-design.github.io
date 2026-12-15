@@ -1,0 +1,30 @@
+source Telemetry {
+  stream cpu() : Int
+  stream fibers() : Any
+}
+
+component Main {
+  fun render {
+    <Column>
+      {when Telemetry.cpu().latest() {
+        Ready(n) => <Text>"Now #{n}%"</Text>
+      }}
+      {when Telemetry.cpu().window(2) {
+        Ready(xs) => <Text>{xs.join(", ")}</Text>
+      }}
+      {when Telemetry.cpu().collect() {
+        Ready(xs) => <Text>"#{xs.len} samples"</Text>
+      }}
+      {when Telemetry.cpu().fold(0, (peak, n) => n > peak ? n : peak) {
+        Ready(peak) => <Text>"Peak #{peak}%"</Text>
+      }}
+      {when Telemetry.fibers().keyed("id") {
+        Ready(rows) => <VirtualList>
+          {for row of rows key row.id {
+            <Text>{row.name}</Text>
+          }}
+        </VirtualList>
+      }}
+    </Column>
+  }
+}

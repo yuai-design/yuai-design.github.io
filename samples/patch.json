@@ -1,0 +1,9 @@
+{
+  "type": "stream_delta",
+  "demand_id": "Telemetry.fibers({})",
+  "op": "patch",
+  "value": {
+    "remove": ["f1"],
+    "upsert": [{ "id": "f2", "name": "gc-sweep" }]
+  }
+}

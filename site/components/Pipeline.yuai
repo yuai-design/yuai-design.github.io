@@ -56,15 +56,15 @@ component Pipeline {
       <Column::steps>
         <Box>
           <Text::point>"Agree on the data."</Text>
-          <Text>"A source defines a typed contract for queries and commands. Port bindings connect that contract to the host. Move your tasks from a local file to a database and the view can stay the same."</Text>
+      <Text>"One source can feed a live count and a short history. In Yuai v2, each view chooses what to keep while the host opens a single subscription."</Text>
         </Box>
         <Box>
           <Text::point>"Replay an interaction."</Text>
-          <Text>"Start with the same state, data and target, then replay the same clicks. This pure pipeline produces the same UI and typed commands. You can test which task a click would change without writing a single record."</Text>
+      <Text>"A button can emit a selection to its parent. A pure helper can format the result. Replay the click with the same data to check what appears and which commands reach the host."</Text>
         </Box>
         <Box>
           <Text::point>"Take the view with you."</Text>
-          <Text>"The component describes a list, a label and a button. A renderer gives them form on the web, in a native app or in a terminal. The agreement with your data stays intact."</Text>
+      <Text>"Define a port for your own renderer. A desktop app can draw a chart from a shared buffer while a terminal shows the same component’s text fallback."</Text>
         </Box>
       </Column>
       <Row::actions>

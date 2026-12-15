@@ -5,7 +5,14 @@ component Hosts {
       <Heading>"Start and dispatch"</Heading>
       <Text>"Load the "<Term>".ybc"</Term>" bundle and initialize a VM with a route and target. A route has a path and params. A target carries port, form, scheme, width and capabilities. Process the initial batch before waiting for input."</Text>
       <Text>"Send "<Term>"user_event"</Term>" with node_id, event and payload. Send "<Term>"data_result"</Term>" with demand_id or "<Term>"command_result"</Term>" with command_id, each with ok and value. Use "<Term>"route_changed"</Term>" with route and "<Term>"target_changed"</Term>" with target when the host environment changes."</Text>
-      <Text>"Each batch contains "<Term>"patches"</Term>", "<Term>"demands"</Term>" and "<Term>"commands"</Term>". Apply patches in order. Drivers can replace a root or node, append a child, remove a node, set text and set or remove attributes and style properties. Resolve subscriptions, refreshes and writes outside the VM and feed replies back through dispatch."</Text>
+      <Text>"Each batch contains "<Term>"patches"</Term>", "<Term>"demands"</Term>", "<Term>"commands"</Term>" and "<Term>"listeners"</Term>". Apply patches in order. Drivers can replace a root or node, append a child, remove a node, set text and set or remove attributes and style properties. Resolve subscriptions, refreshes and writes outside the VM and feed replies back through dispatch."</Text>
+      <Heading>"Connect ambient listeners"</Heading>
+      <Text>"On "<Term>"ListenerOp::Register"</Term>", bind the supplied kind and optional spec, such as shortcut and mod+k. Dispatch "<Term>"InputEvent::HostEvent"</Term>" with listener_id and payload. On "<Term>"Unregister"</Term>", remove that binding by ID."</Text>
+      <Heading>"Pass binary data"</Heading>
+      <Text>"Read typed "<Term>"props"</Term>" on "<Term>"RenderedNode::Element"</Term>" for widget inputs. The parallel "<Term>"attrs"</Term>" map holds display strings. "<Term>"Value::Bytes(Vec<u8>)"</Term>" carries inline bytes, encoded as an object with a "<Term>"$bytes"</Term>" array."</Text>
+      <Text>"For a zero-copy handoff, keep the buffer in the host. "<Term>"Value::Handle"</Term>" carries kind, id and version. In JSON, "<Term>"$handle"</Term>" names the kind alongside id and version. Resolve the reference in the widget driver and manage the buffer’s lifetime there."</Text>
+      <Heading>"Preserve row identity"</Heading>
+      <Text>"The VM tracks stable IDs in "<Term>"Snapshot.node_ids"</Term>". For keyed siblings apply "<Term>"InsertChild"</Term>", "<Term>"MoveChild"</Term>" and "<Term>"RemoveNode"</Term>" in order. Move the existing control to preserve its identity. Apply "<Term>"SetProp"</Term>" and "<Term>"RemoveProp"</Term>" to typed inputs separately from string attributes."</Text>
       <Heading>"Switch devices"</Heading>
       <Text>"Dispatch this event to AdaptiveCard from Styling. The heading changes to iOS material. The host can now read the matching corner radius and material from the rendered node."</Text>
       <CodeWindow filename="target_changed.json" sample="target" />
