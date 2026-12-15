@@ -9,39 +9,39 @@
   "Benefits.list": [
     {
       "id": "seo-and-speed",
-      "name": "Instant Load & Full SEO",
+      "name": "See the UI before Wasm loads",
       "category": "WEB & SEO",
-      "summary": "Pre-render static pages or server-render on demand. Search engines see complete HTML immediately, and interactions wake up seamlessly."
+      "summary": "This page arrives as readable HTML. Once Wasm takes over, switch from Honolulu to Suva to run a live weather query without reloading the page."
     },
     {
       "id": "clean-data",
-      "name": "Zero-Boilerplate Data",
-      "category": "DATA",
-      "summary": "Declare the queries, live streams, and actions your UI needs. Loading, refreshing, and error states are handled right in the language."
+      "name": "Declare the data a view needs",
+      "category": "DATA PORTS",
+      "summary": "A source defines typed queries, live streams, and commands. In TodoList, invalidates [list] tells Yuai to refresh the list after a successful toggle."
     },
     {
       "id": "scoped-styles",
-      "name": "Scoped Styles Built In",
-      "category": "STYLES",
-      "summary": "Write clean, component-scoped styles with responsive breakpoints and dark mode—no CSS-in-JS runtime or class name collisions."
+      "name": "Keep styles with the component",
+      "category": "SCOPED STYLES",
+      "summary": "A style can take arguments. In Counter, one Boolean changes the number’s color. This site also follows your system theme, switching between dawn and dusk."
     },
     {
       "id": "bring-your-backend",
-      "name": "Bring Your Own Backend",
-      "category": "BACKEND",
-      "summary": "Connect directly to Postgres, SQLite, REST, or GraphQL from TypeScript, Swift, Crystal, or Rust with full type safety."
+      "name": "Change providers without rewriting the view",
+      "category": "HOST APP",
+      "summary": "Yuai generates typed provider contracts for TypeScript, Swift, Crystal, and Rust. Your host can query Postgres or SQLite, call REST or GraphQL APIs, or stream updates over WebSockets."
     },
     {
       "id": "multi-platform",
-      "name": "Ship to Mobile & Desktop Too",
+      "name": "Catch platform-specific styles early",
       "category": "MOBILE & DESKTOP",
-      "summary": "Start with a web app and expand to native iOS, macOS, or terminal UIs later—with automatic checks and one-command migration."
+      "summary": "Add a target and run yuai check to find unsupported styles. Preview scoped styles with yuai fix, then apply them with --write."
     },
     {
       "id": "editor-dx",
-      "name": "Great Editor Experience",
-      "category": "EDITOR & DX",
-      "summary": "Enjoy state-preserving hot reload, syntax highlighting, hover docs, and one-click quick fixes right in your editor."
+      "name": "Keep your place while editing",
+      "category": "DEVELOPMENT",
+      "summary": "Run yuai dev, increment the counter, then edit its color. Hot reload preserves the count while you tune the style."
     }
   ],
   "CodeSamples.tokens({\"name\":\"island-weather\"})": [
@@ -159,7 +159,7 @@
     },
     {
       "kind": "ty",
-      "text": "IslandWidget"
+      "text": "IslandWeather"
     },
     {
       "kind": "plain",
@@ -243,7 +243,31 @@
     },
     {
       "kind": "str",
-      "text": "\"Checking trade winds...\""
+      "text": "\"Getting current conditions from Open-Meteo...\""
+    },
+    {
+      "kind": "tag",
+      "text": "</Text>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n      "
+    },
+    {
+      "kind": "ty",
+      "text": "Failed"
+    },
+    {
+      "kind": "plain",
+      "text": "(err) => "
+    },
+    {
+      "kind": "tag",
+      "text": "<Text>"
+    },
+    {
+      "kind": "str",
+      "text": "\"Weather unavailable. #{err}\""
     },
     {
       "kind": "tag",
@@ -263,7 +287,7 @@
     },
     {
       "kind": "tag",
-      "text": "<Column::weatherCard>"
+      "text": "<Column>"
     },
     {
       "kind": "plain",
@@ -287,11 +311,11 @@
     },
     {
       "kind": "tag",
-      "text": "<Text::tempBig>"
+      "text": "<Text>"
     },
     {
       "kind": "str",
-      "text": "\"#{w.tempC}°C\""
+      "text": "\"#{w.tempC} C\""
     },
     {
       "kind": "tag",
@@ -313,7 +337,7 @@
   "CodeSamples.tokens({\"name\":\"quickstart\"})": [
     {
       "kind": "comment",
-      "text": "# Start a live hot-reloading dev server"
+      "text": "# Preview Counter with hot reload. Press Ctrl+C to stop."
     },
     {
       "kind": "plain",
@@ -325,11 +349,11 @@
     },
     {
       "kind": "plain",
-      "text": " dev app.yuai\n\n"
+      "text": " dev ./app.yuai\n\n"
     },
     {
       "kind": "comment",
-      "text": "# Build an SEO-friendly static site with instant client hydration"
+      "text": "# Build static HTML for the web"
     },
     {
       "kind": "plain",
@@ -341,11 +365,11 @@
     },
     {
       "kind": "plain",
-      "text": " build-static app.yuai -o dist\n\n"
+      "text": " build-static ./app.yuai -o dist\n\n"
     },
     {
       "kind": "comment",
-      "text": "# Add iOS & terminal support and auto-scope any web-only styles"
+      "text": "# Check portability and preview suggested fixes"
     },
     {
       "kind": "plain",
@@ -357,28 +381,36 @@
     },
     {
       "kind": "plain",
-      "text": " fix app.yuai --targets web,ios,tui --write\n"
+      "text": " check ./app.yuai --targets web,ios,tui\n"
+    },
+    {
+      "kind": "kw",
+      "text": "yuai"
+    },
+    {
+      "kind": "plain",
+      "text": " fix ./app.yuai --targets web,ios,tui\n"
     }
   ],
   "DemoTodos.list": [
     {
       "id": "1",
-      "title": "Write UI once in Yuai",
+      "title": "Build the forecast card",
       "done": true
     },
     {
       "id": "2",
-      "title": "Preview the site locally",
+      "title": "Connect Open-Meteo",
       "done": true
     },
     {
       "id": "3",
-      "title": "Test the weather switcher",
+      "title": "Check the dusk theme",
       "done": false
     },
     {
       "id": "4",
-      "title": "Publish the site",
+      "title": "Publish the island guide",
       "done": false
     }
   ],
@@ -673,7 +705,7 @@
     },
     {
       "kind": "str",
-      "text": "\"Filter tasks...\""
+      "text": "\"Filter launch tasks...\""
     },
     {
       "kind": "plain",
@@ -999,7 +1031,7 @@
     },
     {
       "kind": "str",
-      "text": "\"iOS Native View\""
+      "text": "\"iOS material\""
     },
     {
       "kind": "tag",
@@ -1023,7 +1055,7 @@
     },
     {
       "kind": "str",
-      "text": "\"Terminal Box UI\""
+      "text": "\"Terminal layout\""
     },
     {
       "kind": "tag",
@@ -1039,7 +1071,7 @@
     },
     {
       "kind": "str",
-      "text": "\"Web Static + Wasm\""
+      "text": "\"Default layout\""
     },
     {
       "kind": "tag",
@@ -1055,7 +1087,7 @@
     },
     {
       "kind": "str",
-      "text": "\"One component, adapted cleanly per platform.\""
+      "text": "\"Next ferry leaves at 08:30.\""
     },
     {
       "kind": "tag",
@@ -1129,7 +1161,7 @@
     },
     {
       "kind": "plain",
-      "text": "(positive: "
+      "text": "(nonzero: "
     },
     {
       "kind": "ty",
@@ -1145,7 +1177,7 @@
     },
     {
       "kind": "plain",
-      "text": "rem;\n    font-weight: bold;\n    color: #{positive ? "
+      "text": "rem;\n    font-weight: bold;\n    color: #{nonzero ? "
     },
     {
       "kind": "str",
@@ -1193,15 +1225,7 @@
     },
     {
       "kind": "plain",
-      "text": "(count "
-    },
-    {
-      "kind": "tag",
-      "text": ">"
-    },
-    {
-      "kind": "plain",
-      "text": " "
+      "text": "(count != "
     },
     {
       "kind": "num",
@@ -1257,7 +1281,7 @@
     },
     {
       "kind": "str",
-      "text": "\"− 1\""
+      "text": "\"- 1\""
     },
     {
       "kind": "tag",

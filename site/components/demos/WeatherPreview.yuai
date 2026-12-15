@@ -63,8 +63,8 @@ component WeatherPreview {
       </Row>
       <Column::card>
         {when PacificWeather.current(island: island) {
-          Pending => <Text>"Checking live Pacific conditions..."</Text>
-          Failed(err) => <Text>"Could not load weather: #{err}"</Text>
+          Pending => <Text>"Getting current conditions from Open-Meteo…"</Text>
+          Failed(err) => <Text>"Weather unavailable. #{err}"</Text>
           Ready(w) =>
             <Column>
               <Text::region>{w.region}</Text>

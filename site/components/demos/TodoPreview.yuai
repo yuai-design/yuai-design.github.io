@@ -30,10 +30,10 @@ component TodoPreview {
 
   fun render {
     <Column::wrap>
-      <Input value={filter} onInput={v => filter = v} placeholder="Filter tasks..." a11y-label="Filter demo todos" />
-      <Text::hint>"Select a task to mark it complete or reopen it."</Text>
+      <Input value={filter} onInput={v => filter = v} placeholder="Filter launch tasks…" a11y-label="Filter launch tasks" />
+      <Text::hint>"Toggle a task. The command invalidates the list, so Yuai runs the query again."</Text>
       {when DemoTodos.list(filter: filter) {
-        Pending => <Text>"Loading tasks..."</Text>
+        Pending => <Text>"Loading tasks…"</Text>
         Ready(items) =>
           <List::list>
             {for todo of items key todo.id {

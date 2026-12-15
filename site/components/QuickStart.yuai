@@ -30,30 +30,30 @@ component QuickStart {
     <SectionCard
       id="quickstart"
       kicker="03 / QUICK START"
-      title="Start with a single file"
-      lead="With the Yuai CLI installed, run your app locally, build a static site, or check your components for other platforms."
+      title="Run your first component"
+      lead="Save the Counter example as app.yuai. With the Yuai CLI installed, preview it locally, then check it for iOS and the terminal."
     >
       <CodeWindow filename="terminal" sample="quickstart" />
       <List::sdkGrid>
         <Item::sdkCard>
-          <Text::tag>"WEB & NODE"</Text>
+          <Text::tag>"TYPESCRIPT"</Text>
           <Text::title>"yuai-ts"</Text>
-          <Text::body>"Drop Yuai into Node.js, Bun, Deno, or any browser app with generated TypeScript types."</Text>
+          <Text::body>"Implement the generated provider interfaces in the browser or on your server."</Text>
         </Item>
         <Item::sdkCard>
-          <Text::tag>"IOS & MACOS"</Text>
+          <Text::tag>"SWIFT"</Text>
           <Text::title>"yuai-swift"</Text>
-          <Text::body>"Render native SwiftUI apps on iPhone, iPad, and Mac with typed Swift data providers."</Text>
+          <Text::body>"Connect SwiftUI views to your app through generated Swift protocols."</Text>
         </Item>
         <Item::sdkCard>
           <Text::tag>"CRYSTAL"</Text>
           <Text::title>"yuai-crystal"</Text>
-          <Text::body>"Fast server-rendered UI directly from your Crystal backend with generated shards."</Text>
+          <Text::body>"Serve HTML from Crystal and supply query results from your existing models."</Text>
         </Item>
         <Item::sdkCard>
           <Text::tag>"RUST"</Text>
           <Text::title>"yuai-rust"</Text>
-          <Text::body>"Embed Yuai natively in Rust servers, desktop apps, and CLIs with generated traits."</Text>
+          <Text::body>"Implement generated Rust traits to supply data to a server or terminal app."</Text>
         </Item>
       </List>
     </SectionCard>

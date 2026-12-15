@@ -19,7 +19,7 @@ component TodoList {
 
   fun render {
     <Column>
-      <Input value={filter} onInput={v => filter = v} placeholder="Filter tasks..." />
+      <Input value={filter} onInput={v => filter = v} placeholder="Filter launch tasks..." />
       {when DemoTodos.list(filter: filter) {
         Ready(items) =>
           <List>

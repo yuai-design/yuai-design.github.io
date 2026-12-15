@@ -129,7 +129,7 @@ component Playground {
           <Box::codePane>
             <Code::code>
               {when CodeSamples.tokens(name: activeTab) {
-                Pending => <Span>"Loading code..."</Span>
+                Pending => <Span>"Loading sample…"</Span>
                 Ready(tokens) =>
                   {for t of tokens {
                     <Span::tok(t.kind)>{t.text}</Span>
@@ -139,7 +139,7 @@ component Playground {
           </Box>
 
           <Column::previewPane>
-            <Text::previewHeader>"INTERACTIVE PREVIEW"</Text>
+            <Text::previewHeader>{activeTab == "island-weather" ? "LIVE QUERY · PICK AN ISLAND" : activeTab == "todo-list" ? "COMMAND · TOGGLE A TASK" : activeTab == "adaptive-card" ? "SIMULATED PLATFORM PREVIEW" : "LOCAL STATE · CHANGE THE COUNT"}</Text>
             {if activeTab == "island-weather" {
               <WeatherPreview />
             }}

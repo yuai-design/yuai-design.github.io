@@ -30,13 +30,13 @@ component BenefitsExplorer {
     <SectionCard
       id="why"
       kicker="02 / WHY YUAI"
-      title="A closer look at Yuai"
-      lead="Explore how Yuai handles data, styling, and the work of shipping an app."
+      title="What stays portable?"
+      lead="Yuai gives components, state, styles, and data their own syntax. Your UI never needs fetch(), window, or the DOM."
     >
-      <Input value={filter} onInput={v => filter = v} placeholder="Filter features by topic, like styles or mobile" a11y-label="Filter highlights" />
+      <Input value={filter} onInput={v => filter = v} placeholder="Filter by topic, e.g. data or styles" a11y-label="Filter Yuai features" />
       {when Benefits.list(filter: filter) {
-        Pending => <Text>"Loading..."</Text>
-        Failed(err) => <Text>"Error: #{err}"</Text>
+        Pending => <Text>"Loading features…"</Text>
+        Failed(err) => <Text>"Could not load features. #{err}"</Text>
         Ready(items) =>
           <List>
             {for item of items key item.id {

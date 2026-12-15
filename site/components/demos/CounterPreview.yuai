@@ -47,7 +47,7 @@ component CounterPreview {
 
   fun render {
     <Column::wrap>
-      <Text::label>"Current count"</Text>
+      <Text::label>"Move away from zero to change the color."</Text>
       <Text::value(count != 0)>"#{count}"</Text>
       <Row::controls>
         <Button::secondaryBtn onClick={count = count - 1}>"− 1"</Button>

@@ -1,8 +1,9 @@
-# Start a live hot-reloading dev server
-yuai dev app.yuai
+# Preview Counter with hot reload. Press Ctrl+C to stop.
+yuai dev ./app.yuai
 
-# Build an SEO-friendly static site with instant client hydration
-yuai build-static app.yuai -o dist
+# Build static HTML for the web
+yuai build-static ./app.yuai -o dist
 
-# Add iOS & terminal support and auto-scope any web-only styles
-yuai fix app.yuai --targets web,ios,tui --write
+# Check portability and preview suggested fixes
+yuai check ./app.yuai --targets web,ios,tui
+yuai fix ./app.yuai --targets web,ios,tui

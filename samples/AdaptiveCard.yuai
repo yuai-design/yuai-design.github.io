@@ -16,11 +16,11 @@ component AdaptiveCard {
   fun render {
     <Column::card>
       {when target {
-        port(ios) => <Heading>"iOS Native View"</Heading>
-        port(tui) => <Heading>"Terminal Box UI"</Heading>
-        _         => <Heading>"Web Static + Wasm"</Heading>
+        port(ios) => <Heading>"iOS material"</Heading>
+        port(tui) => <Heading>"Terminal layout"</Heading>
+        _         => <Heading>"Default layout"</Heading>
       }}
-      <Text>"One component, adapted cleanly per platform."</Text>
+      <Text>"Next ferry leaves at 08:30."</Text>
     </Column>
   }
 }

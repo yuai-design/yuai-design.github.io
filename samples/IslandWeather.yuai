@@ -9,16 +9,17 @@ source PacificWeather {
   query current(island: String = "honolulu") : Forecast
 }
 
-component IslandWidget {
+component IslandWeather {
   state island : String = "honolulu"
 
   fun render {
     {when PacificWeather.current(island: island) {
-      Pending => <Text>"Checking trade winds..."</Text>
+      Pending => <Text>"Getting current conditions from Open-Meteo..."</Text>
+      Failed(err) => <Text>"Weather unavailable. #{err}"</Text>
       Ready(w) =>
-        <Column::weatherCard>
+        <Column>
           <Heading>{w.island}</Heading>
-          <Text::tempBig>"#{w.tempC}°C"</Text>
+          <Text>"#{w.tempC} C"</Text>
         </Column>
     }}
   }

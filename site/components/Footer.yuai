@@ -7,7 +7,7 @@ component Footer {
 
   fun render {
     <Column::footer>
-      <Text>"Built with Yuai   ·   © Yuai Design"</Text>
+      <Text>"Built with Yuai   ·   Static HTML + Wasm   ·   © Yuai Design"</Text>
     </Column>
   }
 }

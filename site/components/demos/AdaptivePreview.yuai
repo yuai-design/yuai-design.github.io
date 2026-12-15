@@ -63,20 +63,20 @@ component AdaptivePreview {
       </Row>
       {if simulated == "web" {
         <Column::webCard>
-          <Text::title>"Web Static + Wasm"</Text>
-          <Text::body>"Resize the browser to see the layout adapt to the available space."</Text>
+          <Text::title>"Default layout"</Text>
+          <Text::body>"Next ferry leaves at 08:30."</Text>
         </Column>
       }}
       {if simulated == "ios" {
         <Column::iosCard>
-          <Text::title>"iOS Native View"</Text>
-          <Text::body>"Corner radius 18px + translucent ultra-thin material rendered as native SwiftUI."</Text>
+          <Text::title>"iOS material"</Text>
+          <Text::body>"Next ferry leaves at 08:30."</Text>
         </Column>
       }}
       {if simulated == "tui" {
         <Column::tuiCard>
-          <Text::title>"┌─ Terminal Box UI ─┐"</Text>
-          <Text::body>"│ One component, zero HTML, pure ANSI box layout. │"</Text>
+          <Text::title>"┌─ Terminal layout ─┐"</Text>
+          <Text::body>"Next ferry leaves at 08:30."</Text>
         </Column>
       }}
     </Column>

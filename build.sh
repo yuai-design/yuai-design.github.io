@@ -17,10 +17,10 @@ const fs = require("fs");
 const dataPath = process.argv[1];
 const data = JSON.parse(fs.readFileSync(dataPath, "utf8"));
 data["DemoTodos.list"] = [
-  { id: "1", title: "Write UI once in Yuai", done: true },
-  { id: "2", title: "Preview the site locally", done: true },
-  { id: "3", title: "Test the weather switcher", done: false },
-  { id: "4", title: "Publish the site", done: false }
+  { id: "1", title: "Build the forecast card", done: true },
+  { id: "2", title: "Connect Open-Meteo", done: true },
+  { id: "3", title: "Check the dusk theme", done: false },
+  { id: "4", title: "Publish the island guide", done: false }
 ];
 data["CodeSamples.tokens({\"name\":\"island-weather\"})"] = JSON.parse(process.argv[2]);
 data["CodeSamples.tokens({\"name\":\"todo-list\"})"] = JSON.parse(process.argv[3]);
@@ -35,8 +35,8 @@ echo "==> 2. Building static-hydrated HTML + app.ybc + app.css via Yuai..."
   "$SITE_DIR/site/Main.yuai" \
   -o "$SITE_DIR" \
   -d "$SITE_DIR/site/data.json" \
-  --title "Yuai — Write UI Once. Run It Anywhere." \
-  --description "Build fast, type-safe interfaces with first-class components, scoped styles, and clean data contracts." \
+  --title "Yuai — A UI language for web, iOS, macOS, and the terminal" \
+  --description "Compile one set of Yuai components to HTML, native SwiftUI views, and terminal layouts. Try live queries, commands, and platform previews." \
   --hydrate-script "./hydrate.mjs")
 
 node -e '
