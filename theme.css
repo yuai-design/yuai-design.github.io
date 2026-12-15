@@ -1,0 +1,80 @@
+/* Tropical / Polynesian base theme layered beneath Yuai's compiled app.css */
+:root {
+  --sand: #fcf7ee;
+  --sand-deep: #f3e8d6;
+  --lagoon: #072b31;
+  --turquoise: #0fa39c;
+  --coral: #f26a4b;
+  --plumeria: #f4b942;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+  color: var(--lagoon);
+  background-color: var(--sand);
+  /* Subtle Polynesian tapa geometric wave pattern */
+  background-image:
+    radial-gradient(circle at 20% 0%, rgba(15, 163, 156, 0.12), transparent 42%),
+    radial-gradient(circle at 85% 15%, rgba(242, 106, 75, 0.1), transparent 36%),
+    repeating-linear-gradient(
+      135deg,
+      rgba(13, 79, 84, 0.03) 0px,
+      rgba(13, 79, 84, 0.03) 2px,
+      transparent 2px,
+      transparent 16px
+    );
+  min-height: 100vh;
+}
+
+[data-yuai-root] {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+}
+
+h1, p {
+  margin: 0.25rem 0;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+input {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  font-size: 1rem;
+  border-radius: 12px;
+  border: 1.5px solid #d9c7ad;
+  background: #ffffff;
+  color: var(--lagoon);
+  outline: none;
+  margin-top: 0.75rem;
+}
+
+input:focus {
+  border-color: var(--turquoise);
+  box-shadow: 0 0 0 3px rgba(15, 163, 156, 0.2);
+}
+
+button {
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: transform 120ms ease, filter 120ms ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}

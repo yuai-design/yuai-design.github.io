@@ -1,0 +1,97 @@
+{
+  "spec_version": 1,
+  "entry": "Main",
+  "requires": {
+    "tags": [
+      "Button",
+      "Column",
+      "Heading",
+      "Input",
+      "Item",
+      "List",
+      "Row",
+      "Text"
+    ],
+    "styles": [
+      "background",
+      "border",
+      "color",
+      "corner-radius",
+      "display",
+      "flex-direction",
+      "font-size",
+      "font-weight",
+      "gap",
+      "padding"
+    ],
+    "events": [
+      "click",
+      "input"
+    ]
+  },
+  "schemas": [
+    {
+      "name": "Feature",
+      "fields": [
+        {
+          "name": "id",
+          "ty": {
+            "kind": "primitive",
+            "name": "ID"
+          }
+        },
+        {
+          "name": "name",
+          "ty": {
+            "kind": "primitive",
+            "name": "String"
+          }
+        },
+        {
+          "name": "category",
+          "ty": {
+            "kind": "primitive",
+            "name": "String"
+          }
+        },
+        {
+          "name": "summary",
+          "ty": {
+            "kind": "primitive",
+            "name": "String"
+          }
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "Catalog",
+      "queries": [
+        {
+          "name": "features",
+          "params": [
+            {
+              "name": "filter",
+              "ty": {
+                "kind": "primitive",
+                "name": "String"
+              },
+              "optional": true,
+              "default": ""
+            }
+          ],
+          "returns": {
+            "kind": "list",
+            "item": {
+              "kind": "schema",
+              "name": "Feature"
+            }
+          }
+        }
+      ],
+      "streams": [],
+      "commands": []
+    }
+  ]
+}

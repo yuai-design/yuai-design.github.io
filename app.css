@@ -1,0 +1,81 @@
+.y-Main-page {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+.y-Main-hero {
+  padding: 4rem 2rem;
+  border-radius: 24px;
+  color: #fcf7ee;
+  background: linear-gradient(135deg, #072b31 0%, #0d4f54 55%, #0fa39c 100%);
+  border: 2px solid #f4b942;
+}
+.y-Main-badge {
+  color: #f4b942;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+.y-Main-heroTitle {
+  font-size: 3rem;
+  font-weight: bold;
+  color: #fcf7ee;
+}
+.y-Main-heroSubtitle {
+  font-size: 1.2rem;
+  color: #d7f2ee;
+}
+.y-Main-pillRow {
+  display: flex;
+  flex-direction: row;
+  gap: 0.75rem;
+}
+.y-Main-targetBtn {
+  padding: 0.6rem 1.2rem;
+  border-radius: 999px;
+  font-weight: bold;
+  background: var(--y-background);
+  color: var(--y-color);
+  border: var(--y-border);
+}
+.y-Main-previewBox {
+  padding: 1.5rem;
+  border-radius: 16px;
+  background: #062126;
+  color: #fcf7ee;
+  border: 1px solid #1f7a78;
+}
+.y-Main-sectionCard {
+  padding: 2rem;
+  border-radius: 20px;
+  background: #fffdf9;
+  border: 1px solid #e6d8c3;
+}
+.y-Main-sectionHeading {
+  font-size: 1.75rem;
+  font-weight: bold;
+  color: #072b31;
+}
+.y-Main-featureItem {
+  padding: 1.25rem;
+  border-radius: 14px;
+  background: #fcf7ee;
+  border: 1px solid #e6d8c3;
+}
+.y-Main-featureTitle {
+  font-weight: bold;
+  color: #0d4f54;
+  font-size: 1.1rem;
+}
+.y-Main-featureTag {
+  color: #d94e34;
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+.y-Main-coralBtn {
+  padding: 0.65rem 1.25rem;
+  border-radius: 999px;
+  background: #f26a4b;
+  color: #fcf7ee;
+  font-weight: bold;
+  border: 1px solid #d94e34;
+}

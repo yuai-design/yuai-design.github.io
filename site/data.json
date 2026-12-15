@@ -1,0 +1,40 @@
+{
+  "Catalog.features": [
+    {
+      "id": "static-hydration",
+      "name": "Static Build + Seamless Wasm Hydration",
+      "category": "WEB & SEO",
+      "summary": "Pre-renders complete, search-engine-indexable HTML with an embedded .ysnap snapshot so the browser Wasm VM picks up right where the build left off."
+    },
+    {
+      "id": "explicit-ports",
+      "name": "Explicit Data Ports & Declarative Invalidation",
+      "category": "DATA LAYER",
+      "summary": "Zero HTTP or SQL inside the UI language. Declare queries, live streams, and commands with invalidates [list] and Stale(T) transitions."
+    },
+    {
+      "id": "signed-snapshots",
+      "name": "HMAC-SHA256 Signed Snapshots (.ysnap)",
+      "category": "SECURITY",
+      "summary": "Rematerialize VM state on-demand for stateless server deltas or cross-device handoff with constant-time forgery protection."
+    },
+    {
+      "id": "when-target",
+      "name": "Target Pattern Matching & Auto-Migration",
+      "category": "MULTI-PLATFORM",
+      "summary": "Use `when target { port(ios) => ... }` in both styles and markup, with `yuai check` and `yuai fix` for requires <-> provides safety."
+    },
+    {
+      "id": "language-plugins",
+      "name": "Language-Agnostic Contract Spec & Plugins",
+      "category": "ECOSYSTEM",
+      "summary": "Dedicated integration libraries (yuai-ts, yuai-swift, yuai-crystal, yuai-rust) consume `yuai spec` JSON to generate native typed providers."
+    },
+    {
+      "id": "tooling",
+      "name": "LSP, Tree-sitter Grammar & Hot Reload",
+      "category": "DX",
+      "summary": "Built-in JSON-RPC Language Server with quick-fixes, Tree-sitter syntax highlighting, and state-preserving `yuai dev` hot reload."
+    }
+  ]
+}

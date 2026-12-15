@@ -1,0 +1,170 @@
+schema Feature {
+  id: ID
+  name: String
+  category: String
+  summary: String
+}
+
+source Catalog {
+  query features(filter: String = "") : List(Feature)
+}
+
+component Main {
+  state filter : String = ""
+  state activeTarget : String = "web"
+  state taps : Int = 0
+
+  style page {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  style hero {
+    padding: 4rem 2rem;
+    corner-radius: 24px;
+    color: #fcf7ee;
+    background: linear-gradient(135deg, #072b31 0%, #0d4f54 55%, #0fa39c 100%);
+    border: 2px solid #f4b942;
+  }
+
+  style badge {
+    color: #f4b942;
+    font-weight: bold;
+    font-size: 0.9rem;
+  }
+
+  style heroTitle {
+    font-size: 3rem;
+    font-weight: bold;
+    color: #fcf7ee;
+  }
+
+  style heroSubtitle {
+    font-size: 1.2rem;
+    color: #d7f2ee;
+  }
+
+  style pillRow {
+    display: flex;
+    flex-direction: row;
+    gap: 0.75rem;
+  }
+
+  style targetBtn(selected: Bool) {
+    padding: 0.6rem 1.2rem;
+    corner-radius: 999px;
+    font-weight: bold;
+    background: #{selected ? "#f26a4b" : "#0b3b40"};
+    color: #{selected ? "#fcf7ee" : "#d7f2ee"};
+    border: 1px solid #{selected ? "#f4b942" : "#1f7a78"};
+  }
+
+  style previewBox {
+    padding: 1.5rem;
+    corner-radius: 16px;
+    background: #062126;
+    color: #fcf7ee;
+    border: 1px solid #1f7a78;
+  }
+
+  style sectionCard {
+    padding: 2rem;
+    corner-radius: 20px;
+    background: #fffdf9;
+    border: 1px solid #e6d8c3;
+  }
+
+  style sectionHeading {
+    font-size: 1.75rem;
+    font-weight: bold;
+    color: #072b31;
+  }
+
+  style featureItem {
+    padding: 1.25rem;
+    corner-radius: 14px;
+    background: #fcf7ee;
+    border: 1px solid #e6d8c3;
+  }
+
+  style featureTitle {
+    font-weight: bold;
+    color: #0d4f54;
+    font-size: 1.1rem;
+  }
+
+  style featureTag {
+    color: #d94e34;
+    font-size: 0.85rem;
+    font-weight: bold;
+  }
+
+  style coralBtn {
+    padding: 0.65rem 1.25rem;
+    corner-radius: 999px;
+    background: #f26a4b;
+    color: #fcf7ee;
+    font-weight: bold;
+    border: 1px solid #d94e34;
+  }
+
+  fun render {
+    <Column::page>
+      <Column::hero a11y-role="banner" a11y-label="Yuai Hero">
+        <Text::badge>"YUAI  •  WRITE ONCE, PORT EVERYWHERE"</Text>
+        <Heading::heroTitle>"Isomorphic UI, Untethered."</Heading>
+        <Text::heroSubtitle>"A pure reactive UI language compiled to a tiny bytecode VM (.ybc) with explicit data ports, serializable snapshots, and zero awareness of HTTP or the DOM."</Text>
+        <Row::pillRow>
+          <Button::coralBtn a11y-label="Test live Wasm hydration" onClick={taps = taps + 1}>
+            "Hydration Taps: #{taps}"
+          </Button>
+        </Row>
+      </Column>
+
+      <Column::sectionCard a11y-role="region" a11y-label="Output Ports">
+        <Heading::sectionHeading>"One .ybc Bundle, Every Output Port"</Heading>
+        <Text>"Switch targets below—this page was pre-rendered as static HTML for search engines, then hydrated into the Yuai Wasm VM from its embedded snapshot."</Text>
+        <Row::pillRow>
+          <Button::targetBtn(activeTarget == "web") onClick={activeTarget = "web"}>"Web & SSR"</Button>
+          <Button::targetBtn(activeTarget == "ios") onClick={activeTarget = "ios"}>"iOS SwiftUI"</Button>
+          <Button::targetBtn(activeTarget == "macos") onClick={activeTarget = "macos"}>"macOS Native"</Button>
+          <Button::targetBtn(activeTarget == "tui") onClick={activeTarget = "tui"}>"Terminal TUI"</Button>
+        </Row>
+        <Column::previewBox>
+          {if activeTarget == "web" {
+            <Text>"Web Port: Pre-renders SEO-indexable static HTML + native CSS @media queries, embeds a compact .ysnap snapshot, and hydrates into yuai-vm.wasm with zero re-render."</Text>
+          }}
+          {if activeTarget == "ios" {
+            <Text>"iOS Port (yuai-swift): Embeds libyuai.a via C FFI and maps portable primitives and Style IR directly to native SwiftUI views, VoiceOver traits, and live command ports."</Text>
+          }}
+          {if activeTarget == "macos" {
+            <Text>"macOS Port (yuai-swift): Shares the exact same SwiftUI driver with desktop layout ergonomics, hover capabilities, and native window styling."</Text>
+          }}
+          {if activeTarget == "tui" {
+            <Text>"Terminal Port: Renders the exact same .ybc bundle into Unicode box-drawn, ANSI-styled terminal UIs with keyboard interaction."</Text>
+          }}
+        </Column>
+      </Column>
+
+      <Column::sectionCard a11y-role="region" a11y-label="Feature Explorer">
+        <Heading::sectionHeading>"Explore the Architecture"</Heading>
+        <Input value={filter} onInput={v => filter = v} placeholder="Filter capabilities (e.g. wasm, snapshot, swift, crystal)..." a11y-label="Filter features" />
+        {when Catalog.features(filter: filter) {
+          Pending => <Text>"Loading catalog..."</Text>
+          Failed(err) => <Text>"Error: #{err}"</Text>
+          Ready(items) =>
+            <List>
+              {for item of items key item.id {
+                <Item::featureItem>
+                  <Text::featureTag>{item.category}</Text>
+                  <Text::featureTitle>{item.name}</Text>
+                  <Text>{item.summary}</Text>
+                </Item>
+              }}
+            </List>
+        }}
+      </Column>
+    </Column>
+  }
+}
