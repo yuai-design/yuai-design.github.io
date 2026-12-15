@@ -48,7 +48,7 @@ component Pipeline {
   }
 
   fun render {
-    <Box::story id="why" a11y-role="region" a11y-label="Why Yuai">
+    <Box::story id="why" yuai:role="region" yuai:label="Why Yuai">
       <Box>
         <Heading::title>"The UI describes. "<Span::accent>"The host acts."</Span></Heading>
         <Text::lead>"A component can ask for a forecast or mark a task done without ever opening a connection. Yuai keeps those effects outside the UI."</Text>
@@ -56,15 +56,15 @@ component Pipeline {
       <Column::steps>
         <Box>
           <Text::point>"Agree on the data."</Text>
-      <Text>"One source can feed a live count and a short history. In Yuai v2, each view chooses what to keep while the host opens a single subscription."</Text>
+          <Text>"One source can feed a live count and a rolling history across eight host languages. Each view chooses what to keep while the host opens a single typed subscription."</Text>
         </Box>
         <Box>
           <Text::point>"Replay an interaction."</Text>
-      <Text>"A button can emit a selection to its parent. A pure helper can format the result. Replay the click with the same data to check what appears and which commands reach the host."</Text>
+          <Text>"Signals, derived values, commands and pure helpers run inside a deterministic VM. Replay any event sequence with fixture data to verify rendered patches and emitted commands."</Text>
         </Box>
         <Box>
-          <Text::point>"Take the view with you."</Text>
-      <Text>"Define a port for your own renderer. A desktop app can draw a chart from a shared buffer while a terminal shows the same component’s text fallback."</Text>
+          <Text::point>"Bind directly to every platform."</Text>
+          <Text>"Each target ships a single-file .port.yuai manifest of real native components, typed per-component style schemas, add-on library packs (Adwaita, Material 3, Garnet Charts) and portable std adapters."</Text>
         </Box>
       </Column>
       <Row::actions>

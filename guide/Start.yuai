@@ -2,7 +2,7 @@ component Start {
   fun render {
     <Reader page="Getting started" previous="Home" back="../" following="Language" onward="./language/">
       <Text>"Build a small task tracker. First you’ll finish a task locally. Then you’ll give a host responsibility for saving it and test the view with a fixed set of data."</Text>
-      <Text>"In Yuai v2, a component can also listen for a shortcut, collect recent stream values or ask a port to draw a custom widget. Start with a button so you can see which changes belong to the component."</Text>
+      <Text>"Yuai components can also subscribe to streams, bind reactive signals and stores, listen for global shortcuts, and bind directly to native components and packs across Web, SwiftUI, Jetpack Compose, GTK4/Adwaita, WinUI 3, GPUI, Garnet, and Ratatui. Start with a single button so you can see which changes belong to the component."</Text>
       <Heading>"Install the CLI"</Heading>
       <Text>"With Rust and Cargo installed, run this once to build the Yuai command from the project repository."</Text>
       <CodeWindow filename="Terminal" sample="install" />

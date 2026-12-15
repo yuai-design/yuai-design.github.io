@@ -69,7 +69,7 @@ component Reader {
         <Link href={page == "Getting started" ? "../" : "../../"}>"← Home"</Link>
       </Row>
       <Box::layout>
-        <Column::menu a11y-role="navigation" a11y-label="Documentation">
+        <Column::menu yuai:role="navigation" yuai:label="Documentation">
           <Link::chapter(page == "Getting started") href={page == "Getting started" ? "./" : "../"}>"Getting started"</Link>
           <Link::chapter(page == "Language") href={page == "Getting started" ? "./language/" : "../language/"}>"Language"</Link>
           <Link::chapter(page == "Components") href={page == "Getting started" ? "./components/" : "../components/"}>"Components"</Link>
@@ -82,10 +82,10 @@ component Reader {
           <Link::chapter(page == "Rendering") href={page == "Getting started" ? "./rendering/" : "../rendering/"}>"Rendering"</Link>
           <Link::chapter(page == "Hosts") href={page == "Getting started" ? "./hosts/" : "../hosts/"}>"Hosts"</Link>
         </Column>
-        <Column::article a11y-role="main">
+        <Column::article yuai:role="main">
           <Heading::title>{page}</Heading>
           <slot />
-          <Row::turn a11y-role="navigation" a11y-label="Chapters">
+          <Row::turn yuai:role="navigation" yuai:label="Chapters">
             <Link href={back}>"← #{previous}"</Link>
             <Link href={onward}>"#{following} →"</Link>
           </Row>

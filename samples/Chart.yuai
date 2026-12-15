@@ -1,18 +1,22 @@
 port garnet {
   form: desktop
-  capabilities: [hover, gpu_canvas]
+  capabilities: [hover, pointer, rich_layout]
+  protocols: [a11y, tooltip, focus, shortcuts]
+  style_type Length = dimension(px, %)
+  style_group surface { padding: Length; color: color; }
   provides primitives { Column, Text }
-  provides widgets { TimeSeriesChart }
-  provides styles { padding, color }
-  provides events { click, hover }
   normalizes { Heading => Text }
 }
 
-widget TimeSeriesChart {
-  property data : Handle
-  property yUnit : String = "%"
-  event onHover(point: Any)
-  fallback { <Text>"Chart unavailable"</Text> }
+pack garnet_charts for garnet {
+  capabilities: [gpu_canvas]
+  provides component TimeSeriesChart {
+    styles: [surface]
+    property data : Handle
+    property yUnit : String = "%"
+    event hover(point: Any)
+    slot none
+  }
 }
 
 source Telemetry {
@@ -21,11 +25,14 @@ source Telemetry {
 
 component Main {
   fun render {
-    <Column>
+    <Column yuai:role="region" yuai:label="CPU telemetry">
       <Heading>"CPU usage"</Heading>
       {when Telemetry.buffer(pid: 42) {
         Pending => <Text>"Loading..."</Text>
-        Ready(buf) => <TimeSeriesChart data={buf} />
+        Ready(buf) => {when target {
+          pack(garnet_charts) => <garnet_charts::TimeSeriesChart data={buf} />
+          _ => <Text>"Chart unavailable on this target"</Text>
+        }}
       }}
     </Column>
   }

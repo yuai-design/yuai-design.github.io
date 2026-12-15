@@ -53,8 +53,8 @@ samples("site/data.json", JSON.parse(read("site/data.json")), {
   notebook: "NotebookDemo.yuai",
   "adaptive-card": "AdaptiveCard.yuai",
 });
-build("site/Main.yuai", ".", "site/data.json", "Yuai — A language for UI",
-  "Try Yuai components and see how typed sources and ports keep effects outside the UI.", true);
+build("site/Main.yuai", ".", "site/data.json", "Yuai — A meta language for UI",
+  "Try Yuai components and see how typed sources, direct target manifests and add-on packs keep effects outside the UI.", true);
 
 const fixtures = stage + "/data.json";
 samples(fixtures, {}, {

@@ -5,6 +5,7 @@
     "form": "mobile",
     "scheme": "dark",
     "width": 390,
-    "capabilities": ["touch"]
+    "capabilities": ["touch"],
+    "packs": []
   }
 }

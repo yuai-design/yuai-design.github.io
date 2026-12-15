@@ -7,7 +7,7 @@ component Rendering {
       <CodeWindow filename="Terminal" sample="render" />
       <Text>"The compiler writes SharedTask.ybc, SharedTask.css and SharedTask.manifest.json in build. The terminal driver prints a single view. A capability check can flag unsupported styles, but you still need to try the layout on the devices you care about."</Text>
       <Heading>"Render a layer"</Heading>
-      <Text>"Use "<Term>"Layer"</Term>" with kind modal, popover, tooltip or toast to describe an overlay. The HTML renderer gives it a fixed container covering the viewport. The host handles placement, focus and dismissal. For a simple control hint, "<Term>"tooltip"</Term>" becomes the HTML title attribute."</Text>
+      <Text>"Use "<Term>"Layer"</Term>" with kind modal, popover, tooltip or toast to describe an overlay. The HTML renderer gives it a fixed container covering the viewport. The host handles placement, focus and dismissal. Cross-platform "<Term>"yuai:*"</Term>" attributes ("<Term>"yuai:label"</Term>", "<Term>"yuai:role"</Term>", "<Term>"yuai:tooltip"</Term>", "<Term>"yuai:test-id"</Term>", "<Term>"yuai:focus-trap"</Term>") lower automatically to ARIA and standard HTML attributes on the web and to native accessibility/focus APIs on native targets."</Text>
       <Text>"Both "<Term>"ScrollView"</Term>" and "<Term>"VirtualList"</Term>" render as scroll containers on the web. Constrain their height to see scrolling. A driver that virtualizes rows must decide which ones to mount."</Text>
       <Heading>"Publish a static view"</Heading>
       <CodeWindow filename="Terminal" sample="static" />

@@ -106,7 +106,7 @@ component Playground {
   }
 
   fun render {
-    <Column::playground id="live-demo" a11y-role="region" a11y-label="Playground">
+    <Column::playground id="live-demo" yuai:role="region" yuai:label="Playground">
       <Box::ideWindow>
         <Row::titleBar>
           <Row::leftBar>

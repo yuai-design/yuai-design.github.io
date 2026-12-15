@@ -50,10 +50,10 @@ component Hero {
   }
 
   fun render {
-    <Column::banner a11y-role="banner" a11y-label="Yuai">
-      <Text::kicker>"YUAI / A LANGUAGE FOR UI"</Text>
+    <Column::banner yuai:role="banner" yuai:label="Yuai">
+      <Text::kicker>"YUAI / A META LANGUAGE FOR UI"</Text>
       <Heading::title>"One language."<Span::accent>"Any platform."</Span></Heading>
-      <Text::lead>"Write components, state, scoped styles, and typed data contracts in Yuai. Render the same UI on the web, iOS, macOS, the terminal—or any platform you plug in."</Text>
+      <Text::lead>"Write components, reactive signals, scoped styles, and typed data contracts in Yuai. Bind directly to native controls on Web, SwiftUI, Jetpack Compose, GTK4/Adwaita, WinUI 3, GPUI, Garnet, and Ratatui—with zero I/O inside the UI."</Text>
       <Row::actions>
         <Link::primaryLink href="./docs/">"Quick start →"</Link>
         <Link::ghostLink href="#live-demo">"Try the demos ↓"</Link>
