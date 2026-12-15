@@ -754,7 +754,7 @@
       "text": " compact = "
     },
     {
-      "kind": "fn",
+      "kind": "kw",
       "text": "form"
     },
     {
@@ -826,7 +826,7 @@
       "text": " {\n      "
     },
     {
-      "kind": "fn",
+      "kind": "kw",
       "text": "port"
     },
     {
@@ -842,7 +842,7 @@
       "text": "px; material: ultra-thin; }\n      "
     },
     {
-      "kind": "fn",
+      "kind": "kw",
       "text": "port"
     },
     {
@@ -858,7 +858,7 @@
       "text": "px; }\n      "
     },
     {
-      "kind": "fn",
+      "kind": "kw",
       "text": "port"
     },
     {
@@ -922,7 +922,7 @@
       "text": " {\n        "
     },
     {
-      "kind": "fn",
+      "kind": "kw",
       "text": "port"
     },
     {
@@ -946,7 +946,7 @@
       "text": "\n        "
     },
     {
-      "kind": "fn",
+      "kind": "kw",
       "text": "port"
     },
     {

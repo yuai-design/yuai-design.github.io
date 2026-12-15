@@ -13,7 +13,7 @@ component Streams {
       <Heading>"Read one stream several ways"</Heading>
       <CodeWindow filename="Metrics.yuai" sample="metrics" />
       <Text>"Chain a combinator onto the stream call inside "<Term>"when"</Term>". The four CPU views share one host subscription. Send 20, 85 and 40. The latest value is 40, the two-item window holds 85 and 40, and the fold keeps the peak of 85."</Text>
-      <Text>"The fold starts at zero and passes the accumulator and each reading to the reducer. "<Term>".collect()"</Term>" retains all three readings. Prefer "<Term>".window(N)"</Term>" for a long-running feed with a fixed display size."</Text>
+      <Text>"The fold starts at zero and passes the accumulator and each reading to the reducer. "<Term>".collect()"</Term>" retains all three readings. Prefer "<Term>".window(N)"</Term>" for a long-running feed with a fixed display size. You can also bind a stream once with "<Term>"signal cpu => Metrics.cpu(pid: pid).window(60)"</Term>" (or "<Term>"let"</Term>") and share that signal across sibling "<Term>"when"</Term>" blocks or child components."</Text>
       <Heading>"Apply a patch by ID"</Heading>
       <CodeWindow filename="patch.json" sample="patch" />
       <Text>"The fibers stream has its own demand. With "<Term>".keyed(\"id\")"</Term>", remove drops matching IDs first. Each upsert then replaces a matching row or adds a new one. The loop uses the same ID to preserve the rendered row."</Text>

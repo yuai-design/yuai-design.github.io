@@ -5,7 +5,8 @@ component Composition {
       <CodeWindow filename="Notebook.yuai" sample="notebook" />
       <Heading>"Pass data down"</Heading>
       <Text>"A "<Term>"property"</Term>" names an input. The caller must supply title. Leaving out openLabel selects its default, while the second sheet overrides it. Use quoted strings for text and braces for expressions, including Boolean and numeric values."</Text>
-      <Text>"A "<Term>"state"</Term>" declaration initializes once per instance. Its initializer can read incoming properties. A later property change does not reset existing state. An omitted state initializer starts at null. Omitting a type annotation on either declaration records Any."</Text>
+      <Text>"A "<Term>"state"</Term>" or writable "<Term>"signal"</Term>" ("<Term>"signal count = 0"</Term>") initializes once per instance. Its initializer can read incoming properties, and a later property change does not reset existing state. Use "<Term>"=>"</Term>" for a derived signal ("<Term>"signal doubled => count * 2"</Term>" or "<Term>"signal cpu => Metrics.cpu(pid: pid).window(60)"</Term>"), which recomputes automatically as dependencies change and cannot be mutated."</Text>
+      <Text>"Signals are first-class values: you can store command signals in a map ("<Term>"jobs[id] = ..."</Term>"), pass query, stream or command signals down as properties, inspect "<Term>".isRunning"</Term>" / "<Term>".value"</Term>", and match them with "<Term>"when"</Term>"."</Text>
       <Text>"The compiler checks missing and unknown properties, style argument counts and operation signatures. It does not prove every expression has the declared type. Validate incoming data in the host."</Text>
       <Heading>"Fill a slot"</Heading>
       <Text>"The self-closing "<Term>"<slot />"</Term>" renders the caller’s children at that position. A sheet with no children inserts nothing. The form still reads and writes Main’s state, even inside Sheet."</Text>

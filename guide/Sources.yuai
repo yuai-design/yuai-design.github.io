@@ -12,8 +12,8 @@ component Sources {
       <Text>"On success, invalidates [current] requests a refresh of the active query. The next data result supplies the updated task. A failed command does not trigger this refresh. The Failed branch above handles query errors."</Text>
       <Heading>"Observe a command"</Heading>
       <CodeWindow filename="Collect.yuai" sample="collect" />
-      <Text>"Calling "<Term>"Runtime.gc(pid: 9)"</Term>" starts a write. Reading "<Term>"when Runtime.gc"</Term>" observes its state without starting another one. The state belongs to the source and command name. It starts Idle, becomes Running and ends in Succeeded or Failed."</Text>
-      <Text>"Use "<Term>"ok"</Term>" and "<Term>"err"</Term>" on the call for work specific to that request. Here a failure value with code and message fields supplies both the status line and the notice. The host returns the whole value with the command ID."</Text>
+      <Text>"Calling "<Term>"Runtime.gc(pid: 9)"</Term>" returns a reactive "<Term>"Signal"</Term>" scoped to that exact invocation. Store it in a "<Term>"signal"</Term>" (type inferred, or written explicitly as "<Term>"Signal(CommandState(String, Any))"</Term>"), a map inside a loop ("<Term>"jobs[pid] = Runtime.gc(pid: pid)"</Term>"), or pass it to a child component."</Text>
+      <Text>"Match the signal with "<Term>"when gc"</Term>" across Idle, Running, Succeeded and Failed, or read fields like "<Term>"gc.isRunning"</Term>". Calling the command again replaces the signal with a fresh ID, so late replies from earlier runs never overwrite newer ones. Use "<Term>"ok"</Term>" and "<Term>"err"</Term>" on the call when completion must trigger another state update."</Text>
       <Heading>"Ask a port to draw a chart"</Heading>
       <CodeWindow filename="Chart.yuai" sample="chart" />
       <Text>"A source supplies the buffer. A widget describes what the host can draw with it. Declare properties, defaults and events on the widget. The garnet port advertises the chart and maps Heading to Text. A port without the chart renders the fallback automatically."</Text>
