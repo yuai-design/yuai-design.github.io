@@ -5,16 +5,22 @@ component SectionCard {
   property lead : String
 
   style card {
+    position: relative;
     padding: 2.5rem;
+    gap: 1.1rem;
     corner-radius: 24px;
     background: rgba(9, 34, 40, 0.84);
     border: 1px solid rgba(244, 194, 88, 0.22);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.32);
   }
 
   style kickerStyle {
     color: #f4c258;
     font-weight: bold;
     font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
   }
 
   style heading {
@@ -29,8 +35,8 @@ component SectionCard {
   }
 
   fun render {
-    <Column::card id={id} class="yuai-tapa-section" a11y-role="region" a11y-label={title}>
-      <Text::kickerStyle class="yuai-kicker">{kicker}</Text>
+    <Column::card id={id} a11y-role="region" a11y-label={title}>
+      <Text::kickerStyle>{kicker}</Text>
       <Heading::heading>{title}</Heading>
       <Text::leadStyle>{lead}</Text>
       <slot />

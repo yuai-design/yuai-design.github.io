@@ -3,6 +3,22 @@ use PacificWeather
 component WeatherDemo {
   state island : String = "honolulu"
 
+  style split {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 1.5rem;
+    align-items: start;
+    margin-top: 0.5rem;
+
+    when target {
+      width < 820 => { grid-template-columns: 1fr; }
+    }
+  }
+
+  style livePane {
+    gap: 1rem;
+  }
+
   style tabRow {
     display: flex;
     flex-direction: row;
@@ -49,6 +65,28 @@ component WeatherDemo {
     font-size: 0.95rem;
   }
 
+  style kw {
+    color: #f4c258;
+    font-weight: bold;
+  }
+
+  style ty {
+    color: #22d3c5;
+    font-weight: bold;
+  }
+
+  style fnName {
+    color: #8be9fd;
+  }
+
+  style str {
+    color: #7ee787;
+  }
+
+  style tag {
+    color: #ff8066;
+  }
+
   fun render {
     <SectionCard
       id="live-demo"
@@ -56,12 +94,12 @@ component WeatherDemo {
       title="Declare What You Need. Plug In Any Data."
       lead="Stop tangling API calls, caching, and loading spinners into your UI. Describe the data your component expects—then bind it to REST, GraphQL, Postgres, or local state from your app. Click an island below to fetch live weather right now."
     >
-      <Box class="yuai-split">
+      <Box::split>
         <CodeWindow filename="IslandWeather.yuai">
-          <Span class="kw">"schema "</Span><Span class="ty">"Forecast"</Span>" {\n  island: "<Span class="ty">"String"</Span>"\n  tempC: "<Span class="ty">"Float"</Span>"\n  windKmh: "<Span class="ty">"Float"</Span>"\n  condition: "<Span class="ty">"String"</Span>"\n}\n\n"<Span class="kw">"source "</Span><Span class="ty">"PacificWeather"</Span>" {\n  "<Span class="kw">"query "</Span><Span class="fn">"current"</Span>"(island: "<Span class="ty">"String"</Span>" = "<Span class="str">"\"honolulu\""</Span>") : "<Span class="ty">"Forecast"</Span>"\n}\n\n"<Span class="kw">"component "</Span><Span class="ty">"IslandWidget"</Span>" {\n  "<Span class="kw">"state "</Span>"island : "<Span class="ty">"String"</Span>" = "<Span class="str">"\"honolulu\""</Span>"\n\n  "<Span class="kw">"fun "</Span><Span class="fn">"render"</Span>" {\n    {"<Span class="kw">"when "</Span><Span class="ty">"PacificWeather"</Span>"."<Span class="fn">"current"</Span>"(island: island) {\n      "<Span class="ty">"Pending"</Span>" => "<Span class="tag">"<Text>"</Span><Span class="str">"\"Checking trade winds...\""</Span><Span class="tag">"</Text>"</Span>"\n      "<Span class="ty">"Ready"</Span>"(w) => "<Span class="tag">"<Column::weatherCard>"</Span>"\n        "<Span class="tag">"<Heading>"</Span>"{w.island}"<Span class="tag">"</Heading>"</Span>"\n        "<Span class="tag">"<Text::tempBig>"</Span><Span class="str">"\"#""{w.tempC}°C\""</Span><Span class="tag">"</Text>"</Span>"\n      "<Span class="tag">"</Column>"</Span>"\n    }}\n  }\n}"
+          <Span::kw>"schema "</Span><Span::ty>"Forecast"</Span>" {\n  island: "<Span::ty>"String"</Span>"\n  tempC: "<Span::ty>"Float"</Span>"\n  windKmh: "<Span::ty>"Float"</Span>"\n  condition: "<Span::ty>"String"</Span>"\n}\n\n"<Span::kw>"source "</Span><Span::ty>"PacificWeather"</Span>" {\n  "<Span::kw>"query "</Span><Span::fnName>"current"</Span>"(island: "<Span::ty>"String"</Span>" = "<Span::str>"\"honolulu\""</Span>") : "<Span::ty>"Forecast"</Span>"\n}\n\n"<Span::kw>"component "</Span><Span::ty>"IslandWidget"</Span>" {\n  "<Span::kw>"state "</Span>"island : "<Span::ty>"String"</Span>" = "<Span::str>"\"honolulu\""</Span>"\n\n  "<Span::kw>"fun "</Span><Span::fnName>"render"</Span>" {\n    {"<Span::kw>"when "</Span><Span::ty>"PacificWeather"</Span>"."<Span::fnName>"current"</Span>"(island: island) {\n      "<Span::ty>"Pending"</Span>" => "<Span::tag>"<Text>"</Span><Span::str>"\"Checking trade winds...\""</Span><Span::tag>"</Text>"</Span>"\n      "<Span::ty>"Ready"</Span>"(w) => "<Span::tag>"<Column::weatherCard>"</Span>"\n        "<Span::tag>"<Heading>"</Span>"{w.island}"<Span::tag>"</Heading>"</Span>"\n        "<Span::tag>"<Text::tempBig>"</Span><Span::str>"\"#""{w.tempC}°C\""</Span><Span::tag>"</Text>"</Span>"\n      "<Span::tag>"</Column>"</Span>"\n    }}\n  }\n}"
         </CodeWindow>
 
-        <Column class="yuai-live-pane">
+        <Column::livePane>
           <Row::tabRow>
             <Button::tabBtn(island == "honolulu") onClick={island = "honolulu"}>"Honolulu"</Button>
             <Button::tabBtn(island == "bora-bora") onClick={island = "bora-bora"}>"Bora Bora"</Button>

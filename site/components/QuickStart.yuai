@@ -1,4 +1,8 @@
 component QuickStart {
+  style sdkGrid {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  }
+
   style sdkCard {
     padding: 1.25rem;
     corner-radius: 16px;
@@ -23,6 +27,10 @@ component QuickStart {
     font-size: 0.95rem;
   }
 
+  style comment {
+    color: #8be9fd;
+  }
+
   fun render {
     <SectionCard
       id="quickstart"
@@ -31,9 +39,9 @@ component QuickStart {
       lead="Build a static site, start a live hot-reloading dev server, or plug Yuai into your existing TypeScript, Swift, Crystal, or Rust app."
     >
       <CodeWindow filename="terminal">
-        <Span class="fn">"# Start a live hot-reloading dev server"</Span>"\nyuai dev app.yuai\n\n"<Span class="fn">"# Build an SEO-friendly static site with instant client hydration"</Span>"\nyuai build-static app.yuai -o dist\n\n"<Span class="fn">"# Add iOS & terminal support and auto-scope any web-only styles"</Span>"\nyuai fix app.yuai --targets web,ios,tui --write"
+        <Span::comment>"# Start a live hot-reloading dev server"</Span>"\nyuai dev app.yuai\n\n"<Span::comment>"# Build an SEO-friendly static site with instant client hydration"</Span>"\nyuai build-static app.yuai -o dist\n\n"<Span::comment>"# Add iOS & terminal support and auto-scope any web-only styles"</Span>"\nyuai fix app.yuai --targets web,ios,tui --write"
       </CodeWindow>
-      <List class="yuai-eco-grid">
+      <List::sdkGrid>
         <Item::sdkCard>
           <Text::tag>"WEB & NODE"</Text>
           <Text::title>"yuai-ts"</Text>

@@ -1,15 +1,56 @@
 component CodeWindow {
   property filename : String
 
+  style window {
+    corner-radius: 18px;
+    overflow: hidden;
+    background: rgba(4, 15, 18, 0.94);
+    border: 1px solid rgba(34, 211, 197, 0.3);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+  }
+
+  style bar {
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.7rem 1rem;
+    background: rgba(9, 34, 40, 0.95);
+    border-bottom: 1px solid rgba(244, 194, 88, 0.18);
+  }
+
+  style dot(bg: String) {
+    width: 10px;
+    height: 10px;
+    corner-radius: 50%;
+    display: inline-block;
+    background: #{bg};
+  }
+
+  style fileLabel {
+    margin-left: 0.5rem;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.78rem;
+    color: #88b5b2;
+  }
+
+  style code {
+    margin: 0;
+    padding: 1.25rem 1.35rem;
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    font-size: 0.82rem;
+    line-height: 1.65;
+    overflow-x: auto;
+    color: #e6f7f5;
+  }
+
   fun render {
-    <Box class="yuai-code-window">
-      <Row class="yuai-code-bar">
-        <Span class="dot coral" />
-        <Span class="dot gold" />
-        <Span class="dot reef" />
-        <Span class="filename">{filename}</Span>
+    <Box::window>
+      <Row::bar>
+        <Span::dot("#ff6b4a") />
+        <Span::dot("#f4c258") />
+        <Span::dot("#22d3c5") />
+        <Span::fileLabel>{filename}</Span>
       </Row>
-      <Code class="yuai-code">
+      <Code::code>
         <slot />
       </Code>
     </Box>

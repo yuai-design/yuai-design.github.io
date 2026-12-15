@@ -1,15 +1,20 @@
 component Hero {
   style banner {
     padding: 3.75rem 3rem;
+    gap: 1.25rem;
     corner-radius: 28px;
     color: #f4f1ea;
     border: 1px solid rgba(244, 194, 88, 0.35);
+    background: linear-gradient(135deg, #072026 0%, #0d3f47 52%, #115e63 100%);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
   }
 
   style kicker {
     color: #f4c258;
     font-weight: bold;
     font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
   }
 
   style title {
@@ -21,6 +26,7 @@ component Hero {
   style lead {
     font-size: 1.15rem;
     color: #cbe7e4;
+    max-width: 680px;
   }
 
   style actions {
@@ -29,15 +35,38 @@ component Hero {
     gap: 0.9rem;
   }
 
+  style primaryLink {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.8rem 1.5rem;
+    corner-radius: 999px;
+    background: linear-gradient(135deg, #ff6b4a 0%, #e04f33 100%);
+    color: #fffaf0;
+    font-weight: bold;
+    border: 1px solid rgba(244, 194, 88, 0.65);
+    box-shadow: 0 8px 24px rgba(255, 107, 74, 0.3);
+  }
+
+  style ghostLink {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.8rem 1.4rem;
+    corner-radius: 999px;
+    background: rgba(34, 211, 197, 0.1);
+    color: #22d3c5;
+    font-weight: bold;
+    border: 1px solid rgba(34, 211, 197, 0.35);
+  }
+
   fun render {
-    <Column::banner class="yuai-hero-polynesian" a11y-role="banner" a11y-label="Yuai Hero">
-      <Text::kicker class="yuai-kicker">"THE UI LANGUAGE FOR EVERY PLATFORM"</Text>
+    <Column::banner a11y-role="banner" a11y-label="Yuai Hero">
+      <Text::kicker>"THE UI LANGUAGE FOR EVERY PLATFORM"</Text>
       <Heading::title>"Write UI Once. Run It Anywhere."</Heading>
       <Text::lead>"Build fast, type-safe interfaces with first-class components, scoped styles, and clean data contracts. Ship the same UI to static websites, server-rendered apps, iOS, macOS, and the terminal—without rewriting a line."</Text>
       <Row::actions>
-        <Link class="yuai-primary-link" href="#quickstart">"Get Started →"</Link>
-        <Link class="yuai-ghost-link" href="#live-demo">"Try the Live Demo ↓"</Link>
-        <Link class="yuai-ghost-link" href="https://github.com/yuai-design">"GitHub ↗"</Link>
+        <Link::primaryLink href="#quickstart">"Get Started →"</Link>
+        <Link::ghostLink href="#live-demo">"Try the Live Demo ↓"</Link>
+        <Link::ghostLink href="https://github.com/yuai-design">"GitHub ↗"</Link>
       </Row>
     </Column>
   }
