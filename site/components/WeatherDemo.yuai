@@ -96,7 +96,27 @@ component WeatherDemo {
     >
       <Box::split>
         <CodeWindow filename="IslandWeather.yuai">
-          <Span::kw>"schema "</Span><Span::ty>"Forecast"</Span>" {\n  island: "<Span::ty>"String"</Span>"\n  tempC: "<Span::ty>"Float"</Span>"\n  windKmh: "<Span::ty>"Float"</Span>"\n  condition: "<Span::ty>"String"</Span>"\n}\n\n"<Span::kw>"source "</Span><Span::ty>"PacificWeather"</Span>" {\n  "<Span::kw>"query "</Span><Span::fnName>"current"</Span>"(island: "<Span::ty>"String"</Span>" = "<Span::str>"\"honolulu\""</Span>") : "<Span::ty>"Forecast"</Span>"\n}\n\n"<Span::kw>"component "</Span><Span::ty>"IslandWidget"</Span>" {\n  "<Span::kw>"state "</Span>"island : "<Span::ty>"String"</Span>" = "<Span::str>"\"honolulu\""</Span>"\n\n  "<Span::kw>"fun "</Span><Span::fnName>"render"</Span>" {\n    {"<Span::kw>"when "</Span><Span::ty>"PacificWeather"</Span>"."<Span::fnName>"current"</Span>"(island: island) {\n      "<Span::ty>"Pending"</Span>" => "<Span::tag>"<Text>"</Span><Span::str>"\"Checking trade winds...\""</Span><Span::tag>"</Text>"</Span>"\n      "<Span::ty>"Ready"</Span>"(w) => "<Span::tag>"<Column::weatherCard>"</Span>"\n        "<Span::tag>"<Heading>"</Span>"{w.island}"<Span::tag>"</Heading>"</Span>"\n        "<Span::tag>"<Text::tempBig>"</Span><Span::str>"\"#""{w.tempC}°C\""</Span><Span::tag>"</Text>"</Span>"\n      "<Span::tag>"</Column>"</Span>"\n    }}\n  }\n}"
+          <Span::kw>"schema "</Span><Span::ty>"Forecast"</Span>" {\n"
+          "  island: "<Span::ty>"String"</Span>"\n"
+          "  tempC: "<Span::ty>"Float"</Span>"\n"
+          "  windKmh: "<Span::ty>"Float"</Span>"\n"
+          "  condition: "<Span::ty>"String"</Span>"\n"
+          "}\n\n"
+          <Span::kw>"source "</Span><Span::ty>"PacificWeather"</Span>" {\n"
+          "  "<Span::kw>"query "</Span><Span::fnName>"current"</Span>"(island: "<Span::ty>"String"</Span>" = "<Span::str>"\"honolulu\""</Span>") : "<Span::ty>"Forecast"</Span>"\n"
+          "}\n\n"
+          <Span::kw>"component "</Span><Span::ty>"IslandWidget"</Span>" {\n"
+          "  "<Span::kw>"state "</Span>"island : "<Span::ty>"String"</Span>" = "<Span::str>"\"honolulu\""</Span>"\n\n"
+          "  "<Span::kw>"fun "</Span><Span::fnName>"render"</Span>" {\n"
+          "    {"<Span::kw>"when "</Span><Span::ty>"PacificWeather"</Span>"."<Span::fnName>"current"</Span>"(island: island) {\n"
+          "      "<Span::ty>"Pending"</Span>" => "<Span::tag>"<Text>"</Span><Span::str>"\"Checking trade winds...\""</Span><Span::tag>"</Text>"</Span>"\n"
+          "      "<Span::ty>"Ready"</Span>"(w) => "<Span::tag>"<Column::weatherCard>"</Span>"\n"
+          "        "<Span::tag>"<Heading>"</Span>"{w.island}"<Span::tag>"</Heading>"</Span>"\n"
+          "        "<Span::tag>"<Text::tempBig>"</Span><Span::str>"\"#""{w.tempC}°C\""</Span><Span::tag>"</Text>"</Span>"\n"
+          "      "<Span::tag>"</Column>"</Span>"\n"
+          "    }}\n"
+          "  }\n"
+          "}"
         </CodeWindow>
 
         <Column::livePane>

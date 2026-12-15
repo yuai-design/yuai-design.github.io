@@ -39,7 +39,12 @@ component QuickStart {
       lead="Build a static site, start a live hot-reloading dev server, or plug Yuai into your existing TypeScript, Swift, Crystal, or Rust app."
     >
       <CodeWindow filename="terminal">
-        <Span::comment>"# Start a live hot-reloading dev server"</Span>"\nyuai dev app.yuai\n\n"<Span::comment>"# Build an SEO-friendly static site with instant client hydration"</Span>"\nyuai build-static app.yuai -o dist\n\n"<Span::comment>"# Add iOS & terminal support and auto-scope any web-only styles"</Span>"\nyuai fix app.yuai --targets web,ios,tui --write"
+        <Span::comment>"# Start a live hot-reloading dev server\n"</Span>
+        "yuai dev app.yuai\n\n"
+        <Span::comment>"# Build an SEO-friendly static site with instant client hydration\n"</Span>
+        "yuai build-static app.yuai -o dist\n\n"
+        <Span::comment>"# Add iOS & terminal support and auto-scope any web-only styles\n"</Span>
+        "yuai fix app.yuai --targets web,ios,tui --write"
       </CodeWindow>
       <List::sdkGrid>
         <Item::sdkCard>
