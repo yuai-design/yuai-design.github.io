@@ -46,6 +46,14 @@ const dir = process.argv[1];
 const hashOf = (rel) =>
   crypto.createHash("sha256").update(fs.readFileSync(dir + "/" + rel)).digest("hex").slice(0, 8);
 
+// Refresh asset URLs before hashing their containing stylesheet.
+const themePath = dir + "/theme.css";
+const theme = fs.readFileSync(themePath, "utf8").replace(
+  /url\((island\.svg|mark\.svg)(?:\?v=[a-f0-9]+)?\)/g,
+  (_, asset) => `url(${asset}?v=${hashOf(asset)})`
+);
+fs.writeFileSync(themePath, theme);
+
 const themeHash = hashOf("theme.css");
 const appHash = hashOf("app.css");
 const hydrateHash = hashOf("hydrate.mjs");
@@ -58,7 +66,7 @@ html = html.replace(
 );
 html = html.replace(
   "src=\"./hydrate.mjs\"",
-  `src="./hydrate.mjs?v=${hydrateHash}"`
+  `src="./hydrate.mjs?v=${hydrateHash}&amp;bundle=${hashOf("app.ybc")}"`
 );
 fs.writeFileSync(p, html);
 ' "$SITE_DIR"

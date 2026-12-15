@@ -8,7 +8,7 @@ component TodoPreview {
   }
 
   style hint {
-    color: #465f5a;
+    color: var(--muted);
     font-size: 0.96rem;
   }
 
@@ -22,8 +22,8 @@ component TodoPreview {
   style item(done: Bool) {
     padding: 0.75rem 1rem;
     corner-radius: 8px;
-    background: #fffdf4;
-    color: #{done ? "#627571" : "#123f39"};
+    background: var(--surface);
+    color: #{done ? "var(--completed)" : "var(--task)"};
     text-decoration: #{done ? "line-through" : "none"};
     cursor: pointer;
   }

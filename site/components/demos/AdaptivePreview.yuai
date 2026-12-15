@@ -17,9 +17,9 @@ component AdaptivePreview {
     corner-radius: 999px;
     font-weight: 600;
     font-size: 0.86rem;
-    background: #{active ? "#165b53" : "transparent"};
-    color: #{active ? "#fffaf0" : "#254e48"};
-    border: 1px solid #{active ? "#165b53" : "#afc6bb"};
+    background: #{active ? "var(--selected)" : "transparent"};
+    color: #{active ? "var(--on-selected)" : "var(--option)"};
+    border: 1px solid #{active ? "var(--selected)" : "var(--outline)"};
   }
 
   style webCard {

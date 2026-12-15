@@ -31,9 +31,10 @@ async function hydrateStaticSite() {
   const snapEl = document.getElementById("yuai-snapshot");
   if (!rootEl || !snapEl) return;
 
+  const bundle = new URL(import.meta.url).searchParams.get("bundle");
   const [, ybcRes, dataRes] = await Promise.all([
     initWasm("./wasm/yuai_bg.wasm"),
-    fetch("./app.ybc"),
+    fetch(bundle ? `./app.ybc?v=${bundle}` : "./app.ybc"),
     fetch("./site/data.json"),
   ]);
   const bundleBytes = new Uint8Array(await ybcRes.arrayBuffer());

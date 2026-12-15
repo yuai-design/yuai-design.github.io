@@ -5,11 +5,11 @@ component QuickStart {
 
   style sdkCard {
     padding: 1.4rem 0;
-    border-top: 1px solid #c7d0c3;
+    border-top: 1px solid var(--rule);
   }
 
   style tag {
-    color: #a74929;
+    color: var(--spice);
     font-size: 0.74rem;
     font-weight: bold;
     letter-spacing: 0.12em;
@@ -22,7 +22,7 @@ component QuickStart {
   }
 
   style body {
-    color: #465f5a;
+    color: var(--muted);
     font-size: 0.96rem;
   }
 

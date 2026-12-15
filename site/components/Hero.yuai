@@ -6,7 +6,7 @@ component Hero {
   }
 
   style kicker {
-    color: #09685f;
+    color: var(--kicker);
     font-weight: bold;
     font-size: 0.75rem;
     letter-spacing: 0.15em;
@@ -21,12 +21,12 @@ component Hero {
   style accent {
     display: block;
     font-style: italic;
-    color: #13786c;
+    color: var(--accent);
   }
 
   style lead {
     font-size: 1.16rem;
-    color: #405c58;
+    color: var(--lead);
     max-width: 26rem;
   }
 
@@ -40,12 +40,12 @@ component Hero {
   style primaryLink {
     padding: 0.88rem 1.6rem;
     corner-radius: 999px;
-    background: #10584f;
-    color: #fffdf2;
+    background: var(--primary);
+    color: var(--on-primary);
   }
 
   style ghostLink {
-    border-bottom: 1px solid #94b3a8;
+    border-bottom: 1px solid var(--outline);
     padding: 0.2rem 0;
   }
 

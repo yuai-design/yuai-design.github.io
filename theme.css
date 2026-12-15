@@ -1,7 +1,62 @@
 :root {
+  color-scheme: light dark;
   --paper: #faf6ea;
   --ink: #143f3c;
+  --muted: #465f5a;
+  --rule: #c7d0c3;
+  --surface: #fffdf6;
+  --outline: #a4b9ad;
+  --spice: #a74929;
+  --accent: #13786c;
+  --kicker: #09685f;
+  --lead: #405c58;
+  --primary: #10584f;
+  --on-primary: #fffdf2;
+  --selected: #165b53;
+  --on-selected: #fffaf0;
+  --option: #254e48;
+  --panel: #e1ede3;
+  --editor: #142b30;
+  --toolbar: #213b40;
+  --preview: #e2ece3;
+  --dots: #a8bfb666;
+  --preview-label: #35655e;
+  --weather: #fffcf0;
+  --task: #123f39;
+  --completed: #627571;
+  --island: url(island.svg?v=7adccd6e);
   --serif: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #101425;
+    --ink: #fff1db;
+    --muted: #bfc5d9;
+    --rule: #393e56;
+    --surface: #282f48;
+    --outline: #737f9c;
+    --spice: #ffac83;
+    --accent: #ff936f;
+    --kicker: #ffd18d;
+    --lead: #cbd0de;
+    --primary: #ffab77;
+    --on-primary: #241932;
+    --selected: #ffb47e;
+    --on-selected: #261b30;
+    --option: #f4e9db;
+    --panel: #20263d;
+    --editor: #0a0e1b;
+    --toolbar: #262d47;
+    --preview: #1c2238;
+    --dots: #8897be42;
+    --preview-label: #9ee3da;
+    --weather: #282f48;
+    --task: #fff1db;
+    --completed: #b2bcd2;
+  }
+  .y-Playground-ideWindow { outline: 1px solid var(--rule); }
+  input::placeholder { color: var(--muted); }
 }
 
 * { box-sizing: border-box; min-width: 0; }
@@ -24,7 +79,7 @@ body::after {
 h1, h2, p, ul { margin: 0; }
 a { text-decoration: none; color: inherit; }
 a, button { transition: color .2s, filter .2s, transform .2s; }
-a:hover { color: #ac482a; }
+a:hover { color: var(--spice); }
 button { font: inherit; cursor: pointer; }
 button:hover, .y-Hero-primaryLink:hover { filter: brightness(1.2); transform: translateY(-2px); }
 :focus-visible { outline: 3px solid #dc703c; outline-offset: 3px; }
@@ -32,8 +87,8 @@ input {
   font: inherit;
   padding: .9rem 1.15rem;
   color: var(--ink);
-  background: #fffdf6;
-  border: 1px solid #a4b9ad;
+  background: var(--surface);
+  border: 1px solid var(--outline);
   border-radius: .65rem;
 }
 ul {
@@ -53,10 +108,10 @@ li p + p { margin-top: .45rem; }
   content: "";
   width: 1.3em;
   height: 1.3em;
-  background: url(mark.svg) center/contain no-repeat;
+  background: url(mark.svg?v=24e7f2b9) center/contain no-repeat;
 }
 .y-Hero-banner {
-  background: url(island.svg) right center/53% auto no-repeat;
+  background: var(--island) right center/53% auto no-repeat;
 }
 .y-Hero-title { font-size: min(6.15vw, 5.1rem); }
 .y-Hero-kicker { display: flex; align-items: center; gap: .8rem; }
@@ -65,11 +120,11 @@ li p + p { margin-top: .45rem; }
 .y-PlatformShowcase-tabRow { flex-wrap: wrap; }
 .y-PlatformShowcase-panel p { max-width: 47rem; }
 .y-Playground-ideBody .y-Playground-previewPane {
-  background-image: radial-gradient(#a8bfb666 .85px, transparent 1px);
+  background-image: radial-gradient(var(--dots) .85px, transparent 1px);
   background-size: 12px 12px;
 }
 .y-WeatherPreview-wrap .y-WeatherPreview-card {
-  background-image: url(island.svg);
+  background-image: var(--island);
   background-repeat: no-repeat;
   background-size: 45%;
   background-position: right 5% center;
@@ -77,7 +132,7 @@ li p + p { margin-top: .45rem; }
 .y-WeatherPreview-temp { margin: .8rem 0; }
 .y-WeatherPreview-meta { margin-top: .65rem; }
 .y-Playground-codePane { scrollbar-color: #547078 transparent; }
-.y-Footer-footer { padding-bottom: 2rem; border-top: 1px solid #c7d0c3; }
+.y-Footer-footer { padding-bottom: 2rem; border-top: 1px solid var(--rule); }
 @media (min-width: 950px) {
   #platforms.y-SectionCard-card {
     display: grid !important;
@@ -115,7 +170,7 @@ li p + p { margin-top: .45rem; }
     margin: 1rem auto;
     width: min(100%, 29rem);
     aspect-ratio: 795/535;
-    background: url(island.svg) center/contain no-repeat;
+    background: var(--island) center/contain no-repeat;
   }
   .y-Hero-title { font-size: min(11.8vw, 4.75rem); }
   .y-Hero-banner .y-Hero-lead { max-width: 28rem; font-size: 1.05rem; }

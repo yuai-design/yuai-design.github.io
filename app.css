@@ -4,10 +4,10 @@
 }
 .y-BenefitsExplorer-card {
   padding: 1.4rem 0;
-  border-top: 1px solid #c7d0c3;
+  border-top: 1px solid var(--rule);
 }
 .y-BenefitsExplorer-tag {
-  color: #a74929;
+  color: var(--spice);
   font-size: 0.74rem;
   font-weight: bold;
   letter-spacing: 0.12em;
@@ -18,19 +18,19 @@
   letter-spacing: -0.03em;
 }
 .y-BenefitsExplorer-body {
-  color: #465f5a;
+  color: var(--muted);
   font-size: 0.96rem;
 }
 .y-CodeWindow-window {
   border-radius: 16px;
   overflow: hidden;
-  background: #142b30;
+  background: var(--editor);
 }
 .y-CodeWindow-bar {
   align-items: center;
   gap: 0.45rem;
   padding: 0.9rem 1.3rem;
-  background: #213b40;
+  background: var(--toolbar);
 }
 .y-CodeWindow-dot {
   width: 10px;
@@ -60,7 +60,7 @@
 }
 .y-Footer-footer {
   padding: 1.5rem 0 0.5rem;
-  color: #46645f;
+  color: var(--muted);
   font-size: 0.9rem;
 }
 .y-Hero-banner {
@@ -69,7 +69,7 @@
   gap: 1.55rem;
 }
 .y-Hero-kicker {
-  color: #09685f;
+  color: var(--kicker);
   font-weight: bold;
   font-size: 0.75rem;
   letter-spacing: 0.15em;
@@ -82,11 +82,11 @@
 .y-Hero-accent {
   display: block;
   font-style: italic;
-  color: #13786c;
+  color: var(--accent);
 }
 .y-Hero-lead {
   font-size: 1.16rem;
-  color: #405c58;
+  color: var(--lead);
   max-width: 26rem;
 }
 .y-Hero-actions {
@@ -98,18 +98,18 @@
 .y-Hero-primaryLink {
   padding: 0.88rem 1.6rem;
   border-radius: 999px;
-  background: #10584f;
-  color: #fffdf2;
+  background: var(--primary);
+  color: var(--on-primary);
 }
 .y-Hero-ghostLink {
-  border-bottom: 1px solid #94b3a8;
+  border-bottom: 1px solid var(--outline);
   padding: 0.2rem 0;
 }
 .y-Navbar-nav {
   align-items: center;
   justify-content: space-between;
   padding: 1.35rem 0;
-  border-bottom: 1px solid #d7d9ca;
+  border-bottom: 1px solid var(--rule);
 }
 .y-Navbar-brand {
   font-size: 2rem;
@@ -123,7 +123,7 @@
   font-weight: 600;
 }
 .y-Navbar-github {
-  border: 1px solid #91a7a0;
+  border: 1px solid var(--outline);
   border-radius: 2rem;
   padding: 0.48rem 1.1rem;
 }
@@ -143,7 +143,7 @@
 }
 .y-PlatformShowcase-panel {
   padding: 2.2rem;
-  background: #e1ede3;
+  background: var(--panel);
   border-radius: 1rem;
 }
 .y-PlatformShowcase-panelTitle {
@@ -154,14 +154,14 @@
 .y-Playground-ideWindow {
   border-radius: 18px;
   overflow: hidden;
-  background: #142b30;
+  background: var(--editor);
   box-shadow: 0 18px 40px rgba(23, 57, 49, 0.15);
 }
 .y-Playground-titleBar {
   align-items: center;
   justify-content: space-between;
   padding: 0 1.4rem;
-  background: #213b40;
+  background: var(--toolbar);
 }
 .y-Playground-leftBar {
   align-items: center;
@@ -226,14 +226,14 @@
 }
 .y-Playground-previewPane {
   padding: 2rem;
-  background: #e2ece3;
+  background: var(--preview);
   gap: 1rem;
 }
 .y-Playground-previewHeader {
   font-size: 0.72rem;
   font-weight: bold;
   letter-spacing: 0.14em;
-  color: #35655e;
+  color: var(--preview-label);
 }
 .y-Playground-playground {
   padding-bottom: 5rem;
@@ -243,10 +243,10 @@
 }
 .y-QuickStart-sdkCard {
   padding: 1.4rem 0;
-  border-top: 1px solid #c7d0c3;
+  border-top: 1px solid var(--rule);
 }
 .y-QuickStart-tag {
-  color: #a74929;
+  color: var(--spice);
   font-size: 0.74rem;
   font-weight: bold;
   letter-spacing: 0.12em;
@@ -257,16 +257,16 @@
   letter-spacing: -0.03em;
 }
 .y-QuickStart-body {
-  color: #465f5a;
+  color: var(--muted);
   font-size: 0.96rem;
 }
 .y-SectionCard-card {
   padding: 4rem 0;
   gap: 1.25rem;
-  border-top: 1px solid #cad2c5;
+  border-top: 1px solid var(--rule);
 }
 .y-SectionCard-kickerStyle {
-  color: #a74929;
+  color: var(--spice);
   font-size: 0.74rem;
   font-weight: bold;
   letter-spacing: 0.12em;
@@ -277,7 +277,7 @@
   line-height: 1.08;
 }
 .y-SectionCard-leadStyle {
-  color: #465f5a;
+  color: var(--muted);
   max-width: 42rem;
   font-size: 1.08rem;
 }
@@ -368,7 +368,7 @@
   gap: 0.9rem;
 }
 .y-TodoPreview-hint {
-  color: #465f5a;
+  color: var(--muted);
   font-size: 0.96rem;
 }
 .y-TodoPreview-list {
@@ -380,7 +380,7 @@
 .y-TodoPreview-item {
   padding: 0.75rem 1rem;
   border-radius: 8px;
-  background: #fffdf4;
+  background: var(--surface);
   color: var(--y-color);
   text-decoration: var(--y-text-decoration);
   cursor: pointer;
@@ -406,11 +406,11 @@
 .y-WeatherPreview-card {
   padding: 1.65rem;
   border-radius: 16px;
-  background: #fffcf0;
+  background: var(--weather);
   min-height: 16rem;
 }
 .y-WeatherPreview-region {
-  color: #a74929;
+  color: var(--spice);
   font-size: 0.74rem;
   font-weight: bold;
   letter-spacing: 0.12em;
@@ -424,6 +424,6 @@
   letter-spacing: -0.06em;
 }
 .y-WeatherPreview-meta {
-  color: #465f5a;
+  color: var(--muted);
   font-size: 0.96rem;
 }

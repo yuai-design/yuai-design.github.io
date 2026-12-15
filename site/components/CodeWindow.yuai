@@ -7,14 +7,14 @@ component CodeWindow {
   style window {
     corner-radius: 16px;
     overflow: hidden;
-    background: #142b30;
+    background: var(--editor);
   }
 
   style bar {
     align-items: center;
     gap: 0.45rem;
     padding: 0.9rem 1.3rem;
-    background: #213b40;
+    background: var(--toolbar);
   }
 
   style dot(bg: String) {
