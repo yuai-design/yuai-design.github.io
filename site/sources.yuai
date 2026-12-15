@@ -1,0 +1,22 @@
+schema Benefit {
+  id: ID
+  name: String
+  category: String
+  summary: String
+}
+
+schema Forecast {
+  island: String
+  region: String
+  tempC: Float
+  windKmh: Float
+  condition: String
+}
+
+source PacificWeather {
+  query current(island: String = "honolulu") : Forecast
+}
+
+source Benefits {
+  query list(filter: String = "") : List(Benefit)
+}

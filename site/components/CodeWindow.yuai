@@ -1,0 +1,17 @@
+component CodeWindow {
+  property filename : String
+
+  fun render {
+    <Box class="yuai-code-window">
+      <Row class="yuai-code-bar">
+        <Span class="dot coral" />
+        <Span class="dot gold" />
+        <Span class="dot reef" />
+        <Span class="filename">{filename}</Span>
+      </Row>
+      <Code class="yuai-code">
+        <slot />
+      </Code>
+    </Box>
+  }
+}

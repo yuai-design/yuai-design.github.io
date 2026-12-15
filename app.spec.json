@@ -3,20 +3,14 @@
   "entry": "Main",
   "requires": {
     "tags": [
-      "Button",
+      "Box",
+      "Code",
       "Column",
       "Heading",
-      "Input",
-      "Item",
-      "List",
+      "Link",
       "Row",
-      "Text",
-      "a",
-      "div",
-      "li",
-      "pre",
-      "span",
-      "ul"
+      "Span",
+      "Text"
     ],
     "styles": [
       "align-items",
@@ -32,10 +26,7 @@
       "justify-content",
       "padding"
     ],
-    "events": [
-      "click",
-      "input"
-    ]
+    "events": []
   },
   "schemas": [
     {

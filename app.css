@@ -1,71 +1,71 @@
-.y-Main-shell {
-  display: flex;
-  flex-direction: column;
-  gap: 2.75rem;
-}
-.y-Main-nav {
+.y-Navbar-nav {
   display: flex;
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
   padding: 1rem 0;
 }
-.y-Main-brand {
+.y-Navbar-brand {
   font-size: 1.55rem;
   font-weight: bold;
   color: #f4c258;
 }
-.y-Main-navLinks {
+.y-Navbar-links {
   display: flex;
   flex-direction: row;
   gap: 1.5rem;
 }
-.y-Main-hero {
+.y-Hero-banner {
   padding: 3.75rem 3rem;
   border-radius: 28px;
   color: #f4f1ea;
   border: 1px solid rgba(244, 194, 88, 0.35);
 }
-.y-Main-kicker {
+.y-Hero-kicker {
   color: #f4c258;
   font-weight: bold;
   font-size: 0.8rem;
 }
-.y-Main-heroTitle {
+.y-Hero-title {
   font-size: 3.4rem;
   font-weight: bold;
   color: #fffaf0;
 }
-.y-Main-heroLead {
+.y-Hero-lead {
   font-size: 1.15rem;
   color: #cbe7e4;
 }
-.y-Main-actionRow {
+.y-Hero-actions {
   display: flex;
   flex-direction: row;
   gap: 0.9rem;
 }
-.y-Main-section {
+.y-SectionCard-card {
   padding: 2.5rem;
   border-radius: 24px;
   background: rgba(9, 34, 40, 0.84);
   border: 1px solid rgba(244, 194, 88, 0.22);
 }
-.y-Main-sectionTitle {
+.y-SectionCard-kickerStyle {
+  color: #f4c258;
+  font-weight: bold;
+  font-size: 0.8rem;
+}
+.y-SectionCard-heading {
   font-size: 2rem;
   font-weight: bold;
   color: #fffaf0;
 }
-.y-Main-sectionLead {
+.y-SectionCard-leadStyle {
   color: #a9d1ce;
   font-size: 1.02rem;
 }
-.y-Main-tabRow {
+.y-WeatherDemo-tabRow {
   display: flex;
   flex-direction: row;
   gap: 0.65rem;
 }
-.y-Main-tabBtn {
+.y-WeatherDemo-tabBtn {
   padding: 0.6rem 1.2rem;
   border-radius: 999px;
   font-weight: bold;
@@ -73,58 +73,104 @@
   color: var(--y-color);
   border: var(--y-border);
 }
-.y-Main-weatherCard {
+.y-WeatherDemo-weatherCard {
   padding: 1.75rem;
   border-radius: 18px;
   background: linear-gradient(145deg, rgba(6, 28, 33, 0.95) 0%, rgba(14, 65, 73, 0.9) 100%);
   border: 1px solid rgba(34, 211, 197, 0.35);
   color: #f4f1ea;
 }
-.y-Main-tempBig {
+.y-WeatherDemo-region {
+  color: #ff8066;
+  font-size: 0.76rem;
+  font-weight: bold;
+}
+.y-WeatherDemo-islandName {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #22d3c5;
+}
+.y-WeatherDemo-tempBig {
   font-size: 2.8rem;
   font-weight: bold;
   color: #f4c258;
 }
-.y-Main-portPanel {
+.y-WeatherDemo-details {
+  color: #b4d6d3;
+  font-size: 0.95rem;
+}
+.y-PlatformShowcase-tabRow {
+  display: flex;
+  flex-direction: row;
+  gap: 0.65rem;
+}
+.y-PlatformShowcase-tabBtn {
+  padding: 0.6rem 1.2rem;
+  border-radius: 999px;
+  font-weight: bold;
+  background: var(--y-background);
+  color: var(--y-color);
+  border: var(--y-border);
+}
+.y-PlatformShowcase-panel {
   padding: 1.75rem;
   border-radius: 18px;
   background: rgba(4, 17, 20, 0.88);
   border: 1px solid rgba(34, 211, 197, 0.3);
   color: #e6f7f5;
 }
-.y-Main-portHeading {
+.y-PlatformShowcase-panelTitle {
   font-size: 1.2rem;
   font-weight: bold;
   color: #22d3c5;
 }
-.y-Main-featureCard {
+.y-BenefitsExplorer-card {
   padding: 1.5rem;
   border-radius: 18px;
   background: rgba(6, 24, 28, 0.8);
   border: 1px solid rgba(244, 194, 88, 0.18);
 }
-.y-Main-featureTag {
+.y-BenefitsExplorer-tag {
   color: #ff8066;
   font-size: 0.76rem;
   font-weight: bold;
 }
-.y-Main-featureTitle {
+.y-BenefitsExplorer-title {
   font-size: 1.15rem;
   font-weight: bold;
   color: #fffaf0;
 }
-.y-Main-featureBody {
+.y-BenefitsExplorer-body {
   color: #b4d6d3;
   font-size: 0.95rem;
 }
-.y-Main-ecoCard {
+.y-QuickStart-sdkCard {
   padding: 1.25rem;
   border-radius: 16px;
   background: rgba(6, 24, 28, 0.84);
   border: 1px solid rgba(34, 211, 197, 0.22);
 }
-.y-Main-footer {
+.y-QuickStart-tag {
+  color: #ff8066;
+  font-size: 0.76rem;
+  font-weight: bold;
+}
+.y-QuickStart-title {
+  font-size: 1.15rem;
+  font-weight: bold;
+  color: #fffaf0;
+}
+.y-QuickStart-body {
+  color: #b4d6d3;
+  font-size: 0.95rem;
+}
+.y-Footer-footer {
   padding: 1.5rem 0 0.5rem;
   color: #88b5b2;
   font-size: 0.9rem;
+}
+.y-Main-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 2.75rem;
 }

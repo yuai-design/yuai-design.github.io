@@ -54,9 +54,9 @@ body::before {
 
 /* Display serif typography */
 h1,
-.y-Main-heroTitle,
-.y-Main-sectionTitle,
-.y-Main-brand {
+.y-Hero-title,
+.y-SectionCard-heading,
+.y-Navbar-brand {
   font-family: "Fraunces", Georgia, serif;
   letter-spacing: -0.02em;
   line-height: 1.12;
@@ -94,12 +94,12 @@ a:hover {
     inset 0 1px 0 rgba(244, 194, 88, 0.25);
 }
 
-.y-Main-kicker {
+.yuai-kicker {
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
-.y-Main-heroLead {
+.y-Hero-lead {
   max-width: 680px;
 }
 
@@ -296,21 +296,22 @@ button:hover {
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
 }
 
-.y-Main-nav,
-.y-Main-actionRow,
-.y-Main-tabRow,
-.y-Main-navLinks {
+.y-Navbar-nav,
+.y-Navbar-links,
+.y-Hero-actions,
+.y-WeatherDemo-tabRow,
+.y-PlatformShowcase-tabRow {
   flex-wrap: wrap;
 }
 
 @media (max-width: 640px) {
-  .y-Main-hero {
+  .y-Hero-banner {
     padding: 2rem 1.4rem !important;
   }
-  .y-Main-heroTitle {
+  .y-Hero-title {
     font-size: 2.2rem !important;
   }
-  .y-Main-section {
+  .y-SectionCard-card {
     padding: 1.5rem !important;
   }
 }

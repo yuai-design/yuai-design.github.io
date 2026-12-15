@@ -1,0 +1,44 @@
+component Hero {
+  style banner {
+    padding: 3.75rem 3rem;
+    corner-radius: 28px;
+    color: #f4f1ea;
+    border: 1px solid rgba(244, 194, 88, 0.35);
+  }
+
+  style kicker {
+    color: #f4c258;
+    font-weight: bold;
+    font-size: 0.8rem;
+  }
+
+  style title {
+    font-size: 3.4rem;
+    font-weight: bold;
+    color: #fffaf0;
+  }
+
+  style lead {
+    font-size: 1.15rem;
+    color: #cbe7e4;
+  }
+
+  style actions {
+    display: flex;
+    flex-direction: row;
+    gap: 0.9rem;
+  }
+
+  fun render {
+    <Column::banner class="yuai-hero-polynesian" a11y-role="banner" a11y-label="Yuai Hero">
+      <Text::kicker class="yuai-kicker">"THE UI LANGUAGE FOR EVERY PLATFORM"</Text>
+      <Heading::title>"Write UI Once. Run It Anywhere."</Heading>
+      <Text::lead>"Build fast, type-safe interfaces with first-class components, scoped styles, and clean data contracts. Ship the same UI to static websites, server-rendered apps, iOS, macOS, and the terminal—without rewriting a line."</Text>
+      <Row::actions>
+        <Link class="yuai-primary-link" href="#quickstart">"Get Started →"</Link>
+        <Link class="yuai-ghost-link" href="#live-demo">"Try the Live Demo ↓"</Link>
+        <Link class="yuai-ghost-link" href="https://github.com/yuai-design">"GitHub ↗"</Link>
+      </Row>
+    </Column>
+  }
+}

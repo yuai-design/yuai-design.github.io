@@ -1,0 +1,52 @@
+component BenefitsExplorer {
+  state filter : String = ""
+
+  style card {
+    padding: 1.5rem;
+    corner-radius: 18px;
+    background: rgba(6, 24, 28, 0.8);
+    border: 1px solid rgba(244, 194, 88, 0.18);
+  }
+
+  style tag {
+    color: #ff8066;
+    font-size: 0.76rem;
+    font-weight: bold;
+  }
+
+  style title {
+    font-size: 1.15rem;
+    font-weight: bold;
+    color: #fffaf0;
+  }
+
+  style body {
+    color: #b4d6d3;
+    font-size: 0.95rem;
+  }
+
+  fun render {
+    <SectionCard
+      id="why"
+      kicker="DESIGNED FOR DEVELOPER HAPPINESS"
+      title="Everything You Need, Nothing You Don't"
+      lead="Filter the highlights below—this search box is powered by Yuai right in your browser."
+    >
+      <Input value={filter} onInput={v => filter = v} placeholder="Filter by topic (seo, styles, mobile, backend, editor)..." a11y-label="Filter highlights" />
+      {when Benefits.list(filter: filter) {
+        Pending => <Text>"Loading..."</Text>
+        Failed(err) => <Text>"Error: #{err}"</Text>
+        Ready(items) =>
+          <List>
+            {for item of items key item.id {
+              <Item::card>
+                <Text::tag>{item.category}</Text>
+                <Text::title>{item.name}</Text>
+                <Text::body>{item.summary}</Text>
+              </Item>
+            }}
+          </List>
+      }}
+    </SectionCard>
+  }
+}

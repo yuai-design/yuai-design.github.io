@@ -1,0 +1,86 @@
+component WeatherDemo {
+  state island : String = "honolulu"
+
+  style tabRow {
+    display: flex;
+    flex-direction: row;
+    gap: 0.65rem;
+  }
+
+  style tabBtn(active: Bool) {
+    padding: 0.6rem 1.2rem;
+    corner-radius: 999px;
+    font-weight: bold;
+    background: #{active ? "#ff6b4a" : "rgba(6, 24, 28, 0.85)"};
+    color: #{active ? "#fffaf0" : "#bfe3e0"};
+    border: 1px solid #{active ? "#f4c258" : "rgba(34, 211, 197, 0.28)"};
+  }
+
+  style weatherCard {
+    padding: 1.75rem;
+    corner-radius: 18px;
+    background: linear-gradient(145deg, rgba(6, 28, 33, 0.95) 0%, rgba(14, 65, 73, 0.9) 100%);
+    border: 1px solid rgba(34, 211, 197, 0.35);
+    color: #f4f1ea;
+  }
+
+  style region {
+    color: #ff8066;
+    font-size: 0.76rem;
+    font-weight: bold;
+  }
+
+  style islandName {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #22d3c5;
+  }
+
+  style tempBig {
+    font-size: 2.8rem;
+    font-weight: bold;
+    color: #f4c258;
+  }
+
+  style details {
+    color: #b4d6d3;
+    font-size: 0.95rem;
+  }
+
+  fun render {
+    <SectionCard
+      id="live-demo"
+      kicker="CLEAN DATA, ZERO BOILERPLATE"
+      title="Declare What You Need. Plug In Any Data."
+      lead="Stop tangling API calls, caching, and loading spinners into your UI. Describe the data your component expects—then bind it to REST, GraphQL, Postgres, or local state from your app. Click an island below to fetch live weather right now."
+    >
+      <Box class="yuai-split">
+        <CodeWindow filename="IslandWeather.yuai">
+          <Span class="kw">"schema "</Span><Span class="ty">"Forecast"</Span>" {\n  island: "<Span class="ty">"String"</Span>"\n  tempC: "<Span class="ty">"Float"</Span>"\n  windKmh: "<Span class="ty">"Float"</Span>"\n  condition: "<Span class="ty">"String"</Span>"\n}\n\n"<Span class="kw">"source "</Span><Span class="ty">"PacificWeather"</Span>" {\n  "<Span class="kw">"query "</Span><Span class="fn">"current"</Span>"(island: "<Span class="ty">"String"</Span>" = "<Span class="str">"\"honolulu\""</Span>") : "<Span class="ty">"Forecast"</Span>"\n}\n\n"<Span class="kw">"component "</Span><Span class="ty">"IslandWidget"</Span>" {\n  "<Span class="kw">"state "</Span>"island : "<Span class="ty">"String"</Span>" = "<Span class="str">"\"honolulu\""</Span>"\n\n  "<Span class="kw">"fun "</Span><Span class="fn">"render"</Span>" {\n    {"<Span class="kw">"when "</Span><Span class="ty">"PacificWeather"</Span>"."<Span class="fn">"current"</Span>"(island: island) {\n      "<Span class="ty">"Pending"</Span>" => "<Span class="tag">"<Text>"</Span><Span class="str">"\"Checking trade winds...\""</Span><Span class="tag">"</Text>"</Span>"\n      "<Span class="ty">"Ready"</Span>"(w) => "<Span class="tag">"<Column::weatherCard>"</Span>"\n        "<Span class="tag">"<Heading>"</Span>"{w.island}"<Span class="tag">"</Heading>"</Span>"\n        "<Span class="tag">"<Text::tempBig>"</Span><Span class="str">"\"#""{w.tempC}°C\""</Span><Span class="tag">"</Text>"</Span>"\n      "<Span class="tag">"</Column>"</Span>"\n    }}\n  }\n}"
+        </CodeWindow>
+
+        <Column class="yuai-live-pane">
+          <Row::tabRow>
+            <Button::tabBtn(island == "honolulu") onClick={island = "honolulu"}>"Honolulu"</Button>
+            <Button::tabBtn(island == "bora-bora") onClick={island = "bora-bora"}>"Bora Bora"</Button>
+            <Button::tabBtn(island == "apia") onClick={island = "apia"}>"Apia"</Button>
+            <Button::tabBtn(island == "suva") onClick={island = "suva"}>"Suva"</Button>
+          </Row>
+          <Column::weatherCard>
+            {when PacificWeather.current(island: island) {
+              Pending => <Text>"Checking live Pacific conditions..."</Text>
+              Failed(err) => <Text>"Could not load weather: #{err}"</Text>
+              Ready(w) =>
+                <Column>
+                  <Text::region>{w.region}</Text>
+                  <Text::islandName>{w.island}</Text>
+                  <Text::tempBig>"#{w.tempC}°C"</Text>
+                  <Text::details>"#{w.condition}  •  Trade Wind: #{w.windKmh} km/h"</Text>
+                </Column>
+            }}
+          </Column>
+        </Column>
+      </Box>
+    </SectionCard>
+  }
+}

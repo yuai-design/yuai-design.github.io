@@ -1,0 +1,39 @@
+component SectionCard {
+  property id : String
+  property kicker : String
+  property title : String
+  property lead : String
+
+  style card {
+    padding: 2.5rem;
+    corner-radius: 24px;
+    background: rgba(9, 34, 40, 0.84);
+    border: 1px solid rgba(244, 194, 88, 0.22);
+  }
+
+  style kickerStyle {
+    color: #f4c258;
+    font-weight: bold;
+    font-size: 0.8rem;
+  }
+
+  style heading {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #fffaf0;
+  }
+
+  style leadStyle {
+    color: #a9d1ce;
+    font-size: 1.02rem;
+  }
+
+  fun render {
+    <Column::card id={id} class="yuai-tapa-section" a11y-role="region" a11y-label={title}>
+      <Text::kickerStyle class="yuai-kicker">{kicker}</Text>
+      <Heading::heading>{title}</Heading>
+      <Text::leadStyle>{lead}</Text>
+      <slot />
+    </Column>
+  }
+}

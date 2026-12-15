@@ -1,0 +1,74 @@
+component PlatformShowcase {
+  state activeTarget : String = "web"
+
+  style tabRow {
+    display: flex;
+    flex-direction: row;
+    gap: 0.65rem;
+  }
+
+  style tabBtn(active: Bool) {
+    padding: 0.6rem 1.2rem;
+    corner-radius: 999px;
+    font-weight: bold;
+    background: #{active ? "#ff6b4a" : "rgba(6, 24, 28, 0.85)"};
+    color: #{active ? "#fffaf0" : "#bfe3e0"};
+    border: 1px solid #{active ? "#f4c258" : "rgba(34, 211, 197, 0.28)"};
+  }
+
+  style panel {
+    padding: 1.75rem;
+    corner-radius: 18px;
+    background: rgba(4, 17, 20, 0.88);
+    border: 1px solid rgba(34, 211, 197, 0.3);
+    color: #e6f7f5;
+  }
+
+  style panelTitle {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #22d3c5;
+  }
+
+  fun render {
+    <SectionCard
+      id="platforms"
+      kicker="ONE CODEBASE, NATIVE EVERYWHERE"
+      title="Start on the Web. Expand When You're Ready."
+      lead="Write your app with zero platform boilerplate. When you want to ship to mobile, desktop, or the terminal, tailor styles or layouts with simple `when target` blocks—and let Yuai catch any gaps for you."
+    >
+      <Row::tabRow>
+        <Button::tabBtn(activeTarget == "web") onClick={activeTarget = "web"}>"Web & Static"</Button>
+        <Button::tabBtn(activeTarget == "ios") onClick={activeTarget = "ios"}>"iOS Apps"</Button>
+        <Button::tabBtn(activeTarget == "macos") onClick={activeTarget = "macos"}>"macOS Apps"</Button>
+        <Button::tabBtn(activeTarget == "tui") onClick={activeTarget = "tui"}>"Terminal UIs"</Button>
+      </Row>
+      <Column::panel>
+        {if activeTarget == "web" {
+          <Column>
+            <Text::panelTitle>"Fast, Search-Friendly Websites & Dynamic Apps"</Text>
+            <Text>"Ship instant static HTML for marketing pages and docs, or server-render dynamic dashboards from Node, Rust, or Crystal. Pages stay 100% indexable by search engines and seamlessly become interactive in the browser."</Text>
+          </Column>
+        }}
+        {if activeTarget == "ios" {
+          <Column>
+            <Text::panelTitle>"Real Native iOS Views — Not a WebView"</Text>
+            <Text>"Render your Yuai components directly as native SwiftUI views with full VoiceOver accessibility, smooth native inputs, and over-the-air UI updates without waiting on App Store review."</Text>
+          </Column>
+        }}
+        {if activeTarget == "macos" {
+          <Column>
+            <Text::panelTitle>"Crisp macOS Desktop Apps"</Text>
+            <Text>"Bring the exact same interface to macOS with native controls, keyboard shortcuts, and desktop layouts—sharing all your UI logic with your web and iOS apps."</Text>
+          </Column>
+        }}
+        {if activeTarget == "tui" {
+          <Column>
+            <Text::panelTitle>"Rich Terminal Dashboards & CLI Tools"</Text>
+            <Text>"Need an admin tool or interactive CLI? Render the same components right in the terminal with clean box layouts, colors, and keyboard interaction."</Text>
+          </Column>
+        }}
+      </Column>
+    </SectionCard>
+  }
+}

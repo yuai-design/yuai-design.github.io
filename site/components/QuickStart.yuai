@@ -1,0 +1,60 @@
+component QuickStart {
+  style sdkCard {
+    padding: 1.25rem;
+    corner-radius: 16px;
+    background: rgba(6, 24, 28, 0.84);
+    border: 1px solid rgba(34, 211, 197, 0.22);
+  }
+
+  style tag {
+    color: #ff8066;
+    font-size: 0.76rem;
+    font-weight: bold;
+  }
+
+  style title {
+    font-size: 1.15rem;
+    font-weight: bold;
+    color: #fffaf0;
+  }
+
+  style body {
+    color: #b4d6d3;
+    font-size: 0.95rem;
+  }
+
+  fun render {
+    <SectionCard
+      id="quickstart"
+      kicker="UP AND RUNNING IN 60 SECONDS"
+      title="Use Yuai With Your Favorite Stack"
+      lead="Build a static site, start a live hot-reloading dev server, or plug Yuai into your existing TypeScript, Swift, Crystal, or Rust app."
+    >
+      <CodeWindow filename="terminal">
+        <Span class="fn">"# Start a live hot-reloading dev server"</Span>"\nyuai dev app.yuai\n\n"<Span class="fn">"# Build an SEO-friendly static site with instant client hydration"</Span>"\nyuai build-static app.yuai -o dist\n\n"<Span class="fn">"# Add iOS & terminal support and auto-scope any web-only styles"</Span>"\nyuai fix app.yuai --targets web,ios,tui --write"
+      </CodeWindow>
+      <List class="yuai-eco-grid">
+        <Item::sdkCard>
+          <Text::tag>"WEB & NODE"</Text>
+          <Text::title>"yuai-ts"</Text>
+          <Text::body>"Drop Yuai into Node.js, Bun, Deno, or any browser app with generated TypeScript types."</Text>
+        </Item>
+        <Item::sdkCard>
+          <Text::tag>"IOS & MACOS"</Text>
+          <Text::title>"yuai-swift"</Text>
+          <Text::body>"Render native SwiftUI apps on iPhone, iPad, and Mac with typed Swift data providers."</Text>
+        </Item>
+        <Item::sdkCard>
+          <Text::tag>"CRYSTAL"</Text>
+          <Text::title>"yuai-crystal"</Text>
+          <Text::body>"Fast server-rendered UI directly from your Crystal backend with generated shards."</Text>
+        </Item>
+        <Item::sdkCard>
+          <Text::tag>"RUST"</Text>
+          <Text::title>"yuai-rust"</Text>
+          <Text::body>"Embed Yuai natively in Rust servers, desktop apps, and CLIs with generated traits."</Text>
+        </Item>
+      </List>
+    </SectionCard>
+  }
+}
