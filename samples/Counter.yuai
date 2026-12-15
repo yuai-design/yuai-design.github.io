@@ -1,0 +1,20 @@
+component Counter {
+  state count : Int = 0
+
+  style badge(positive: Bool) {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #{positive ? "#22d3c5" : "#f4c258"};
+  }
+
+  fun render {
+    <Column>
+      <Text::badge(count > 0)>"#{count}"</Text>
+      <Row>
+        <Button onClick={count = count - 1}>"− 1"</Button>
+        <Button onClick={count = count + 1}>"+ 1"</Button>
+        <Button onClick={count = 0}>"Reset"</Button>
+      </Row>
+    </Column>
+  }
+}

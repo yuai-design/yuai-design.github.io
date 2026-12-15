@@ -1,0 +1,49 @@
+use DemoTodos
+
+component TodoPreview {
+  state filter : String = ""
+
+  style wrap {
+    gap: 0.9rem;
+  }
+
+  style hint {
+    color: #88b5b2;
+    font-size: 0.84rem;
+  }
+
+  style list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    margin: 0;
+  }
+
+  style item(done: Bool) {
+    padding: 0.75rem 1rem;
+    corner-radius: 12px;
+    background: #{done ? "rgba(6, 24, 28, 0.5)" : "rgba(14, 65, 73, 0.55)"};
+    border: 1px solid #{done ? "rgba(244, 194, 88, 0.12)" : "rgba(34, 211, 197, 0.35)"};
+    color: #{done ? "#7aa6a3" : "#f4f1ea"};
+    text-decoration: #{done ? "line-through" : "none"};
+    cursor: pointer;
+  }
+
+  fun render {
+    <Column::wrap>
+      <Input value={filter} onInput={v => filter = v} placeholder="Filter tasks..." a11y-label="Filter demo todos" />
+      <Text::hint>"Click any task to toggle via the DemoTodos command port:"</Text>
+      {when DemoTodos.list(filter: filter) {
+        Pending => <Text>"Loading tasks..."</Text>
+        Ready(items) =>
+          <List::list>
+            {for todo of items key todo.id {
+              <Item::item(todo.done) onClick={DemoTodos.toggle(id: todo.id)}>
+                {todo.title}
+              </Item>
+            }}
+          </List>
+      }}
+    </Column>
+  }
+}

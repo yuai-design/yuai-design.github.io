@@ -1,4 +1,4 @@
-use components::{Navbar, Hero, WeatherDemo, PlatformShowcase, BenefitsExplorer, QuickStart}
+use components::{Navbar, Hero, Playground, PlatformShowcase, BenefitsExplorer, QuickStart}
 
 component Main {
   style shell {
@@ -11,7 +11,7 @@ component Main {
     <Column::shell>
       <Navbar />
       <Hero />
-      <WeatherDemo />
+      <Playground />
       <PlatformShowcase />
       <BenefitsExplorer />
       <QuickStart />

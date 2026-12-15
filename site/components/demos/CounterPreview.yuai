@@ -1,0 +1,59 @@
+component CounterPreview {
+  state count : Int = 0
+
+  style wrap {
+    gap: 1.25rem;
+    padding: 1.5rem;
+    corner-radius: 16px;
+    background: rgba(6, 24, 28, 0.78);
+    border: 1px solid rgba(244, 194, 88, 0.25);
+  }
+
+  style label {
+    color: #88b5b2;
+    font-size: 0.84rem;
+  }
+
+  style value(positive: Bool) {
+    font-size: 3rem;
+    font-weight: bold;
+    color: #{positive ? "#22d3c5" : "#f4c258"};
+  }
+
+  style controls {
+    display: flex;
+    flex-direction: row;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+  }
+
+  style primaryBtn {
+    padding: 0.6rem 1.25rem;
+    corner-radius: 999px;
+    background: #ff6b4a;
+    color: #fffaf0;
+    font-weight: bold;
+    border: 1px solid #f4c258;
+  }
+
+  style secondaryBtn {
+    padding: 0.6rem 1.15rem;
+    corner-radius: 999px;
+    background: rgba(34, 211, 197, 0.14);
+    color: #22d3c5;
+    font-weight: bold;
+    border: 1px solid rgba(34, 211, 197, 0.35);
+  }
+
+  fun render {
+    <Column::wrap>
+      <Text::label>"Pure reactive component state — updates live in Wasm:"</Text>
+      <Text::value(count != 0)>"#{count}"</Text>
+      <Row::controls>
+        <Button::secondaryBtn onClick={count = count - 1}>"− 1"</Button>
+        <Button::primaryBtn onClick={count = count + 1}>"+ 1"</Button>
+        <Button::secondaryBtn onClick={count = 0}>"Reset"</Button>
+      </Row>
+    </Column>
+  }
+}

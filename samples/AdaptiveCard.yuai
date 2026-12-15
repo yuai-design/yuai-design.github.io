@@ -1,0 +1,26 @@
+target compact = form(mobile) || width < 640
+
+component AdaptiveCard {
+  style card {
+    padding: 1.25rem;
+    gap: 0.75rem;
+
+    when target {
+      port(ios)   => { corner-radius: 18px; material: ultra-thin; }
+      port(macos) => { corner-radius: 10px; }
+      port(tui)   => { border-style: single; padding: 0; }
+      compact     => { gap: 0.4rem; }
+    }
+  }
+
+  fun render {
+    <Column::card>
+      {when target {
+        port(ios) => <Heading>"iOS Native View"</Heading>
+        port(tui) => <Heading>"Terminal Box UI"</Heading>
+        _         => <Heading>"Web Static + Wasm"</Heading>
+      }}
+      <Text>"One component, adapted cleanly per platform."</Text>
+    </Column>
+  }
+}

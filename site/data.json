@@ -359,5 +359,993 @@
       "kind": "plain",
       "text": " fix app.yuai --targets web,ios,tui --write\n"
     }
+  ],
+  "DemoTodos.list": [
+    {
+      "id": "1",
+      "title": "Write UI once in Yuai",
+      "done": true
+    },
+    {
+      "id": "2",
+      "title": "Hydrate seamlessly in Wasm",
+      "done": true
+    },
+    {
+      "id": "3",
+      "title": "Click to toggle via command port",
+      "done": false
+    },
+    {
+      "id": "4",
+      "title": "Ship to Web, iOS, macOS & TUI",
+      "done": false
+    }
+  ],
+  "CodeSamples.tokens({\"name\":\"todo-list\"})": [
+    {
+      "kind": "kw",
+      "text": "schema"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "ty",
+      "text": "Todo"
+    },
+    {
+      "kind": "plain",
+      "text": " {\n  id: "
+    },
+    {
+      "kind": "ty",
+      "text": "ID"
+    },
+    {
+      "kind": "plain",
+      "text": "\n  title: "
+    },
+    {
+      "kind": "ty",
+      "text": "String"
+    },
+    {
+      "kind": "plain",
+      "text": "\n  done: "
+    },
+    {
+      "kind": "ty",
+      "text": "Bool"
+    },
+    {
+      "kind": "plain",
+      "text": "\n}\n\n"
+    },
+    {
+      "kind": "kw",
+      "text": "source"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "ty",
+      "text": "DemoTodos"
+    },
+    {
+      "kind": "plain",
+      "text": " {\n  "
+    },
+    {
+      "kind": "kw",
+      "text": "query"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "fn",
+      "text": "list"
+    },
+    {
+      "kind": "plain",
+      "text": "(filter: "
+    },
+    {
+      "kind": "ty",
+      "text": "String"
+    },
+    {
+      "kind": "plain",
+      "text": " = "
+    },
+    {
+      "kind": "str",
+      "text": "\"\""
+    },
+    {
+      "kind": "plain",
+      "text": ") : "
+    },
+    {
+      "kind": "ty",
+      "text": "List"
+    },
+    {
+      "kind": "plain",
+      "text": "("
+    },
+    {
+      "kind": "ty",
+      "text": "Todo"
+    },
+    {
+      "kind": "plain",
+      "text": ")\n  "
+    },
+    {
+      "kind": "kw",
+      "text": "command"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "fn",
+      "text": "toggle"
+    },
+    {
+      "kind": "plain",
+      "text": "(id: "
+    },
+    {
+      "kind": "ty",
+      "text": "ID"
+    },
+    {
+      "kind": "plain",
+      "text": ") : "
+    },
+    {
+      "kind": "ty",
+      "text": "Result"
+    },
+    {
+      "kind": "plain",
+      "text": "("
+    },
+    {
+      "kind": "ty",
+      "text": "Todo"
+    },
+    {
+      "kind": "plain",
+      "text": ", "
+    },
+    {
+      "kind": "ty",
+      "text": "String"
+    },
+    {
+      "kind": "plain",
+      "text": ") "
+    },
+    {
+      "kind": "kw",
+      "text": "invalidates"
+    },
+    {
+      "kind": "plain",
+      "text": " [list]\n}\n\n"
+    },
+    {
+      "kind": "kw",
+      "text": "component"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "ty",
+      "text": "TodoList"
+    },
+    {
+      "kind": "plain",
+      "text": " {\n  "
+    },
+    {
+      "kind": "kw",
+      "text": "state"
+    },
+    {
+      "kind": "plain",
+      "text": " filter : "
+    },
+    {
+      "kind": "ty",
+      "text": "String"
+    },
+    {
+      "kind": "plain",
+      "text": " = "
+    },
+    {
+      "kind": "str",
+      "text": "\"\""
+    },
+    {
+      "kind": "plain",
+      "text": "\n\n  "
+    },
+    {
+      "kind": "kw",
+      "text": "style"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "fn",
+      "text": "item"
+    },
+    {
+      "kind": "plain",
+      "text": "(done: "
+    },
+    {
+      "kind": "ty",
+      "text": "Bool"
+    },
+    {
+      "kind": "plain",
+      "text": ") {\n    color: #{done ? "
+    },
+    {
+      "kind": "str",
+      "text": "\"#7aa6a3\""
+    },
+    {
+      "kind": "plain",
+      "text": " : "
+    },
+    {
+      "kind": "str",
+      "text": "\"#f4f1ea\""
+    },
+    {
+      "kind": "plain",
+      "text": "};\n    text-decoration: #{done ? "
+    },
+    {
+      "kind": "str",
+      "text": "\"line-through\""
+    },
+    {
+      "kind": "plain",
+      "text": " : "
+    },
+    {
+      "kind": "str",
+      "text": "\"none\""
+    },
+    {
+      "kind": "plain",
+      "text": "};\n  }\n\n  "
+    },
+    {
+      "kind": "kw",
+      "text": "fun"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "kw",
+      "text": "render"
+    },
+    {
+      "kind": "plain",
+      "text": " {\n    "
+    },
+    {
+      "kind": "tag",
+      "text": "<Column>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n      "
+    },
+    {
+      "kind": "tag",
+      "text": "<Input"
+    },
+    {
+      "kind": "plain",
+      "text": " value={filter} onInput={v => filter = v} placeholder="
+    },
+    {
+      "kind": "str",
+      "text": "\"Filter tasks...\""
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "tag",
+      "text": "/>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n      {"
+    },
+    {
+      "kind": "kw",
+      "text": "when"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "ty",
+      "text": "DemoTodos"
+    },
+    {
+      "kind": "plain",
+      "text": "."
+    },
+    {
+      "kind": "fn",
+      "text": "list"
+    },
+    {
+      "kind": "plain",
+      "text": "(filter: filter) {\n        "
+    },
+    {
+      "kind": "ty",
+      "text": "Ready"
+    },
+    {
+      "kind": "plain",
+      "text": "(items) =>\n          "
+    },
+    {
+      "kind": "tag",
+      "text": "<List>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n            {"
+    },
+    {
+      "kind": "kw",
+      "text": "for"
+    },
+    {
+      "kind": "plain",
+      "text": " todo "
+    },
+    {
+      "kind": "kw",
+      "text": "of"
+    },
+    {
+      "kind": "plain",
+      "text": " items "
+    },
+    {
+      "kind": "kw",
+      "text": "key"
+    },
+    {
+      "kind": "plain",
+      "text": " todo.id {\n              "
+    },
+    {
+      "kind": "tag",
+      "text": "<Item::item"
+    },
+    {
+      "kind": "plain",
+      "text": "(todo.done) onClick={"
+    },
+    {
+      "kind": "ty",
+      "text": "DemoTodos"
+    },
+    {
+      "kind": "plain",
+      "text": "."
+    },
+    {
+      "kind": "fn",
+      "text": "toggle"
+    },
+    {
+      "kind": "plain",
+      "text": "(id: todo.id)}"
+    },
+    {
+      "kind": "tag",
+      "text": ">"
+    },
+    {
+      "kind": "plain",
+      "text": "\n                {todo.title}\n              "
+    },
+    {
+      "kind": "tag",
+      "text": "</Item>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n            }}\n          "
+    },
+    {
+      "kind": "tag",
+      "text": "</List>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n      }}\n    "
+    },
+    {
+      "kind": "tag",
+      "text": "</Column>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n  }\n}\n"
+    }
+  ],
+  "CodeSamples.tokens({\"name\":\"adaptive-card\"})": [
+    {
+      "kind": "kw",
+      "text": "target"
+    },
+    {
+      "kind": "plain",
+      "text": " compact = "
+    },
+    {
+      "kind": "fn",
+      "text": "form"
+    },
+    {
+      "kind": "plain",
+      "text": "(mobile) || width < "
+    },
+    {
+      "kind": "num",
+      "text": "640"
+    },
+    {
+      "kind": "plain",
+      "text": "\n\n"
+    },
+    {
+      "kind": "kw",
+      "text": "component"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "ty",
+      "text": "AdaptiveCard"
+    },
+    {
+      "kind": "plain",
+      "text": " {\n  "
+    },
+    {
+      "kind": "kw",
+      "text": "style"
+    },
+    {
+      "kind": "plain",
+      "text": " card {\n    padding: "
+    },
+    {
+      "kind": "num",
+      "text": "1.25"
+    },
+    {
+      "kind": "plain",
+      "text": "rem;\n    gap: "
+    },
+    {
+      "kind": "num",
+      "text": "0.75"
+    },
+    {
+      "kind": "plain",
+      "text": "rem;\n\n    "
+    },
+    {
+      "kind": "kw",
+      "text": "when"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "kw",
+      "text": "target"
+    },
+    {
+      "kind": "plain",
+      "text": " {\n      "
+    },
+    {
+      "kind": "fn",
+      "text": "port"
+    },
+    {
+      "kind": "plain",
+      "text": "(ios)   => { corner-radius: "
+    },
+    {
+      "kind": "num",
+      "text": "18"
+    },
+    {
+      "kind": "plain",
+      "text": "px; material: ultra-thin; }\n      "
+    },
+    {
+      "kind": "fn",
+      "text": "port"
+    },
+    {
+      "kind": "plain",
+      "text": "(macos) => { corner-radius: "
+    },
+    {
+      "kind": "num",
+      "text": "10"
+    },
+    {
+      "kind": "plain",
+      "text": "px; }\n      "
+    },
+    {
+      "kind": "fn",
+      "text": "port"
+    },
+    {
+      "kind": "plain",
+      "text": "(tui)   => { border-style: single; padding: "
+    },
+    {
+      "kind": "num",
+      "text": "0"
+    },
+    {
+      "kind": "plain",
+      "text": "; }\n      compact     => { gap: "
+    },
+    {
+      "kind": "num",
+      "text": "0.4"
+    },
+    {
+      "kind": "plain",
+      "text": "rem; }\n    }\n  }\n\n  "
+    },
+    {
+      "kind": "kw",
+      "text": "fun"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "kw",
+      "text": "render"
+    },
+    {
+      "kind": "plain",
+      "text": " {\n    "
+    },
+    {
+      "kind": "tag",
+      "text": "<Column::card>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n      {"
+    },
+    {
+      "kind": "kw",
+      "text": "when"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "kw",
+      "text": "target"
+    },
+    {
+      "kind": "plain",
+      "text": " {\n        "
+    },
+    {
+      "kind": "fn",
+      "text": "port"
+    },
+    {
+      "kind": "plain",
+      "text": "(ios) => "
+    },
+    {
+      "kind": "tag",
+      "text": "<Heading>"
+    },
+    {
+      "kind": "str",
+      "text": "\"iOS Native View\""
+    },
+    {
+      "kind": "tag",
+      "text": "</Heading>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n        "
+    },
+    {
+      "kind": "fn",
+      "text": "port"
+    },
+    {
+      "kind": "plain",
+      "text": "(tui) => "
+    },
+    {
+      "kind": "tag",
+      "text": "<Heading>"
+    },
+    {
+      "kind": "str",
+      "text": "\"Terminal Box UI\""
+    },
+    {
+      "kind": "tag",
+      "text": "</Heading>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n        _         => "
+    },
+    {
+      "kind": "tag",
+      "text": "<Heading>"
+    },
+    {
+      "kind": "str",
+      "text": "\"Web Static + Wasm\""
+    },
+    {
+      "kind": "tag",
+      "text": "</Heading>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n      }}\n      "
+    },
+    {
+      "kind": "tag",
+      "text": "<Text>"
+    },
+    {
+      "kind": "str",
+      "text": "\"One component, adapted cleanly per platform.\""
+    },
+    {
+      "kind": "tag",
+      "text": "</Text>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n    "
+    },
+    {
+      "kind": "tag",
+      "text": "</Column>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n  }\n}\n"
+    }
+  ],
+  "CodeSamples.tokens({\"name\":\"counter\"})": [
+    {
+      "kind": "kw",
+      "text": "component"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "ty",
+      "text": "Counter"
+    },
+    {
+      "kind": "plain",
+      "text": " {\n  "
+    },
+    {
+      "kind": "kw",
+      "text": "state"
+    },
+    {
+      "kind": "plain",
+      "text": " count : "
+    },
+    {
+      "kind": "ty",
+      "text": "Int"
+    },
+    {
+      "kind": "plain",
+      "text": " = "
+    },
+    {
+      "kind": "num",
+      "text": "0"
+    },
+    {
+      "kind": "plain",
+      "text": "\n\n  "
+    },
+    {
+      "kind": "kw",
+      "text": "style"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "fn",
+      "text": "badge"
+    },
+    {
+      "kind": "plain",
+      "text": "(positive: "
+    },
+    {
+      "kind": "ty",
+      "text": "Bool"
+    },
+    {
+      "kind": "plain",
+      "text": ") {\n    font-size: "
+    },
+    {
+      "kind": "num",
+      "text": "2.5"
+    },
+    {
+      "kind": "plain",
+      "text": "rem;\n    font-weight: bold;\n    color: #{positive ? "
+    },
+    {
+      "kind": "str",
+      "text": "\"#22d3c5\""
+    },
+    {
+      "kind": "plain",
+      "text": " : "
+    },
+    {
+      "kind": "str",
+      "text": "\"#f4c258\""
+    },
+    {
+      "kind": "plain",
+      "text": "};\n  }\n\n  "
+    },
+    {
+      "kind": "kw",
+      "text": "fun"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "kw",
+      "text": "render"
+    },
+    {
+      "kind": "plain",
+      "text": " {\n    "
+    },
+    {
+      "kind": "tag",
+      "text": "<Column>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n      "
+    },
+    {
+      "kind": "tag",
+      "text": "<Text::badge"
+    },
+    {
+      "kind": "plain",
+      "text": "(count "
+    },
+    {
+      "kind": "tag",
+      "text": ">"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "num",
+      "text": "0"
+    },
+    {
+      "kind": "plain",
+      "text": ")"
+    },
+    {
+      "kind": "tag",
+      "text": ">"
+    },
+    {
+      "kind": "str",
+      "text": "\"#{count}\""
+    },
+    {
+      "kind": "tag",
+      "text": "</Text>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n      "
+    },
+    {
+      "kind": "tag",
+      "text": "<Row>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n        "
+    },
+    {
+      "kind": "tag",
+      "text": "<Button"
+    },
+    {
+      "kind": "plain",
+      "text": " onClick={count = count - "
+    },
+    {
+      "kind": "num",
+      "text": "1"
+    },
+    {
+      "kind": "plain",
+      "text": "}"
+    },
+    {
+      "kind": "tag",
+      "text": ">"
+    },
+    {
+      "kind": "str",
+      "text": "\"− 1\""
+    },
+    {
+      "kind": "tag",
+      "text": "</Button>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n        "
+    },
+    {
+      "kind": "tag",
+      "text": "<Button"
+    },
+    {
+      "kind": "plain",
+      "text": " onClick={count = count + "
+    },
+    {
+      "kind": "num",
+      "text": "1"
+    },
+    {
+      "kind": "plain",
+      "text": "}"
+    },
+    {
+      "kind": "tag",
+      "text": ">"
+    },
+    {
+      "kind": "str",
+      "text": "\"+ 1\""
+    },
+    {
+      "kind": "tag",
+      "text": "</Button>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n        "
+    },
+    {
+      "kind": "tag",
+      "text": "<Button"
+    },
+    {
+      "kind": "plain",
+      "text": " onClick={count = "
+    },
+    {
+      "kind": "num",
+      "text": "0"
+    },
+    {
+      "kind": "plain",
+      "text": "}"
+    },
+    {
+      "kind": "tag",
+      "text": ">"
+    },
+    {
+      "kind": "str",
+      "text": "\"Reset\""
+    },
+    {
+      "kind": "tag",
+      "text": "</Button>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n      "
+    },
+    {
+      "kind": "tag",
+      "text": "</Row>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n    "
+    },
+    {
+      "kind": "tag",
+      "text": "</Column>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n  }\n}\n"
+    }
   ]
 }

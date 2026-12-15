@@ -18,6 +18,12 @@ schema CodeToken {
   text: String
 }
 
+schema DemoTodo {
+  id: ID
+  title: String
+  done: Bool
+}
+
 source PacificWeather {
   query current(island: String = "honolulu") : Forecast
 }
@@ -28,4 +34,9 @@ source Benefits {
 
 source CodeSamples {
   query tokens(name: String) : List(CodeToken)
+}
+
+source DemoTodos {
+  query list(filter: String = "") : List(DemoTodo)
+  command toggle(id: ID) : Result(DemoTodo, String) invalidates [list]
 }

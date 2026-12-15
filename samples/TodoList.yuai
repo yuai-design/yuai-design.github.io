@@ -1,0 +1,35 @@
+schema Todo {
+  id: ID
+  title: String
+  done: Bool
+}
+
+source DemoTodos {
+  query list(filter: String = "") : List(Todo)
+  command toggle(id: ID) : Result(Todo, String) invalidates [list]
+}
+
+component TodoList {
+  state filter : String = ""
+
+  style item(done: Bool) {
+    color: #{done ? "#7aa6a3" : "#f4f1ea"};
+    text-decoration: #{done ? "line-through" : "none"};
+  }
+
+  fun render {
+    <Column>
+      <Input value={filter} onInput={v => filter = v} placeholder="Filter tasks..." />
+      {when DemoTodos.list(filter: filter) {
+        Ready(items) =>
+          <List>
+            {for todo of items key todo.id {
+              <Item::item(todo.done) onClick={DemoTodos.toggle(id: todo.id)}>
+                {todo.title}
+              </Item>
+            }}
+          </List>
+      }}
+    </Column>
+  }
+}

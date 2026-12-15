@@ -4,10 +4,14 @@
   "requires": {
     "tags": [
       "Box",
+      "Button",
       "Code",
       "Column",
       "Heading",
+      "Input",
+      "Item",
       "Link",
+      "List",
       "Row",
       "Span",
       "Text"
@@ -18,11 +22,14 @@
       "background",
       "border",
       "border-bottom",
+      "border-right",
       "box-shadow",
       "color",
       "corner-radius",
+      "cursor",
       "display",
       "flex-direction",
+      "flex-wrap",
       "font-family",
       "font-size",
       "font-weight",
@@ -34,16 +41,19 @@
       "line-height",
       "margin",
       "margin-left",
-      "margin-top",
       "max-width",
       "overflow",
       "overflow-x",
       "padding",
       "position",
+      "text-decoration",
       "text-transform",
       "width"
     ],
-    "events": []
+    "events": [
+      "click",
+      "input"
+    ]
   },
   "schemas": [
     {
@@ -137,6 +147,32 @@
           }
         }
       ]
+    },
+    {
+      "name": "DemoTodo",
+      "fields": [
+        {
+          "name": "id",
+          "ty": {
+            "kind": "primitive",
+            "name": "ID"
+          }
+        },
+        {
+          "name": "title",
+          "ty": {
+            "kind": "primitive",
+            "name": "String"
+          }
+        },
+        {
+          "name": "done",
+          "ty": {
+            "kind": "primitive",
+            "name": "Bool"
+          }
+        }
+      ]
     }
   ],
   "sources": [
@@ -220,6 +256,63 @@
       ],
       "streams": [],
       "commands": []
+    },
+    {
+      "name": "DemoTodos",
+      "queries": [
+        {
+          "name": "list",
+          "params": [
+            {
+              "name": "filter",
+              "ty": {
+                "kind": "primitive",
+                "name": "String"
+              },
+              "optional": true,
+              "default": ""
+            }
+          ],
+          "returns": {
+            "kind": "list",
+            "item": {
+              "kind": "schema",
+              "name": "DemoTodo"
+            }
+          }
+        }
+      ],
+      "streams": [],
+      "commands": [
+        {
+          "name": "toggle",
+          "params": [
+            {
+              "name": "id",
+              "ty": {
+                "kind": "primitive",
+                "name": "ID"
+              },
+              "optional": false,
+              "default": null
+            }
+          ],
+          "returns": {
+            "kind": "result",
+            "ok": {
+              "kind": "schema",
+              "name": "DemoTodo"
+            },
+            "err": {
+              "kind": "primitive",
+              "name": "String"
+            }
+          },
+          "invalidates": [
+            "list"
+          ]
+        }
+      ]
     }
   ]
 }

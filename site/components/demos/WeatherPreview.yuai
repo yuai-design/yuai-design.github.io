@@ -1,0 +1,81 @@
+use PacificWeather
+
+component WeatherPreview {
+  state island : String = "honolulu"
+
+  style wrap {
+    gap: 1rem;
+  }
+
+  style tabRow {
+    display: flex;
+    flex-direction: row;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  style pill(active: Bool) {
+    padding: 0.45rem 0.95rem;
+    corner-radius: 999px;
+    font-weight: bold;
+    font-size: 0.85rem;
+    background: #{active ? "#ff6b4a" : "rgba(6, 24, 28, 0.9)"};
+    color: #{active ? "#fffaf0" : "#bfe3e0"};
+    border: 1px solid #{active ? "#f4c258" : "rgba(34, 211, 197, 0.28)"};
+  }
+
+  style card {
+    padding: 1.5rem;
+    corner-radius: 16px;
+    background: linear-gradient(145deg, rgba(6, 28, 33, 0.95) 0%, rgba(14, 65, 73, 0.9) 100%);
+    border: 1px solid rgba(34, 211, 197, 0.35);
+    color: #f4f1ea;
+  }
+
+  style region {
+    color: #ff8066;
+    font-size: 0.75rem;
+    font-weight: bold;
+  }
+
+  style title {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #22d3c5;
+  }
+
+  style temp {
+    font-size: 2.6rem;
+    font-weight: bold;
+    color: #f4c258;
+  }
+
+  style meta {
+    color: #b4d6d3;
+    font-size: 0.9rem;
+  }
+
+  fun render {
+    <Column::wrap>
+      <Row::tabRow>
+        <Button::pill(island == "honolulu") onClick={island = "honolulu"}>"Honolulu"</Button>
+        <Button::pill(island == "bora-bora") onClick={island = "bora-bora"}>"Bora Bora"</Button>
+        <Button::pill(island == "apia") onClick={island = "apia"}>"Apia"</Button>
+        <Button::pill(island == "suva") onClick={island = "suva"}>"Suva"</Button>
+      </Row>
+      <Column::card>
+        {when PacificWeather.current(island: island) {
+          Pending => <Text>"Checking live Pacific conditions..."</Text>
+          Failed(err) => <Text>"Could not load weather: #{err}"</Text>
+          Ready(w) =>
+            <Column>
+              <Text::region>{w.region}</Text>
+              <Text::title>{w.island}</Text>
+              <Text::temp>"#{w.tempC}°C"</Text>
+              <Text::meta>"#{w.condition}  •  Trade Wind: #{w.windKmh} km/h"</Text>
+            </Column>
+        }}
+      </Column>
+    </Column>
+  }
+}

@@ -42,6 +42,9 @@ async function hydrateStaticSite() {
 
   const vm = YuaiVm.restore(bundleBytes, snapBytes);
 
+  // In-memory state for the live TodoList.yuai playground tab
+  const demoTodos = (catalogData["DemoTodos.list"] || []).map((t) => ({ ...t }));
+
   const sources = {
     PacificWeather: {
       queries: {
@@ -59,6 +62,24 @@ async function hydrateStaticSite() {
             windKmh: cur.wind_speed_10m ?? 15.0,
             condition: describeWeatherCode(cur.weather_code ?? 1),
           };
+        },
+      },
+    },
+    DemoTodos: {
+      queries: {
+        list({ filter = "" }) {
+          const q = String(filter).toLowerCase().trim();
+          if (!q) return demoTodos.map((t) => ({ ...t }));
+          return demoTodos
+            .filter((t) => t.title.toLowerCase().includes(q))
+            .map((t) => ({ ...t }));
+        },
+      },
+      commands: {
+        toggle({ id }) {
+          const found = demoTodos.find((t) => String(t.id) === String(id));
+          if (found) found.done = !found.done;
+          return found ? { ...found } : null;
         },
       },
     },
@@ -91,13 +112,50 @@ async function hydrateStaticSite() {
     let batch = initialBatch;
     applyPatches(rootEl, batch.patches);
 
-    for (let round = 0; round < 4; round++) {
-      const subs = (batch.demands || []).filter(
+    for (let round = 0; round < 6; round++) {
+      let nextDemands = [...(batch.demands || [])];
+      let nextCommands = [];
+
+      // 1. Execute outbound commands (triggers declarative `invalidates` -> Refresh!)
+      for (const cmd of batch.commands || []) {
+        const fn = sources?.[cmd.source]?.commands?.[cmd.command];
+        try {
+          const value = fn ? await fn(cmd.args || {}) : null;
+          const stepOut = JSON.parse(
+            vm.dispatch(
+              JSON.stringify({
+                type: "command_result",
+                command_id: cmd.command_id,
+                ok: true,
+                value,
+              }),
+            ),
+          );
+          applyPatches(rootEl, stepOut.patches);
+          nextDemands.push(...(stepOut.demands || []));
+          nextCommands.push(...(stepOut.commands || []));
+        } catch (err) {
+          const stepOut = JSON.parse(
+            vm.dispatch(
+              JSON.stringify({
+                type: "command_result",
+                command_id: cmd.command_id,
+                ok: false,
+                value: String(err),
+              }),
+            ),
+          );
+          applyPatches(rootEl, stepOut.patches);
+        }
+      }
+
+      // 2. Resolve subscribed or refreshed demands
+      const subs = nextDemands.filter(
         (d) => d.op === "subscribe" || d.op === "refresh",
       );
-      if (subs.length === 0) break;
+      if (subs.length === 0 && nextCommands.length === 0) break;
 
-      let nextDemands = [];
+      let followDemands = [];
       for (const sub of subs) {
         const fn = sources?.[sub.source]?.queries?.[sub.query];
         try {
@@ -113,7 +171,8 @@ async function hydrateStaticSite() {
             ),
           );
           applyPatches(rootEl, stepOut.patches);
-          nextDemands.push(...(stepOut.demands || []));
+          followDemands.push(...(stepOut.demands || []));
+          nextCommands.push(...(stepOut.commands || []));
         } catch (err) {
           const stepOut = JSON.parse(
             vm.dispatch(
@@ -128,7 +187,8 @@ async function hydrateStaticSite() {
           applyPatches(rootEl, stepOut.patches);
         }
       }
-      batch = { patches: [], demands: nextDemands };
+
+      batch = { patches: [], demands: followDemands, commands: nextCommands };
     }
   }
 

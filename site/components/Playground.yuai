@@ -1,0 +1,175 @@
+use CodeSamples
+use components::demos::{WeatherPreview, TodoPreview, AdaptivePreview, CounterPreview}
+
+component Playground {
+  state activeTab : String = "island-weather"
+
+  style ideWindow {
+    corner-radius: 20px;
+    overflow: hidden;
+    background: rgba(4, 15, 18, 0.96);
+    border: 1px solid rgba(34, 211, 197, 0.35);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  }
+
+  style titleBar {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.65rem 1rem;
+    background: rgba(9, 34, 40, 0.98);
+    border-bottom: 1px solid rgba(244, 194, 88, 0.22);
+    flex-wrap: wrap;
+  }
+
+  style leftBar {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.85rem;
+    flex-wrap: wrap;
+  }
+
+  style dots {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  style dot(bg: String) {
+    width: 10px;
+    height: 10px;
+    corner-radius: 50%;
+    display: inline-block;
+    background: #{bg};
+  }
+
+  style tabs {
+    display: flex;
+    flex-direction: row;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+  }
+
+  style fileTab(active: Bool) {
+    padding: 0.4rem 0.85rem;
+    corner-radius: 10px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.78rem;
+    font-weight: #{active ? "bold" : "normal"};
+    background: #{active ? "rgba(4, 15, 18, 0.95)" : "transparent"};
+    color: #{active ? "#f4c258" : "#88b5b2"};
+    border: 1px solid #{active ? "rgba(244, 194, 88, 0.45)" : "transparent"};
+  }
+
+  style liveBadge {
+    font-size: 0.76rem;
+    font-weight: bold;
+    color: #22d3c5;
+  }
+
+  style ideBody {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: stretch;
+
+    when target {
+      width < 860 => { grid-template-columns: 1fr; }
+    }
+  }
+
+  style codePane {
+    border-right: 1px solid rgba(34, 211, 197, 0.18);
+    overflow-x: auto;
+  }
+
+  style code {
+    margin: 0;
+    padding: 1.35rem 1.4rem;
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    font-size: 0.82rem;
+    line-height: 1.65;
+    overflow-x: auto;
+    color: #e6f7f5;
+  }
+
+  style tok(kind: String) {
+    color: #{kind == "kw" ? "#f4c258" : kind == "ty" ? "#22d3c5" : kind == "fn" ? "#8be9fd" : kind == "str" ? "#7ee787" : kind == "tag" ? "#ff8066" : kind == "comment" ? "#7aa6a3" : "#e6f7f5"};
+    font-weight: #{kind == "kw" || kind == "ty" ? "bold" : "normal"};
+  }
+
+  style previewPane {
+    padding: 1.5rem;
+    background: rgba(7, 26, 31, 0.75);
+    gap: 0.9rem;
+  }
+
+  style previewHeader {
+    font-size: 0.74rem;
+    font-weight: bold;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #7aa6a3;
+  }
+
+  fun render {
+    <SectionCard
+      id="live-demo"
+      kicker="INTERACTIVE PLAYGROUND"
+      title="See Yuai in Action"
+      lead="Switch tabs in the editor below to explore live external APIs, mutations with automatic cache refresh, platform-adaptive styles, and reactive state—all running live in your browser."
+    >
+      <Box::ideWindow>
+        <Row::titleBar>
+          <Row::leftBar>
+            <Row::dots>
+              <Span::dot("#ff6b4a") />
+              <Span::dot("#f4c258") />
+              <Span::dot("#22d3c5") />
+            </Row>
+            <Row::tabs>
+              <Button::fileTab(activeTab == "island-weather") onClick={activeTab = "island-weather"}>"IslandWeather.yuai"</Button>
+              <Button::fileTab(activeTab == "todo-list") onClick={activeTab = "todo-list"}>"TodoList.yuai"</Button>
+              <Button::fileTab(activeTab == "adaptive-card") onClick={activeTab = "adaptive-card"}>"AdaptiveCard.yuai"</Button>
+              <Button::fileTab(activeTab == "counter") onClick={activeTab = "counter"}>"Counter.yuai"</Button>
+            </Row>
+          </Row>
+          <Span::liveBadge>"● Live Preview"</Span>
+        </Row>
+
+        <Box::ideBody>
+          <Box::codePane>
+            <Code::code>
+              {when CodeSamples.tokens(name: activeTab) {
+                Pending => <Span>"Loading code..."</Span>
+                Ready(tokens) =>
+                  {for t of tokens {
+                    <Span::tok(t.kind)>{t.text}</Span>
+                  }}
+              }}
+            </Code>
+          </Box>
+
+          <Column::previewPane>
+            <Text::previewHeader>"LIVE OUTPUT"</Text>
+            {if activeTab == "island-weather" {
+              <WeatherPreview />
+            }}
+            {if activeTab == "todo-list" {
+              <TodoPreview />
+            }}
+            {if activeTab == "adaptive-card" {
+              <AdaptivePreview />
+            }}
+            {if activeTab == "counter" {
+              <CounterPreview />
+            }}
+          </Column>
+        </Box>
+      </Box>
+    </SectionCard>
+  }
+}
