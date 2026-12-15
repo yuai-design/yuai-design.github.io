@@ -1,151 +1,138 @@
-@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
-
 :root {
-  --obsidian: #05161a;
-  --reef: #22d3c5;
-  --coral: #ff6b4a;
-  --plumeria: #f4c258;
-  --pearl: #f4f1ea;
+  --paper: #faf6ea;
+  --ink: #143f3c;
+  --serif: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
 }
 
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: 1.5rem; }
 body {
   margin: 0;
-  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  line-height: 1.65;
-  color: var(--pearl);
-  background-color: var(--obsidian);
-  background-image:
-    radial-gradient(ellipse 80% 50% at 15% -5%, rgba(34, 211, 197, 0.22), transparent 60%),
-    radial-gradient(ellipse 60% 45% at 90% 8%, rgba(255, 107, 74, 0.16), transparent 55%),
-    radial-gradient(ellipse 70% 50% at 50% 100%, rgba(244, 194, 88, 0.1), transparent 60%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23f4c258' stroke-opacity='0.06' stroke-width='1'%3E%3Cpath d='M32 4 L60 32 L32 60 L4 32 Z'/%3E%3Cpath d='M32 14 L50 32 L32 50 L14 32 Z'/%3E%3Cpath d='M0 32 Q16 20 32 32 T64 32'/%3E%3C/g%3E%3C/svg%3E");
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.55 "Avenir Next", "Segoe UI", sans-serif;
 }
-
-/* Carved Polynesian Niho Mano (shark-tooth) frieze along the top edge */
-body::before {
+body::after {
   content: "";
-  display: block;
-  height: 12px;
-  width: 100%;
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12' viewBox='0 0 24 12'%3E%3Cpolygon points='0,12 12,0 24,12' fill='%23f4c258' fill-opacity='0.75'/%3E%3Cpolygon points='6,12 12,5 18,12' fill='%2305161a'/%3E%3C/svg%3E")
-    repeat-x center / 24px 12px;
-  background-color: #09262d;
-  border-bottom: 1px solid rgba(244, 194, 88, 0.3);
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .065;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' width='160' height='160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.95' d='M0 0h160v160H0z'/%3E%3C/svg%3E");
 }
-
-[data-yuai-root] {
-  max-width: 1040px;
-  margin: 0 auto;
-  padding: 1.5rem 1.5rem 4rem;
-}
-
-h1,
-.y-Navbar-brand {
-  font-family: "Fraunces", Georgia, serif;
-  letter-spacing: -0.02em;
-  line-height: 1.12;
-  margin: 0;
-}
-
-p {
-  margin: 0.35rem 0;
-}
-
-a {
-  color: #cbe7e4;
-  text-decoration: none;
-  font-weight: 500;
-  transition: color 150ms ease, transform 140ms ease, filter 140ms ease;
-}
-
-a:hover {
-  color: var(--plumeria);
-}
-
-ul {
-  list-style: none;
-  padding: 0;
-  margin: 0.75rem 0 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.1rem;
-}
-
-li {
-  transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
-}
-
-li:hover {
-  transform: translateY(-2px);
-  border-color: rgba(34, 211, 197, 0.5);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
-}
-
+[data-yuai-root] { width: min(89%, 1180px); margin: auto; }
+h1, h2, p, ul { margin: 0; }
+a { text-decoration: none; color: inherit; }
+a, button { transition: color .2s, filter .2s, transform .2s; }
+a:hover { color: #ac482a; }
+button { font: inherit; cursor: pointer; }
+button:hover, .y-Hero-primaryLink:hover { filter: brightness(1.2); transform: translateY(-2px); }
+:focus-visible { outline: 3px solid #dc703c; outline-offset: 3px; }
 input {
-  width: 100%;
-  padding: 0.9rem 1.15rem;
-  font-size: 0.98rem;
-  font-family: inherit;
-  border-radius: 14px;
-  border: 1px solid rgba(34, 211, 197, 0.32);
-  background: rgba(4, 17, 20, 0.85);
-  color: var(--pearl);
-  outline: none;
-  transition: border-color 150ms ease, box-shadow 150ms ease;
+  font: inherit;
+  padding: .9rem 1.15rem;
+  color: var(--ink);
+  background: #fffdf6;
+  border: 1px solid #a4b9ad;
+  border-radius: .65rem;
 }
-
-input::placeholder {
-  color: #6c9b98;
+ul {
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 1rem 2.5rem;
+  margin-top: 1rem;
 }
-
-input:focus {
-  border-color: var(--reef);
-  box-shadow: 0 0 0 3px rgba(34, 211, 197, 0.2);
+li p + p { margin-top: .45rem; }
+.y-Navbar-brand, .y-Hero-title, .y-SectionCard-heading, .y-WeatherPreview-temp {
+  font-family: var(--serif);
 }
-
-button {
-  cursor: pointer;
-  font-family: inherit;
-  font-size: 0.94rem;
-  transition: transform 140ms ease, filter 140ms ease, box-shadow 140ms ease;
-}
-
-button:hover {
-  transform: translateY(-1px);
-  filter: brightness(1.08);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
-}
-
-/* Decorative botanical accent on Hero + woven accent bar on SectionCard */
-.y-Hero-banner {
-  position: relative;
-  overflow: hidden;
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' viewBox='0 0 420 420'%3E%3Cg fill='%2322d3c5' fill-opacity='0.11'%3E%3Cpath d='M390 20 C310 30 250 90 240 180 C290 155 340 165 375 140 C340 130 315 110 305 90 C345 95 380 80 405 55 Z'/%3E%3Cpath d='M360 220 C290 215 235 255 215 320 C265 305 310 320 350 300 C315 285 295 268 290 250 C325 255 355 245 380 230 Z'/%3E%3C/g%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='80' viewBox='0 0 600 80'%3E%3Cpath d='M0 55 Q75 20 150 50 T300 45 T450 50 T600 40 L600 80 L0 80 Z' fill='%23f4c258' fill-opacity='0.07'/%3E%3C/svg%3E"),
-    linear-gradient(135deg, #072026 0%, #0d3f47 52%, #115e63 100%);
-  background-repeat: no-repeat, repeat-x, no-repeat;
-  background-position: right -20px top -20px, bottom center, center;
-  background-size: 380px 380px, 600px 80px, cover;
-}
-
-.y-SectionCard-card::before {
+.y-Navbar-brand { display: flex; gap: .48rem; align-items: center; }
+.y-Navbar-brand::before {
   content: "";
-  position: absolute;
-  top: 0;
-  left: 24px;
-  right: 24px;
-  height: 3px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, transparent, var(--plumeria), var(--reef), var(--coral), transparent);
-  opacity: 0.7;
+  width: 1.3em;
+  height: 1.3em;
+  background: url(mark.svg) center/contain no-repeat;
+}
+.y-Hero-banner {
+  background: url(island.svg) right center/53% auto no-repeat;
+}
+.y-Hero-title { font-size: min(6.15vw, 5.1rem); }
+.y-Hero-kicker { display: flex; align-items: center; gap: .8rem; }
+.y-Hero-kicker::before { content: ""; width: 2.3rem; height: 2px; background: #e8744a; }
+.y-SectionCard-heading { font-size: clamp(2.45rem, 4vw, 3.65rem); }
+.y-PlatformShowcase-tabRow { flex-wrap: wrap; }
+.y-PlatformShowcase-panel p { max-width: 47rem; }
+.y-Playground-ideBody .y-Playground-previewPane {
+  background-image: radial-gradient(#a8bfb666 .85px, transparent 1px);
+  background-size: 12px 12px;
+}
+.y-WeatherPreview-wrap .y-WeatherPreview-card {
+  background-image: url(island.svg);
+  background-repeat: no-repeat;
+  background-size: 45%;
+  background-position: right 5% center;
+}
+.y-WeatherPreview-temp { margin: .8rem 0; }
+.y-WeatherPreview-meta { margin-top: .65rem; }
+.y-Playground-codePane { scrollbar-color: #547078 transparent; }
+.y-Footer-footer { padding-bottom: 2rem; border-top: 1px solid #c7d0c3; }
+@media (min-width: 950px) {
+  #platforms.y-SectionCard-card {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 3rem;
+  }
+  #platforms .y-PlatformShowcase-panel { grid-column: 2; grid-row: 1 / 5; justify-content: center; }
+  #why input { position: absolute; right: 0; top: 7rem; width: 33%; }
+  #why { position: relative; }
+  #why .y-SectionCard-leadStyle { max-width: 60%; }
+}
+@media (max-width: 1100px) {
+  .y-Hero-banner .y-Hero-lead { max-width: 46%; }
+  .y-Playground-ideBody .y-Playground-previewPane { padding: 1.25rem; }
+  .y-Playground-tabs .y-Playground-fileTab { padding: 1rem .55rem; }
+  .y-Playground-titleBar .y-Playground-dots { display: none !important; }
+}
+@media (max-width: 900px) {
+  ul { grid-template-columns: repeat(2,1fr); }
+  .y-Navbar-nav .y-Navbar-links { gap: 1rem; }
+  .y-Playground-titleBar .y-Playground-liveBadge { display: none; }
+  .y-Playground-leftBar, .y-Playground-tabs { width: 100%; }
+  .y-Playground-tabs button { flex: auto; }
+  .y-Playground-ideBody .y-Playground-codePane { max-height: 19rem; }
+  .y-Hero-banner .y-Hero-actions { gap: 1rem; font-size: .9rem; }
+}
+@media (max-width: 760px) {
+  .y-Main-shell .y-Hero-banner {
+    padding: 3rem 0 1rem;
+    background: none;
+    gap: 1.1rem;
+  }
+  .y-Hero-banner::after {
+    content: "";
+    margin: 1rem auto;
+    width: min(100%, 29rem);
+    aspect-ratio: 795/535;
+    background: url(island.svg) center/contain no-repeat;
+  }
+  .y-Hero-title { font-size: min(11.8vw, 4.75rem); }
+  .y-Hero-banner .y-Hero-lead { max-width: 28rem; font-size: 1.05rem; }
+  .y-Hero-banner .y-Hero-kicker { font-size: .65rem; }
+  .y-Hero-actions .y-Hero-primaryLink { padding: .76rem 1rem; }
+  .y-Hero-actions { flex-wrap: wrap; }
+  .y-Main-shell .y-Navbar-nav { padding: .8rem 0; }
+  .y-Navbar-links a:not(:first-child,:last-child) { display: none; }
+  .y-Navbar-links .y-Navbar-github { padding: .35rem .75rem; }
+  .y-Navbar-nav .y-Navbar-links { font-size: .85rem; }
+  .y-Playground-ideWindow .y-Playground-titleBar { padding: 0; }
+  .y-Playground-tabs .y-Playground-fileTab { width: 50%; padding: .85rem .2rem; font-size: .76rem; }
+  .y-Playground-codePane .y-Playground-code { padding: 1rem; font-size: .76rem; }
+  .y-WeatherPreview-wrap .y-WeatherPreview-card { padding: 1.15rem; background-size: 39%; }
+  .y-WeatherPreview-card .y-WeatherPreview-title { font-size: 1.2rem; }
+  .y-WeatherPreview-card .y-WeatherPreview-temp { font-size: 2.5rem; }
+  .y-Main-shell .y-SectionCard-card { padding: 2.75rem 0; }
+  .y-Main-shell .y-Playground-playground { padding-bottom: 3rem; }
+  ul { grid-template-columns: 1fr; gap: 0; }
 }

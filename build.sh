@@ -18,9 +18,9 @@ const dataPath = process.argv[1];
 const data = JSON.parse(fs.readFileSync(dataPath, "utf8"));
 data["DemoTodos.list"] = [
   { id: "1", title: "Write UI once in Yuai", done: true },
-  { id: "2", title: "Hydrate seamlessly in Wasm", done: true },
-  { id: "3", title: "Click to toggle via command port", done: false },
-  { id: "4", title: "Ship to Web, iOS, macOS & TUI", done: false }
+  { id: "2", title: "Preview the site locally", done: true },
+  { id: "3", title: "Test the weather switcher", done: false },
+  { id: "4", title: "Publish the site", done: false }
 ];
 data["CodeSamples.tokens({\"name\":\"island-weather\"})"] = JSON.parse(process.argv[2]);
 data["CodeSamples.tokens({\"name\":\"todo-list\"})"] = JSON.parse(process.argv[3]);

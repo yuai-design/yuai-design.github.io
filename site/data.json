@@ -368,17 +368,17 @@
     },
     {
       "id": "2",
-      "title": "Hydrate seamlessly in Wasm",
+      "title": "Preview the site locally",
       "done": true
     },
     {
       "id": "3",
-      "title": "Click to toggle via command port",
+      "title": "Test the weather switcher",
       "done": false
     },
     {
       "id": "4",
-      "title": "Ship to Web, iOS, macOS & TUI",
+      "title": "Publish the site",
       "done": false
     }
   ],

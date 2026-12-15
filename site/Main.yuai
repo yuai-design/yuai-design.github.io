@@ -4,7 +4,6 @@ component Main {
   style shell {
     display: flex;
     flex-direction: column;
-    gap: 2.75rem;
   }
 
   fun render {

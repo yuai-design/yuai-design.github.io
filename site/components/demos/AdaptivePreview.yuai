@@ -13,13 +13,13 @@ component AdaptivePreview {
   }
 
   style pill(active: Bool) {
-    padding: 0.45rem 0.95rem;
+    padding: 0.52rem 0.95rem;
     corner-radius: 999px;
-    font-weight: bold;
-    font-size: 0.85rem;
-    background: #{active ? "#ff6b4a" : "rgba(6, 24, 28, 0.9)"};
-    color: #{active ? "#fffaf0" : "#bfe3e0"};
-    border: 1px solid #{active ? "#f4c258" : "rgba(34, 211, 197, 0.28)"};
+    font-weight: 600;
+    font-size: 0.86rem;
+    background: #{active ? "#165b53" : "transparent"};
+    color: #{active ? "#fffaf0" : "#254e48"};
+    border: 1px solid #{active ? "#165b53" : "#afc6bb"};
   }
 
   style webCard {
@@ -32,9 +32,7 @@ component AdaptivePreview {
   style iosCard {
     padding: 1.5rem;
     corner-radius: 22px;
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(18px);
-    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: #445c67;
   }
 
   style tuiCard {
@@ -59,14 +57,14 @@ component AdaptivePreview {
   fun render {
     <Column::wrap>
       <Row::tabRow>
-        <Button::pill(simulated == "web") onClick={simulated = "web"}>"port(web)"</Button>
-        <Button::pill(simulated == "ios") onClick={simulated = "ios"}>"port(ios)"</Button>
-        <Button::pill(simulated == "tui") onClick={simulated = "tui"}>"port(tui)"</Button>
+        <Button::pill(simulated == "web") onClick={simulated = "web"}>"Web"</Button>
+        <Button::pill(simulated == "ios") onClick={simulated = "ios"}>"iOS"</Button>
+        <Button::pill(simulated == "tui") onClick={simulated = "tui"}>"Terminal"</Button>
       </Row>
       {if simulated == "web" {
         <Column::webCard>
           <Text::title>"Web Static + Wasm"</Text>
-          <Text::body>"One component, adapted cleanly per platform—lowered to scoped CSS & @media queries."</Text>
+          <Text::body>"Resize the browser to see the layout adapt to the available space."</Text>
         </Column>
       }}
       {if simulated == "ios" {

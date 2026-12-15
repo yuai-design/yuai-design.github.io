@@ -8,34 +8,33 @@ component PlatformShowcase {
   }
 
   style tabBtn(active: Bool) {
-    padding: 0.6rem 1.2rem;
+    padding: 0.52rem 0.95rem;
     corner-radius: 999px;
-    font-weight: bold;
-    background: #{active ? "#ff6b4a" : "rgba(6, 24, 28, 0.85)"};
-    color: #{active ? "#fffaf0" : "#bfe3e0"};
-    border: 1px solid #{active ? "#f4c258" : "rgba(34, 211, 197, 0.28)"};
+    font-weight: 600;
+    font-size: 0.86rem;
+    background: #{active ? "#165b53" : "transparent"};
+    color: #{active ? "#fffaf0" : "#254e48"};
+    border: 1px solid #{active ? "#165b53" : "#afc6bb"};
   }
 
   style panel {
-    padding: 1.75rem;
-    corner-radius: 18px;
-    background: rgba(4, 17, 20, 0.88);
-    border: 1px solid rgba(34, 211, 197, 0.3);
-    color: #e6f7f5;
+    padding: 2.2rem;
+    background: #e1ede3;
+    corner-radius: 1rem;
   }
 
   style panelTitle {
-    font-size: 1.2rem;
+    font-size: 1.35rem;
     font-weight: bold;
-    color: #22d3c5;
+    margin-bottom: 0.5rem;
   }
 
   fun render {
     <SectionCard
       id="platforms"
-      kicker="ONE CODEBASE, NATIVE EVERYWHERE"
-      title="Start on the Web. Expand When You're Ready."
-      lead="Write your app with zero platform boilerplate. When you want to ship to mobile, desktop, or the terminal, tailor styles or layouts with simple `when target` blocks—and let Yuai catch any gaps for you."
+      kicker="01 / PLATFORMS"
+      title="One UI, four destinations"
+      lead="Share state and behavior across platforms. Adjust the layout and controls for each screen."
     >
       <Row::tabRow>
         <Button::tabBtn(activeTarget == "web") onClick={activeTarget = "web"}>"Web & Static"</Button>
@@ -46,25 +45,25 @@ component PlatformShowcase {
       <Column::panel>
         {if activeTarget == "web" {
           <Column>
-            <Text::panelTitle>"Fast, Search-Friendly Websites & Dynamic Apps"</Text>
-            <Text>"Ship instant static HTML for marketing pages and docs, or server-render dynamic dashboards from Node, Rust, or Crystal. Pages stay 100% indexable by search engines and seamlessly become interactive in the browser."</Text>
+            <Text::panelTitle>"Search-friendly websites"</Text>
+            <Text>"Publish static pages or render them on demand with Node, Rust, or Crystal. Readers get the full page while interactive controls load."</Text>
           </Column>
         }}
         {if activeTarget == "ios" {
           <Column>
-            <Text::panelTitle>"Real Native iOS Views — Not a WebView"</Text>
-            <Text>"Render your Yuai components directly as native SwiftUI views with full VoiceOver accessibility, smooth native inputs, and over-the-air UI updates without waiting on App Store review."</Text>
+            <Text::panelTitle>"Native iOS views"</Text>
+            <Text>"Render components as SwiftUI views and use native inputs and VoiceOver on iPhone and iPad."</Text>
           </Column>
         }}
         {if activeTarget == "macos" {
           <Column>
-            <Text::panelTitle>"Crisp macOS Desktop Apps"</Text>
+            <Text::panelTitle>"Native Mac apps"</Text>
             <Text>"Bring the exact same interface to macOS with native controls, keyboard shortcuts, and desktop layouts—sharing all your UI logic with your web and iOS apps."</Text>
           </Column>
         }}
         {if activeTarget == "tui" {
           <Column>
-            <Text::panelTitle>"Rich Terminal Dashboards & CLI Tools"</Text>
+            <Text::panelTitle>"Terminal dashboards and tools"</Text>
             <Text>"Need an admin tool or interactive CLI? Render the same components right in the terminal with clean box layouts, colors, and keyboard interaction."</Text>
           </Column>
         }}

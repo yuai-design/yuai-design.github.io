@@ -4,35 +4,34 @@ component QuickStart {
   }
 
   style sdkCard {
-    padding: 1.25rem;
-    corner-radius: 16px;
-    background: rgba(6, 24, 28, 0.84);
-    border: 1px solid rgba(34, 211, 197, 0.22);
+    padding: 1.4rem 0;
+    border-top: 1px solid #c7d0c3;
   }
 
   style tag {
-    color: #ff8066;
-    font-size: 0.76rem;
+    color: #a74929;
+    font-size: 0.74rem;
     font-weight: bold;
+    letter-spacing: 0.12em;
   }
 
   style title {
-    font-size: 1.15rem;
+    font-size: 1.2rem;
     font-weight: bold;
-    color: #fffaf0;
+    letter-spacing: -0.03em;
   }
 
   style body {
-    color: #b4d6d3;
-    font-size: 0.95rem;
+    color: #465f5a;
+    font-size: 0.96rem;
   }
 
   fun render {
     <SectionCard
       id="quickstart"
-      kicker="UP AND RUNNING IN 60 SECONDS"
-      title="Use Yuai With Your Favorite Stack"
-      lead="Build a static site, start a live hot-reloading dev server, or plug Yuai into your existing TypeScript, Swift, Crystal, or Rust app."
+      kicker="03 / QUICK START"
+      title="Start with a single file"
+      lead="With the Yuai CLI installed, run your app locally, build a static site, or check your components for other platforms."
     >
       <CodeWindow filename="terminal" sample="quickstart" />
       <List::sdkGrid>

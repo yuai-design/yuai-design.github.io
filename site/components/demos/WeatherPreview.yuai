@@ -15,44 +15,42 @@ component WeatherPreview {
   }
 
   style pill(active: Bool) {
-    padding: 0.45rem 0.95rem;
+    padding: 0.52rem 0.95rem;
     corner-radius: 999px;
-    font-weight: bold;
-    font-size: 0.85rem;
-    background: #{active ? "#ff6b4a" : "rgba(6, 24, 28, 0.9)"};
-    color: #{active ? "#fffaf0" : "#bfe3e0"};
-    border: 1px solid #{active ? "#f4c258" : "rgba(34, 211, 197, 0.28)"};
+    font-weight: 600;
+    font-size: 0.86rem;
+    background: #{active ? "#165b53" : "transparent"};
+    color: #{active ? "#fffaf0" : "#254e48"};
+    border: 1px solid #{active ? "#165b53" : "#afc6bb"};
   }
 
   style card {
-    padding: 1.5rem;
+    padding: 1.65rem;
     corner-radius: 16px;
-    background: linear-gradient(145deg, rgba(6, 28, 33, 0.95) 0%, rgba(14, 65, 73, 0.9) 100%);
-    border: 1px solid rgba(34, 211, 197, 0.35);
-    color: #f4f1ea;
+    background: #fffcf0;
+    min-height: 16rem;
   }
 
   style region {
-    color: #ff8066;
-    font-size: 0.75rem;
+    color: #a74929;
+    font-size: 0.74rem;
     font-weight: bold;
+    letter-spacing: 0.12em;
   }
 
   style title {
-    font-size: 1.2rem;
+    font-size: 1.55rem;
     font-weight: bold;
-    color: #22d3c5;
   }
 
   style temp {
-    font-size: 2.6rem;
-    font-weight: bold;
-    color: #f4c258;
+    font-size: 3.5rem;
+    letter-spacing: -0.06em;
   }
 
   style meta {
-    color: #b4d6d3;
-    font-size: 0.9rem;
+    color: #465f5a;
+    font-size: 0.96rem;
   }
 
   fun render {
@@ -72,7 +70,7 @@ component WeatherPreview {
               <Text::region>{w.region}</Text>
               <Text::title>{w.island}</Text>
               <Text::temp>"#{w.tempC}°C"</Text>
-              <Text::meta>"#{w.condition}  •  Trade Wind: #{w.windKmh} km/h"</Text>
+              <Text::meta>"#{w.condition}  •  Wind #{w.windKmh} km/h"</Text>
             </Column>
         }}
       </Column>

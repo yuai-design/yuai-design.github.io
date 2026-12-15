@@ -10,7 +10,7 @@ component CounterPreview {
   }
 
   style label {
-    color: #88b5b2;
+    color: #d2e5da;
     font-size: 0.84rem;
   }
 
@@ -30,7 +30,7 @@ component CounterPreview {
   style primaryBtn {
     padding: 0.6rem 1.25rem;
     corner-radius: 999px;
-    background: #ff6b4a;
+    background: #a94427;
     color: #fffaf0;
     font-weight: bold;
     border: 1px solid #f4c258;
@@ -47,7 +47,7 @@ component CounterPreview {
 
   fun render {
     <Column::wrap>
-      <Text::label>"Pure reactive component state — updates live in Wasm:"</Text>
+      <Text::label>"Current count"</Text>
       <Text::value(count != 0)>"#{count}"</Text>
       <Row::controls>
         <Button::secondaryBtn onClick={count = count - 1}>"− 1"</Button>

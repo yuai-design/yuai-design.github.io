@@ -108,9 +108,26 @@ async function hydrateStaticSite() {
     },
   };
 
+  function updateView(patches) {
+    // Structural changes (notably token lists) renumber later VM nodes.
+    // Apply sibling changes from the end so inserted IDs cannot shadow
+    // pending targets, then restore the VM's preorder anchors.
+    const structural = patches.some(p =>
+      ["replace_node", "append_child", "remove_node"].includes(p.op)
+    );
+    if (!structural) return applyPatches(rootEl, patches);
+
+    const target = (patch) => patch.node_id ?? patch.parent_id;
+    applyPatches(rootEl, [...patches].sort((a, b) => target(b) - target(a)));
+    rootEl.querySelectorAll("[data-y]").forEach((node, index) => {
+      const id = String(index + 1);
+      if (node.dataset.y !== id) node.dataset.y = id;
+    });
+  }
+
   async function runStep(initialBatch) {
     let batch = initialBatch;
-    applyPatches(rootEl, batch.patches);
+    updateView(batch.patches);
 
     for (let round = 0; round < 6; round++) {
       let nextDemands = [...(batch.demands || [])];
@@ -131,7 +148,7 @@ async function hydrateStaticSite() {
               }),
             ),
           );
-          applyPatches(rootEl, stepOut.patches);
+          updateView(stepOut.patches);
           nextDemands.push(...(stepOut.demands || []));
           nextCommands.push(...(stepOut.commands || []));
         } catch (err) {
@@ -145,7 +162,7 @@ async function hydrateStaticSite() {
               }),
             ),
           );
-          applyPatches(rootEl, stepOut.patches);
+          updateView(stepOut.patches);
         }
       }
 
@@ -170,7 +187,7 @@ async function hydrateStaticSite() {
               }),
             ),
           );
-          applyPatches(rootEl, stepOut.patches);
+          updateView(stepOut.patches);
           followDemands.push(...(stepOut.demands || []));
           nextCommands.push(...(stepOut.commands || []));
         } catch (err) {
@@ -184,7 +201,7 @@ async function hydrateStaticSite() {
               }),
             ),
           );
-          applyPatches(rootEl, stepOut.patches);
+          updateView(stepOut.patches);
         }
       }
 

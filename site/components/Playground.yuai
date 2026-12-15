@@ -5,31 +5,22 @@ component Playground {
   state activeTab : String = "island-weather"
 
   style ideWindow {
-    corner-radius: 20px;
+    corner-radius: 18px;
     overflow: hidden;
-    background: rgba(4, 15, 18, 0.96);
-    border: 1px solid rgba(34, 211, 197, 0.35);
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    background: #142b30;
+    box-shadow: 0 18px 40px rgba(23, 57, 49, 0.15);
   }
 
   style titleBar {
-    display: flex;
-    flex-direction: row;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem;
-    padding: 0.65rem 1rem;
-    background: rgba(9, 34, 40, 0.98);
-    border-bottom: 1px solid rgba(244, 194, 88, 0.22);
-    flex-wrap: wrap;
+    padding: 0 1.4rem;
+    background: #213b40;
   }
 
   style leftBar {
-    display: flex;
-    flex-direction: row;
     align-items: center;
-    gap: 0.85rem;
-    flex-wrap: wrap;
+    gap: 1.5rem;
   }
 
   style dots {
@@ -48,27 +39,23 @@ component Playground {
   }
 
   style tabs {
-    display: flex;
-    flex-direction: row;
-    gap: 0.35rem;
     flex-wrap: wrap;
   }
 
   style fileTab(active: Bool) {
-    padding: 0.4rem 0.85rem;
-    corner-radius: 10px;
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.78rem;
-    font-weight: #{active ? "bold" : "normal"};
-    background: #{active ? "rgba(4, 15, 18, 0.95)" : "transparent"};
-    color: #{active ? "#f4c258" : "#88b5b2"};
-    border: 1px solid #{active ? "rgba(244, 194, 88, 0.45)" : "transparent"};
+    padding: 1.12rem 0.95rem;
+    font-family: monospace;
+    font-size: 0.84rem;
+    background: #{active ? "#142b30" : "transparent"};
+    color: #{active ? "#fffaf0" : "#c1d1cc"};
+    border: none;
+    border-top: 3px solid #{active ? "#ff936a" : "transparent"};
   }
 
   style liveBadge {
-    font-size: 0.76rem;
-    font-weight: bold;
-    color: #22d3c5;
+    font-size: 0.83rem;
+    font-weight: 600;
+    color: #adedd0;
   }
 
   style ideBody {
@@ -82,8 +69,8 @@ component Playground {
   }
 
   style codePane {
-    border-right: 1px solid rgba(34, 211, 197, 0.18);
-    overflow-x: auto;
+    overflow: auto;
+    max-height: 29rem;
   }
 
   style code {
@@ -102,26 +89,24 @@ component Playground {
   }
 
   style previewPane {
-    padding: 1.5rem;
-    background: rgba(7, 26, 31, 0.75);
-    gap: 0.9rem;
+    padding: 2rem;
+    background: #e2ece3;
+    gap: 1rem;
   }
 
   style previewHeader {
-    font-size: 0.74rem;
+    font-size: 0.72rem;
     font-weight: bold;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: #7aa6a3;
+    letter-spacing: 0.14em;
+    color: #35655e;
+  }
+
+  style playground {
+    padding-bottom: 5rem;
   }
 
   fun render {
-    <SectionCard
-      id="live-demo"
-      kicker="INTERACTIVE PLAYGROUND"
-      title="See Yuai in Action"
-      lead="Switch tabs in the editor below to explore live external APIs, mutations with automatic cache refresh, platform-adaptive styles, and reactive state—all running live in your browser."
-    >
+    <Column::playground id="live-demo" a11y-role="region" a11y-label="Playground">
       <Box::ideWindow>
         <Row::titleBar>
           <Row::leftBar>
@@ -137,7 +122,7 @@ component Playground {
               <Button::fileTab(activeTab == "counter") onClick={activeTab = "counter"}>"Counter.yuai"</Button>
             </Row>
           </Row>
-          <Span::liveBadge>"● Live Preview"</Span>
+          <Span::liveBadge>"●  Live"</Span>
         </Row>
 
         <Box::ideBody>
@@ -154,7 +139,7 @@ component Playground {
           </Box>
 
           <Column::previewPane>
-            <Text::previewHeader>"LIVE OUTPUT"</Text>
+            <Text::previewHeader>"INTERACTIVE PREVIEW"</Text>
             {if activeTab == "island-weather" {
               <WeatherPreview />
             }}
@@ -170,6 +155,6 @@ component Playground {
           </Column>
         </Box>
       </Box>
-    </SectionCard>
+    </Column>
   }
 }

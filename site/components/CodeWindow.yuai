@@ -5,19 +5,16 @@ component CodeWindow {
   property sample : String
 
   style window {
-    corner-radius: 18px;
+    corner-radius: 16px;
     overflow: hidden;
-    background: rgba(4, 15, 18, 0.94);
-    border: 1px solid rgba(34, 211, 197, 0.3);
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+    background: #142b30;
   }
 
   style bar {
     align-items: center;
     gap: 0.45rem;
-    padding: 0.7rem 1rem;
-    background: rgba(9, 34, 40, 0.95);
-    border-bottom: 1px solid rgba(244, 194, 88, 0.18);
+    padding: 0.9rem 1.3rem;
+    background: #213b40;
   }
 
   style dot(bg: String) {

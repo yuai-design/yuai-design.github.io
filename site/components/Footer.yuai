@@ -1,13 +1,13 @@
 component Footer {
   style footer {
     padding: 1.5rem 0 0.5rem;
-    color: #88b5b2;
+    color: #46645f;
     font-size: 0.9rem;
   }
 
   fun render {
     <Column::footer>
-      <Text>"This site is built with Yuai • © Yuai Design"</Text>
+      <Text>"Built with Yuai   ·   © Yuai Design"</Text>
     </Column>
   }
 }

@@ -1,33 +1,39 @@
 component Navbar {
   style nav {
-    display: flex;
-    flex-direction: row;
     align-items: center;
     justify-content: space-between;
-    padding: 1rem 0;
+    padding: 1.35rem 0;
+    border-bottom: 1px solid #d7d9ca;
   }
 
   style brand {
-    font-size: 1.55rem;
+    font-size: 2rem;
     font-weight: bold;
-    color: #f4c258;
+    letter-spacing: -0.06em;
   }
 
   style links {
-    display: flex;
-    flex-direction: row;
-    gap: 1.5rem;
+    align-items: center;
+    gap: 2rem;
+    font-size: 0.93rem;
+    font-weight: 600;
+  }
+
+  style github {
+    border: 1px solid #91a7a0;
+    corner-radius: 2rem;
+    padding: 0.48rem 1.1rem;
   }
 
   fun render {
     <Row::nav a11y-role="navigation" a11y-label="Primary">
-      <Text::brand>"◈ YUAI"</Text>
+      <Link::brand href="#">"Yuai"</Link>
       <Row::links>
-        <Link href="#live-demo">"Live Demo"</Link>
+        <Link href="#live-demo">"Playground"</Link>
         <Link href="#platforms">"Platforms"</Link>
         <Link href="#why">"Why Yuai"</Link>
-        <Link href="#quickstart">"Get Started"</Link>
-        <Link href="https://github.com/yuai-design">"GitHub ↗"</Link>
+        <Link href="#quickstart">"Quick start"</Link>
+        <Link::github href="https://github.com/yuai-design">"GitHub ↗"</Link>
       </Row>
     </Row>
   }

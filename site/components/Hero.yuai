@@ -1,72 +1,62 @@
 component Hero {
   style banner {
-    padding: 3.75rem 3rem;
-    gap: 1.25rem;
-    corner-radius: 28px;
-    color: #f4f1ea;
-    border: 1px solid rgba(244, 194, 88, 0.35);
-    background: linear-gradient(135deg, #072026 0%, #0d3f47 52%, #115e63 100%);
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    align-items: flex-start;
+    padding: 5rem 0;
+    gap: 1.55rem;
   }
 
   style kicker {
-    color: #f4c258;
+    color: #09685f;
     font-weight: bold;
-    font-size: 0.8rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
   }
 
   style title {
-    font-size: 3.4rem;
-    font-weight: bold;
-    color: #fffaf0;
+    line-height: 0.99;
+    letter-spacing: -0.055em;
+    font-weight: normal;
+  }
+
+  style accent {
+    display: block;
+    font-style: italic;
+    color: #13786c;
   }
 
   style lead {
-    font-size: 1.15rem;
-    color: #cbe7e4;
-    max-width: 680px;
+    font-size: 1.16rem;
+    color: #405c58;
+    max-width: 26rem;
   }
 
   style actions {
-    display: flex;
-    flex-direction: row;
-    gap: 0.9rem;
+    align-items: center;
+    gap: 1.65rem;
+    font-weight: 600;
+    margin-top: 0.4rem;
   }
 
   style primaryLink {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.8rem 1.5rem;
+    padding: 0.88rem 1.6rem;
     corner-radius: 999px;
-    background: linear-gradient(135deg, #ff6b4a 0%, #e04f33 100%);
-    color: #fffaf0;
-    font-weight: bold;
-    border: 1px solid rgba(244, 194, 88, 0.65);
-    box-shadow: 0 8px 24px rgba(255, 107, 74, 0.3);
+    background: #10584f;
+    color: #fffdf2;
   }
 
   style ghostLink {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.8rem 1.4rem;
-    corner-radius: 999px;
-    background: rgba(34, 211, 197, 0.1);
-    color: #22d3c5;
-    font-weight: bold;
-    border: 1px solid rgba(34, 211, 197, 0.35);
+    border-bottom: 1px solid #94b3a8;
+    padding: 0.2rem 0;
   }
 
   fun render {
-    <Column::banner a11y-role="banner" a11y-label="Yuai Hero">
-      <Text::kicker>"THE UI LANGUAGE FOR EVERY PLATFORM"</Text>
-      <Heading::title>"Write UI Once. Run It Anywhere."</Heading>
-      <Text::lead>"Build fast, type-safe interfaces with first-class components, scoped styles, and clean data contracts. Ship the same UI to static websites, server-rendered apps, iOS, macOS, and the terminal—without rewriting a line."</Text>
+    <Column::banner a11y-role="banner" a11y-label="Yuai">
+      <Text::kicker>"THE CROSS-PLATFORM UI LANGUAGE"</Text>
+      <Heading::title>"Write UI once."<Span::accent>"Run it anywhere."</Span></Heading>
+      <Text::lead>"Build type-safe interfaces for the web, iOS, macOS, and the terminal with one set of Yuai components."</Text>
       <Row::actions>
-        <Link::primaryLink href="#quickstart">"Get Started →"</Link>
-        <Link::ghostLink href="#live-demo">"Try the Live Demo ↓"</Link>
-        <Link::ghostLink href="https://github.com/yuai-design">"GitHub ↗"</Link>
+        <Link::primaryLink href="#quickstart">"Get started →"</Link>
+        <Link::ghostLink href="#live-demo">"Try the playground ↓"</Link>
       </Row>
     </Column>
   }

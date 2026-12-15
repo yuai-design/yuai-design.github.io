@@ -4,37 +4,36 @@ component BenefitsExplorer {
   state filter : String = ""
 
   style card {
-    padding: 1.5rem;
-    corner-radius: 18px;
-    background: rgba(6, 24, 28, 0.8);
-    border: 1px solid rgba(244, 194, 88, 0.18);
+    padding: 1.4rem 0;
+    border-top: 1px solid #c7d0c3;
   }
 
   style tag {
-    color: #ff8066;
-    font-size: 0.76rem;
+    color: #a74929;
+    font-size: 0.74rem;
     font-weight: bold;
+    letter-spacing: 0.12em;
   }
 
   style title {
-    font-size: 1.15rem;
+    font-size: 1.2rem;
     font-weight: bold;
-    color: #fffaf0;
+    letter-spacing: -0.03em;
   }
 
   style body {
-    color: #b4d6d3;
-    font-size: 0.95rem;
+    color: #465f5a;
+    font-size: 0.96rem;
   }
 
   fun render {
     <SectionCard
       id="why"
-      kicker="DESIGNED FOR DEVELOPER HAPPINESS"
-      title="Everything You Need, Nothing You Don't"
-      lead="Filter the highlights below—this search box is powered by Yuai right in your browser."
+      kicker="02 / WHY YUAI"
+      title="A closer look at Yuai"
+      lead="Explore how Yuai handles data, styling, and the work of shipping an app."
     >
-      <Input value={filter} onInput={v => filter = v} placeholder="Filter by topic (seo, styles, mobile, backend, editor)..." a11y-label="Filter highlights" />
+      <Input value={filter} onInput={v => filter = v} placeholder="Filter features by topic, like styles or mobile" a11y-label="Filter highlights" />
       {when Benefits.list(filter: filter) {
         Pending => <Text>"Loading..."</Text>
         Failed(err) => <Text>"Error: #{err}"</Text>
