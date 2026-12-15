@@ -27,10 +27,6 @@ component QuickStart {
     font-size: 0.95rem;
   }
 
-  style comment {
-    color: #8be9fd;
-  }
-
   fun render {
     <SectionCard
       id="quickstart"
@@ -38,14 +34,7 @@ component QuickStart {
       title="Use Yuai With Your Favorite Stack"
       lead="Build a static site, start a live hot-reloading dev server, or plug Yuai into your existing TypeScript, Swift, Crystal, or Rust app."
     >
-      <CodeWindow filename="terminal">
-        <Span::comment>"# Start a live hot-reloading dev server\n"</Span>
-        "yuai dev app.yuai\n\n"
-        <Span::comment>"# Build an SEO-friendly static site with instant client hydration\n"</Span>
-        "yuai build-static app.yuai -o dist\n\n"
-        <Span::comment>"# Add iOS & terminal support and auto-scope any web-only styles\n"</Span>
-        "yuai fix app.yuai --targets web,ios,tui --write"
-      </CodeWindow>
+      <CodeWindow filename="terminal" sample="quickstart" />
       <List::sdkGrid>
         <Item::sdkCard>
           <Text::tag>"WEB & NODE"</Text>

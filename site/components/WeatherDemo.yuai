@@ -65,28 +65,6 @@ component WeatherDemo {
     font-size: 0.95rem;
   }
 
-  style kw {
-    color: #f4c258;
-    font-weight: bold;
-  }
-
-  style ty {
-    color: #22d3c5;
-    font-weight: bold;
-  }
-
-  style fnName {
-    color: #8be9fd;
-  }
-
-  style str {
-    color: #7ee787;
-  }
-
-  style tag {
-    color: #ff8066;
-  }
-
   fun render {
     <SectionCard
       id="live-demo"
@@ -95,29 +73,7 @@ component WeatherDemo {
       lead="Stop tangling API calls, caching, and loading spinners into your UI. Describe the data your component expects—then bind it to REST, GraphQL, Postgres, or local state from your app. Click an island below to fetch live weather right now."
     >
       <Box::split>
-        <CodeWindow filename="IslandWeather.yuai">
-          <Span::kw>"schema "</Span><Span::ty>"Forecast"</Span>" {\n"
-          "  island: "<Span::ty>"String"</Span>"\n"
-          "  tempC: "<Span::ty>"Float"</Span>"\n"
-          "  windKmh: "<Span::ty>"Float"</Span>"\n"
-          "  condition: "<Span::ty>"String"</Span>"\n"
-          "}\n\n"
-          <Span::kw>"source "</Span><Span::ty>"PacificWeather"</Span>" {\n"
-          "  "<Span::kw>"query "</Span><Span::fnName>"current"</Span>"(island: "<Span::ty>"String"</Span>" = "<Span::str>"\"honolulu\""</Span>") : "<Span::ty>"Forecast"</Span>"\n"
-          "}\n\n"
-          <Span::kw>"component "</Span><Span::ty>"IslandWidget"</Span>" {\n"
-          "  "<Span::kw>"state "</Span>"island : "<Span::ty>"String"</Span>" = "<Span::str>"\"honolulu\""</Span>"\n\n"
-          "  "<Span::kw>"fun "</Span><Span::fnName>"render"</Span>" {\n"
-          "    {"<Span::kw>"when "</Span><Span::ty>"PacificWeather"</Span>"."<Span::fnName>"current"</Span>"(island: island) {\n"
-          "      "<Span::ty>"Pending"</Span>" => "<Span::tag>"<Text>"</Span><Span::str>"\"Checking trade winds...\""</Span><Span::tag>"</Text>"</Span>"\n"
-          "      "<Span::ty>"Ready"</Span>"(w) => "<Span::tag>"<Column::weatherCard>"</Span>"\n"
-          "        "<Span::tag>"<Heading>"</Span>"{w.island}"<Span::tag>"</Heading>"</Span>"\n"
-          "        "<Span::tag>"<Text::tempBig>"</Span><Span::str>"\"#""{w.tempC}°C\""</Span><Span::tag>"</Text>"</Span>"\n"
-          "      "<Span::tag>"</Column>"</Span>"\n"
-          "    }}\n"
-          "  }\n"
-          "}"
-        </CodeWindow>
+        <CodeWindow filename="IslandWeather.yuai" sample="island-weather" />
 
         <Column::livePane>
           <Row::tabRow>

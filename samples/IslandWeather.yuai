@@ -1,0 +1,25 @@
+schema Forecast {
+  island: String
+  tempC: Float
+  windKmh: Float
+  condition: String
+}
+
+source PacificWeather {
+  query current(island: String = "honolulu") : Forecast
+}
+
+component IslandWidget {
+  state island : String = "honolulu"
+
+  fun render {
+    {when PacificWeather.current(island: island) {
+      Pending => <Text>"Checking trade winds..."</Text>
+      Ready(w) =>
+        <Column::weatherCard>
+          <Heading>{w.island}</Heading>
+          <Text::tempBig>"#{w.tempC}°C"</Text>
+        </Column>
+    }}
+  }
+}

@@ -43,5 +43,321 @@
       "category": "EDITOR & DX",
       "summary": "Enjoy state-preserving hot reload, syntax highlighting, hover docs, and one-click quick fixes right in your editor."
     }
+  ],
+  "CodeSamples.tokens({\"name\":\"island-weather\"})": [
+    {
+      "kind": "kw",
+      "text": "schema"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "ty",
+      "text": "Forecast"
+    },
+    {
+      "kind": "plain",
+      "text": " {\n  island: "
+    },
+    {
+      "kind": "ty",
+      "text": "String"
+    },
+    {
+      "kind": "plain",
+      "text": "\n  tempC: "
+    },
+    {
+      "kind": "ty",
+      "text": "Float"
+    },
+    {
+      "kind": "plain",
+      "text": "\n  windKmh: "
+    },
+    {
+      "kind": "ty",
+      "text": "Float"
+    },
+    {
+      "kind": "plain",
+      "text": "\n  condition: "
+    },
+    {
+      "kind": "ty",
+      "text": "String"
+    },
+    {
+      "kind": "plain",
+      "text": "\n}\n\n"
+    },
+    {
+      "kind": "kw",
+      "text": "source"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "ty",
+      "text": "PacificWeather"
+    },
+    {
+      "kind": "plain",
+      "text": " {\n  "
+    },
+    {
+      "kind": "kw",
+      "text": "query"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "fn",
+      "text": "current"
+    },
+    {
+      "kind": "plain",
+      "text": "(island: "
+    },
+    {
+      "kind": "ty",
+      "text": "String"
+    },
+    {
+      "kind": "plain",
+      "text": " = "
+    },
+    {
+      "kind": "str",
+      "text": "\"honolulu\""
+    },
+    {
+      "kind": "plain",
+      "text": ") : "
+    },
+    {
+      "kind": "ty",
+      "text": "Forecast"
+    },
+    {
+      "kind": "plain",
+      "text": "\n}\n\n"
+    },
+    {
+      "kind": "kw",
+      "text": "component"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "ty",
+      "text": "IslandWidget"
+    },
+    {
+      "kind": "plain",
+      "text": " {\n  "
+    },
+    {
+      "kind": "kw",
+      "text": "state"
+    },
+    {
+      "kind": "plain",
+      "text": " island : "
+    },
+    {
+      "kind": "ty",
+      "text": "String"
+    },
+    {
+      "kind": "plain",
+      "text": " = "
+    },
+    {
+      "kind": "str",
+      "text": "\"honolulu\""
+    },
+    {
+      "kind": "plain",
+      "text": "\n\n  "
+    },
+    {
+      "kind": "kw",
+      "text": "fun"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "kw",
+      "text": "render"
+    },
+    {
+      "kind": "plain",
+      "text": " {\n    {"
+    },
+    {
+      "kind": "kw",
+      "text": "when"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "ty",
+      "text": "PacificWeather"
+    },
+    {
+      "kind": "plain",
+      "text": "."
+    },
+    {
+      "kind": "fn",
+      "text": "current"
+    },
+    {
+      "kind": "plain",
+      "text": "(island: island) {\n      "
+    },
+    {
+      "kind": "ty",
+      "text": "Pending"
+    },
+    {
+      "kind": "plain",
+      "text": " => "
+    },
+    {
+      "kind": "tag",
+      "text": "<Text>"
+    },
+    {
+      "kind": "str",
+      "text": "\"Checking trade winds...\""
+    },
+    {
+      "kind": "tag",
+      "text": "</Text>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n      "
+    },
+    {
+      "kind": "ty",
+      "text": "Ready"
+    },
+    {
+      "kind": "plain",
+      "text": "(w) =>\n        "
+    },
+    {
+      "kind": "tag",
+      "text": "<Column::weatherCard>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n          "
+    },
+    {
+      "kind": "tag",
+      "text": "<Heading>"
+    },
+    {
+      "kind": "plain",
+      "text": "{w.island}"
+    },
+    {
+      "kind": "tag",
+      "text": "</Heading>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n          "
+    },
+    {
+      "kind": "tag",
+      "text": "<Text::tempBig>"
+    },
+    {
+      "kind": "str",
+      "text": "\"#{w.tempC}°C\""
+    },
+    {
+      "kind": "tag",
+      "text": "</Text>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n        "
+    },
+    {
+      "kind": "tag",
+      "text": "</Column>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n    }}\n  }\n}\n"
+    }
+  ],
+  "CodeSamples.tokens({\"name\":\"quickstart\"})": [
+    {
+      "kind": "comment",
+      "text": "# Start a live hot-reloading dev server"
+    },
+    {
+      "kind": "plain",
+      "text": "\n"
+    },
+    {
+      "kind": "kw",
+      "text": "yuai"
+    },
+    {
+      "kind": "plain",
+      "text": " dev app.yuai\n\n"
+    },
+    {
+      "kind": "comment",
+      "text": "# Build an SEO-friendly static site with instant client hydration"
+    },
+    {
+      "kind": "plain",
+      "text": "\n"
+    },
+    {
+      "kind": "kw",
+      "text": "yuai"
+    },
+    {
+      "kind": "plain",
+      "text": " build-static app.yuai -o dist\n\n"
+    },
+    {
+      "kind": "comment",
+      "text": "# Add iOS & terminal support and auto-scope any web-only styles"
+    },
+    {
+      "kind": "plain",
+      "text": "\n"
+    },
+    {
+      "kind": "kw",
+      "text": "yuai"
+    },
+    {
+      "kind": "plain",
+      "text": " fix app.yuai --targets web,ios,tui --write\n"
+    }
   ]
 }

@@ -118,6 +118,25 @@
           }
         }
       ]
+    },
+    {
+      "name": "CodeToken",
+      "fields": [
+        {
+          "name": "kind",
+          "ty": {
+            "kind": "primitive",
+            "name": "String"
+          }
+        },
+        {
+          "name": "text",
+          "ty": {
+            "kind": "primitive",
+            "name": "String"
+          }
+        }
+      ]
     }
   ],
   "sources": [
@@ -167,6 +186,34 @@
             "item": {
               "kind": "schema",
               "name": "Benefit"
+            }
+          }
+        }
+      ],
+      "streams": [],
+      "commands": []
+    },
+    {
+      "name": "CodeSamples",
+      "queries": [
+        {
+          "name": "tokens",
+          "params": [
+            {
+              "name": "name",
+              "ty": {
+                "kind": "primitive",
+                "name": "String"
+              },
+              "optional": false,
+              "default": null
+            }
+          ],
+          "returns": {
+            "kind": "list",
+            "item": {
+              "kind": "schema",
+              "name": "CodeToken"
             }
           }
         }

@@ -59,6 +59,10 @@
   overflow-x: auto;
   color: #e6f7f5;
 }
+.y-CodeWindow-tok {
+  color: var(--y-color);
+  font-weight: var(--y-font-weight);
+}
 .y-Footer-footer {
   padding: 1.5rem 0 0.5rem;
   color: #88b5b2;
@@ -181,9 +185,6 @@
   color: #b4d6d3;
   font-size: 0.95rem;
 }
-.y-QuickStart-comment {
-  color: #8be9fd;
-}
 .y-SectionCard-card {
   position: relative;
   padding: 2.5rem;
@@ -263,21 +264,4 @@
 .y-WeatherDemo-details {
   color: #b4d6d3;
   font-size: 0.95rem;
-}
-.y-WeatherDemo-kw {
-  color: #f4c258;
-  font-weight: bold;
-}
-.y-WeatherDemo-ty {
-  color: #22d3c5;
-  font-weight: bold;
-}
-.y-WeatherDemo-fnName {
-  color: #8be9fd;
-}
-.y-WeatherDemo-str {
-  color: #7ee787;
-}
-.y-WeatherDemo-tag {
-  color: #ff8066;
 }

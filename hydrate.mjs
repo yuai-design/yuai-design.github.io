@@ -62,6 +62,14 @@ async function hydrateStaticSite() {
         },
       },
     },
+    CodeSamples: {
+      queries: {
+        tokens({ name = "" }) {
+          const key = `CodeSamples.tokens(${JSON.stringify({ name })})`;
+          return catalogData[key] || [];
+        },
+      },
+    },
     Benefits: {
       queries: {
         list({ filter = "" }) {
