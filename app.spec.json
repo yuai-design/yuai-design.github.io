@@ -10,9 +10,14 @@
       "Item",
       "List",
       "Row",
-      "Text"
+      "Text",
+      "a",
+      "li",
+      "pre",
+      "ul"
     ],
     "styles": [
+      "align-items",
       "background",
       "border",
       "color",
@@ -22,6 +27,7 @@
       "font-size",
       "font-weight",
       "gap",
+      "justify-content",
       "padding"
     ],
     "events": [

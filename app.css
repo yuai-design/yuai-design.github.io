@@ -1,81 +1,141 @@
-.y-Main-page {
+.y-Main-shell {
   display: flex;
   flex-direction: column;
-  gap: 2.5rem;
+  gap: 3rem;
 }
-.y-Main-hero {
-  padding: 4rem 2rem;
-  border-radius: 24px;
-  color: #fcf7ee;
-  background: linear-gradient(135deg, #072b31 0%, #0d4f54 55%, #0fa39c 100%);
-  border: 2px solid #f4b942;
-}
-.y-Main-badge {
-  color: #f4b942;
-  font-weight: bold;
-  font-size: 0.9rem;
-}
-.y-Main-heroTitle {
-  font-size: 3rem;
-  font-weight: bold;
-  color: #fcf7ee;
-}
-.y-Main-heroSubtitle {
-  font-size: 1.2rem;
-  color: #d7f2ee;
-}
-.y-Main-pillRow {
+.y-Main-nav {
   display: flex;
   flex-direction: row;
-  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 0;
 }
-.y-Main-targetBtn {
-  padding: 0.6rem 1.2rem;
+.y-Main-brand {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #f4c258;
+}
+.y-Main-navLinks {
+  display: flex;
+  flex-direction: row;
+  gap: 1.5rem;
+}
+.y-Main-hero {
+  padding: 3.5rem 3rem;
+  border-radius: 28px;
+  color: #f4f1ea;
+  border: 1px solid rgba(244, 194, 88, 0.35);
+}
+.y-Main-kicker {
+  color: #f4c258;
+  font-weight: bold;
+  font-size: 0.82rem;
+}
+.y-Main-heroTitle {
+  font-size: 3.4rem;
+  font-weight: bold;
+  color: #fffaf0;
+}
+.y-Main-heroLead {
+  font-size: 1.15rem;
+  color: #cbe7e4;
+}
+.y-Main-actionRow {
+  display: flex;
+  flex-direction: row;
+  gap: 0.9rem;
+}
+.y-Main-coralBtn {
+  padding: 0.8rem 1.5rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ff6b4a 0%, #e04f33 100%);
+  color: #fffaf0;
+  font-weight: bold;
+  border: 1px solid rgba(244, 194, 88, 0.6);
+}
+.y-Main-ghostBtn {
+  padding: 0.8rem 1.4rem;
+  border-radius: 999px;
+  background: rgba(34, 211, 197, 0.12);
+  color: #22d3c5;
+  font-weight: bold;
+  border: 1px solid rgba(34, 211, 197, 0.4);
+}
+.y-Main-codeCard {
+  padding: 1.5rem;
+  border-radius: 18px;
+  background: rgba(4, 17, 20, 0.86);
+  border: 1px solid rgba(34, 211, 197, 0.28);
+  color: #d7f5f2;
+}
+.y-Main-section {
+  padding: 2.5rem;
+  border-radius: 24px;
+  background: rgba(9, 34, 40, 0.82);
+  border: 1px solid rgba(244, 194, 88, 0.22);
+}
+.y-Main-sectionTitle {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #fffaf0;
+}
+.y-Main-sectionLead {
+  color: #a9d1ce;
+  font-size: 1.02rem;
+}
+.y-Main-tabRow {
+  display: flex;
+  flex-direction: row;
+  gap: 0.7rem;
+}
+.y-Main-tabBtn {
+  padding: 0.65rem 1.3rem;
   border-radius: 999px;
   font-weight: bold;
   background: var(--y-background);
   color: var(--y-color);
   border: var(--y-border);
 }
-.y-Main-previewBox {
+.y-Main-portPanel {
+  padding: 1.75rem;
+  border-radius: 18px;
+  background: rgba(4, 17, 20, 0.85);
+  border: 1px solid rgba(34, 211, 197, 0.3);
+  color: #e6f7f5;
+}
+.y-Main-portHeading {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #22d3c5;
+}
+.y-Main-featureCard {
   padding: 1.5rem;
-  border-radius: 16px;
-  background: #062126;
-  color: #fcf7ee;
-  border: 1px solid #1f7a78;
-}
-.y-Main-sectionCard {
-  padding: 2rem;
-  border-radius: 20px;
-  background: #fffdf9;
-  border: 1px solid #e6d8c3;
-}
-.y-Main-sectionHeading {
-  font-size: 1.75rem;
-  font-weight: bold;
-  color: #072b31;
-}
-.y-Main-featureItem {
-  padding: 1.25rem;
-  border-radius: 14px;
-  background: #fcf7ee;
-  border: 1px solid #e6d8c3;
-}
-.y-Main-featureTitle {
-  font-weight: bold;
-  color: #0d4f54;
-  font-size: 1.1rem;
+  border-radius: 18px;
+  background: rgba(6, 24, 28, 0.78);
+  border: 1px solid rgba(244, 194, 88, 0.18);
 }
 .y-Main-featureTag {
-  color: #d94e34;
-  font-size: 0.85rem;
+  color: #ff8066;
+  font-size: 0.76rem;
   font-weight: bold;
 }
-.y-Main-coralBtn {
-  padding: 0.65rem 1.25rem;
-  border-radius: 999px;
-  background: #f26a4b;
-  color: #fcf7ee;
+.y-Main-featureTitle {
+  font-size: 1.15rem;
   font-weight: bold;
-  border: 1px solid #d94e34;
+  color: #fffaf0;
+}
+.y-Main-featureBody {
+  color: #b4d6d3;
+  font-size: 0.95rem;
+}
+.y-Main-ecoCard {
+  padding: 1.25rem;
+  border-radius: 16px;
+  background: rgba(6, 24, 28, 0.82);
+  border: 1px solid rgba(34, 211, 197, 0.22);
+}
+.y-Main-footer {
+  padding: 2rem 0 1rem;
+  color: #88b5b2;
+  font-size: 0.9rem;
 }

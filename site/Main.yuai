@@ -14,156 +14,293 @@ component Main {
   state activeTarget : String = "web"
   state taps : Int = 0
 
-  style page {
+  style shell {
     display: flex;
     flex-direction: column;
-    gap: 2.5rem;
+    gap: 3rem;
+  }
+
+  style nav {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 0;
+  }
+
+  style brand {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #f4c258;
+  }
+
+  style navLinks {
+    display: flex;
+    flex-direction: row;
+    gap: 1.5rem;
   }
 
   style hero {
-    padding: 4rem 2rem;
-    corner-radius: 24px;
-    color: #fcf7ee;
-    background: linear-gradient(135deg, #072b31 0%, #0d4f54 55%, #0fa39c 100%);
-    border: 2px solid #f4b942;
+    padding: 3.5rem 3rem;
+    corner-radius: 28px;
+    color: #f4f1ea;
+    border: 1px solid rgba(244, 194, 88, 0.35);
   }
 
-  style badge {
-    color: #f4b942;
+  style kicker {
+    color: #f4c258;
     font-weight: bold;
-    font-size: 0.9rem;
+    font-size: 0.82rem;
   }
 
   style heroTitle {
-    font-size: 3rem;
+    font-size: 3.4rem;
     font-weight: bold;
-    color: #fcf7ee;
+    color: #fffaf0;
   }
 
-  style heroSubtitle {
-    font-size: 1.2rem;
-    color: #d7f2ee;
+  style heroLead {
+    font-size: 1.15rem;
+    color: #cbe7e4;
   }
 
-  style pillRow {
+  style actionRow {
     display: flex;
     flex-direction: row;
-    gap: 0.75rem;
-  }
-
-  style targetBtn(selected: Bool) {
-    padding: 0.6rem 1.2rem;
-    corner-radius: 999px;
-    font-weight: bold;
-    background: #{selected ? "#f26a4b" : "#0b3b40"};
-    color: #{selected ? "#fcf7ee" : "#d7f2ee"};
-    border: 1px solid #{selected ? "#f4b942" : "#1f7a78"};
-  }
-
-  style previewBox {
-    padding: 1.5rem;
-    corner-radius: 16px;
-    background: #062126;
-    color: #fcf7ee;
-    border: 1px solid #1f7a78;
-  }
-
-  style sectionCard {
-    padding: 2rem;
-    corner-radius: 20px;
-    background: #fffdf9;
-    border: 1px solid #e6d8c3;
-  }
-
-  style sectionHeading {
-    font-size: 1.75rem;
-    font-weight: bold;
-    color: #072b31;
-  }
-
-  style featureItem {
-    padding: 1.25rem;
-    corner-radius: 14px;
-    background: #fcf7ee;
-    border: 1px solid #e6d8c3;
-  }
-
-  style featureTitle {
-    font-weight: bold;
-    color: #0d4f54;
-    font-size: 1.1rem;
-  }
-
-  style featureTag {
-    color: #d94e34;
-    font-size: 0.85rem;
-    font-weight: bold;
+    gap: 0.9rem;
   }
 
   style coralBtn {
-    padding: 0.65rem 1.25rem;
+    padding: 0.8rem 1.5rem;
     corner-radius: 999px;
-    background: #f26a4b;
-    color: #fcf7ee;
+    background: linear-gradient(135deg, #ff6b4a 0%, #e04f33 100%);
+    color: #fffaf0;
     font-weight: bold;
-    border: 1px solid #d94e34;
+    border: 1px solid rgba(244, 194, 88, 0.6);
+  }
+
+  style ghostBtn {
+    padding: 0.8rem 1.4rem;
+    corner-radius: 999px;
+    background: rgba(34, 211, 197, 0.12);
+    color: #22d3c5;
+    font-weight: bold;
+    border: 1px solid rgba(34, 211, 197, 0.4);
+  }
+
+  style codeCard {
+    padding: 1.5rem;
+    corner-radius: 18px;
+    background: rgba(4, 17, 20, 0.86);
+    border: 1px solid rgba(34, 211, 197, 0.28);
+    color: #d7f5f2;
+  }
+
+  style section {
+    padding: 2.5rem;
+    corner-radius: 24px;
+    background: rgba(9, 34, 40, 0.82);
+    border: 1px solid rgba(244, 194, 88, 0.22);
+  }
+
+  style sectionTitle {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #fffaf0;
+  }
+
+  style sectionLead {
+    color: #a9d1ce;
+    font-size: 1.02rem;
+  }
+
+  style tabRow {
+    display: flex;
+    flex-direction: row;
+    gap: 0.7rem;
+  }
+
+  style tabBtn(active: Bool) {
+    padding: 0.65rem 1.3rem;
+    corner-radius: 999px;
+    font-weight: bold;
+    background: #{active ? "#ff6b4a" : "rgba(6, 24, 28, 0.8)"};
+    color: #{active ? "#fffaf0" : "#bfe3e0"};
+    border: 1px solid #{active ? "#f4c258" : "rgba(34, 211, 197, 0.28)"};
+  }
+
+  style portPanel {
+    padding: 1.75rem;
+    corner-radius: 18px;
+    background: rgba(4, 17, 20, 0.85);
+    border: 1px solid rgba(34, 211, 197, 0.3);
+    color: #e6f7f5;
+  }
+
+  style portHeading {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #22d3c5;
+  }
+
+  style featureCard {
+    padding: 1.5rem;
+    corner-radius: 18px;
+    background: rgba(6, 24, 28, 0.78);
+    border: 1px solid rgba(244, 194, 88, 0.18);
+  }
+
+  style featureTag {
+    color: #ff8066;
+    font-size: 0.76rem;
+    font-weight: bold;
+  }
+
+  style featureTitle {
+    font-size: 1.15rem;
+    font-weight: bold;
+    color: #fffaf0;
+  }
+
+  style featureBody {
+    color: #b4d6d3;
+    font-size: 0.95rem;
+  }
+
+  style ecoCard {
+    padding: 1.25rem;
+    corner-radius: 16px;
+    background: rgba(6, 24, 28, 0.82);
+    border: 1px solid rgba(34, 211, 197, 0.22);
+  }
+
+  style footer {
+    padding: 2rem 0 1rem;
+    color: #88b5b2;
+    font-size: 0.9rem;
   }
 
   fun render {
-    <Column::page>
-      <Column::hero a11y-role="banner" a11y-label="Yuai Hero">
-        <Text::badge>"YUAI  •  WRITE ONCE, PORT EVERYWHERE"</Text>
-        <Heading::heroTitle>"Isomorphic UI, Untethered."</Heading>
-        <Text::heroSubtitle>"A pure reactive UI language compiled to a tiny bytecode VM (.ybc) with explicit data ports, serializable snapshots, and zero awareness of HTTP or the DOM."</Text>
-        <Row::pillRow>
-          <Button::coralBtn a11y-label="Test live Wasm hydration" onClick={taps = taps + 1}>
-            "Hydration Taps: #{taps}"
-          </Button>
+    <Column::shell>
+      <Row::nav a11y-role="navigation" a11y-label="Primary">
+        <Text::brand>"◈ YUAI"</Text>
+        <Row::navLinks>
+          <a href="#ports">"Ports"</a>
+          <a href="#architecture">"Architecture"</a>
+          <a href="#ecosystem">"Ecosystem"</a>
+          <a href="https://github.com/yuai-design">"GitHub ↗"</a>
         </Row>
+      </Row>
+
+      <Column::hero class="yuai-hero-polynesian" a11y-role="banner" a11y-label="Yuai Hero">
+        <Text::kicker>"PACIFIC CRAFT  •  PORTABLE UI LANGUAGE & BYTECODE VM"</Text>
+        <Heading::heroTitle>"Craft Once. Voyage Everywhere."</Heading>
+        <Text::heroLead>"Yuai compiles pure, declarative UI into a tiny portable bytecode bundle (.ybc) with explicit data ports, HMAC-signed snapshots, and zero awareness of HTTP or the DOM. Pre-rendered for search engines, hydrated live in Wasm."</Text>
+        <Row::actionRow>
+          <Button::coralBtn a11y-label="Test live Wasm hydration" onClick={taps = taps + 1}>
+            "Live Wasm Hydration • #{taps} taps"
+          </Button>
+          <a class="yuai-ghost-link" href="https://github.com/yuai-design">"View Organization ↗"</a>
+        </Row>
+        <Column::codeCard class="yuai-code-preview">
+          <pre>"target compact = form(mobile) || width < 640\n\nsource Todos {\n  query list(filter: String = \"\") : List(Todo)\n  command toggle(id: ID) : Result(Todo, String) invalidates [list]\n}\n\ncomponent TodoList {\n  style card {\n    padding: 1rem;\n    when target {\n      port(ios) => { corner-radius: 16px; material: ultra-thin; }\n      port(tui) => { border-style: rounded; }\n    }\n  }\n}"</pre>
+        </Column>
       </Column>
 
-      <Column::sectionCard a11y-role="region" a11y-label="Output Ports">
-        <Heading::sectionHeading>"One .ybc Bundle, Every Output Port"</Heading>
-        <Text>"Switch targets below—this page was pre-rendered as static HTML for search engines, then hydrated into the Yuai Wasm VM from its embedded snapshot."</Text>
-        <Row::pillRow>
-          <Button::targetBtn(activeTarget == "web") onClick={activeTarget = "web"}>"Web & SSR"</Button>
-          <Button::targetBtn(activeTarget == "ios") onClick={activeTarget = "ios"}>"iOS SwiftUI"</Button>
-          <Button::targetBtn(activeTarget == "macos") onClick={activeTarget = "macos"}>"macOS Native"</Button>
-          <Button::targetBtn(activeTarget == "tui") onClick={activeTarget = "tui"}>"Terminal TUI"</Button>
+      <Column::section id="ports" class="yuai-tapa-section" a11y-role="region" a11y-label="Output Ports">
+        <Text::kicker>"MULTI-TARGET OUTPUT PORTS"</Text>
+        <Heading::sectionTitle>"One .ybc Bundle Across Every Shore"</Heading>
+        <Text::sectionLead>"Select an output port below—this page shipped as static, crawler-ready HTML and resumed directly in your browser's Wasm VM from its embedded .ysnap snapshot."</Text>
+        <Row::tabRow>
+          <Button::tabBtn(activeTarget == "web") onClick={activeTarget = "web"}>"Web & Static"</Button>
+          <Button::tabBtn(activeTarget == "ios") onClick={activeTarget = "ios"}>"iOS SwiftUI"</Button>
+          <Button::tabBtn(activeTarget == "macos") onClick={activeTarget = "macos"}>"macOS Native"</Button>
+          <Button::tabBtn(activeTarget == "tui") onClick={activeTarget = "tui"}>"Terminal TUI"</Button>
         </Row>
-        <Column::previewBox>
+        <Column::portPanel>
           {if activeTarget == "web" {
-            <Text>"Web Port: Pre-renders SEO-indexable static HTML + native CSS @media queries, embeds a compact .ysnap snapshot, and hydrates into yuai-vm.wasm with zero re-render."</Text>
+            <Column>
+              <Text::portHeading>"Web Port — Static Build + Seamless Wasm Hydration"</Text>
+              <Text>"`yuai build-static` pre-renders full semantic HTML, lowers `when target` rules to native CSS `@media` queries, embeds the build-time `.ysnap` state snapshot, and hands off to `yuai-vm.wasm` with zero flash and zero initial re-render."</Text>
+            </Column>
           }}
           {if activeTarget == "ios" {
-            <Text>"iOS Port (yuai-swift): Embeds libyuai.a via C FFI and maps portable primitives and Style IR directly to native SwiftUI views, VoiceOver traits, and live command ports."</Text>
+            <Column>
+              <Text::portHeading>"iOS Port — Native SwiftUI via libyuai.a (yuai-swift)"</Text>
+              <Text>"Embeds the Rust bytecode VM natively on iOS and maps portable primitives, structured Style IR, and accessibility semantics directly to SwiftUI views, VoiceOver traits, and Swift data providers."</Text>
+            </Column>
           }}
           {if activeTarget == "macos" {
-            <Text>"macOS Port (yuai-swift): Shares the exact same SwiftUI driver with desktop layout ergonomics, hover capabilities, and native window styling."</Text>
+            <Column>
+              <Text::portHeading>"macOS Port — Desktop SwiftUI Driver (yuai-swift)"</Text>
+              <Text>"Shares the exact same SwiftUI driver with desktop window ergonomics, hover capabilities, and native macOS controls—all driven from the identical `.ybc` bytecode bundle."</Text>
+            </Column>
           }}
           {if activeTarget == "tui" {
-            <Text>"Terminal Port: Renders the exact same .ybc bundle into Unicode box-drawn, ANSI-styled terminal UIs with keyboard interaction."</Text>
+            <Column>
+              <Text::portHeading>"Terminal Port — Unicode & ANSI TUI Driver"</Text>
+              <Text>"Renders the exact same `.ybc` bundle directly in the terminal with box-drawn cards, strikethrough/color styles, and interactive node bindings—zero HTML required."</Text>
+            </Column>
           }}
         </Column>
       </Column>
 
-      <Column::sectionCard a11y-role="region" a11y-label="Feature Explorer">
-        <Heading::sectionHeading>"Explore the Architecture"</Heading>
-        <Input value={filter} onInput={v => filter = v} placeholder="Filter capabilities (e.g. wasm, snapshot, swift, crystal)..." a11y-label="Filter features" />
+      <Column::section id="architecture" class="yuai-tapa-section" a11y-role="region" a11y-label="Feature Explorer">
+        <Text::kicker>"INTERACTIVE CAPABILITY EXPLORER"</Text>
+        <Heading::sectionTitle>"Built for Output Correctness"</Heading>
+        <Text::sectionLead>"Filter the capabilities below to trigger live `Catalog.features(filter: ...)` demand subscriptions through the hydrated Wasm VM."</Text>
+        <Input value={filter} onInput={v => filter = v} placeholder="Search capabilities (wasm, snapshot, invalidation, lsp, crystal)..." a11y-label="Filter features" />
         {when Catalog.features(filter: filter) {
           Pending => <Text>"Loading catalog..."</Text>
           Failed(err) => <Text>"Error: #{err}"</Text>
           Ready(items) =>
             <List>
               {for item of items key item.id {
-                <Item::featureItem>
+                <Item::featureCard>
                   <Text::featureTag>{item.category}</Text>
                   <Text::featureTitle>{item.name}</Text>
-                  <Text>{item.summary}</Text>
+                  <Text::featureBody>{item.summary}</Text>
                 </Item>
               }}
             </List>
         }}
+      </Column>
+
+      <Column::section id="ecosystem" class="yuai-tapa-section" a11y-role="region" a11y-label="Ecosystem Repositories">
+        <Text::kicker>"LANGUAGE-AGNOSTIC ECOSYSTEM"</Text>
+        <Heading::sectionTitle>"Plug Into Any Host Language"</Heading>
+        <Text::sectionLead>"Core `yuai` emits a structured Contract Spec JSON (`yuai spec`). Each language library owns its own runtime bindings and codegen plugin."</Text>
+        <ul class="yuai-eco-grid">
+          <li class="y-Main-ecoCard">
+            <Text::featureTag>"CORE"</Text>
+            <Text::featureTitle>"yuai"</Text>
+            <Text::featureBody>"Compiler, bytecode VM, TUI/HTML drivers, LSP, hot reload & `yuai build-static`."</Text>
+          </li>
+          <li class="y-Main-ecoCard">
+            <Text::featureTag>"TYPESCRIPT"</Text>
+            <Text::featureTitle>"yuai-ts"</Text>
+            <Text::featureBody>"Node.js & Browser Wasm host runtime, DOM kernel, and `yuai-codegen-ts`."</Text>
+          </li>
+          <li class="y-Main-ecoCard">
+            <Text::featureTag>"APPLE"</Text>
+            <Text::featureTitle>"yuai-swift"</Text>
+            <Text::featureBody>"Native macOS & iOS SwiftUI driver (`libyuai.a`) and `yuai-codegen-swift`."</Text>
+          </li>
+          <li class="y-Main-ecoCard">
+            <Text::featureTag>"CRYSTAL"</Text>
+            <Text::featureTitle>"yuai-crystal"</Text>
+            <Text::featureBody>"Crystal C-FFI bindings and `yuai-codegen-crystal` shard."</Text>
+          </li>
+          <li class="y-Main-ecoCard">
+            <Text::featureTag>"RUST"</Text>
+            <Text::featureTitle>"yuai-rust"</Text>
+            <Text::featureBody>"Rust typed provider trait generator (`yuai-codegen-rust`)."</Text>
+          </li>
+        </ul>
+      </Column>
+
+      <Column::footer>
+        <Text>"Built with Yuai (`site/Main.yuai` → `yuai build-static` → Wasm hydration) • © Yuai Design"</Text>
       </Column>
     </Column>
   }
