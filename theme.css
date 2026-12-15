@@ -31,7 +31,6 @@ body {
     radial-gradient(ellipse 60% 45% at 90% 8%, rgba(255, 107, 74, 0.16), transparent 55%),
     radial-gradient(ellipse 70% 50% at 50% 100%, rgba(244, 194, 88, 0.1), transparent 60%),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23f4c258' stroke-opacity='0.06' stroke-width='1'%3E%3Cpath d='M32 4 L60 32 L32 60 L4 32 Z'/%3E%3Cpath d='M32 14 L50 32 L32 50 L14 32 Z'/%3E%3Cpath d='M0 32 Q16 20 32 32 T64 32'/%3E%3C/g%3E%3C/svg%3E");
-  min-height: 100vh;
 }
 
 /* Carved Polynesian Niho Mano (shark-tooth) frieze along the top edge */
@@ -120,6 +119,73 @@ a:hover {
   background: rgba(34, 211, 197, 0.2);
   color: #fffaf0;
   transform: translateY(-1px);
+}
+
+.yuai-split {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 1.5rem;
+  align-items: start;
+  margin-top: 0.5rem;
+}
+
+.yuai-live-pane {
+  gap: 1rem;
+}
+
+.yuai-code-window {
+  border-radius: 18px;
+  overflow: hidden;
+  background: rgba(4, 15, 18, 0.94);
+  border: 1px solid rgba(34, 211, 197, 0.3);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+}
+
+.yuai-code-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.7rem 1rem;
+  background: rgba(9, 34, 40, 0.95);
+  border-bottom: 1px solid rgba(244, 194, 88, 0.18);
+}
+
+.yuai-code-bar .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.yuai-code-bar .dot.coral { background: #ff6b4a; }
+.yuai-code-bar .dot.gold { background: #f4c258; }
+.yuai-code-bar .dot.reef { background: #22d3c5; }
+.yuai-code-bar .filename {
+  margin-left: 0.5rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+  color: #88b5b2;
+}
+
+.yuai-code {
+  margin: 0;
+  padding: 1.25rem 1.35rem;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.82rem;
+  line-height: 1.65;
+  overflow-x: auto;
+  color: #e6f7f5;
+}
+
+.yuai-code .kw { color: #f4c258; font-weight: 600; }
+.yuai-code .ty { color: #22d3c5; font-weight: 600; }
+.yuai-code .fn { color: #8be9fd; }
+.yuai-code .str { color: #7ee787; }
+.yuai-code .tag { color: #ff8066; }
+
+@media (max-width: 820px) {
+  .yuai-split {
+    grid-template-columns: 1fr;
+  }
 }
 
 .yuai-code-preview pre {

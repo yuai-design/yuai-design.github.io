@@ -1,17 +1,17 @@
 .y-Main-shell {
   display: flex;
   flex-direction: column;
-  gap: 3rem;
+  gap: 2.75rem;
 }
 .y-Main-nav {
   display: flex;
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
-  padding: 1.25rem 0;
+  padding: 1rem 0;
 }
 .y-Main-brand {
-  font-size: 1.5rem;
+  font-size: 1.55rem;
   font-weight: bold;
   color: #f4c258;
 }
@@ -29,15 +29,15 @@
 .y-Main-kicker {
   color: #f4c258;
   font-weight: bold;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
 }
 .y-Main-heroTitle {
-  font-size: 3.4rem;
+  font-size: 3.3rem;
   font-weight: bold;
   color: #fffaf0;
 }
 .y-Main-heroLead {
-  font-size: 1.15rem;
+  font-size: 1.12rem;
   color: #cbe7e4;
 }
 .y-Main-actionRow {
@@ -53,25 +53,10 @@
   font-weight: bold;
   border: 1px solid rgba(244, 194, 88, 0.6);
 }
-.y-Main-ghostBtn {
-  padding: 0.8rem 1.4rem;
-  border-radius: 999px;
-  background: rgba(34, 211, 197, 0.12);
-  color: #22d3c5;
-  font-weight: bold;
-  border: 1px solid rgba(34, 211, 197, 0.4);
-}
-.y-Main-codeCard {
-  padding: 1.5rem;
-  border-radius: 18px;
-  background: rgba(4, 17, 20, 0.86);
-  border: 1px solid rgba(34, 211, 197, 0.28);
-  color: #d7f5f2;
-}
 .y-Main-section {
   padding: 2.5rem;
   border-radius: 24px;
-  background: rgba(9, 34, 40, 0.82);
+  background: rgba(9, 34, 40, 0.84);
   border: 1px solid rgba(244, 194, 88, 0.22);
 }
 .y-Main-sectionTitle {
@@ -81,25 +66,37 @@
 }
 .y-Main-sectionLead {
   color: #a9d1ce;
-  font-size: 1.02rem;
+  font-size: 1rem;
 }
 .y-Main-tabRow {
   display: flex;
   flex-direction: row;
-  gap: 0.7rem;
+  gap: 0.65rem;
 }
 .y-Main-tabBtn {
-  padding: 0.65rem 1.3rem;
+  padding: 0.6rem 1.2rem;
   border-radius: 999px;
   font-weight: bold;
   background: var(--y-background);
   color: var(--y-color);
   border: var(--y-border);
 }
+.y-Main-weatherCard {
+  padding: 1.75rem;
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(6, 28, 33, 0.95) 0%, rgba(14, 65, 73, 0.9) 100%);
+  border: 1px solid rgba(34, 211, 197, 0.35);
+  color: #f4f1ea;
+}
+.y-Main-tempBig {
+  font-size: 2.8rem;
+  font-weight: bold;
+  color: #f4c258;
+}
 .y-Main-portPanel {
   padding: 1.75rem;
   border-radius: 18px;
-  background: rgba(4, 17, 20, 0.85);
+  background: rgba(4, 17, 20, 0.88);
   border: 1px solid rgba(34, 211, 197, 0.3);
   color: #e6f7f5;
 }
@@ -111,7 +108,7 @@
 .y-Main-featureCard {
   padding: 1.5rem;
   border-radius: 18px;
-  background: rgba(6, 24, 28, 0.78);
+  background: rgba(6, 24, 28, 0.8);
   border: 1px solid rgba(244, 194, 88, 0.18);
 }
 .y-Main-featureTag {
@@ -131,11 +128,11 @@
 .y-Main-ecoCard {
   padding: 1.25rem;
   border-radius: 16px;
-  background: rgba(6, 24, 28, 0.82);
+  background: rgba(6, 24, 28, 0.84);
   border: 1px solid rgba(34, 211, 197, 0.22);
 }
 .y-Main-footer {
-  padding: 2rem 0 1rem;
+  padding: 1.5rem 0 0.5rem;
   color: #88b5b2;
   font-size: 0.9rem;
 }

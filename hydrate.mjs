@@ -1,6 +1,22 @@
 import initWasm, { YuaiVm } from "./wasm/yuai.js";
 import { applyPatches, bindEvents } from "./dom.mjs";
 
+const ISLANDS = {
+  honolulu: { label: "Honolulu, Oʻahu", region: "HAWAIʻI  •  LIVE OPEN-METEO", lat: 21.3069, lon: -157.8583 },
+  "bora-bora": { label: "Bora Bora", region: "FRENCH POLYNESIA  •  LIVE OPEN-METEO", lat: -16.5004, lon: -151.7415 },
+  apia: { label: "Apia, Upolu", region: "SĀMOA  •  LIVE OPEN-METEO", lat: -13.8333, lon: -171.7667 },
+  suva: { label: "Suva, Viti Levu", region: "FIJI  •  LIVE OPEN-METEO", lat: -18.1416, lon: 178.4419 },
+};
+
+function describeWeatherCode(code) {
+  if (code === 0) return "Clear Tropical Skies";
+  if (code <= 3) return "Partly Cloudy Trade Winds";
+  if (code <= 48) return "Coastal Mist";
+  if (code <= 67) return "Warm Island Showers";
+  if (code <= 82) return "Passing Reef Squalls";
+  return "Tropical Storm";
+}
+
 function decodeBase64(b64) {
   const bin = atob(b64.trim());
   const bytes = new Uint8Array(bin.length);
@@ -15,7 +31,6 @@ async function hydrateStaticSite() {
   const snapEl = document.getElementById("yuai-snapshot");
   if (!rootEl || !snapEl) return;
 
-  // Boot the runtime-only Yuai Wasm VM & load the static .ybc bundle + catalog data in parallel
   const [, ybcRes, dataRes] = await Promise.all([
     initWasm("./wasm/yuai_bg.wasm"),
     fetch("./app.ybc"),
@@ -25,10 +40,28 @@ async function hydrateStaticSite() {
   const catalogData = await dataRes.json();
   const snapBytes = decodeBase64(snapEl.textContent || "");
 
-  // Restore exact build-time VM state from embedded snapshot — zero initial re-render!
   const vm = YuaiVm.restore(bundleBytes, snapBytes);
 
   const sources = {
+    PacificWeather: {
+      queries: {
+        async current({ island = "honolulu" }) {
+          const meta = ISLANDS[island] || ISLANDS.honolulu;
+          const url = `https://api.open-meteo.com/v1/forecast?latitude=${meta.lat}&longitude=${meta.lon}&current=temperature_2m,wind_speed_10m,weather_code`;
+          const res = await fetch(url);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const json = await res.json();
+          const cur = json.current || {};
+          return {
+            island: meta.label,
+            region: meta.region,
+            tempC: cur.temperature_2m ?? 27.0,
+            windKmh: cur.wind_speed_10m ?? 15.0,
+            condition: describeWeatherCode(cur.weather_code ?? 1),
+          };
+        },
+      },
+    },
     Catalog: {
       queries: {
         features({ filter = "" }) {
@@ -59,19 +92,33 @@ async function hydrateStaticSite() {
       let nextDemands = [];
       for (const sub of subs) {
         const fn = sources?.[sub.source]?.queries?.[sub.query];
-        const value = fn ? await fn(sub.args || {}) : [];
-        const stepOut = JSON.parse(
-          vm.dispatch(
-            JSON.stringify({
-              type: "data_result",
-              demand_id: sub.demand_id,
-              ok: true,
-              value,
-            }),
-          ),
-        );
-        applyPatches(rootEl, stepOut.patches);
-        nextDemands.push(...(stepOut.demands || []));
+        try {
+          const value = fn ? await fn(sub.args || {}) : null;
+          const stepOut = JSON.parse(
+            vm.dispatch(
+              JSON.stringify({
+                type: "data_result",
+                demand_id: sub.demand_id,
+                ok: true,
+                value,
+              }),
+            ),
+          );
+          applyPatches(rootEl, stepOut.patches);
+          nextDemands.push(...(stepOut.demands || []));
+        } catch (err) {
+          const stepOut = JSON.parse(
+            vm.dispatch(
+              JSON.stringify({
+                type: "data_result",
+                demand_id: sub.demand_id,
+                ok: false,
+                value: String(err),
+              }),
+            ),
+          );
+          applyPatches(rootEl, stepOut.patches);
+        }
       }
       batch = { patches: [], demands: nextDemands };
     }

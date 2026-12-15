@@ -12,8 +12,10 @@
       "Row",
       "Text",
       "a",
+      "div",
       "li",
       "pre",
+      "span",
       "ul"
     ],
     "styles": [
@@ -68,9 +70,74 @@
           }
         }
       ]
+    },
+    {
+      "name": "Forecast",
+      "fields": [
+        {
+          "name": "island",
+          "ty": {
+            "kind": "primitive",
+            "name": "String"
+          }
+        },
+        {
+          "name": "region",
+          "ty": {
+            "kind": "primitive",
+            "name": "String"
+          }
+        },
+        {
+          "name": "tempC",
+          "ty": {
+            "kind": "primitive",
+            "name": "Float"
+          }
+        },
+        {
+          "name": "windKmh",
+          "ty": {
+            "kind": "primitive",
+            "name": "Float"
+          }
+        },
+        {
+          "name": "condition",
+          "ty": {
+            "kind": "primitive",
+            "name": "String"
+          }
+        }
+      ]
     }
   ],
   "sources": [
+    {
+      "name": "PacificWeather",
+      "queries": [
+        {
+          "name": "current",
+          "params": [
+            {
+              "name": "island",
+              "ty": {
+                "kind": "primitive",
+                "name": "String"
+              },
+              "optional": true,
+              "default": "honolulu"
+            }
+          ],
+          "returns": {
+            "kind": "schema",
+            "name": "Forecast"
+          }
+        }
+      ],
+      "streams": [],
+      "commands": []
+    },
     {
       "name": "Catalog",
       "queries": [

@@ -5,6 +5,18 @@ schema Feature {
   summary: String
 }
 
+schema Forecast {
+  island: String
+  region: String
+  tempC: Float
+  windKmh: Float
+  condition: String
+}
+
+source PacificWeather {
+  query current(island: String = "honolulu") : Forecast
+}
+
 source Catalog {
   query features(filter: String = "") : List(Feature)
 }
@@ -12,12 +24,13 @@ source Catalog {
 component Main {
   state filter : String = ""
   state activeTarget : String = "web"
+  state island : String = "honolulu"
   state taps : Int = 0
 
   style shell {
     display: flex;
     flex-direction: column;
-    gap: 3rem;
+    gap: 2.75rem;
   }
 
   style nav {
@@ -25,11 +38,11 @@ component Main {
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
-    padding: 1.25rem 0;
+    padding: 1rem 0;
   }
 
   style brand {
-    font-size: 1.5rem;
+    font-size: 1.55rem;
     font-weight: bold;
     color: #f4c258;
   }
@@ -50,17 +63,17 @@ component Main {
   style kicker {
     color: #f4c258;
     font-weight: bold;
-    font-size: 0.82rem;
+    font-size: 0.8rem;
   }
 
   style heroTitle {
-    font-size: 3.4rem;
+    font-size: 3.3rem;
     font-weight: bold;
     color: #fffaf0;
   }
 
   style heroLead {
-    font-size: 1.15rem;
+    font-size: 1.12rem;
     color: #cbe7e4;
   }
 
@@ -79,27 +92,10 @@ component Main {
     border: 1px solid rgba(244, 194, 88, 0.6);
   }
 
-  style ghostBtn {
-    padding: 0.8rem 1.4rem;
-    corner-radius: 999px;
-    background: rgba(34, 211, 197, 0.12);
-    color: #22d3c5;
-    font-weight: bold;
-    border: 1px solid rgba(34, 211, 197, 0.4);
-  }
-
-  style codeCard {
-    padding: 1.5rem;
-    corner-radius: 18px;
-    background: rgba(4, 17, 20, 0.86);
-    border: 1px solid rgba(34, 211, 197, 0.28);
-    color: #d7f5f2;
-  }
-
   style section {
     padding: 2.5rem;
     corner-radius: 24px;
-    background: rgba(9, 34, 40, 0.82);
+    background: rgba(9, 34, 40, 0.84);
     border: 1px solid rgba(244, 194, 88, 0.22);
   }
 
@@ -111,28 +107,42 @@ component Main {
 
   style sectionLead {
     color: #a9d1ce;
-    font-size: 1.02rem;
+    font-size: 1rem;
   }
 
   style tabRow {
     display: flex;
     flex-direction: row;
-    gap: 0.7rem;
+    gap: 0.65rem;
   }
 
   style tabBtn(active: Bool) {
-    padding: 0.65rem 1.3rem;
+    padding: 0.6rem 1.2rem;
     corner-radius: 999px;
     font-weight: bold;
-    background: #{active ? "#ff6b4a" : "rgba(6, 24, 28, 0.8)"};
+    background: #{active ? "#ff6b4a" : "rgba(6, 24, 28, 0.85)"};
     color: #{active ? "#fffaf0" : "#bfe3e0"};
     border: 1px solid #{active ? "#f4c258" : "rgba(34, 211, 197, 0.28)"};
+  }
+
+  style weatherCard {
+    padding: 1.75rem;
+    corner-radius: 18px;
+    background: linear-gradient(145deg, rgba(6, 28, 33, 0.95) 0%, rgba(14, 65, 73, 0.9) 100%);
+    border: 1px solid rgba(34, 211, 197, 0.35);
+    color: #f4f1ea;
+  }
+
+  style tempBig {
+    font-size: 2.8rem;
+    font-weight: bold;
+    color: #f4c258;
   }
 
   style portPanel {
     padding: 1.75rem;
     corner-radius: 18px;
-    background: rgba(4, 17, 20, 0.85);
+    background: rgba(4, 17, 20, 0.88);
     border: 1px solid rgba(34, 211, 197, 0.3);
     color: #e6f7f5;
   }
@@ -146,7 +156,7 @@ component Main {
   style featureCard {
     padding: 1.5rem;
     corner-radius: 18px;
-    background: rgba(6, 24, 28, 0.78);
+    background: rgba(6, 24, 28, 0.8);
     border: 1px solid rgba(244, 194, 88, 0.18);
   }
 
@@ -170,12 +180,12 @@ component Main {
   style ecoCard {
     padding: 1.25rem;
     corner-radius: 16px;
-    background: rgba(6, 24, 28, 0.82);
+    background: rgba(6, 24, 28, 0.84);
     border: 1px solid rgba(34, 211, 197, 0.22);
   }
 
   style footer {
-    padding: 2rem 0 1rem;
+    padding: 1.5rem 0 0.5rem;
     color: #88b5b2;
     font-size: 0.9rem;
   }
@@ -185,6 +195,7 @@ component Main {
       <Row::nav a11y-role="navigation" a11y-label="Primary">
         <Text::brand>"◈ YUAI"</Text>
         <Row::navLinks>
+          <a href="#live-demo">"Live Demo"</a>
           <a href="#ports">"Ports"</a>
           <a href="#architecture">"Architecture"</a>
           <a href="#ecosystem">"Ecosystem"</a>
@@ -200,11 +211,49 @@ component Main {
           <Button::coralBtn a11y-label="Test live Wasm hydration" onClick={taps = taps + 1}>
             "Live Wasm Hydration • #{taps} taps"
           </Button>
-          <a class="yuai-ghost-link" href="https://github.com/yuai-design">"View Organization ↗"</a>
+          <a class="yuai-ghost-link" href="#live-demo">"Try Live Data Port ↓"</a>
+          <a class="yuai-ghost-link" href="https://github.com/yuai-design">"GitHub Org ↗"</a>
         </Row>
-        <Column::codeCard class="yuai-code-preview">
-          <pre>"target compact = form(mobile) || width < 640\n\nsource Todos {\n  query list(filter: String = \"\") : List(Todo)\n  command toggle(id: ID) : Result(Todo, String) invalidates [list]\n}\n\ncomponent TodoList {\n  style card {\n    padding: 1rem;\n    when target {\n      port(ios) => { corner-radius: 16px; material: ultra-thin; }\n      port(tui) => { border-style: rounded; }\n    }\n  }\n}"</pre>
-        </Column>
+      </Column>
+
+      <Column::section id="live-demo" class="yuai-tapa-section" a11y-role="region" a11y-label="Live External Data Port Demo">
+        <Text::kicker>"LIVE EXTERNAL DATA PORT  •  OPEN-METEO API"</Text>
+        <Heading::sectionTitle>"Zero HTTP in the Language. Live Data at Runtime."</Heading>
+        <Text::sectionLead>"On the left: the exact `.yuai` contract—no `fetch()`, no URLs. On the right: the hydrated Wasm widget fetching live Pacific island weather through its bound `PacificWeather` port."</Text>
+        <div class="yuai-split">
+          <div class="yuai-code-window">
+            <div class="yuai-code-bar">
+              <span class="dot coral" />
+              <span class="dot gold" />
+              <span class="dot reef" />
+              <span class="filename">"PacificWeather.yuai"</span>
+            </div>
+            <pre class="yuai-code"><span class="kw">"schema "</span><span class="ty">"Forecast"</span>" {\n  island: "<span class="ty">"String"</span>"\n  tempC: "<span class="ty">"Float"</span>"\n  windKmh: "<span class="ty">"Float"</span>"\n  condition: "<span class="ty">"String"</span>"\n}\n\n"<span class="kw">"source "</span><span class="ty">"PacificWeather"</span>" {\n  "<span class="kw">"query "</span><span class="fn">"current"</span>"(island: "<span class="ty">"String"</span>" = "<span class="str">"\"honolulu\""</span>") : "<span class="ty">"Forecast"</span>"\n}\n\n"<span class="kw">"component "</span><span class="ty">"IslandWidget"</span>" {\n  "<span class="kw">"state "</span>"island : "<span class="ty">"String"</span>" = "<span class="str">"\"honolulu\""</span>"\n\n  "<span class="kw">"fun "</span><span class="fn">"render"</span>" {\n    {"<span class="kw">"when "</span><span class="ty">"PacificWeather"</span>"."<span class="fn">"current"</span>"(island: island) {\n      "<span class="ty">"Pending"</span>" => "<span class="tag">"<Text>"</span><span class="str">"\"Fetching reef wind...\""</span><span class="tag">"</Text>"</span>"\n      "<span class="ty">"Ready"</span>"(w) => "<span class="tag">"<Column::weatherCard>"</span>"\n        "<span class="tag">"<Heading>"</span>"{w.island}"<span class="tag">"</Heading>"</span>"\n        "<span class="tag">"<Text::tempBig>"</span><span class="str">"\"#""{w.tempC}°C\""</span><span class="tag">"</Text>"</span>"\n      "<span class="tag">"</Column>"</span>"\n    }}\n  }\n}"</pre>
+          </div>
+
+          <Column class="yuai-live-pane">
+            <Row::tabRow>
+              <Button::tabBtn(island == "honolulu") onClick={island = "honolulu"}>"Honolulu"</Button>
+              <Button::tabBtn(island == "bora-bora") onClick={island = "bora-bora"}>"Bora Bora"</Button>
+              <Button::tabBtn(island == "apia") onClick={island = "apia"}>"Apia"</Button>
+              <Button::tabBtn(island == "suva") onClick={island = "suva"}>"Suva"</Button>
+            </Row>
+            <Column::weatherCard>
+              {when PacificWeather.current(island: island) {
+                Pending => <Text>"Fetching live Pacific conditions via Open-Meteo..."</Text>
+                Failed(err) => <Text>"Weather port offline: #{err}"</Text>
+                Ready(w) =>
+                  <Column>
+                    <Text::featureTag>{w.region}</Text>
+                    <Text::portHeading>{w.island}</Text>
+                    <Text::tempBig>"#{w.tempC}°C"</Text>
+                    <Text::featureBody>"Condition: #{w.condition}  •  Trade Wind: #{w.windKmh} km/h"</Text>
+                    <Text::featureBody>"Data Source: Open-Meteo live API bound externally to `PacificWeather.current`"</Text>
+                  </Column>
+              }}
+            </Column>
+          </Column>
+        </div>
       </Column>
 
       <Column::section id="ports" class="yuai-tapa-section" a11y-role="region" a11y-label="Output Ports">

@@ -1,4 +1,11 @@
 {
+  "PacificWeather.current": {
+    "island": "Honolulu, Oʻahu",
+    "region": "HAWAIʻI  •  STATIC PRE-RENDER",
+    "tempC": 27.4,
+    "windKmh": 18.2,
+    "condition": "Warm Trade Winds"
+  },
   "Catalog.features": [
     {
       "id": "static-hydration",
