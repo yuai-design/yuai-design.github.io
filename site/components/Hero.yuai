@@ -52,8 +52,8 @@ component Hero {
   fun render {
     <Column::banner a11y-role="banner" a11y-label="Yuai">
       <Text::kicker>"YUAI / A LANGUAGE FOR UI"</Text>
-      <Heading::title>"One language."<Span::accent>"Four platforms."</Span></Heading>
-      <Text::lead>"Write components, state, scoped styles, and typed data contracts in Yuai. Compile the same UI for the web, iOS, macOS, and the terminal."</Text>
+      <Heading::title>"One language."<Span::accent>"Any platform."</Span></Heading>
+      <Text::lead>"Write components, state, scoped styles, and typed data contracts in Yuai. Render the same UI on the web, iOS, macOS, the terminal—or any platform you plug in."</Text>
       <Row::actions>
         <Link::primaryLink href="#quickstart">"Quick start →"</Link>
         <Link::ghostLink href="#live-demo">"Try the demos ↓"</Link>
