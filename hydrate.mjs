@@ -1,5 +1,5 @@
 import initWasm, { YuaiVm } from "./wasm/yuai.js?v=a4c18e1b";
-import { applyPatches, bindEvents } from "./dom.mjs?v=d8b3308f";
+import { applyPatches, bindEvents } from "./dom.mjs?v=e4e1145a";
 
 const ISLANDS = {
   honolulu: { label: "Honolulu, Oʻahu", region: "HAWAIʻI  •  LIVE OPEN-METEO", lat: 21.3069, lon: -157.8583 },
