@@ -41,16 +41,27 @@ echo "==> 2. Building static-hydrated HTML + app.ybc + app.css via Yuai..."
 
 node -e '
 const fs = require("fs");
-const p = process.argv[1];
+const crypto = require("crypto");
+const dir = process.argv[1];
+const hashOf = (rel) =>
+  crypto.createHash("sha256").update(fs.readFileSync(dir + "/" + rel)).digest("hex").slice(0, 8);
+
+const themeHash = hashOf("theme.css");
+const appHash = hashOf("app.css");
+const hydrateHash = hashOf("hydrate.mjs");
+
+const p = dir + "/index.html";
 let html = fs.readFileSync(p, "utf8");
-if (!html.includes("theme.css")) {
-  html = html.replace(
-    "<link rel=\"stylesheet\" href=\"./app.css\" />",
-    "<link rel=\"stylesheet\" href=\"./theme.css\" />\n  <link rel=\"stylesheet\" href=\"./app.css\" />"
-  );
-  fs.writeFileSync(p, html);
-}
-' "$SITE_DIR/index.html"
+html = html.replace(
+  "<link rel=\"stylesheet\" href=\"./app.css\" />",
+  `<link rel="stylesheet" href="./theme.css?v=${themeHash}" />\n  <link rel="stylesheet" href="./app.css?v=${appHash}" />`
+);
+html = html.replace(
+  "src=\"./hydrate.mjs\"",
+  `src="./hydrate.mjs?v=${hydrateHash}"`
+);
+fs.writeFileSync(p, html);
+' "$SITE_DIR"
 
 echo "==> 3. Copying runtime-only Wasm VM & DOM kernel..."
 mkdir -p "$SITE_DIR/wasm"
