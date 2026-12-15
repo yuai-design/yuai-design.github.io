@@ -1,0 +1,18 @@
+component Sources {
+  fun render {
+    <Reader page="Sources and ports" previous="Language" back="../language/" following="Testing" onward="../testing/">
+      <Text>"A task shared between devices needs a home outside the view. A source names what the UI can ask for. Ports carry messages between the Yuai virtual machine and the host that does the work."</Text>
+      <Heading>"Move ownership to the host"</Heading>
+      <Text>"Save this version as SharedTask.yuai. The schema describes one task. The query reads it and the command requests a change by ID. The command declares a task on success and a string on failure."</Text>
+      <CodeWindow filename="SharedTask.yuai" sample="shared" />
+      <Heading>"Follow a read"</Heading>
+      <Text>"When the view needs Tasks.current, the VM emits a subscription with a demand ID. The host looks up the task and sends a DataResult with that ID. The view can show Pending while it waits, Ready with the task, or Failed with the error."</Text>
+      <Heading>"Follow a write"</Heading>
+      <Text>"Clicking Finish sends a user event into the VM. Out comes a toggle command with the task ID. The host performs the write and returns a CommandResult with the command ID. These two IDs serve different purposes. One identifies the record, the other pairs a reply with a request."</Text>
+      <Text>"On success, invalidates [current] requests a refresh of the active query. The next data result supplies the updated task. A failed command does not trigger this refresh. The Failed branch above handles query errors."</Text>
+      <Heading>"Bind your own data"</Heading>
+      <Text>"Inspect the contract below. Use its schemas and source signatures to implement current and toggle in your host. The same interface can point to an in-memory store in a test and a database in production."</Text>
+      <CodeWindow filename="Terminal" sample="spec" />
+    </Reader>
+  }
+}

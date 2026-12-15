@@ -1,0 +1,76 @@
+component Pipeline {
+  style story {
+    border-top: 1px solid var(--rule);
+  }
+
+  style title {
+    font-weight: normal;
+    letter-spacing: -0.045em;
+    line-height: 1.04;
+  }
+
+  style accent {
+    color: var(--accent);
+    font-style: italic;
+  }
+
+  style lead {
+    margin-top: 1.4rem;
+    color: var(--lead);
+    font-size: 1.13rem;
+    max-width: 26rem;
+  }
+
+  style steps {
+    gap: 2rem;
+    color: var(--muted);
+    font-size: 1.05rem;
+  }
+
+  style point {
+    color: var(--ink);
+    font-weight: bold;
+    font-size: 1.17rem;
+    margin-bottom: 0.35rem;
+  }
+
+  style actions {
+    align-items: center;
+    gap: 1.6rem;
+    font-weight: 600;
+  }
+
+  style start {
+    padding: 0.8rem 1.45rem;
+    background: var(--primary);
+    color: var(--on-primary);
+    corner-radius: 2rem;
+  }
+
+  fun render {
+    <Box::story id="why" a11y-role="region" a11y-label="Why Yuai">
+      <Box>
+        <Heading::title>"The UI describes. "<Span::accent>"The host acts."</Span></Heading>
+        <Text::lead>"A component can ask for a forecast or mark a task done without ever opening a connection. Yuai keeps those effects outside the UI."</Text>
+      </Box>
+      <Column::steps>
+        <Box>
+          <Text::point>"Agree on the data."</Text>
+          <Text>"A source defines a typed contract for queries and commands. Port bindings connect that contract to the host. Move your tasks from a local file to a database and the view can stay the same."</Text>
+        </Box>
+        <Box>
+          <Text::point>"Replay an interaction."</Text>
+          <Text>"Start with the same state, data and target, then replay the same clicks. This pure pipeline produces the same UI and typed commands. You can test which task a click would change without writing a single record."</Text>
+        </Box>
+        <Box>
+          <Text::point>"Take the view with you."</Text>
+          <Text>"The component describes a list, a label and a button. A renderer gives them form on the web, in a native app or in a terminal. The agreement with your data stays intact."</Text>
+        </Box>
+      </Column>
+      <Row::actions>
+        <Link::start href="./docs/">"Start building →"</Link>
+        <Link href="./docs/sources-and-ports/">"Explore sources and ports →"</Link>
+      </Row>
+    </Box>
+  }
+}

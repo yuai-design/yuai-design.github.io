@@ -55,7 +55,7 @@ component Hero {
       <Heading::title>"One language."<Span::accent>"Any platform."</Span></Heading>
       <Text::lead>"Write components, state, scoped styles, and typed data contracts in Yuai. Render the same UI on the web, iOS, macOS, the terminal—or any platform you plug in."</Text>
       <Row::actions>
-        <Link::primaryLink href="#quickstart">"Quick start →"</Link>
+        <Link::primaryLink href="./docs/">"Quick start →"</Link>
         <Link::ghostLink href="#live-demo">"Try the demos ↓"</Link>
       </Row>
     </Column>

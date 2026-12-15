@@ -1,0 +1,16 @@
+component Task {
+  state done : Bool = false
+
+  style label(complete: Bool) {
+    text-decoration: #{complete ? "line-through" : "none"};
+  }
+
+  fun render {
+    <Column>
+      <Text::label(done)>"Pack the maps"</Text>
+      <Button onClick={done = !done}>
+        {done ? "Reopen" : "Finish"}
+      </Button>
+    </Column>
+  }
+}

@@ -1,0 +1,1 @@
+yuai spec ./SharedTask.yuai

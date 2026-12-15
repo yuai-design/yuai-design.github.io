@@ -1,21 +1,9 @@
-schema Benefit {
-  id: ID
-  name: String
-  category: String
-  summary: String
-}
-
 schema Forecast {
   island: String
   region: String
   tempC: Float
   windKmh: Float
   condition: String
-}
-
-schema CodeToken {
-  kind: String
-  text: String
 }
 
 schema DemoTodo {
@@ -26,14 +14,6 @@ schema DemoTodo {
 
 source PacificWeather {
   query current(island: String = "honolulu") : Forecast
-}
-
-source Benefits {
-  query list(filter: String = "") : List(Benefit)
-}
-
-source CodeSamples {
-  query tokens(name: String) : List(CodeToken)
 }
 
 source DemoTodos {

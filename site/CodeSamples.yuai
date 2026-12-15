@@ -1,0 +1,8 @@
+schema CodeToken {
+  kind: String
+  text: String
+}
+
+source CodeSamples {
+  query tokens(name: String) : List(CodeToken)
+}

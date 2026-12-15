@@ -1,0 +1,16 @@
+component Start {
+  fun render {
+    <Reader page="Getting started" previous="Home" back="../" following="Language" onward="./language/">
+      <Text>"Build a small task tracker. First you’ll finish a task locally. Then you’ll give a host responsibility for saving it and test the view with a fixed set of data."</Text>
+      <Heading>"Install the CLI"</Heading>
+      <Text>"With Rust and Cargo installed, run this once to build the Yuai command from the project repository."</Text>
+      <CodeWindow filename="Terminal" sample="install" />
+      <Heading>"Write your first component"</Heading>
+      <Text>"In an empty directory, save this as Task.yuai. The compiler reads the other Yuai files in the directory and its subdirectories too, so keep unrelated examples in separate folders."</Text>
+      <CodeWindow filename="Task.yuai" sample="task" />
+      <Heading>"Try it locally"</Heading>
+      <CodeWindow filename="Terminal" sample="preview" />
+      <Text>"Open http://127.0.0.1:3000 in your browser. Choose Finish to cross out the task. The button now says Reopen. Change the task title and save the file to see the dev server reload it. Press Ctrl+C in the terminal to stop."</Text>
+    </Reader>
+  }
+}

@@ -1,0 +1,15 @@
+component Language {
+  fun render {
+    <Reader page="Language" previous="Getting started" back="../" following="Sources and ports" onward="../sources-and-ports/">
+      <Text>"Read a component from its inputs down to its view. In this example one Boolean controls both the appearance of the title and the action the button offers."</Text>
+      <CodeWindow filename="Task.yuai" sample="task" />
+      <Heading>"Who owns the value?"</Heading>
+      <Text>"A property is supplied by a parent component. State belongs to the component itself. Here, done is local state of type Bool, initially false. That makes it useful for a prototype. A saved task needs a source of truth that outlives this view."</Text>
+      <Heading>"Describe the view"</Heading>
+      <Text>"The render function arranges Text and Button vertically in a Column. Quoted text is literal. Braces introduce an expression. The conditional inside the button picks Reopen when done is true and Finish otherwise."</Text>
+      <Heading>"Respond to a click"</Heading>
+      <Text>"The onClick handler flips done. The next render reads that value twice. It picks a button label and passes done to the scoped label style as complete. The style interpolates a text decoration, so both changes follow the same event."</Text>
+      <Text>"The double colon attaches a style to the opening tag. Close it with just the primitive name. You can use the same style on several elements inside this component."</Text>
+    </Reader>
+  }
+}

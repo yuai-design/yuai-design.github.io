@@ -1,5 +1,5 @@
-import initWasm, { YuaiVm } from "./wasm/yuai.js";
-import { applyPatches, bindEvents } from "./dom.mjs";
+import initWasm, { YuaiVm } from "./wasm/yuai.js?v=a4c18e1b";
+import { applyPatches, bindEvents } from "./dom.mjs?v=830bd024";
 
 const ISLANDS = {
   honolulu: { label: "Honolulu, Oʻahu", region: "HAWAIʻI  •  LIVE OPEN-METEO", lat: 21.3069, lon: -157.8583 },
@@ -31,11 +31,12 @@ async function hydrateStaticSite() {
   const snapEl = document.getElementById("yuai-snapshot");
   if (!rootEl || !snapEl) return;
 
-  const bundle = new URL(import.meta.url).searchParams.get("bundle");
+  const params = new URL(import.meta.url).searchParams;
+  const bundle = params.get("bundle");
   const [, ybcRes, dataRes] = await Promise.all([
-    initWasm("./wasm/yuai_bg.wasm"),
+    initWasm(`./wasm/yuai_bg.wasm?v=${params.get("wasm")}`),
     fetch(bundle ? `./app.ybc?v=${bundle}` : "./app.ybc"),
-    fetch("./site/data.json"),
+    fetch(`./site/data.json?v=${params.get("data")}`),
   ]);
   const bundleBytes = new Uint8Array(await ybcRes.arrayBuffer());
   const catalogData = await dataRes.json();
@@ -89,21 +90,6 @@ async function hydrateStaticSite() {
         tokens({ name = "" }) {
           const key = `CodeSamples.tokens(${JSON.stringify({ name })})`;
           return catalogData[key] || [];
-        },
-      },
-    },
-    Benefits: {
-      queries: {
-        list({ filter = "" }) {
-          const q = String(filter).toLowerCase().trim();
-          const all = catalogData["Benefits.list"] || [];
-          if (!q) return all;
-          return all.filter(
-            (f) =>
-              f.name.toLowerCase().includes(q) ||
-              f.category.toLowerCase().includes(q) ||
-              f.summary.toLowerCase().includes(q),
-          );
         },
       },
     },

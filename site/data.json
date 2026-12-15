@@ -6,44 +6,6 @@
     "windKmh": 18.2,
     "condition": "Warm Trade Winds"
   },
-  "Benefits.list": [
-    {
-      "id": "seo-and-speed",
-      "name": "See the UI before Wasm loads",
-      "category": "WEB & SEO",
-      "summary": "This page arrives as readable HTML. Once Wasm takes over, switch from Honolulu to Suva to run a live weather query without reloading the page."
-    },
-    {
-      "id": "clean-data",
-      "name": "Declare the data a view needs",
-      "category": "DATA PORTS",
-      "summary": "A source defines typed queries, live streams, and commands. In TodoList, invalidates [list] tells Yuai to refresh the list after a successful toggle."
-    },
-    {
-      "id": "scoped-styles",
-      "name": "Keep styles with the component",
-      "category": "SCOPED STYLES",
-      "summary": "A style can take arguments. In Counter, one Boolean changes the number’s color. This site also follows your system theme, switching between dawn and dusk."
-    },
-    {
-      "id": "bring-your-backend",
-      "name": "Change providers without rewriting the view",
-      "category": "HOST APP",
-      "summary": "Yuai generates typed provider contracts for TypeScript, Swift, Crystal, and Rust. Your host can query Postgres or SQLite, call REST or GraphQL APIs, or stream updates over WebSockets."
-    },
-    {
-      "id": "multi-platform",
-      "name": "Catch platform-specific styles early",
-      "category": "MOBILE & DESKTOP",
-      "summary": "Add a target and run yuai check to find unsupported styles. Preview scoped styles with yuai fix, then apply them with --write."
-    },
-    {
-      "id": "editor-dx",
-      "name": "Keep your place while editing",
-      "category": "DEVELOPMENT",
-      "summary": "Run yuai dev, increment the counter, then edit its color. Hot reload preserves the count while you tune the style."
-    }
-  ],
   "CodeSamples.tokens({\"name\":\"island-weather\"})": [
     {
       "kind": "kw",
@@ -332,64 +294,6 @@
     {
       "kind": "plain",
       "text": "\n    }}\n  }\n}\n"
-    }
-  ],
-  "CodeSamples.tokens({\"name\":\"quickstart\"})": [
-    {
-      "kind": "comment",
-      "text": "# Preview Counter with hot reload. Press Ctrl+C to stop."
-    },
-    {
-      "kind": "plain",
-      "text": "\n"
-    },
-    {
-      "kind": "kw",
-      "text": "yuai"
-    },
-    {
-      "kind": "plain",
-      "text": " dev ./app.yuai\n\n"
-    },
-    {
-      "kind": "comment",
-      "text": "# Build static HTML for the web"
-    },
-    {
-      "kind": "plain",
-      "text": "\n"
-    },
-    {
-      "kind": "kw",
-      "text": "yuai"
-    },
-    {
-      "kind": "plain",
-      "text": " build-static ./app.yuai -o dist\n\n"
-    },
-    {
-      "kind": "comment",
-      "text": "# Check portability and preview suggested fixes"
-    },
-    {
-      "kind": "plain",
-      "text": "\n"
-    },
-    {
-      "kind": "kw",
-      "text": "yuai"
-    },
-    {
-      "kind": "plain",
-      "text": " check ./app.yuai --targets web,ios,tui\n"
-    },
-    {
-      "kind": "kw",
-      "text": "yuai"
-    },
-    {
-      "kind": "plain",
-      "text": " fix ./app.yuai --targets web,ios,tui\n"
     }
   ],
   "DemoTodos.list": [

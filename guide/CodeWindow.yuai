@@ -1,5 +1,3 @@
-use CodeSamples
-
 component CodeWindow {
   property filename : String
   property sample : String
@@ -32,7 +30,8 @@ component CodeWindow {
     color: #88b5b2;
   }
 
-  style code {
+  style code(terminal: Bool) {
+    white-space: #{terminal ? "pre-wrap" : "pre"};
     margin: 0;
     padding: 1.25rem 1.35rem;
     font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
@@ -55,7 +54,7 @@ component CodeWindow {
         <Span::dot("#22d3c5") />
         <Span::fileLabel>{filename}</Span>
       </Row>
-      <Code::code>
+      <Code::code(filename == "Terminal")>
         {when CodeSamples.tokens(name: sample) {
           Pending => <Span>"Loading..."</Span>
           Ready(tokens) =>

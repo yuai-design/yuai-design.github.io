@@ -2,62 +2,6 @@
   display: flex;
   flex-direction: column;
 }
-.y-BenefitsExplorer-card {
-  padding: 1.4rem 0;
-  border-top: 1px solid var(--rule);
-}
-.y-BenefitsExplorer-tag {
-  color: var(--spice);
-  font-size: 0.74rem;
-  font-weight: bold;
-  letter-spacing: 0.12em;
-}
-.y-BenefitsExplorer-title {
-  font-size: 1.2rem;
-  font-weight: bold;
-  letter-spacing: -0.03em;
-}
-.y-BenefitsExplorer-body {
-  color: var(--muted);
-  font-size: 0.96rem;
-}
-.y-CodeWindow-window {
-  border-radius: 16px;
-  overflow: hidden;
-  background: var(--editor);
-}
-.y-CodeWindow-bar {
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.9rem 1.3rem;
-  background: var(--toolbar);
-}
-.y-CodeWindow-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  display: inline-block;
-  background: var(--y-background);
-}
-.y-CodeWindow-fileLabel {
-  margin-left: 0.5rem;
-  font-family: "JetBrains Mono", monospace;
-  font-size: 0.78rem;
-  color: #88b5b2;
-}
-.y-CodeWindow-code {
-  margin: 0;
-  padding: 1.25rem 1.35rem;
-  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  font-size: 0.82rem;
-  line-height: 1.65;
-  overflow-x: auto;
-  color: #e6f7f5;
-}
-.y-CodeWindow-tok {
-  color: var(--y-color);
-  font-weight: var(--y-font-weight);
-}
 .y-Ethos-section {
   padding: 3rem 0;
   gap: 0.85rem;
@@ -143,34 +87,54 @@
   font-size: 0.93rem;
   font-weight: 600;
 }
+.y-Navbar-docs {
+  color: var(--accent);
+  font-weight: bold;
+}
 .y-Navbar-github {
   border: 1px solid var(--outline);
   border-radius: 2rem;
   padding: 0.48rem 1.1rem;
 }
-.y-PlatformShowcase-tabRow {
-  display: flex;
-  flex-direction: row;
-  gap: 0.65rem;
+.y-Pipeline-story {
+  border-top: 1px solid var(--rule);
 }
-.y-PlatformShowcase-tabBtn {
-  padding: 0.52rem 0.95rem;
-  border-radius: 999px;
-  font-weight: 600;
-  font-size: 0.86rem;
-  background: var(--y-background);
-  color: var(--y-color);
-  border: var(--y-border);
+.y-Pipeline-title {
+  font-weight: normal;
+  letter-spacing: -0.045em;
+  line-height: 1.04;
 }
-.y-PlatformShowcase-panel {
-  padding: 2.2rem;
-  background: var(--panel);
-  border-radius: 1rem;
+.y-Pipeline-accent {
+  color: var(--accent);
+  font-style: italic;
 }
-.y-PlatformShowcase-panelTitle {
-  font-size: 1.35rem;
+.y-Pipeline-lead {
+  margin-top: 1.4rem;
+  color: var(--lead);
+  font-size: 1.13rem;
+  max-width: 26rem;
+}
+.y-Pipeline-steps {
+  gap: 2rem;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+.y-Pipeline-point {
+  color: var(--ink);
   font-weight: bold;
-  margin-bottom: 0.5rem;
+  font-size: 1.17rem;
+  margin-bottom: 0.35rem;
+}
+.y-Pipeline-actions {
+  align-items: center;
+  gap: 1.6rem;
+  font-weight: 600;
+}
+.y-Pipeline-start {
+  padding: 0.8rem 1.45rem;
+  background: var(--primary);
+  color: var(--on-primary);
+  border-radius: 2rem;
 }
 .y-Playground-ideWindow {
   border-radius: 18px;
@@ -258,49 +222,6 @@
 }
 .y-Playground-playground {
   padding-bottom: 5rem;
-}
-.y-QuickStart-sdkGrid {
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-}
-.y-QuickStart-sdkCard {
-  padding: 1.4rem 0;
-  border-top: 1px solid var(--rule);
-}
-.y-QuickStart-tag {
-  color: var(--spice);
-  font-size: 0.74rem;
-  font-weight: bold;
-  letter-spacing: 0.12em;
-}
-.y-QuickStart-title {
-  font-size: 1.2rem;
-  font-weight: bold;
-  letter-spacing: -0.03em;
-}
-.y-QuickStart-body {
-  color: var(--muted);
-  font-size: 0.96rem;
-}
-.y-SectionCard-card {
-  padding: 4rem 0;
-  gap: 1.25rem;
-  border-top: 1px solid var(--rule);
-}
-.y-SectionCard-kickerStyle {
-  color: var(--spice);
-  font-size: 0.74rem;
-  font-weight: bold;
-  letter-spacing: 0.12em;
-}
-.y-SectionCard-heading {
-  font-weight: normal;
-  letter-spacing: -0.045em;
-  line-height: 1.08;
-}
-.y-SectionCard-leadStyle {
-  color: var(--muted);
-  max-width: 42rem;
-  font-size: 1.08rem;
 }
 .y-AdaptivePreview-wrap {
   gap: 1rem;

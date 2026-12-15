@@ -19,6 +19,11 @@ component Navbar {
     font-weight: 600;
   }
 
+  style docs {
+    color: var(--accent);
+    font-weight: bold;
+  }
+
   style github {
     border: 1px solid var(--outline);
     corner-radius: 2rem;
@@ -30,9 +35,8 @@ component Navbar {
       <Link::brand href="#">"Yuai"</Link>
       <Row::links>
         <Link href="#live-demo">"Playground"</Link>
-        <Link href="#platforms">"Platforms"</Link>
         <Link href="#why">"Why Yuai"</Link>
-        <Link href="#quickstart">"Quick start"</Link>
+        <Link::docs href="./docs/">"Docs"</Link>
         <Link::github href="https://github.com/yuai-design">"GitHub ↗"</Link>
       </Row>
     </Row>

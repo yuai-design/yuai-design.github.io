@@ -41,7 +41,6 @@
       "line-height",
       "margin",
       "margin-bottom",
-      "margin-left",
       "margin-top",
       "max-height",
       "max-width",
@@ -61,31 +60,17 @@
   },
   "schemas": [
     {
-      "name": "Benefit",
+      "name": "CodeToken",
       "fields": [
         {
-          "name": "id",
-          "ty": {
-            "kind": "primitive",
-            "name": "ID"
-          }
-        },
-        {
-          "name": "name",
+          "name": "kind",
           "ty": {
             "kind": "primitive",
             "name": "String"
           }
         },
         {
-          "name": "category",
-          "ty": {
-            "kind": "primitive",
-            "name": "String"
-          }
-        },
-        {
-          "name": "summary",
+          "name": "text",
           "ty": {
             "kind": "primitive",
             "name": "String"
@@ -134,25 +119,6 @@
       ]
     },
     {
-      "name": "CodeToken",
-      "fields": [
-        {
-          "name": "kind",
-          "ty": {
-            "kind": "primitive",
-            "name": "String"
-          }
-        },
-        {
-          "name": "text",
-          "ty": {
-            "kind": "primitive",
-            "name": "String"
-          }
-        }
-      ]
-    },
-    {
       "name": "DemoTodo",
       "fields": [
         {
@@ -181,59 +147,6 @@
   ],
   "sources": [
     {
-      "name": "PacificWeather",
-      "queries": [
-        {
-          "name": "current",
-          "params": [
-            {
-              "name": "island",
-              "ty": {
-                "kind": "primitive",
-                "name": "String"
-              },
-              "optional": true,
-              "default": "honolulu"
-            }
-          ],
-          "returns": {
-            "kind": "schema",
-            "name": "Forecast"
-          }
-        }
-      ],
-      "streams": [],
-      "commands": []
-    },
-    {
-      "name": "Benefits",
-      "queries": [
-        {
-          "name": "list",
-          "params": [
-            {
-              "name": "filter",
-              "ty": {
-                "kind": "primitive",
-                "name": "String"
-              },
-              "optional": true,
-              "default": ""
-            }
-          ],
-          "returns": {
-            "kind": "list",
-            "item": {
-              "kind": "schema",
-              "name": "Benefit"
-            }
-          }
-        }
-      ],
-      "streams": [],
-      "commands": []
-    },
-    {
       "name": "CodeSamples",
       "queries": [
         {
@@ -255,6 +168,31 @@
               "kind": "schema",
               "name": "CodeToken"
             }
+          }
+        }
+      ],
+      "streams": [],
+      "commands": []
+    },
+    {
+      "name": "PacificWeather",
+      "queries": [
+        {
+          "name": "current",
+          "params": [
+            {
+              "name": "island",
+              "ty": {
+                "kind": "primitive",
+                "name": "String"
+              },
+              "optional": true,
+              "default": "honolulu"
+            }
+          ],
+          "returns": {
+            "kind": "schema",
+            "name": "Forecast"
           }
         }
       ],
