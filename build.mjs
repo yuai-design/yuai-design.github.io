@@ -47,8 +47,11 @@ function build(input, output, data, title, description, hydrate = false) {
 }
 
 samples("site/data.json", JSON.parse(read("site/data.json")), {
-  "island-weather": "IslandWeather.yuai", "todo-list": "TodoList.yuai",
-  "adaptive-card": "AdaptiveCard.yuai", counter: "Counter.yuai",
+  "island-weather": "IslandWeather.yuai",
+  presence: "Presence.yuai",
+  "todo-list": "TodoList.yuai",
+  notebook: "NotebookDemo.yuai",
+  "adaptive-card": "AdaptiveCard.yuai",
 });
 build("site/Main.yuai", ".", "site/data.json", "Yuai — A language for UI",
   "Try Yuai components and see how typed sources and ports keep effects outside the UI.", true);

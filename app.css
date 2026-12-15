@@ -306,6 +306,103 @@
   font-weight: bold;
   border: 1px solid rgba(34, 211, 197, 0.35);
 }
+.y-NotebookPreview-wrap {
+  gap: 0.85rem;
+}
+.y-NotebookPreview-formRow {
+  display: flex;
+  flex-direction: row;
+  gap: 0.6rem;
+  align-items: center;
+}
+.y-NotebookPreview-keep {
+  padding: 0.7rem 1.1rem;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  background: var(--primary);
+  color: var(--on-primary);
+  border: none;
+}
+.y-NotebookPreview-savedText {
+  color: var(--muted);
+  font-size: 0.96rem;
+}
+.y-Sheet-card {
+  padding: var(--y-padding);
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--outline);
+  gap: 0.75rem;
+}
+.y-Sheet-bar {
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.y-Sheet-heading {
+  font-size: 1rem;
+  font-weight: bold;
+  color: var(--ink);
+}
+.y-Sheet-toggle {
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  background: transparent;
+  color: var(--option);
+  border: 1px solid var(--outline);
+}
+.y-PresencePreview-wrap {
+  gap: 1rem;
+}
+.y-PresencePreview-tabRow {
+  display: flex;
+  flex-direction: row;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.y-PresencePreview-pill {
+  padding: 0.52rem 0.95rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.86rem;
+  background: var(--y-background);
+  color: var(--y-color);
+  border: var(--y-border);
+}
+.y-PresencePreview-card {
+  padding: 1.5rem;
+  border-radius: 16px;
+  background: var(--weather);
+  gap: 0.65rem;
+}
+.y-PresencePreview-roomLabel {
+  color: var(--spice);
+  font-size: 0.74rem;
+  font-weight: bold;
+  letter-spacing: 0.12em;
+}
+.y-PresencePreview-count {
+  font-size: 3rem;
+  letter-spacing: -0.05em;
+  line-height: 1.05;
+}
+.y-PresencePreview-meta {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.y-PresencePreview-action {
+  align-self: flex-start;
+  padding: 0.58rem 1.15rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  background: var(--primary);
+  color: var(--on-primary);
+  border: none;
+}
 .y-TodoPreview-wrap {
   gap: 0.9rem;
 }

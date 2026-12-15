@@ -18,6 +18,7 @@
     ],
     "styles": [
       "align-items",
+      "align-self",
       "background",
       "border",
       "border-bottom",
@@ -252,6 +253,60 @@
           },
           "invalidates": [
             "list"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Team",
+      "queries": [],
+      "streams": [
+        {
+          "name": "online",
+          "params": [
+            {
+              "name": "room",
+              "ty": {
+                "kind": "primitive",
+                "name": "String"
+              },
+              "optional": true,
+              "default": "dock"
+            }
+          ],
+          "returns": {
+            "kind": "primitive",
+            "name": "Int"
+          }
+        }
+      ],
+      "commands": [
+        {
+          "name": "join",
+          "params": [
+            {
+              "name": "room",
+              "ty": {
+                "kind": "primitive",
+                "name": "String"
+              },
+              "optional": false,
+              "default": null
+            }
+          ],
+          "returns": {
+            "kind": "result",
+            "ok": {
+              "kind": "primitive",
+              "name": "Unit"
+            },
+            "err": {
+              "kind": "primitive",
+              "name": "String"
+            }
+          },
+          "invalidates": [
+            "online"
           ]
         }
       ]

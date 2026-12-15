@@ -1275,5 +1275,953 @@
       "kind": "plain",
       "text": "\n  }\n}\n"
     }
+  ],
+  "CodeSamples.tokens({\"name\":\"presence\"})": [
+    {
+      "kind": "kw",
+      "text": "source"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "ty",
+      "text": "Team"
+    },
+    {
+      "kind": "plain",
+      "text": " {\n  "
+    },
+    {
+      "kind": "kw",
+      "text": "stream"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "fn",
+      "text": "online"
+    },
+    {
+      "kind": "plain",
+      "text": "(room: "
+    },
+    {
+      "kind": "ty",
+      "text": "String"
+    },
+    {
+      "kind": "plain",
+      "text": " = "
+    },
+    {
+      "kind": "str",
+      "text": "\"dock\""
+    },
+    {
+      "kind": "plain",
+      "text": ") : "
+    },
+    {
+      "kind": "ty",
+      "text": "Int"
+    },
+    {
+      "kind": "plain",
+      "text": "\n  "
+    },
+    {
+      "kind": "kw",
+      "text": "command"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "fn",
+      "text": "join"
+    },
+    {
+      "kind": "plain",
+      "text": "(room: "
+    },
+    {
+      "kind": "ty",
+      "text": "String"
+    },
+    {
+      "kind": "plain",
+      "text": ") : "
+    },
+    {
+      "kind": "ty",
+      "text": "Result"
+    },
+    {
+      "kind": "plain",
+      "text": "("
+    },
+    {
+      "kind": "ty",
+      "text": "Unit"
+    },
+    {
+      "kind": "plain",
+      "text": ", "
+    },
+    {
+      "kind": "ty",
+      "text": "String"
+    },
+    {
+      "kind": "plain",
+      "text": ")\n    "
+    },
+    {
+      "kind": "kw",
+      "text": "invalidates"
+    },
+    {
+      "kind": "plain",
+      "text": " [online]\n}\n\n"
+    },
+    {
+      "kind": "kw",
+      "text": "component"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "ty",
+      "text": "Presence"
+    },
+    {
+      "kind": "plain",
+      "text": " {\n  "
+    },
+    {
+      "kind": "kw",
+      "text": "state"
+    },
+    {
+      "kind": "plain",
+      "text": " room : "
+    },
+    {
+      "kind": "ty",
+      "text": "String"
+    },
+    {
+      "kind": "plain",
+      "text": " = "
+    },
+    {
+      "kind": "str",
+      "text": "\"dock\""
+    },
+    {
+      "kind": "plain",
+      "text": "\n\n  "
+    },
+    {
+      "kind": "kw",
+      "text": "fun"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "kw",
+      "text": "render"
+    },
+    {
+      "kind": "plain",
+      "text": " {\n    "
+    },
+    {
+      "kind": "tag",
+      "text": "<Column>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n      "
+    },
+    {
+      "kind": "tag",
+      "text": "<Input"
+    },
+    {
+      "kind": "plain",
+      "text": " a11y-label="
+    },
+    {
+      "kind": "str",
+      "text": "\"Room\""
+    },
+    {
+      "kind": "plain",
+      "text": " value={room}\n        onInput={v => room = v} "
+    },
+    {
+      "kind": "tag",
+      "text": "/>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n      {"
+    },
+    {
+      "kind": "kw",
+      "text": "when"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "ty",
+      "text": "Team"
+    },
+    {
+      "kind": "plain",
+      "text": "."
+    },
+    {
+      "kind": "fn",
+      "text": "online"
+    },
+    {
+      "kind": "plain",
+      "text": "(room: room) {\n        "
+    },
+    {
+      "kind": "ty",
+      "text": "Pending"
+    },
+    {
+      "kind": "plain",
+      "text": " => "
+    },
+    {
+      "kind": "tag",
+      "text": "<Text>"
+    },
+    {
+      "kind": "str",
+      "text": "\"Connecting...\""
+    },
+    {
+      "kind": "tag",
+      "text": "</Text>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n        "
+    },
+    {
+      "kind": "ty",
+      "text": "Failed"
+    },
+    {
+      "kind": "plain",
+      "text": "(err) => "
+    },
+    {
+      "kind": "tag",
+      "text": "<Text>"
+    },
+    {
+      "kind": "plain",
+      "text": "{err}"
+    },
+    {
+      "kind": "tag",
+      "text": "</Text>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n        "
+    },
+    {
+      "kind": "ty",
+      "text": "Stale"
+    },
+    {
+      "kind": "plain",
+      "text": "(n) => "
+    },
+    {
+      "kind": "tag",
+      "text": "<Text>"
+    },
+    {
+      "kind": "str",
+      "text": "\"Updating from #{n}...\""
+    },
+    {
+      "kind": "tag",
+      "text": "</Text>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n        "
+    },
+    {
+      "kind": "ty",
+      "text": "Ready"
+    },
+    {
+      "kind": "plain",
+      "text": "(n) => "
+    },
+    {
+      "kind": "tag",
+      "text": "<Text>"
+    },
+    {
+      "kind": "str",
+      "text": "\"#{n} online\""
+    },
+    {
+      "kind": "tag",
+      "text": "</Text>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n      }}\n      "
+    },
+    {
+      "kind": "tag",
+      "text": "<Button"
+    },
+    {
+      "kind": "plain",
+      "text": " onClick={"
+    },
+    {
+      "kind": "ty",
+      "text": "Team"
+    },
+    {
+      "kind": "plain",
+      "text": "."
+    },
+    {
+      "kind": "fn",
+      "text": "join"
+    },
+    {
+      "kind": "plain",
+      "text": "(room: room)}"
+    },
+    {
+      "kind": "tag",
+      "text": ">"
+    },
+    {
+      "kind": "plain",
+      "text": "\n        "
+    },
+    {
+      "kind": "str",
+      "text": "\"Join\""
+    },
+    {
+      "kind": "plain",
+      "text": "\n      "
+    },
+    {
+      "kind": "tag",
+      "text": "</Button>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n    "
+    },
+    {
+      "kind": "tag",
+      "text": "</Column>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n  }\n}\n"
+    }
+  ],
+  "CodeSamples.tokens({\"name\":\"notebook\"})": [
+    {
+      "kind": "kw",
+      "text": "module"
+    },
+    {
+      "kind": "plain",
+      "text": " ui {\n  "
+    },
+    {
+      "kind": "kw",
+      "text": "component"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "ty",
+      "text": "Sheet"
+    },
+    {
+      "kind": "plain",
+      "text": " {\n    "
+    },
+    {
+      "kind": "kw",
+      "text": "property"
+    },
+    {
+      "kind": "plain",
+      "text": " title : "
+    },
+    {
+      "kind": "ty",
+      "text": "String"
+    },
+    {
+      "kind": "plain",
+      "text": "\n    "
+    },
+    {
+      "kind": "kw",
+      "text": "property"
+    },
+    {
+      "kind": "plain",
+      "text": " openLabel : "
+    },
+    {
+      "kind": "ty",
+      "text": "String"
+    },
+    {
+      "kind": "plain",
+      "text": " = "
+    },
+    {
+      "kind": "str",
+      "text": "\"Show\""
+    },
+    {
+      "kind": "plain",
+      "text": "\n    "
+    },
+    {
+      "kind": "kw",
+      "text": "state"
+    },
+    {
+      "kind": "plain",
+      "text": " open : "
+    },
+    {
+      "kind": "ty",
+      "text": "Bool"
+    },
+    {
+      "kind": "plain",
+      "text": " = "
+    },
+    {
+      "kind": "kw",
+      "text": "true"
+    },
+    {
+      "kind": "plain",
+      "text": "\n\n    "
+    },
+    {
+      "kind": "kw",
+      "text": "style"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "fn",
+      "text": "box"
+    },
+    {
+      "kind": "plain",
+      "text": "(expanded: "
+    },
+    {
+      "kind": "ty",
+      "text": "Bool"
+    },
+    {
+      "kind": "plain",
+      "text": " = "
+    },
+    {
+      "kind": "kw",
+      "text": "true"
+    },
+    {
+      "kind": "plain",
+      "text": ") {\n      padding: #{expanded ? "
+    },
+    {
+      "kind": "str",
+      "text": "\"1rem\""
+    },
+    {
+      "kind": "plain",
+      "text": " : "
+    },
+    {
+      "kind": "str",
+      "text": "\"0.75rem\""
+    },
+    {
+      "kind": "plain",
+      "text": "};\n      gap: "
+    },
+    {
+      "kind": "num",
+      "text": "0.75"
+    },
+    {
+      "kind": "plain",
+      "text": "rem;\n      border: "
+    },
+    {
+      "kind": "num",
+      "text": "1"
+    },
+    {
+      "kind": "plain",
+      "text": "px solid #a4b9ad;\n    }\n\n    "
+    },
+    {
+      "kind": "kw",
+      "text": "fun"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "kw",
+      "text": "render"
+    },
+    {
+      "kind": "plain",
+      "text": " {\n      "
+    },
+    {
+      "kind": "tag",
+      "text": "<Column::box"
+    },
+    {
+      "kind": "plain",
+      "text": "(open)"
+    },
+    {
+      "kind": "tag",
+      "text": ">"
+    },
+    {
+      "kind": "plain",
+      "text": "\n        "
+    },
+    {
+      "kind": "tag",
+      "text": "<Row>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n          "
+    },
+    {
+      "kind": "tag",
+      "text": "<Heading>"
+    },
+    {
+      "kind": "plain",
+      "text": "{title}"
+    },
+    {
+      "kind": "tag",
+      "text": "</Heading>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n          "
+    },
+    {
+      "kind": "tag",
+      "text": "<Button"
+    },
+    {
+      "kind": "plain",
+      "text": " onClick={open = !open}"
+    },
+    {
+      "kind": "tag",
+      "text": ">"
+    },
+    {
+      "kind": "plain",
+      "text": "\n            {open ? "
+    },
+    {
+      "kind": "str",
+      "text": "\"Hide\""
+    },
+    {
+      "kind": "plain",
+      "text": " : openLabel}\n          "
+    },
+    {
+      "kind": "tag",
+      "text": "</Button>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n        "
+    },
+    {
+      "kind": "tag",
+      "text": "</Row>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n        {"
+    },
+    {
+      "kind": "kw",
+      "text": "if"
+    },
+    {
+      "kind": "plain",
+      "text": " open { "
+    },
+    {
+      "kind": "tag",
+      "text": "<slot"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "tag",
+      "text": "/>"
+    },
+    {
+      "kind": "plain",
+      "text": " }}\n      "
+    },
+    {
+      "kind": "tag",
+      "text": "</Column>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n    }\n  }\n}\n\n"
+    },
+    {
+      "kind": "kw",
+      "text": "use"
+    },
+    {
+      "kind": "plain",
+      "text": " ui::"
+    },
+    {
+      "kind": "ty",
+      "text": "Sheet"
+    },
+    {
+      "kind": "plain",
+      "text": "\n\n"
+    },
+    {
+      "kind": "kw",
+      "text": "component"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "ty",
+      "text": "Notebook"
+    },
+    {
+      "kind": "plain",
+      "text": " {\n  "
+    },
+    {
+      "kind": "kw",
+      "text": "state"
+    },
+    {
+      "kind": "plain",
+      "text": " note : "
+    },
+    {
+      "kind": "ty",
+      "text": "String"
+    },
+    {
+      "kind": "plain",
+      "text": " = "
+    },
+    {
+      "kind": "str",
+      "text": "\"Pack fins & mask\""
+    },
+    {
+      "kind": "plain",
+      "text": "\n  "
+    },
+    {
+      "kind": "kw",
+      "text": "state"
+    },
+    {
+      "kind": "plain",
+      "text": " saved : "
+    },
+    {
+      "kind": "ty",
+      "text": "String"
+    },
+    {
+      "kind": "plain",
+      "text": " = "
+    },
+    {
+      "kind": "str",
+      "text": "\"Pack fins & mask\""
+    },
+    {
+      "kind": "plain",
+      "text": "\n\n  "
+    },
+    {
+      "kind": "kw",
+      "text": "fun"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "kw",
+      "text": "render"
+    },
+    {
+      "kind": "plain",
+      "text": " {\n    "
+    },
+    {
+      "kind": "tag",
+      "text": "<Column>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n      "
+    },
+    {
+      "kind": "tag",
+      "text": "<Sheet"
+    },
+    {
+      "kind": "plain",
+      "text": " title="
+    },
+    {
+      "kind": "str",
+      "text": "\"Packing\""
+    },
+    {
+      "kind": "tag",
+      "text": ">"
+    },
+    {
+      "kind": "plain",
+      "text": "\n        "
+    },
+    {
+      "kind": "tag",
+      "text": "<Form"
+    },
+    {
+      "kind": "plain",
+      "text": " onSubmit={saved = note}"
+    },
+    {
+      "kind": "tag",
+      "text": ">"
+    },
+    {
+      "kind": "plain",
+      "text": "\n          "
+    },
+    {
+      "kind": "tag",
+      "text": "<Input"
+    },
+    {
+      "kind": "plain",
+      "text": " a11y-label="
+    },
+    {
+      "kind": "str",
+      "text": "\"Packing note\""
+    },
+    {
+      "kind": "plain",
+      "text": " a11y-hint="
+    },
+    {
+      "kind": "str",
+      "text": "\"Press Keep to save\""
+    },
+    {
+      "kind": "plain",
+      "text": "\n            value={note} onInput={v => note = v} "
+    },
+    {
+      "kind": "tag",
+      "text": "/>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n          "
+    },
+    {
+      "kind": "tag",
+      "text": "<Button"
+    },
+    {
+      "kind": "plain",
+      "text": " type="
+    },
+    {
+      "kind": "str",
+      "text": "\"submit\""
+    },
+    {
+      "kind": "tag",
+      "text": ">"
+    },
+    {
+      "kind": "str",
+      "text": "\"Keep\""
+    },
+    {
+      "kind": "tag",
+      "text": "</Button>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n        "
+    },
+    {
+      "kind": "tag",
+      "text": "</Form>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n      "
+    },
+    {
+      "kind": "tag",
+      "text": "</Sheet>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n      "
+    },
+    {
+      "kind": "tag",
+      "text": "<Sheet"
+    },
+    {
+      "kind": "plain",
+      "text": " title="
+    },
+    {
+      "kind": "str",
+      "text": "\"Saved note\""
+    },
+    {
+      "kind": "plain",
+      "text": " openLabel="
+    },
+    {
+      "kind": "str",
+      "text": "\"Read\""
+    },
+    {
+      "kind": "tag",
+      "text": ">"
+    },
+    {
+      "kind": "plain",
+      "text": "\n        "
+    },
+    {
+      "kind": "tag",
+      "text": "<Text"
+    },
+    {
+      "kind": "plain",
+      "text": " a11y-live="
+    },
+    {
+      "kind": "str",
+      "text": "\"polite\""
+    },
+    {
+      "kind": "tag",
+      "text": ">"
+    },
+    {
+      "kind": "plain",
+      "text": "{saved}"
+    },
+    {
+      "kind": "tag",
+      "text": "</Text>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n      "
+    },
+    {
+      "kind": "tag",
+      "text": "</Sheet>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n    "
+    },
+    {
+      "kind": "tag",
+      "text": "</Column>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n  }\n}\n"
+    }
   ]
 }

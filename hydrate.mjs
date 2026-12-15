@@ -44,8 +44,27 @@ async function hydrateStaticSite() {
 
   const vm = YuaiVm.restore(bundleBytes, snapBytes);
 
-  // In-memory state for the live TodoList.yuai playground tab
+  // In-memory state for the live TodoList.yuai and Presence.yuai playground tabs
   const demoTodos = (catalogData["DemoTodos.list"] || []).map((t) => ({ ...t }));
+  const roomCounts = { dock: 4, reef: 2, studio: 7 };
+  const activeStreams = new Map();
+
+  function emitStreamValue(demandId, value) {
+    const stepOut = JSON.parse(
+      vm.dispatch(
+        JSON.stringify({
+          type: "data_result",
+          demand_id: demandId,
+          ok: true,
+          value,
+        }),
+      ),
+    );
+    updateView(stepOut.patches);
+    if ((stepOut.demands || []).length > 0 || (stepOut.commands || []).length > 0) {
+      runStep({ patches: [], demands: stepOut.demands, commands: stepOut.commands });
+    }
+  }
 
   const sources = {
     PacificWeather: {
@@ -82,6 +101,31 @@ async function hydrateStaticSite() {
           const found = demoTodos.find((t) => String(t.id) === String(id));
           if (found) found.done = !found.done;
           return found ? { ...found } : null;
+        },
+      },
+    },
+    Team: {
+      streams: {
+        online({ room = "dock" }, demandId) {
+          const key = String(room || "dock");
+          if (!(key in roomCounts)) roomCounts[key] = 3;
+          if (!activeStreams.has(demandId)) {
+            let dir = 1;
+            const timer = setInterval(() => {
+              roomCounts[key] = Math.max(1, roomCounts[key] + dir);
+              dir = -dir;
+              emitStreamValue(demandId, roomCounts[key]);
+            }, 3200);
+            activeStreams.set(demandId, () => clearInterval(timer));
+          }
+          return roomCounts[key];
+        },
+      },
+      commands: {
+        join({ room = "dock" }) {
+          const key = String(room || "dock");
+          roomCounts[key] = (roomCounts[key] ?? 3) + 1;
+          return null;
         },
       },
     },
@@ -153,7 +197,16 @@ async function hydrateStaticSite() {
         }
       }
 
-      // 2. Resolve subscribed or refreshed demands
+      // 2. Release cancelled subscriptions
+      for (const unsub of nextDemands.filter((d) => d.op === "unsubscribe")) {
+        const stop = activeStreams.get(unsub.demand_id);
+        if (stop) {
+          stop();
+          activeStreams.delete(unsub.demand_id);
+        }
+      }
+
+      // 3. Resolve subscribed or refreshed demands (queries & live streams)
       const subs = nextDemands.filter(
         (d) => d.op === "subscribe" || d.op === "refresh",
       );
@@ -161,9 +214,11 @@ async function hydrateStaticSite() {
 
       let followDemands = [];
       for (const sub of subs) {
-        const fn = sources?.[sub.source]?.queries?.[sub.query];
+        const fn =
+          sources?.[sub.source]?.streams?.[sub.query] ||
+          sources?.[sub.source]?.queries?.[sub.query];
         try {
-          const value = fn ? await fn(sub.args || {}) : null;
+          const value = fn ? await fn(sub.args || {}, sub.demand_id) : null;
           const stepOut = JSON.parse(
             vm.dispatch(
               JSON.stringify({

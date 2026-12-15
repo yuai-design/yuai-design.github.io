@@ -20,3 +20,8 @@ source DemoTodos {
   query list(filter: String = "") : List(DemoTodo)
   command toggle(id: ID) : Result(DemoTodo, String) invalidates [list]
 }
+
+source Team {
+  stream online(room: String = "dock") : Int
+  command join(room: String) : Result(Unit, String) invalidates [online]
+}

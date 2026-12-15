@@ -27,7 +27,7 @@ component Ethos {
   fun render {
     <Column::section id="ethos" a11y-role="region" a11y-label="The meaning of Yuai">
       <Heading::heading>"Yuai means "<Span::accent>"love and friendship."</Span></Heading>
-      <Text::meaning>"The name spans several Asian languages. For us, it speaks to the care we put into crafting interfaces and the way UI and data work together."</Text>
+      <Text::meaning>"The name spans several languages. For us, it speaks to the care we put into crafting interfaces and the way UI and data work together in harmony."</Text>
     </Column>
   }
 }

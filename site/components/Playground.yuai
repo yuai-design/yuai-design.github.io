@@ -1,5 +1,5 @@
 use CodeSamples
-use components::demos::{WeatherPreview, TodoPreview, AdaptivePreview, CounterPreview}
+use components::demos::{WeatherPreview, PresencePreview, TodoPreview, NotebookPreview, AdaptivePreview}
 
 component Playground {
   state activeTab : String = "island-weather"
@@ -117,9 +117,10 @@ component Playground {
             </Row>
             <Row::tabs>
               <Button::fileTab(activeTab == "island-weather") onClick={activeTab = "island-weather"}>"IslandWeather.yuai"</Button>
+              <Button::fileTab(activeTab == "presence") onClick={activeTab = "presence"}>"Presence.yuai"</Button>
               <Button::fileTab(activeTab == "todo-list") onClick={activeTab = "todo-list"}>"TodoList.yuai"</Button>
+              <Button::fileTab(activeTab == "notebook") onClick={activeTab = "notebook"}>"Notebook.yuai"</Button>
               <Button::fileTab(activeTab == "adaptive-card") onClick={activeTab = "adaptive-card"}>"AdaptiveCard.yuai"</Button>
-              <Button::fileTab(activeTab == "counter") onClick={activeTab = "counter"}>"Counter.yuai"</Button>
             </Row>
           </Row>
           <Span::liveBadge>"●  Live"</Span>
@@ -139,18 +140,21 @@ component Playground {
           </Box>
 
           <Column::previewPane>
-            <Text::previewHeader>{activeTab == "island-weather" ? "LIVE QUERY · PICK AN ISLAND" : activeTab == "todo-list" ? "COMMAND · TOGGLE A TASK" : activeTab == "adaptive-card" ? "SIMULATED PLATFORM PREVIEW" : "LOCAL STATE · CHANGE THE COUNT"}</Text>
+            <Text::previewHeader>{activeTab == "island-weather" ? "LIVE QUERY · PICK AN ISLAND" : activeTab == "presence" ? "LIVE STREAM · SWITCH ROOMS OR JOIN" : activeTab == "todo-list" ? "COMMAND & INVALIDATION · TOGGLE A TASK" : activeTab == "notebook" ? "MODULES, PROPS & SLOTS · EDIT & SAVE" : "TARGET PREDICATES · SWITCH PLATFORM"}</Text>
             {if activeTab == "island-weather" {
               <WeatherPreview />
+            }}
+            {if activeTab == "presence" {
+              <PresencePreview />
             }}
             {if activeTab == "todo-list" {
               <TodoPreview />
             }}
+            {if activeTab == "notebook" {
+              <NotebookPreview />
+            }}
             {if activeTab == "adaptive-card" {
               <AdaptivePreview />
-            }}
-            {if activeTab == "counter" {
-              <CounterPreview />
             }}
           </Column>
         </Box>
