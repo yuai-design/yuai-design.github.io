@@ -103,6 +103,25 @@ a:hover {
   max-width: 680px;
 }
 
+.yuai-primary-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.8rem 1.5rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ff6b4a 0%, #e04f33 100%);
+  color: #fffaf0;
+  font-weight: 700;
+  border: 1px solid rgba(244, 194, 88, 0.65);
+  box-shadow: 0 8px 24px rgba(255, 107, 74, 0.3);
+  transition: transform 150ms ease, filter 150ms ease;
+}
+
+.yuai-primary-link:hover {
+  color: #fffaf0;
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
 .yuai-ghost-link {
   display: inline-flex;
   align-items: center;

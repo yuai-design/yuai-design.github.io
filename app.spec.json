@@ -39,7 +39,7 @@
   },
   "schemas": [
     {
-      "name": "Feature",
+      "name": "Benefit",
       "fields": [
         {
           "name": "id",
@@ -139,10 +139,10 @@
       "commands": []
     },
     {
-      "name": "Catalog",
+      "name": "Benefits",
       "queries": [
         {
-          "name": "features",
+          "name": "list",
           "params": [
             {
               "name": "filter",
@@ -158,7 +158,7 @@
             "kind": "list",
             "item": {
               "kind": "schema",
-              "name": "Feature"
+              "name": "Benefit"
             }
           }
         }

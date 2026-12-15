@@ -62,11 +62,11 @@ async function hydrateStaticSite() {
         },
       },
     },
-    Catalog: {
+    Benefits: {
       queries: {
-        features({ filter = "" }) {
+        list({ filter = "" }) {
           const q = String(filter).toLowerCase().trim();
-          const all = catalogData["Catalog.features"] || [];
+          const all = catalogData["Benefits.list"] || [];
           if (!q) return all;
           return all.filter(
             (f) =>

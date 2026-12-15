@@ -1,47 +1,47 @@
 {
   "PacificWeather.current": {
     "island": "Honolulu, Oʻahu",
-    "region": "HAWAIʻI  •  STATIC PRE-RENDER",
+    "region": "HAWAIʻI  •  PACIFIC",
     "tempC": 27.4,
     "windKmh": 18.2,
     "condition": "Warm Trade Winds"
   },
-  "Catalog.features": [
+  "Benefits.list": [
     {
-      "id": "static-hydration",
-      "name": "Static Build + Seamless Wasm Hydration",
+      "id": "seo-and-speed",
+      "name": "Instant Load & Full SEO",
       "category": "WEB & SEO",
-      "summary": "Pre-renders complete, search-engine-indexable HTML with an embedded .ysnap snapshot so the browser Wasm VM picks up right where the build left off."
+      "summary": "Pre-render static pages or server-render on demand. Search engines see complete HTML immediately, and interactions wake up seamlessly."
     },
     {
-      "id": "explicit-ports",
-      "name": "Explicit Data Ports & Declarative Invalidation",
-      "category": "DATA LAYER",
-      "summary": "Zero HTTP or SQL inside the UI language. Declare queries, live streams, and commands with invalidates [list] and Stale(T) transitions."
+      "id": "clean-data",
+      "name": "Zero-Boilerplate Data",
+      "category": "DATA",
+      "summary": "Declare the queries, live streams, and actions your UI needs. Loading, refreshing, and error states are handled right in the language."
     },
     {
-      "id": "signed-snapshots",
-      "name": "HMAC-SHA256 Signed Snapshots (.ysnap)",
-      "category": "SECURITY",
-      "summary": "Rematerialize VM state on-demand for stateless server deltas or cross-device handoff with constant-time forgery protection."
+      "id": "scoped-styles",
+      "name": "Scoped Styles Built In",
+      "category": "STYLES",
+      "summary": "Write clean, component-scoped styles with responsive breakpoints and dark mode—no CSS-in-JS runtime or class name collisions."
     },
     {
-      "id": "when-target",
-      "name": "Target Pattern Matching & Auto-Migration",
-      "category": "MULTI-PLATFORM",
-      "summary": "Use `when target { port(ios) => ... }` in both styles and markup, with `yuai check` and `yuai fix` for requires <-> provides safety."
+      "id": "bring-your-backend",
+      "name": "Bring Your Own Backend",
+      "category": "BACKEND",
+      "summary": "Connect directly to Postgres, SQLite, REST, or GraphQL from TypeScript, Swift, Crystal, or Rust with full type safety."
     },
     {
-      "id": "language-plugins",
-      "name": "Language-Agnostic Contract Spec & Plugins",
-      "category": "ECOSYSTEM",
-      "summary": "Dedicated integration libraries (yuai-ts, yuai-swift, yuai-crystal, yuai-rust) consume `yuai spec` JSON to generate native typed providers."
+      "id": "multi-platform",
+      "name": "Ship to Mobile & Desktop Too",
+      "category": "MOBILE & DESKTOP",
+      "summary": "Start with a web app and expand to native iOS, macOS, or terminal UIs later—with automatic checks and one-command migration."
     },
     {
-      "id": "tooling",
-      "name": "LSP, Tree-sitter Grammar & Hot Reload",
-      "category": "DX",
-      "summary": "Built-in JSON-RPC Language Server with quick-fixes, Tree-sitter syntax highlighting, and state-preserving `yuai dev` hot reload."
+      "id": "editor-dx",
+      "name": "Great Editor Experience",
+      "category": "EDITOR & DX",
+      "summary": "Enjoy state-preserving hot reload, syntax highlighting, hover docs, and one-click quick fixes right in your editor."
     }
   ]
 }

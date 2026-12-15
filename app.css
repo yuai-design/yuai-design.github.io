@@ -21,7 +21,7 @@
   gap: 1.5rem;
 }
 .y-Main-hero {
-  padding: 3.5rem 3rem;
+  padding: 3.75rem 3rem;
   border-radius: 28px;
   color: #f4f1ea;
   border: 1px solid rgba(244, 194, 88, 0.35);
@@ -32,26 +32,18 @@
   font-size: 0.8rem;
 }
 .y-Main-heroTitle {
-  font-size: 3.3rem;
+  font-size: 3.4rem;
   font-weight: bold;
   color: #fffaf0;
 }
 .y-Main-heroLead {
-  font-size: 1.12rem;
+  font-size: 1.15rem;
   color: #cbe7e4;
 }
 .y-Main-actionRow {
   display: flex;
   flex-direction: row;
   gap: 0.9rem;
-}
-.y-Main-coralBtn {
-  padding: 0.8rem 1.5rem;
-  border-radius: 999px;
-  background: linear-gradient(135deg, #ff6b4a 0%, #e04f33 100%);
-  color: #fffaf0;
-  font-weight: bold;
-  border: 1px solid rgba(244, 194, 88, 0.6);
 }
 .y-Main-section {
   padding: 2.5rem;
@@ -66,7 +58,7 @@
 }
 .y-Main-sectionLead {
   color: #a9d1ce;
-  font-size: 1rem;
+  font-size: 1.02rem;
 }
 .y-Main-tabRow {
   display: flex;
