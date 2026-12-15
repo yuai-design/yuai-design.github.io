@@ -163,7 +163,7 @@
   height: 10px;
   border-radius: 50%;
   display: inline-block;
-  background: var(--y-background);
+  background: var(--y-dot--background);
 }
 .y-Playground-tabs {
   flex-wrap: wrap;
@@ -172,10 +172,10 @@
   padding: 1.12rem 0.95rem;
   font-family: monospace;
   font-size: 0.84rem;
-  background: var(--y-background);
-  color: var(--y-color);
+  background: var(--y-fileTab--background);
+  color: var(--y-fileTab--color);
   border: none;
-  border-top: var(--y-border-top);
+  border-top: var(--y-fileTab--border-top);
 }
 .y-Playground-liveBadge {
   font-size: 0.83rem;
@@ -206,8 +206,8 @@
   color: #e6f7f5;
 }
 .y-Playground-tok {
-  color: var(--y-color);
-  font-weight: var(--y-font-weight);
+  color: var(--y-tok--color);
+  font-weight: var(--y-tok--font-weight);
 }
 .y-Playground-previewPane {
   padding: 2rem;
@@ -237,9 +237,9 @@
   border-radius: 999px;
   font-weight: 600;
   font-size: 0.86rem;
-  background: var(--y-background);
-  color: var(--y-color);
-  border: var(--y-border);
+  background: var(--y-pill--background);
+  color: var(--y-pill--color);
+  border: var(--y-pill--border);
 }
 .y-AdaptivePreview-webCard {
   padding: 1.5rem;
@@ -282,7 +282,7 @@
 .y-CounterPreview-value {
   font-size: 3rem;
   font-weight: bold;
-  color: var(--y-color);
+  color: var(--y-value--color);
 }
 .y-CounterPreview-controls {
   display: flex;
@@ -329,7 +329,7 @@
   font-size: 0.96rem;
 }
 .y-Sheet-card {
-  padding: var(--y-padding);
+  padding: var(--y-card--padding);
   border-radius: 12px;
   background: var(--surface);
   border: 1px solid var(--outline);
@@ -368,9 +368,9 @@
   border-radius: 999px;
   font-weight: 600;
   font-size: 0.86rem;
-  background: var(--y-background);
-  color: var(--y-color);
-  border: var(--y-border);
+  background: var(--y-pill--background);
+  color: var(--y-pill--color);
+  border: var(--y-pill--border);
 }
 .y-PresencePreview-card {
   padding: 1.5rem;
@@ -420,8 +420,8 @@
   padding: 0.75rem 1rem;
   border-radius: 8px;
   background: var(--surface);
-  color: var(--y-color);
-  text-decoration: var(--y-text-decoration);
+  color: var(--y-item--color);
+  text-decoration: var(--y-item--text-decoration);
   cursor: pointer;
 }
 .y-WeatherPreview-wrap {
@@ -438,9 +438,9 @@
   border-radius: 999px;
   font-weight: 600;
   font-size: 0.86rem;
-  background: var(--y-background);
-  color: var(--y-color);
-  border: var(--y-border);
+  background: var(--y-pill--background);
+  color: var(--y-pill--color);
+  border: var(--y-pill--border);
 }
 .y-WeatherPreview-card {
   padding: 1.65rem;

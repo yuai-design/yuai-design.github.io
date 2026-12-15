@@ -4,11 +4,11 @@ component Styling {
       <Text>"A sync button has two independent inputs. Its color follows local state. Padding and the label adapt to the device."</Text>
       <CodeWindow filename="Status.yuai" sample="status" />
       <Heading>"Bind a scoped style"</Heading>
-      <Text>"Declare "<Term>"style"</Term>" inside the component. Separate declarations with semicolons. Compose styles with "<Term>"::base::pill(live)"</Term>" on the opening primitive and close with the primitive name alone. Another component can define its own pill."</Text>
+      <Text>"Declare "<Term>"style"</Term>" inside a component or at module level to share across components (and import with "<Term>"use"</Term>"). Define design tokens in a top-level "<Term>"theme"</Term>" block with optional "<Term>"when target"</Term>" overrides, reference them as "<Term>"$token"</Term>" in styles or "<Term>"theme.token"</Term>" in expressions, and compose styles with "<Term>"::base::pill(live)"</Term>" on primitives or child components."</Text>
       <Text>"Arguments are positional. The first supplies active and the second defaults to 14. Try "<Term>"::pill(live, 18)"</Term>". Interpolation can choose the entire color value or insert just a number before a unit. The VM reevaluates dynamic values as state changes."</Text>
       <Heading>"Layer rules or choose a view"</Heading>
       <Text>"Inside a style, every matching "<Term>"when target"</Term>" rule applies in order. Later matches win for the same property. A compact dark target gets both smaller padding and a dark background. An underscore matches everything, even after another match."</Text>
-      <Text>"Inside render, the first matching arm wins. Each arm produces one node, so wrap siblings in a Column or Row. Put "<Term>"_"</Term>" last for a fallback. No match produces no nodes."</Text>
+      <Text>"Inside render, the first matching arm wins. Wrap multiple sibling nodes in braces ("<Term>"{ <Heading>...</Heading> <Text>...</Text> }"</Term>") when an arm needs more than one element. Put "<Term>"_"</Term>" last for a fallback. No match produces no nodes."</Text>
       <Heading>"Describe a target"</Heading>
       <Text>"Name a reusable predicate with "<Term>"target"</Term>". Test "<Term>"port(web)"</Term>", "<Term>"form(tablet)"</Term>", "<Term>"scheme(dark)"</Term>" or "<Term>"supports(touch)"</Term>". Width accepts an unsigned integer with optional px and only the comparisons "<Term>"<"</Term>" and "<Term>">="</Term>". Combine tests with "<Term>"!"</Term>", "<Term>"&&"</Term>", "<Term>"||"</Term>" and parentheses."</Text>
       <Heading>"Respond to interaction"</Heading>

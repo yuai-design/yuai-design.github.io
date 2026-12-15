@@ -17,6 +17,8 @@ component Testing {
       <Text>"Keep the bundle, route, target and input sequence fixed. Capture the initial output and each dispatch result. Compare patches, demands, commands and listeners separately. Read node IDs from the rendered tree and demand and command IDs from their output batches."</Text>
       <Text>"For argument-specific fixtures, "<Term>"yuai render"</Term>" looks up the full demand ID first, then falls back to Source.operation. A missing fixture leaves a fresh demand pending. The CLI resolves up to eight rounds of subscriptions. To test errors or multiple stream updates, dispatch events directly."</Text>
       <Text>"Try the Presence example with two successful updates, a failed result and a recovery. Change rooms and assert one unsubscribe for the previous ID. Restore a snapshot with the same bundle and repeat an input to test that handlers are rebound."</Text>
+      <Heading>"Write declarative tests in Yuai"</Heading>
+      <Text>"You can also declare "<Term>"test \"name\" { ... }"</Term>" blocks directly in a "<Term>".yuai"</Term>" file and run them with "<Term>"yuai test ./App.yuai"</Term>". Steps like "<Term>"render"</Term>", "<Term>"click"</Term>", "<Term>"input"</Term>", "<Term>"submit"</Term>", "<Term>"shortcut"</Term>", "<Term>"provide"</Term>", "<Term>"stream"</Term>", "<Term>"reply"</Term>", "<Term>"reply_err"</Term>", "<Term>"expect"</Term>" and "<Term>"expect_renders <= N"</Term>" exercise the real VM deterministically with zero external harness code."</Text>
     </Reader>
   }
 }
