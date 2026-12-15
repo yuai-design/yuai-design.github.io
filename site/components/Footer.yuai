@@ -1,34 +1,12 @@
 component Footer {
   style footer {
     padding: 1.5rem 0 0.5rem;
-    gap: 0.65rem;
     color: var(--muted);
     font-size: 0.9rem;
   }
 
-  style signature {
-    font-family: var(--serif);
-    font-size: 1.6rem;
-    letter-spacing: -0.03em;
-    line-height: 1.2;
-    color: var(--ink);
-  }
-
-  style accent {
-    font-style: italic;
-    color: var(--accent);
-  }
-
-  style story {
-    max-width: 36rem;
-    font-size: 1rem;
-    margin-bottom: 0.8rem;
-  }
-
   fun render {
     <Column::footer>
-      <Text::signature>"Yuai means "<Span::accent>"love and friendship."</Span></Text>
-      <Text::story>"Build interfaces you love alongside teammates you trust. Agree on the shape of the data once, and every platform and backend can move forward together without waiting on each other."</Text>
       <Text>"Built with Yuai   ·   Static HTML + Wasm   ·   © Yuai Design"</Text>
     </Column>
   }

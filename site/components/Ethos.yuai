@@ -1,0 +1,86 @@
+component Ethos {
+  style section {
+    padding: 3.5rem 0;
+    gap: 2rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  style header {
+    gap: 0.9rem;
+    max-width: 46rem;
+  }
+
+  style kicker {
+    color: var(--spice);
+    font-size: 0.74rem;
+    font-weight: bold;
+    letter-spacing: 0.12em;
+  }
+
+  style heading {
+    font-weight: normal;
+    letter-spacing: -0.045em;
+    line-height: 1.08;
+  }
+
+  style accent {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  style intro {
+    color: var(--muted);
+    font-size: 1.08rem;
+  }
+
+  style pillars {
+    gap: 2.5rem;
+  }
+
+  style pillar {
+    padding-top: 1.25rem;
+    gap: 0.55rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  style pillarLabel {
+    color: var(--kicker);
+    font-size: 0.74rem;
+    font-weight: bold;
+    letter-spacing: 0.12em;
+  }
+
+  style pillarTitle {
+    font-size: 1.35rem;
+    font-weight: normal;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+
+  style pillarBody {
+    color: var(--muted);
+    font-size: 0.98rem;
+  }
+
+  fun render {
+    <Column::section id="ethos" a11y-role="region" a11y-label="The meaning of Yuai">
+      <Column::header>
+        <Text::kicker>"THE ETHOS"</Text>
+        <Heading::heading>"Yuai means "<Span::accent>"love and friendship."</Span></Heading>
+        <Text::intro>"Shared across several Asian languages, the name reflects two convictions at the heart of the language: devotion to the craft of UI, and a cooperative boundary between interface and data."</Text>
+      </Column>
+      <Row::pillars>
+        <Column::pillar>
+          <Text::pillarLabel>"LOVE"</Text>
+          <Text::pillarTitle>"For the craft of UI"</Text>
+          <Text::pillarBody>"Interfaces deserve a language designed for them. Components, state, and scoped styles stay concise, expressive, and free from host-framework ceremony—so your attention stays on the experience."</Text>
+        </Column>
+        <Column::pillar>
+          <Text::pillarLabel>"FRIENDSHIP"</Text>
+          <Text::pillarTitle>"Cooperation between UI and data"</Text>
+          <Text::pillarBody>"Your UI and data layers meet as equals across a typed contract. Components declare what they read and emit; your backend or host app fulfills it cleanly without either side entangling the other."</Text>
+        </Column>
+      </Row>
+    </Column>
+  }
+}

@@ -58,27 +58,62 @@
   color: var(--y-color);
   font-weight: var(--y-font-weight);
 }
-.y-Footer-footer {
-  padding: 1.5rem 0 0.5rem;
-  gap: 0.65rem;
-  color: var(--muted);
-  font-size: 0.9rem;
+.y-Ethos-section {
+  padding: 3.5rem 0;
+  gap: 2rem;
+  border-top: 1px solid var(--rule);
 }
-.y-Footer-signature {
-  font-family: var(--serif);
-  font-size: 1.6rem;
-  letter-spacing: -0.03em;
-  line-height: 1.2;
-  color: var(--ink);
+.y-Ethos-header {
+  gap: 0.9rem;
+  max-width: 46rem;
 }
-.y-Footer-accent {
+.y-Ethos-kicker {
+  color: var(--spice);
+  font-size: 0.74rem;
+  font-weight: bold;
+  letter-spacing: 0.12em;
+}
+.y-Ethos-heading {
+  font-weight: normal;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+}
+.y-Ethos-accent {
   font-style: italic;
   color: var(--accent);
 }
-.y-Footer-story {
-  max-width: 36rem;
-  font-size: 1rem;
-  margin-bottom: 0.8rem;
+.y-Ethos-intro {
+  color: var(--muted);
+  font-size: 1.08rem;
+}
+.y-Ethos-pillars {
+  gap: 2.5rem;
+}
+.y-Ethos-pillar {
+  padding-top: 1.25rem;
+  gap: 0.55rem;
+  border-top: 1px solid var(--rule);
+}
+.y-Ethos-pillarLabel {
+  color: var(--kicker);
+  font-size: 0.74rem;
+  font-weight: bold;
+  letter-spacing: 0.12em;
+}
+.y-Ethos-pillarTitle {
+  font-size: 1.35rem;
+  font-weight: normal;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.y-Ethos-pillarBody {
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+.y-Footer-footer {
+  padding: 1.5rem 0 0.5rem;
+  color: var(--muted);
+  font-size: 0.9rem;
 }
 .y-Hero-banner {
   align-items: flex-start;

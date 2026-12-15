@@ -100,7 +100,7 @@ ul {
   margin-top: 1rem;
 }
 li p + p { margin-top: .45rem; }
-.y-Navbar-brand, .y-Hero-title, .y-SectionCard-heading, .y-WeatherPreview-temp {
+.y-Navbar-brand, .y-Hero-title, .y-Ethos-heading, .y-Ethos-pillarTitle, .y-SectionCard-heading, .y-WeatherPreview-temp {
   font-family: var(--serif);
 }
 .y-Navbar-brand { display: flex; gap: .48rem; align-items: center; }
@@ -116,6 +116,12 @@ li p + p { margin-top: .45rem; }
 .y-Hero-title { font-size: min(6.15vw, 5.1rem); }
 .y-Hero-kicker { display: flex; align-items: center; gap: .8rem; }
 .y-Hero-kicker::before { content: ""; width: 2.3rem; height: 2px; background: #e8744a; }
+.y-Ethos-heading { font-size: clamp(2.1rem, 3.5vw, 3.1rem); }
+.y-Ethos-section .y-Ethos-pillars {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2.5rem;
+}
 .y-SectionCard-heading { font-size: clamp(2.45rem, 4vw, 3.65rem); }
 .y-PlatformShowcase-tabRow { flex-wrap: wrap; }
 .y-PlatformShowcase-panel p { max-width: 47rem; }
@@ -181,6 +187,8 @@ li p + p { margin-top: .45rem; }
   .y-WeatherPreview-wrap .y-WeatherPreview-card { padding: 1.15rem; }
   .y-WeatherPreview-card .y-WeatherPreview-title { font-size: 1.2rem; }
   .y-WeatherPreview-card .y-WeatherPreview-temp { font-size: 2.5rem; }
+  .y-Main-shell .y-Ethos-section { padding: 2.5rem 0; }
+  .y-Ethos-section .y-Ethos-pillars { grid-template-columns: 1fr; gap: 1.5rem; }
   .y-Main-shell .y-SectionCard-card { padding: 2.75rem 0; }
   .y-Main-shell .y-Playground-playground { padding-bottom: 3rem; }
   ul { grid-template-columns: 1fr; gap: 0; }
