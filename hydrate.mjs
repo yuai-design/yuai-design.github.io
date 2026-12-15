@@ -1,5 +1,5 @@
 import initWasm, { YuaiVm } from "./wasm/yuai.js?v=a4c18e1b";
-import { applyPatches, bindEvents } from "./dom.mjs?v=830bd024";
+import { applyPatches, bindEvents } from "./dom.mjs?v=3dc9bceb";
 
 const ISLANDS = {
   honolulu: { label: "Honolulu, Oʻahu", region: "HAWAIʻI  •  LIVE OPEN-METEO", lat: 21.3069, lon: -157.8583 },
@@ -140,20 +140,7 @@ async function hydrateStaticSite() {
   };
 
   function updateView(patches) {
-    // Structural changes (notably token lists) renumber later VM nodes.
-    // Apply sibling changes from the end so inserted IDs cannot shadow
-    // pending targets, then restore the VM's preorder anchors.
-    const structural = patches.some(p =>
-      ["replace_node", "append_child", "remove_node"].includes(p.op)
-    );
-    if (!structural) return applyPatches(rootEl, patches);
-
-    const target = (patch) => patch.node_id ?? patch.parent_id;
-    applyPatches(rootEl, [...patches].sort((a, b) => target(b) - target(a)));
-    rootEl.querySelectorAll("[data-y]").forEach((node, index) => {
-      const id = String(index + 1);
-      if (node.dataset.y !== id) node.dataset.y = id;
-    });
+    applyPatches(rootEl, patches);
   }
 
   async function runStep(initialBatch) {

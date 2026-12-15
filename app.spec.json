@@ -7,6 +7,7 @@
       "Button",
       "Code",
       "Column",
+      "Form",
       "Heading",
       "Input",
       "Item",
@@ -56,7 +57,8 @@
     ],
     "events": [
       "click",
-      "input"
+      "input",
+      "submit"
     ]
   },
   "schemas": [
