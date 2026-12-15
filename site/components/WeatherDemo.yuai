@@ -1,3 +1,7 @@
+import { Forecast, PacificWeather } from "../sources.yuai"
+import { SectionCard } from "./SectionCard.yuai"
+import { CodeWindow } from "./CodeWindow.yuai"
+
 component WeatherDemo {
   state island : String = "honolulu"
 

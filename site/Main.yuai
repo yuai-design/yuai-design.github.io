@@ -1,13 +1,10 @@
-import "./sources.yuai"
-import "./components/Navbar.yuai"
-import "./components/Hero.yuai"
-import "./components/SectionCard.yuai"
-import "./components/CodeWindow.yuai"
-import "./components/WeatherDemo.yuai"
-import "./components/PlatformShowcase.yuai"
-import "./components/BenefitsExplorer.yuai"
-import "./components/QuickStart.yuai"
-import "./components/Footer.yuai"
+import { Navbar } from "./components/Navbar.yuai"
+import { Hero } from "./components/Hero.yuai"
+import { WeatherDemo } from "./components/WeatherDemo.yuai"
+import { PlatformShowcase } from "./components/PlatformShowcase.yuai"
+import { BenefitsExplorer } from "./components/BenefitsExplorer.yuai"
+import { QuickStart } from "./components/QuickStart.yuai"
+import { Footer } from "./components/Footer.yuai"
 
 component Main {
   style shell {

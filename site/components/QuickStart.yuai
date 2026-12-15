@@ -1,3 +1,6 @@
+import { SectionCard } from "./SectionCard.yuai"
+import { CodeWindow } from "./CodeWindow.yuai"
+
 component QuickStart {
   style sdkCard {
     padding: 1.25rem;
