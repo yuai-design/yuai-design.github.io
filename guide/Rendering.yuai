@@ -1,7 +1,10 @@
 component Rendering {
   fun render {
     <Reader page="Rendering" previous="Tooling" back="../tooling/" following="Hosts" onward="../hosts/">
-      <Text>"The same task can appear as a web button or a terminal control. A renderer interprets the view for its target. The source still reads a task and accepts its ID."</Text>
+      <Text>"The same compiled view can render as a web page, a native mobile screen, a desktop window or a terminal control—and because Yuai runs inside a tiny portable VM, where the VM executes is completely independent from where the pixels are drawn."</Text>
+      <Heading>"Run on-device or server-hosted (SSR & SDUI)"</Heading>
+      <Text>"Because the VM is pure, deterministic and speaks one compact patch protocol, server-side rendering is trivial—not only for HTML on the web, but for native mobile and desktop apps too. Run the exact same "<Term>".ybc"</Term>" bundle inside an on-device kernel for instant offline-first native execution, or run it in a server-hosted kernel that streams native UI patches to a thin SwiftUI, Jetpack Compose, browser DOM or desktop shell."</Text>
+      <Text>"A single mobile or web app can even mix both modes or hand off mid-session via "<Term>".ysnap"</Term>" snapshots: render initial state on the server next to your database, deliver the tree and snapshot, and either continue driving patches from the server or take over locally on-device with zero re-render and zero UI code changes."</Text>
       <Heading>"Check the target, then compile"</Heading>
       <Text>"From the folder containing SharedTask.yuai and data.json, check the component against three sets of capabilities. Compile it once and render the resulting bytecode in the terminal."</Text>
       <CodeWindow filename="Terminal" sample="render" />

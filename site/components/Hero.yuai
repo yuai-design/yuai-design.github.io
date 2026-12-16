@@ -53,7 +53,7 @@ component Hero {
     <Column::banner yuai:role="banner" yuai:label="Yuai">
       <Text::kicker>"YUAI / A META LANGUAGE FOR UI"</Text>
       <Heading::title>"One language."<Span::accent>"Any platform."</Span></Heading>
-      <Text::lead>"Write components, reactive signals, scoped styles, and typed data contracts in Yuai. Bind directly to native controls on Web, SwiftUI, Jetpack Compose, GTK4/Adwaita, WinUI 3, GPUI, Garnet, and Ratatui—with zero I/O inside the UI."</Text>
+      <Text::lead>"Write components, reactive signals, scoped styles, and typed data contracts in Yuai. Its portable VM runs on-device or on the server—driving web SSR, Wasm hydration, and on-device or server-hosted native UIs across SwiftUI, Compose, GTK4, WinUI 3, GPUI, Garnet, and Ratatui."</Text>
       <Row::actions>
         <Link::primaryLink href="./docs/">"Quick start →"</Link>
         <Link::ghostLink href="#live-demo">"Try the demos ↓"</Link>

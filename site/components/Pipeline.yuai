@@ -55,12 +55,12 @@ component Pipeline {
       </Box>
       <Column::steps>
         <Box>
-          <Text::point>"Agree on the data."</Text>
-          <Text>"One source can feed a live count and a rolling history across eight host languages. Each view chooses what to keep while the host opens a single typed subscription."</Text>
+          <Text::point>"Run on the server or on-device."</Text>
+          <Text>"The portable VM decouples where your UI runs from where it renders. Making web SSR trivial is only half of it: the exact same VM and patch stream can run locally on a phone or desktop, or inside a server-hosted kernel driving native mobile and web shells uniformly from wherever you choose."</Text>
         </Box>
         <Box>
-          <Text::point>"Replay an interaction."</Text>
-          <Text>"Signals, derived values, commands and pure helpers run inside a deterministic VM. Replay any event sequence with fixture data to verify rendered patches and emitted commands."</Text>
+          <Text::point>"Agree on the data."</Text>
+          <Text>"One source can feed a live count and a rolling history across eight host languages. Each view chooses what to keep while the host opens a single typed subscription—and any event sequence replays deterministically with fixture data."</Text>
         </Box>
         <Box>
           <Text::point>"Bind directly to every platform."</Text>
