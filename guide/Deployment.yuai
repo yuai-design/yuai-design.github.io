@@ -9,6 +9,8 @@ component Deployment {
       <Link href="../rendering/">"Publish static HTML or hydrate in Wasm →"</Link>
       <Heading>"Keep the session on the server"</Heading>
       <Text>"A shell can send a button event and apply the returned patches. One long-lived VM per session preserves subscriptions. Restoring a signed snapshot per request avoids retaining a live VM between interactions, but requires separate handling for in-flight work. A disconnected shell needs an explicit recovery path."</Text>
+      <Text>"The same activation can originate in a local control or arrive from a remote shell. Given the host from A connected app and the current button ID, forward it once. Node also needs the first SSR response. Crystal uses the driver and resolver from its recipe."</Text>
+      <LanguageSamples group="event" />
       <Link href="../remote/">"Follow a remote interaction →"</Link>
       <Heading>"Move the session"</Heading>
       <Text>"Transfer the matching bundle and snapshot. Restore rebuilds bindings while preserving serialized state. Reattach external resources, update the device profile and reconcile the mounted view. A chart buffer referenced by a process-local handle must be resolved again at the destination."</Text>

@@ -3,7 +3,8 @@ component Remote {
     <Reader>
       <Text>"Keep the VM next to the application and send the shell only what it needs to draw. In this example the server owns Tasks and its VM. The browser owns the DOM. A native shell can consume the same patches if it implements the same node operations."</Text>
       <Heading>"Start a session"</Heading>
-      <Text>"Use the Node provider from A connected app without the scripted click. Create one provider and session per authenticated client. Load the matching bundle bytes. Call start once and await each input before starting the next. The first batch contains the baseline tree and subsequent data patches."</Text>
+      <Link href="../connected/#ts">"Open the TypeScript provider →"</Link>
+      <Text>"Select TypeScript in A connected app and use its Node provider without the scripted click. Create one provider and session per authenticated client. Load the matching bundle bytes. Call start once and await each input before starting the next. The first batch contains the baseline tree and subsequent data patches."</Text>
       <CodeWindow filename="session.mjs" sample="session.mjs" />
       <Text>"The revision belongs to this example’s transport. Yuai supplies the patch list. This small resolver handles the task’s query and command. For ambient listeners or subscriptions use the full output loop. Resolve commands only on the server and authorize writes there."</Text>
       <Heading>"Connect a browser shell"</Heading>

@@ -1,29 +1,17 @@
 component Sources {
   fun render {
     <Reader>
-      <Text>"A task shared between devices needs a home outside the view. A source names what the UI can ask for. Ports carry messages between the Yuai virtual machine and the host that does the work."</Text>
-      <Heading>"Move ownership to the host"</Heading>
-      <Text>"Save this version as SharedTask.yuai. The schema describes one task. The query reads it and the command requests a change by ID. The command declares a task on success and a string on failure."</Text>
-      <CodeWindow filename="SharedTask.yuai" sample="shared" />
-      <Heading>"Follow a read"</Heading>
-      <Text>"When the view needs Tasks.current, the VM emits a subscription with a demand ID. The host looks up the task and sends a DataResult with that ID. The view can show Pending while it waits, Ready with the task, or Failed with the error."</Text>
-      <Heading>"Follow a write"</Heading>
-      <Text>"Clicking Finish sends a user event into the VM. Out comes a toggle command with the task ID. The host performs the write and returns a CommandResult with the command ID. These two IDs serve different purposes. One identifies the record, the other pairs a reply with a request."</Text>
-      <Text>"On success, invalidates [current] requests a refresh of the active query. The next data result supplies the updated task. A failed command does not trigger this refresh. The Failed branch above handles query errors."</Text>
-      <Heading>"Observe a command"</Heading>
-      <CodeWindow filename="Collect.yuai" sample="collect" />
-      <Text>"Calling "<Term>"Runtime.gc(pid: 9)"</Term>" returns a reactive "<Term>"Signal"</Term>" scoped to that exact invocation. Store it in a "<Term>"signal"</Term>" (type inferred, or written explicitly as "<Term>"Signal(CommandState(String, Any))"</Term>"), a map inside a loop ("<Term>"jobs[pid] = Runtime.gc(pid: pid)"</Term>"), or pass it to a child component."</Text>
-      <Text>"Match the signal with "<Term>"when gc"</Term>" across Idle, Running, Succeeded and Failed, or read fields like "<Term>"gc.isRunning"</Term>". Calling the command again replaces the signal with a fresh ID, so late replies from earlier runs never overwrite newer ones. Use "<Term>"ok"</Term>" and "<Term>"err"</Term>" on the call when completion must trigger another state update."</Text>
-      <Link href="../surfaces/">"Choose a renderer and its component contracts →"</Link>
-      <Heading>"Bind your own data"</Heading>
-      <Text>"Inspect the contract below. Use its schemas and source signatures to implement current and toggle in any of the eight official source packages ("<Term>"yuai-source-crystal"</Term>", "<Term>"yuai-source-ts"</Term>", "<Term>"yuai-source-swift"</Term>", "<Term>"yuai-source-rust"</Term>", "<Term>"yuai-source-jvm"</Term>", "<Term>"yuai-source-go"</Term>", "<Term>"yuai-source-python"</Term>", "<Term>"yuai-source-dotnet"</Term>"). The same interface can point to an in-memory store in a test and a database in production."</Text>
-      <Text>"The first command prints the Contract Spec JSON. Run the second with any language codegen plugin on PATH (such as "<Term>"yuai-codegen-ts"</Term>", "<Term>"yuai-codegen-rust"</Term>", "<Term>"yuai-codegen-swift"</Term>" or "<Term>"yuai-codegen-crystal"</Term>")."</Text>
-      <CodeWindow filename="Terminal" sample="spec" />
-      <Heading>"Read the contract"</Heading>
-      <Text>"A plugin reads one JSON contract on standard input and writes generated code to standard output. Use "<Term>"-o"</Term>" to save either spec or codegen output. Both commands accept source or a compiled bundle."</Text>
-      <Text>"Look for "<Term>"spec_version"</Term>", "<Term>"entry"</Term>", "<Term>"requires"</Term>", "<Term>"schemas"</Term>" and "<Term>"sources"</Term>". Each source separates queries, streams and commands. Parameters carry a name, type, optional flag and default. Commands also list invalidations."</Text>
-      <Text>"Use ID, String, Int, Float, Bool and Unit for common values or name a schema. For binary data choose Bytes or a host-owned Handle. Check how your binding generator maps them. Compose them with "<Term>"List(TaskData)"</Term>", "<Term>"Option(String)"</Term>" or "<Term>"Result(TaskData, String)"</Term>". The spec represents these as nested type objects."</Text>
-      <Text>"Call operations with named arguments. A literal default makes a parameter optional. Check the supplied arguments at the host boundary and apply omitted defaults. Keep commands in event handlers. Rendering should only describe what the view needs."</Text>
+      <Text>"A store can count finished tasks in one session. To reopen the same task on another device, let the application own the record. Declare the two operations this screen needs."</Text>
+      <CodeWindow filename="SharedTask.yuai" sample="task-view" />
+      <Heading>"Read the current record"</Heading>
+      <Text>"The schema names three fields. "<Term>"Tasks.current()"</Term>" asks for one record. The VM subscribes and the host replies using the demand ID. Until then the reader sees Loading. A successful reply binds task in Ready. A failed read shows the error."</Text>
+      <Heading>"Request a change"</Heading>
+      <Text>"Press Finish. The view sends the task ID to "<Term>"toggle"</Term>". The host decides whether to accept the change and replies using the command ID. The task ID identifies a record. The command ID identifies this attempt."</Text>
+      <Heading>"Wait for fresh data"</Heading>
+      <Text>"A successful write triggers "<Term>"invalidates [current]"</Term>". The VM asks for a fresh record. When its done field is true the label becomes Reopen. A rejected write leaves the old label in place. To show the write error, observe the command separately."</Text>
+      <Text>"This screen asks for another value after a write. For values that change while the reader is idle, open a stream."</Text>
+      <Link href="../effects/">"Track an individual command or render a keyed list →"</Link>
+      <Link href="../providers/">"Implement the Tasks provider →"</Link>
     </Reader>
   }
 }

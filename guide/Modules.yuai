@@ -1,19 +1,15 @@
 component Modules {
   fun render {
     <Reader>
-      <Text>"A namespace comes from a directory or an inline module. Start with one file, then move definitions without changing their callers."</Text>
-      <CodeWindow filename="Modules.yuai" sample="modules" />
-      <Heading>"Choose the entry"</Heading>
-      <Text>"The compiler prefers the first Main or App in the entry file’s outer module, then its first component. Keep each standalone example in a separate directory. A file build recursively reads the entry directory and its descendants."</Text>
-      <Heading>"Import a name"</Heading>
-      <Text>"Use "<Term>"use notes::Caption"</Term>" for one symbol, "<Term>"use travel::{MapKey, Compass}"</Term>" for a group, "<Term>"as"</Term>" to alias collisions ("<Term>"use gtk4::HeaderBar as GtkHeader"</Term>"), or "<Term>"use travel::*"</Term>" for every member. A missing named import is a compile error. Target and pack components follow the exact same rules — including lowercase elements like "<Term>"use web::{img, dialog}"</Term>" or qualified "<Term>"<web::img::cover src={url} />"</Term>"."</Text>
-      <Heading>"Share a calculation"</Heading>
-      <Text>"Declare a pure "<Term>"fun"</Term>" at module scope for shared calculations such as formatKb in Language. Keep it inside a component if only that component needs it. Call helpers with positional arguments. The typechecker rejects state assignments and command calls in helpers."</Text>
-      <Text>"Use "<Term>"fun render"</Term>" for markup. To show the current location there, read "<Term>"Route.path"</Term>" or a host-supplied parameter such as "<Term>"Route.params.pid"</Term>"."</Text>
-      <Heading>"Split the file"</Heading>
-      <Text>"Save the example as Main.yuai. Move MapKey into "<Term>"travel/Key.yuai"</Term>" and Compass into "<Term>"travel/Compass.yuai"</Term>". Remove the entire inline travel block from Main. Keep the imports and the notes module. Run "<Term>"yuai render ./Main.yuai"</Term>" and expect the same four lines."</Text>
-      <Text>"The folder supplies travel regardless of the filenames. Siblings see each other directly. A deeper folder such as travel/icons becomes "<Term>"travel::icons"</Term>". The compiler resolves qualified paths and closing tags unambiguously against component and port symbols, so both "<Term>"<components::Hero::banner />"</Term>" and "<Term>"<web::div::card>...</web::div>"</Term>" distinguish module paths from style references."</Text>
-      <Text>"When checking or compiling a project, "<Term>"yuai.toml"</Term>" manifests and multi-file modules are discovered automatically. When checking a subset of targets, inactive "<Term>"when target"</Term>" arms are pruned so you do not need to load manifests for targets you are not building."</Text>
+      <Text>"A component can move to its own file without changing where it keeps state. Try this with the map key and compass for a trip. Start in an empty directory with one file named Main.yuai."</Text>
+      <CodeWindow filename="Main.yuai" sample="modules" />
+      <Heading>"Read a qualified name"</Heading>
+      <Text>"The travel module owns two components. The grouped "<Term>"use"</Term>" brings both into scope. The last line calls Compass by its full name. Render with "<Term>"yuai render Main.yuai"</Term>" and look for North up twice."</Text>
+      <Heading>"Give the module a directory"</Heading>
+      <Text>"Move just the MapKey definition to "<Term>"travel/Key.yuai"</Term>" and Compass to "<Term>"travel/Compass.yuai"</Term>". Remove the inline travel block. Leave the imports and notes module in Main.yuai. Render again. The directory supplies the same namespace, so all four lines stay in order."</Text>
+      <Heading>"Choose what to share"</Heading>
+      <Text>"Use "<Term>"as"</Term>" to rename a conflicting import. You can also share a pure helper at module scope. Give it arguments and return a calculated value. When two distant components need to change a common value, use a store."</Text>
+      <Link href="../cli/">"Check project discovery and entry selection →"</Link>
     </Reader>
   }
 }

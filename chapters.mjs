@@ -2,18 +2,19 @@
 export const tracks = {
   Learn: [
     ["Start", "", "Getting started", "Meet the VM and run your first component."],
-    ["Connected", "connected", "A connected app", "Bind a real task provider and finish a task from Node."],
+    ["Connected", "connected", "A connected app", "Bind a real task provider and follow a button event."],
     ["Deployment", "deployment", "Where to run the VM", "Choose local execution, SSR, remote sessions or takeover."],
   ],
   "Write Interfaces": [
-    ["Language", "language", "Language", "Expressions, branches, enums and keyed lists."],
-    ["Composition", "components", "Components", "Properties, slots, events and ambient listeners."],
-    ["Workspace", "reactivity", "Signals and stores", "Share state, navigate and test reactive updates."],
+    ["Language", "language", "Local state and conditions", "Follow a keystroke through an expression and a conditional view."],
+    ["Composition", "components", "Components", "Pass inputs and share an editor through slots."],
+    ["Modules", "modules", "Modules", "Organize and import reusable components."],
+    ["Workspace", "reactivity", "Signals and stores", "Choose local signals or a shared store."],
+    ["Navigation", "navigation", "Navigation", "Open a screen and respond to incoming route changes."],
     ["Sources", "sources-and-ports", "Sources and commands", "Read, mutate and refresh typed application data."],
     ["Streams", "streams", "Streams", "Share subscriptions and accumulate incremental data."],
     ["Styling", "styling", "Styling and themes", "Scope styles and respond to target and interaction changes."],
     ["Surfaces", "surfaces", "Native surfaces", "Choose primitives, standard adapters, native bindings and packs."],
-    ["Modules", "modules", "Modules", "Organize and import reusable components."],
     ["Testing", "testing", "Testing", "Replay fixtures and run declarative tests."],
   ],
   Integrate: [
@@ -34,6 +35,10 @@ export const tracks = {
   ],
   Reference: [
     ["Values", "values", "Types and built-ins", "Look up value semantics, functions and collection methods."],
+    ["Controls", "controls", "Controls and events", "Look up primitives, named slots, event handlers and shortcuts."],
+    ["StyleRules", "style-rules", "Style rules", "Check predicates, state selectors and platform units."],
+    ["Effects", "effects", "Commands and stream views", "Track writes, preserve row identity and combine readings."],
+    ["TestSteps", "test-steps", "Test steps", "Replay actions, deliver results and check render counts."],
     ["Cli", "cli", "CLI and configuration", "Command inputs, output artifacts and project discovery."],
     ["Tooling", "tooling", "Diagnostics and LSP", "Understand E0101–E0106 and preview repairs."],
     ["Wire", "wire", "Events and patches", "Look up wire fields and delivery operations."],

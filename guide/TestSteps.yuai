@@ -1,0 +1,21 @@
+component TestSteps {
+  fun render {
+    <Reader>
+      <Text>"Run "<Term>"yuai test ./App.yuai"</Term>" to execute the test blocks in a sample. A zero-test result means no assertions ran."</Text>
+      <Heading>"Set up a render"</Heading>
+      <Text>"Start with render Component, optionally followed by route and a quoted path or target and a port name. Unknown targets fall back to the default profile, and a declared port starts with no packs. Check pack activation separately with an explicit host target. Text assertions use substring matching. Render budgets count executed component renders."</Text>
+      <Heading>"Drive the interface"</Heading>
+      <Text>"Use "<Term>"click"</Term>" with a button label, "<Term>"input"</Term>" with a control label and a value, or "<Term>"submit"</Term>" for a form. Use "<Term>"shortcut"</Term>" for a host listener and "<Term>"navigate"</Term>" for an incoming route change."</Text>
+      <Heading>"Deliver results"</Heading>
+      <Text>"Use "<Term>"provide"</Term>" and "<Term>"provide_err"</Term>" for reads and "<Term>"reply"</Term>" and "<Term>"reply_err"</Term>" for commands. A stream step appends an item to a list. Deliver scalar readings with provide."</Text>
+      <CodeWindow filename="Presence.yuai" sample="presence" />
+      <Heading>"Assert the result"</Heading>
+      <Text>"Use "<Term>"expect"</Term>" for visible text, "<Term>"expect_not"</Term>" for its absence and "<Term>"expect_renders <= 3"</Term>" to bound executed component renders."</Text>
+      <CodeWindow filename="Workspace.yuai" sample="workspace" />
+      <Heading>"Make the replay deterministic"</Heading>
+      <Text>"Keep the bundle, route, target and input sequence fixed. Capture the initial output and each dispatch result. Compare patches, demands, commands and listeners separately. Read node IDs from the rendered tree and demand and command IDs from their output batches."</Text>
+      <Text>"For argument-specific fixtures, "<Term>"yuai render"</Term>" looks up the full demand ID first, then falls back to Source.operation. A missing fixture leaves a fresh demand pending. The CLI resolves up to eight rounds of subscriptions. To test errors or multiple stream updates, dispatch events directly."</Text>
+      <Text>"Try the Presence example with two successful updates, a failed result and a recovery. Change rooms and assert one unsubscribe for the previous ID. Restore a snapshot with the same bundle and repeat an input to test that handlers are rebound."</Text>
+    </Reader>
+  }
+}

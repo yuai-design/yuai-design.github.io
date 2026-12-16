@@ -1,0 +1,4 @@
+      <Text>"Put the source and Garnet shard src directories on CRYSTAL_PATH. Link libyuai and make it discoverable at runtime. Keep the initial batch and dispatch every result. This loop handles the two operations in SharedTask and lets the driver read the final tree."</Text>
+      <CodeWindow syntax="crystal" filename="tasks.cr" sample="tasks.cr" />
+      <Text>"On activation call "<Term>"resolve.call(driver.click(button_id))"</Term>" followed by "<Term>"driver.sync!"</Term>". Preserve the string demand ID exactly. For a stream use dispatch_stream_delta. To resume use Yuai::VM.restore(bundle, snapshot) and reconnect active demands from tree_json."</Text>
+      <Link href="https://github.com/yuai-design/yuai-source-crystal">"Crystal VM and generator ↗"</Link>

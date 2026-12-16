@@ -1,0 +1,4 @@
+      <Text>"Reference Yuai.Source and Yuai.Target.WinUI, enable implicit usings and deploy the native yuai library for your process architecture. Place this method in the window class. A headless application can use YuaiTarget.DefaultWeb() and omit the WinUI reference."</Text>
+      <CodeWindow syntax="csharp" filename="tasks.cs" sample="tasks.cs" />
+      <Text>"SendUserEvent and SendHostEvent accept native payloads. Subscribe to SnapshotChanged and RouteRequested for application integration. SaveSnapshot and RestoreSnapshot move state. Dispose the host when the window closes."</Text>
+      <Link href="https://github.com/yuai-design/yuai-source-dotnet">".NET binding and P/Invoke example ↗"</Link>

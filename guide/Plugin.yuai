@@ -2,7 +2,11 @@ component Plugin {
   fun render {
     <Reader>
       <Text>"Generate an operation catalog without parsing Yuai syntax. A plugin is an executable that reads one JSON contract on stdin and writes generated text on stdout. Yuai forwards stderr on a nonzero exit."</Text>
-      <CodeWindow filename="names.mjs" sample="names.mjs" />
+      <Heading>"Try a shipped generator"</Heading>
+      <Text>"Build the executable in your source repository and put it on PATH. Generate the task contract and inspect how the output represents TaskData before designing your own mapping."</Text>
+      <LanguageSamples group="generate" />
+      <Heading>"Write a minimal plugin in JavaScript"</Heading>
+      <CodeWindow syntax="javascript" filename="names.mjs" sample="names.mjs" />
       <Text>"Save the file as names.mjs. Run "<Term>"chmod +x names.mjs"</Term>" followed by "<Term>"yuai codegen SharedTask.ybc --plugin ./names.mjs -o operations.mjs"</Term>". The module exports Tasks.current and Tasks.toggle. To debug the input run "<Term>"yuai spec SharedTask.ybc -o contract.json"</Term>"."</Text>
       <Text>"The CLI launches a single executable directly. To supply generator-specific options, use a wrapper or pipe spec output to your generator. Keep logs off stdout."</Text>
       <Heading>"Contract Spec v2"</Heading>

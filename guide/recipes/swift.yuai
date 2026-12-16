@@ -1,0 +1,4 @@
+      <Text>"Compile YuaiRuntime.swift and the following code in the same target, bridge include/yuai.h and link libyuai.a for the destination architecture. Load SharedTask.ybc as Data from the app bundle. Construct the host on the main actor."</Text>
+      <CodeWindow syntax="swift" filename="tasks.swift" sample="tasks.swift" />
+      <Text>"Retain the host for the lifetime of the view. The wrapper announces iOS or macOS at boot. sendUserEvent forwards a control action. Save snapshot() and call restore(snapshot:) with matching bytes. The synchronous command callback returns a value as success. For an unknown ID this sample returns the unchanged task. Use a lower-level adapter for explicit error replies and stream delivery."</Text>
+      <Link href="https://github.com/yuai-design/yuai-source-swift">"Swift runtime and generator ↗"</Link>

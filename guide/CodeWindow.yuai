@@ -1,6 +1,7 @@
 component CodeWindow {
   property filename : String
   property sample : String
+  property syntax : String = "plain"
 
   style window {
     corner-radius: 16px;
@@ -54,7 +55,7 @@ component CodeWindow {
         <Span::dot("#22d3c5") />
         <Span::fileLabel>{filename}</Span>
       </Row>
-      <Code::code(filename == "Terminal")>
+      <Code::code(filename == "Terminal") data-syntax={syntax} data-sample={sample}>
         {when CodeSamples.tokens(name: sample) {
           Pending => <Span>"Loading..."</Span>
           Ready(tokens) =>

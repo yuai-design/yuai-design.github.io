@@ -1,3 +1,4 @@
+import { exampleTokens, expandExamples } from "./languages.mjs";
 import { tracks } from "./chapters.mjs";
 import { verifySite, verifySamples } from "./verify.mjs";
 import { execFileSync } from "node:child_process";
@@ -46,7 +47,18 @@ function build(input, output, data, title, description, hydrate = false) {
   const html = read(path).replace('href="./app.css"',
     `href="${stylesheet}?v=${hash("theme.css")}" />\n  <link rel="stylesheet" href="./app.css?v=${hash(output + "/app.css")}"`);
   writeFileSync(path, hydrate ? html.replace('src="./hydrate.mjs"',
-    `src="./hydrate.mjs?v=${hash("hydrate.mjs")}&amp;bundle=${hash("app.ybc")}&amp;data=${hash(data)}&amp;wasm=${hash("wasm/yuai_bg.wasm")}"`) : html);
+    `src="./hydrate.mjs?v=${hash("hydrate.mjs")}&amp;bundle=${hash("app.ybc")}&amp;data=${hash(data)}&amp;wasm=${hash("wasm/yuai_bg.wasm")}"`) : enhanceDocs(html, output));
+}
+
+// Docs ship as static HTML. A native disclosure works even without a script.
+function enhanceDocs(html, output) {
+  const menu = html.match(/<div [^>]*class="y-Reader-menu"[^>]*>[\s\S]*?<\/div>/)[0];
+  const title = menu.match(/<a [^>]*aria-current="page"[^>]*>(.*?)<\/a>/)[1].replace(/<[^>]+>/g, "");
+  const mobile = menu.replace(/ data-y="\d+"/g, "").replace('aria-label="Documentation"', 'aria-label="Mobile documentation"');
+  const drawer = `<details class="docs-drawer"><summary>Chapters<span>${title}</span></summary>${mobile}</details>`;
+  html = html.replace(menu, () => menu + drawer);
+  return html.includes("data-examples=") ? html.replace("</head>",
+    `<script defer src="${relative(output, "docs.js")}?v=${hash("docs.js")}"></script></head>`) : html;
 }
 
 samples("site/data.json", JSON.parse(read("site/data.json")), {
@@ -61,13 +73,13 @@ build("site/Main.yuai", ".", "site/data.json", "Yuai — A meta language for UI"
 
 const snippets = Object.fromEntries(readdirSync("samples/bindings").filter(file => file.includes(".")).map(file => [file, "bindings/" + file]));
 const fixtures = stage + "/data.json";
-samples(fixtures, {}, {
+samples(fixtures, exampleTokens(), {
   ...snippets,
   "screen.toml": "Screen/yuai.toml", "chart.toml": "Chart/yuai.toml",
   screen: "Screen.yuai", port: "bindings/screen/screen.port.yuai", pack: "bindings/screen/meters.pack.yuai",
   widget: "Widget.yuai", workspace: "Workspace.yuai", memory: "Memory.yuai", panel: "Panel.yuai", chart: "Chart.yuai",
   collect: "Collect.yuai", metrics: "Metrics.yuai", patch: "patch.json",
-  filter: "Filter.yuai",
+  filter: "Filter.yuai", signals: "Signals.yuai", navigation: "Navigation.yuai",
   notebook: "Notebook.yuai",
   modules: "Modules.yuai",
   status: "Status.yuai",
@@ -82,10 +94,28 @@ samples(fixtures, {}, {
   spec: "spec.sh", fixture: "SharedTask/data.json", test: "test.sh", render: "render.sh", static: "static.sh",
 });
 
+// Derive teaching excerpts from the same files exercised by verifySamples.
+const excerpts = JSON.parse(read(fixtures));
+for (const [sample, view, tests] of [["shared", "task-view", "task-tests"], ["presence", "room"]]) {
+  const key = name => `CodeSamples.tokens(${JSON.stringify({ name })})`;
+  const full = excerpts[key(sample)];
+  const split = full.findIndex(token => token.kind === "kw" && token.text === "test");
+  if (split < 1) throw Error("Missing tests in " + sample);
+  excerpts[key(view)] = full.slice(0, split);
+  if (tests) excerpts[key(tests)] = full.slice(split);
+}
+writeJSON(fixtures, excerpts);
+
+const recipes = Object.fromEntries(readdirSync("guide/recipes").map(file =>
+  [file.replace(/\.yuai$/, ""), read("guide/recipes/" + file)]));
 const pages = Object.values(tracks).flat();
 const destinations = new Set(pages.map(([, slug]) => slug));
 if (destinations.size !== pages.length) throw new Error("Duplicate chapter URL");
-const tokens = JSON.parse(read(fixtures));
+const syntaxes = { yuai: "yuai", json: "json", mjs: "javascript", toml: "toml", sh: "shell" };
+function codeWindow(tag, filename) {
+  const ext = filename === "Terminal" ? "sh" : filename.split(" · ")[0].split(".").pop();
+  return tag.includes("syntax=") ? tag : tag.replace("<CodeWindow", `<CodeWindow syntax="${syntaxes[ext] ?? "plain"}"`);
+}
 for (const [i, [entry, slug, title, description]] of pages.entries()) {
   const base = slug ? "../" : "./";
   const href = row => base + (row[1] ? row[1] + "/" : "");
@@ -97,11 +127,12 @@ for (const [i, [entry, slug, title, description]] of pages.entries()) {
   };
   const menu = Object.entries(tracks).map(([label, rows]) => [
     `<Text::group>${JSON.stringify(label)}</Text>`,
-    ...rows.map(row => `<Link::chapter(${row[1] === slug}) href="${href(row)}">${JSON.stringify(row[2])}</Link>`),
+    ...rows.map(row => `<Link::chapter(${row[1] === slug})${row[1] === slug ? ' aria-current="page"' : ''} href="${href(row)}">${JSON.stringify(row[2])}</Link>`),
   ].join("\n")).join("\n");
-  const chapter = read(`guide/${entry}.yuai`);
+  const chapter = expandExamples(read(`guide/${entry}.yuai`), recipes)
+    .replace(/<CodeWindow [^>]*filename="([^"]+)"[^>]*\/>/g, codeWindow);
   for (const [, name] of chapter.matchAll(/sample="([^"]+)"/g)) {
-    if (!tokens[`CodeSamples.tokens(${JSON.stringify({ name })})`]) throw new Error(`${entry}: missing sample ${name}`);
+    if (!excerpts[`CodeSamples.tokens(${JSON.stringify({ name })})`]) throw new Error(`${entry}: missing sample ${name}`);
   }
   // Only the current article and shared components belong in this entry's bundle.
   const attrs = Object.entries(props).map(([k,v]) => k + "=" + JSON.stringify(v)).join(" ");

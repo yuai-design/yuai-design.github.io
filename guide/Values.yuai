@@ -18,7 +18,13 @@ component Values {
       <Text>"Global helpers include min(a, b), max(a, b), abs(x), floor(x), ceil(x), round(x) and clamp(x, low, high). Numbers also expose .abs(), .floor(), .ceil(), .round(), .clamp(low, high) and .toFixed(places) for formatted text."</Text>
       <Heading>"Signals"</Heading>
       <Text>"Read .state, .value and .error. Query and stream signals expose isPending, isReady, isStale and isFailed. Both ready and stale retain a value. Command signals expose isIdle, isRunning, isSucceeded and isFailed. Match the invocation signal to distinguish overlapping requests."</Text>
-      <Link href="../streams/">"Choose latest, window, collect, keyed or fold →"</Link>
+      <Link href="../effects/">"Choose latest, window, collect, keyed or fold →"</Link>
+      <Heading>"Match a value"</Heading>
+      <CodeWindow filename="Memory.yuai" sample="memory" />
+      <Text>"The first rendered line reads the route and an optional process ID from the host. The enum names three severity levels. The state declares Severity. Remove the Info arm and check the file to see the missing variant error. A final wildcard covers remaining variants but can hide future additions. Change the second size to 8192 and the helper returns 8 KB."</Text>
+      <Text>"A "<Term>"let"</Term>" gives a local name to an expression. In render, follow it with a semicolon and the node that uses it. In a pure helper the last expression is the result."</Text>
+      <Text>"Group expressions with parentheses. Use unary minus for negative numbers, "<Term>"*"</Term>", "<Term>"/"</Term>" and "<Term>"%"</Term>" for products, division and remainders, then "<Term>"+"</Term>" and "<Term>"-"</Term>" for sums and differences. Leave spaces around subtraction because identifiers can contain hyphens."</Text>
+      <Text>"Compare with "<Term>"<"</Term>", "<Term>"<="</Term>", "<Term>">"</Term>", "<Term>">="</Term>", "<Term>"=="</Term>" or "<Term>"!="</Term>". Combine conditions with "<Term>"!"</Term>", "<Term>"&&"</Term>" and "<Term>"||"</Term>". Zero, empty strings, empty collections, false and null are false in a condition."</Text>
     </Reader>
   }
 }

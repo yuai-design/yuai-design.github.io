@@ -1,0 +1,21 @@
+store Tasks {
+  signal count : Int = 0
+  signal summary => "Finished: #{count}"
+  fun finish() { count = count + 1 }
+}
+
+component Badge {
+  fun render { <Text>{Tasks.summary}</Text> }
+}
+
+component Main {
+  signal visits = 0
+  signal twice => visits * 2
+  fun render {
+    <Column>
+      <Badge />
+      <Button onClick={Tasks.finish()}>"Finish"</Button>
+      <Button onClick={visits = visits + 1}>"Double: #{twice}"</Button>
+    </Column>
+  }
+}

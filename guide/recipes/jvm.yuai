@@ -1,0 +1,4 @@
+      <Text>"Build the jni-bridge crate in release mode for the host or package libyuai_jni per Android ABI. Include the Java 17 host classes and Kotlin helpers. On Android put SharedTask.ybc in assets and pass the bytes to this function."</Text>
+      <CodeWindow syntax="kotlin" filename="tasks.kt" sample="tasks.kt" />
+      <Text>"In Java use new SourceBinding().query(...).command(...) and the same four positional YuaiHost arguments. A JVM server can supply YuaiTarget.jvmServer() in place of the Compose profile. Observe changes with addSnapshotListener. Use pushStreamDelta, saveSnapshot and restoreSnapshot for incremental input and recovery. Close the host when the owner stops."</Text>
+      <Link href="https://github.com/yuai-design/yuai-source-jvm">"JVM bridge and build commands ↗"</Link>

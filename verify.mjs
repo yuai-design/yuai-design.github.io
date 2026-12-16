@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import { initSync, YuaiVm, bundle_manifest } from "./wasm/yuai.js";
 import { resolveStep } from "./samples/bindings/resolve.mjs";
 import { draw } from "./samples/bindings/draw.mjs";
+import { languages } from "./languages.mjs";
 import { tracks } from "./chapters.mjs";
 
 const read = path => readFileSync(path, "utf8");
@@ -99,10 +100,24 @@ export function verifySite() {
       resolve(dirname(file), href.split("#")[0], "index.html"));
     const menu = html.split('aria-label="Documentation"')[1].split("</div>")[0];
     const turn = html.split('aria-label="Chapters"')[1].split("</div>")[0];
-    assert.deepEqual(targets(menu), docs, file);
+    const drawer = html.match(/<details class="docs-drawer"><summary>Chapters<span>([^<]+)<\/span><\/summary>(.*?)<\/details>/s);
+    assert(drawer, file);
+    assert.equal(drawer[1], Object.values(tracks).flat()[i][2], file);
+    for (const nav of [menu, drawer[2]]) {
+      assert.deepEqual(targets(nav), docs, file);
+      assert.equal(nav.match(/class="y-Reader-group"/g).length, Object.keys(tracks).length);
+      assert.deepEqual(targets(nav.match(/<a [^>]*aria-current="page"[^>]*>/g).join("")), [file], file);
+    }
+    const groups = html.split(' data-examples="').slice(1);
+    assert.equal(html.includes("docs.js?v="), !!groups.length, file);
+    for (const group of groups) {
+      const ids = [...group.matchAll(/ data-example="([^"]+)"/g)].map(match => match[1]);
+      assert.deepEqual(ids, languages.map(lang => lang.id), file);
+      assert.doesNotMatch(group, /data-example="[^"]+"[^>]* hidden/);
+    }
     assert.deepEqual(targets(turn), [docs[i-1] ?? resolve("index.html"), docs[i+1] ?? resolve("index.html")], file);
-    assert.equal(menu.match(/class="y-Reader-group"/g).length, Object.keys(tracks).length);
   }
+  execFileSync(process.execPath, ["--check", "docs.js"]);
   let links = 0;
   for (const [file, html] of pages) {
     for (const [,ref] of html.matchAll(/<(?:a|link|img|script)\b[^>]*?\s(?:href|src)="([^"]*)"/g)) {

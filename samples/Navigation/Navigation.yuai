@@ -1,0 +1,21 @@
+component Main {
+  fun render {
+    <Column>
+      <Button onClick={Route.go("/history")}>"History"</Button>
+      {if Route.matches("/history") {
+        <Text>{Route.path}</Text>
+        <Button onClick={Route.replace("/")}>"Home"</Button>
+      }}
+    </Column>
+  }
+}
+
+test "arrive from the host" {
+  render Main route "/"
+  navigate "/history"
+  expect "/history"
+  click "Home"
+  expect_not "/history"
+  click "History"
+  expect "/history"
+}

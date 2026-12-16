@@ -1,0 +1,4 @@
+      <Text>"Add yuai-source-rust and serde_json as dependencies. Keep the core checkout beside the binding when using its local path dependency. Pass the target profile from the driver recipe. The two closures share the same record."</Text>
+      <CodeWindow syntax="rust" filename="tasks.rs" sample="tasks.rs" />
+      <Text>"Call "<Term>"host.rendered()"</Term>" for the initial nodes. Use send_user_event for controls, send_host_event for ambient listeners and push_stream_delta for subsequent readings. For explicit restore or an initial patch batch use Vm::restore or Vm::init_with_target."</Text>
+      <Link href="https://github.com/yuai-design/yuai-source-rust">"Rust binding and generator ↗"</Link>

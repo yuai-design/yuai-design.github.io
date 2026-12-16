@@ -1,30 +1,17 @@
 component Streams {
   fun render {
     <Reader>
-      <Text>"A room’s headcount can change while nobody touches the screen. Declare a stream when the host should keep delivering values for the same subscription."</Text>
-      <CodeWindow filename="Presence.yuai" sample="presence" />
-      <Heading>"Open a subscription"</Heading>
-      <Text>"A query and a stream use the same "<Term>"when"</Term>" syntax. The VM emits "<Term>"subscribe"</Term>" with kind query or stream, a source, operation name in the query field, arguments and a demand ID. A query usually gets one reply. For a stream, open a listener and reuse its ID."</Text>
-      <Text>"The ID combines the source and operation with the supplied arguments in sorted JSON form. Two visible calls with identical arguments share a demand. Always echo the ID you receive."</Text>
-      <Heading>"Send a value"</Heading>
-      <CodeWindow filename="data_result.json" sample="live" />
-      <Text>"Dispatch this event for the initial dock subscription. Expect 4 online. Send the same event with value 5 and the text becomes 5 online. The plain call shows the latest count. The window below Join keeps the last three readings for this room."</Text>
-      <Text>"Before the first result, "<Term>"Pending"</Term>" shows the connection message. A reply with ok set to false sends the original error value to "<Term>"Failed(err)"</Term>". Another successful result can restore "<Term>"Ready(n)"</Term>". Missing branches render nothing, with one exception for stale data."</Text>
-      <Heading>"Read one stream several ways"</Heading>
-      <CodeWindow filename="Metrics.yuai" sample="metrics" />
-      <Text>"Chain a combinator onto the stream call inside "<Term>"when"</Term>". The four CPU views share one host subscription. Send 20, 85 and 40. The latest value is 40, the two-item window holds 85 and 40, and the fold keeps the peak of 85."</Text>
-      <Text>"The fold starts at zero and passes the accumulator and each reading to the reducer. "<Term>".collect()"</Term>" retains all three readings. Prefer "<Term>".window(N)"</Term>" for a long-running feed with a fixed display size. You can also bind a stream once with "<Term>"signal cpu => Metrics.cpu(pid: pid).window(60)"</Term>" (or "<Term>"let"</Term>") and share that signal across sibling "<Term>"when"</Term>" blocks or child components."</Text>
-      <Heading>"Apply a patch by ID"</Heading>
-      <CodeWindow filename="patch.json" sample="patch" />
-      <Text>"The fibers stream has its own demand. With "<Term>".keyed(\"id\")"</Term>", remove drops matching IDs first. Each upsert then replaces a matching row or adds a new one. The loop uses the same ID to preserve the rendered row."</Text>
-      <Text>"Send "<Term>"InputEvent::StreamDelta"</Term>" with a demand ID, operation and value. Replace sets the raw value and a replacement list resets a collection or window. Append adds one item to the raw list. Patch delivers edits for a keyed view. Delta delivers one new value, such as a CPU reading."</Text>
-      <Heading>"Refresh after a write"</Heading>
-      <Text>"In this example the Join button has node ID 5. Dispatch the click below after the first data result. Read the returned command’s source, command name and arguments. A fresh VM issues command ID 1 here. Use the actual IDs from your render and command in an application."</Text>
-      <CodeWindow filename="user_event.json" sample="click" />
-      <CodeWindow filename="command_result.json" sample="command" />
-      <Text>"Join emits a command. On success, "<Term>"invalidates [online]"</Term>" refreshes every active online demand on Team, across argument values. A ready value moves to "<Term>"Stale(n)"</Term>" until the next result. Without a Stale branch, Ready keeps showing the old value. A command can list several query or stream names separated by commas."</Text>
-      <Heading>"Release the listener"</Heading>
-      <Text>"Change the room. The VM subscribes to the new ID and emits "<Term>"unsubscribe"</Term>" for the old one once no visible call uses it. Cancel the old listener and ignore late replies. The VM retains cached values, so revisiting a room can show its last result while the listener reconnects."</Text>
+      <Text>"The task changes when someone presses Finish. A room’s headcount can change at any time. Keep one subscription open and let the host send each new count as it arrives."</Text>
+      <CodeWindow filename="Presence.yuai" sample="room" />
+      <Heading>"Read the same feed twice"</Heading>
+      <Text>"Both calls ask for the same room. The VM shares their subscription. Deliver 4 and then 5 for dock. The first view shows 5 online. The second uses "<Term>".window(3)"</Term>" to show 4 / 5. After two more readings the oldest drops out."</Text>
+      <Heading>"Keep the previous count visible"</Heading>
+      <Text>"Join requests a write. On success the VM refreshes online and the Stale branch shows the last count while the host catches up. Without that branch the Ready view keeps showing the old value. A failed read can recover on the next good result."</Text>
+      <Heading>"Change rooms"</Heading>
+      <Text>"Enter reef. The new argument creates a new demand. When no view needs dock, the VM asks the host to unsubscribe. Close the old listener. Returning to dock can show its cached value during reconnection."</Text>
+      <Text>"The data now follows the reader. Next, adapt its presentation to the device."</Text>
+      <Link href="../effects/">"Compare window, collect, fold and keyed patches →"</Link>
+      <Link href="../test-steps/">"Replay a failed reading and recovery →"</Link>
     </Reader>
   }
 }

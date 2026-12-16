@@ -14,8 +14,12 @@ component Hosts {
       <Text>"For a zero-copy handoff, keep the buffer in the host. "<Term>"Value::Handle"</Term>" carries kind, id and version. In JSON, "<Term>"$handle"</Term>" names the kind alongside id and version. Resolve the reference in the widget driver and manage the buffer’s lifetime there."</Text>
       <Heading>"Preserve row identity"</Heading>
       <Text>"The VM tracks stable IDs in "<Term>"Snapshot.node_ids"</Term>". For keyed siblings apply "<Term>"InsertChild"</Term>", "<Term>"MoveChild"</Term>" and "<Term>"RemoveNode"</Term>" in order. Move the existing control to preserve its identity. Apply "<Term>"SetProp"</Term>" and "<Term>"RemoveProp"</Term>" to typed inputs separately from string attributes."</Text>
+      <Heading>"Capture a checkpoint"</Heading>
+      <Text>"After resolving the initial read, keep the VM bytes alongside the bundle version. Node returns those bytes with the first SSR response. In Crystal retain the VM from the provider loop. A snapshot does not copy your Tasks database."</Text>
+      <LanguageSamples group="snapshot" />
+      <Link href="../providers/">"Check restore support in your binding →"</Link>
       <Heading>"Switch devices"</Heading>
-      <Text>"Dispatch this event to AdaptiveCard from Styling. The heading changes to iOS material. The host can now read the matching corner radius and material from the rendered node."</Text>
+      <Text>"Dispatch this event to AdaptiveCard from Style rules. The heading changes to iOS material. The host can now read the matching corner radius and material from the rendered node."</Text>
       <CodeWindow filename="target_changed.json" sample="target" />
       <Heading>"Hydrate a page"</Heading>
       <Text>"Load the Wasm module and fetch app.ybc. Decode the base64 contents of "<Term>"yuai-snapshot"</Term>" into bytes. Pass the bundle and snapshot to "<Term>"YuaiVm.restore"</Term>" and bind events to the existing data-y anchors. Apply patches returned by "<Term>"dispatch"</Term>" to the mounted tree."</Text>

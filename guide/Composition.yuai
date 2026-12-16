@@ -1,30 +1,16 @@
 component Composition {
   fun render {
     <Reader>
-      <Text>"A packing note and its preview share a folding sheet. Each sheet opens independently. The note survives closing either one because the parent owns it."</Text>
+      <Text>"Let the reader write a packing note in one sheet and check it in another. Both sheets open the same way. Each needs its own open flag, while the note must survive closing either sheet."</Text>
       <CodeWindow filename="Notebook.yuai" sample="notebook" />
-      <Heading>"Pass data down"</Heading>
-      <Text>"A "<Term>"property"</Term>" names an input. The caller must supply title. Leaving out openLabel selects its default, while the second sheet overrides it. Use quoted strings for text and braces for expressions, including Boolean and numeric values."</Text>
-      <Text>"A "<Term>"state"</Term>" or writable "<Term>"signal"</Term>" ("<Term>"signal count = 0"</Term>") initializes once per instance. Its initializer can read incoming properties, and a later property change does not reset existing state. Use "<Term>"=>"</Term>" for a derived signal ("<Term>"signal doubled => count * 2"</Term>" or "<Term>"signal cpu => Metrics.cpu(pid: pid).window(60)"</Term>"), which recomputes automatically as dependencies change and cannot be mutated."</Text>
-      <Text>"Signals are first-class values: you can store command signals in a map ("<Term>"jobs[id] = ..."</Term>"), pass query, stream or command signals down as properties, inspect "<Term>".isRunning"</Term>" / "<Term>".value"</Term>", and match them with "<Term>"when"</Term>". For shared UI state across distant components, declare a top-level "<Term>"store"</Term>" with signals, derived signals and actions, and use "<Term>"Route.go(path)"</Term>" / "<Term>"Route.matches(pattern)"</Term>" for navigation."</Text>
-      <Text>"The compiler checks missing and unknown properties, schema field names, enum exhaustiveness in "<Term>"when"</Term>", function arity, style argument counts and operation signatures. Validate untrusted external payloads at the host boundary."</Text>
-      <Heading>"Fill a slot"</Heading>
-      <Text>"The self-closing "<Term>"<slot />"</Term>" renders the caller’s children at that position. A sheet with no children inserts nothing. The form still reads and writes Main’s state, even inside Sheet."</Text>
-      <Heading>"Name a slot and send an event"</Heading>
-      <CodeWindow filename="Panel.yuai" sample="panel" />
-      <Text>"Panel puts the caller’s capitalized "<Term>"Slot"</Term>" in the matching lowercase "<Term>"slot"</Term>". Its other children fill the default slot. Both keep the caller’s scope."</Text>
-      <Text>"Declare "<Term>"event pick(name: String)"</Term>" on the child. A click runs "<Term>"emit pick(title)"</Term>". The parent receives the title through "<Term>"onPick"</Term>", trims it in a local binding and updates two pieces of state. Separate statements with semicolons."</Text>
-      <Heading>"Listen beyond the component"</Heading>
-      <Text>"The first Host listens for Mod+K while the view is mounted. The second listens for Escape only while the modal is open. The host interprets the shortcut and sends the matching listener ID back to the VM."</Text>
-      <Heading>"Choose a primitive or native component"</Heading>
-      <Text>"Portable primitives cover common layout and controls: "<Term>"Box"</Term>", "<Term>"Column"</Term>", "<Term>"Row"</Term>", "<Term>"Spacer"</Term>", "<Term>"Heading"</Term>", "<Term>"Text"</Term>", "<Term>"Span"</Term>", "<Term>"Code"</Term>", "<Term>"Link"</Term>", "<Term>"List"</Term>", "<Term>"Item"</Term>", "<Term>"Form"</Term>", "<Term>"Input"</Term>", "<Term>"Select"</Term>", "<Term>"Option"</Term>", "<Term>"Checkbox"</Term>", "<Term>"Toggle"</Term>", "<Term>"Button"</Term>", "<Term>"ScrollView"</Term>", "<Term>"VirtualList"</Term>" and "<Term>"Layer"</Term>". Host registers listeners without drawing a control. Targets also ship portable "<Term>"module std"</Term>" adapters (such as "<Term>"std::Image"</Term>" and "<Term>"std::Dialog"</Term>") inside their single-file "<Term>".port.yuai"</Term>" manifests."</Text>
-      <Text>"When you need platform-specific capabilities, bind directly to real native components — including lowercase HTML5 or GPUI tags like "<Term>"<web::img src={url} />"</Term>", "<Term>"<web::dialog open>"</Term>" or "<Term>"<gpui::uniform_list />"</Term>", or native controls like "<Term>"<gtk4::Picture />"</Term>", "<Term>"<adwaita::HeaderBar />"</Term>", "<Term>"<ios::NavigationStack />"</Term>", "<Term>"<material3::ModalBottomSheet />"</Term>", "<Term>"<winui::NavigationView />"</Term>" and "<Term>"<tui::Sparkline />"</Term>". Boolean attributes like "<Term>"open"</Term>" or "<Term>"disabled"</Term>" can be written without "<Term>"={true}"</Term>"."</Text>
-      <Heading>"Handle input"</Heading>
-      <Text>"The optional arrow parameter receives the host payload (multi-argument handlers use "<Term>"(a, b) => ..."</Term>"). For example, "<Term>"onInput"</Term>" receives the typed string in the notebook. A host must forward submit for "<Term>"onSubmit"</Term>" to run. The dev preview forwards click and input only."</Text>
-      <Text>"The compiler lowercases the name after on. The built-in profiles advertise click, input, change and submit, and external "<Term>".port.yuai"</Term>" manifests declare both per-component and "<Term>"global event"</Term>" signatures checked at compile time."</Text>
-      <Heading>"Describe the control with yuai:* protocols"</Heading>
-      <Text>"Unprefixed attributes belong exclusively to the target component. Cross-platform semantics live under the language-owned "<Term>"yuai:*"</Term>" namespace: "<Term>"yuai:role"</Term>", "<Term>"yuai:label"</Term>", "<Term>"yuai:hint"</Term>", "<Term>"yuai:live"</Term>", "<Term>"yuai:expanded"</Term>", "<Term>"yuai:selected"</Term>", "<Term>"yuai:disabled"</Term>", "<Term>"yuai:test-id"</Term>", "<Term>"yuai:tooltip"</Term>", "<Term>"yuai:autofocus"</Term>", "<Term>"yuai:focus-trap"</Term>" and "<Term>"yuai:key"</Term>"."</Text>
-      <Text>"The typechecker accepts valid "<Term>"yuai:*"</Term>" attributes on any component across any target and rejects typos at compile time. Check driver support before relying on a native mapping — on the web, "<Term>"yuai:role"</Term>" becomes role, "<Term>"yuai:label"</Term>" becomes aria-label, "<Term>"yuai:hint"</Term>" becomes aria-description, "<Term>"yuai:test-id"</Term>" becomes data-testid and "<Term>"yuai:tooltip"</Term>" becomes title (legacy "<Term>"a11y-*"</Term>" aliases remain supported)."</Text>
+      <Heading>"Give each sheet its own inputs"</Heading>
+      <Text><Term>"property"</Term>" describes what a caller supplies. Both calls pass a title. Packing uses the default Show label and Preview supplies Read. Open both sheets and close just one. Each instance owns its own "<Term>"open"</Term>" state."</Text>
+      <Heading>"Let the caller fill the sheet"</Heading>
+      <Text><Term>"<slot />"</Term>" marks where the caller’s children appear. Sheet decides when to show them. The form and preview still read values from Main, where those children were written."</Text>
+      <Heading>"Trace a save"</Heading>
+      <Text>"In a renderer that forwards submit, enter Maps and press Keep. Main copies note into saved. Type another word without submitting. Preview still shows Maps. Closing the editor removes its form while Main keeps both strings. The CLI dev preview forwards click and input only."</Text>
+      <Text>"When another screen needs Sheet, give the definition a name that callers in other files can import."</Text>
+      <Link href="../controls/">"Look up named slots, child events and shortcuts →"</Link>
     </Reader>
   }
 }

@@ -1,0 +1,4 @@
+      <Text>"Enable cgo, add the source module and point CGO_LDFLAGS at the directory containing libyuai with -L. Make the same library available to the process loader. Open returns a host and an error."</Text>
+      <CodeWindow syntax="go" filename="tasks.go" sample="tasks.go" />
+      <Text>"After checking the error, defer host.Close(). Read host.TreeSnapshot(), locate the button and call host.SendUserEvent(id, \"click\", nil). Read the next tree and check for Reopen. Use Snapshot for binary state. A tree consumer can implement its own rendering or transport."</Text>
+      <Link href="https://github.com/yuai-design/yuai-source-go">"Go binding and cgo setup ↗"</Link>

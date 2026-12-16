@@ -1,0 +1,4 @@
+      <Text>"Install the local yuai-source-python package and set YUAI_LIB_PATH to the compiled shared library. The context manager releases the handle. An exception in the provider becomes a failed result."</Text>
+      <CodeWindow syntax="python" filename="tasks.py" sample="tasks.py" />
+      <Text>"Call tree_snapshot again after the click. Use send_host_event for a registered listener, set_target for a new device profile, stats for counters and snapshot for bytes. A stream callback supplies a value. A continuing feed needs its own bridge."</Text>
+      <Link href="https://github.com/yuai-design/yuai-source-python">"Python package and ctypes example ↗"</Link>

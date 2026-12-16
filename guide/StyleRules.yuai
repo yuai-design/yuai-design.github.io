@@ -1,0 +1,20 @@
+component StyleRules {
+  fun render {
+    <Reader>
+      <Text>"Use these rules when a style changes between renderers. Start with the target profile used by the VM, then check the property and unit against the component’s manifest."</Text>
+      <Heading>"Describe a target"</Heading>
+      <Text>"Name a reusable predicate with "<Term>"target"</Term>". Test "<Term>"port(web)"</Term>", "<Term>"pack(adwaita)"</Term>", "<Term>"form(tablet)"</Term>", "<Term>"scheme(dark)"</Term>" or "<Term>"supports(touch)"</Term>". Width accepts an unsigned integer with optional px and only the comparisons "<Term>"<"</Term>" and "<Term>">="</Term>". Combine tests with "<Term>"!"</Term>", "<Term>"&&"</Term>", "<Term>"||"</Term>" and parentheses."</Text>
+      <Heading>"Respond to interaction"</Heading>
+      <Text>"A target with "<Term>"supports(hover)"</Term>" has a pointer capable of hovering. The "<Term>"hover"</Term>" arm inside "<Term>"when state"</Term>" applies while the pointer is over the button. Use "<Term>"focus"</Term>" to give keyboard users a visible border."</Text>
+      <Text>"The web renderer maps hover, focus, active and disabled to "<Term>":hover"</Term>", "<Term>":focus-visible"</Term>", "<Term>":active"</Term>" and "<Term>":disabled"</Term>". The rules describe appearance. The control still needs to be disabled for the last rule to match."</Text>
+      <Heading>"Check a component’s style schema"</Heading>
+      <Text>"Check portable style names against the selected profiles (padding, gap, border, color, background, font-family, font-weight, font-size, line-height, text-align, text-decoration, display, flex-direction, align-items, justify-content, overflow, width and height). Each target's "<Term>".port.yuai"</Term>" manifest defines exact "<Term>"style_type"</Term>" value grammars and reusable "<Term>"style_group"</Term>" blocks per component."</Text>
+      <CodeWindow filename="AdaptiveCard.yuai" sample="adaptive" />
+      <Text>"Because schemas are scoped to real platform components and units, "<Term>"yuai check"</Term>" catches both property mismatches (E0105 — e.g. "<Term>"object-fit"</Term>" is valid on "<Term>"web::img"</Term>" and "<Term>"gpui::img"</Term>", not "<Term>"web::div"</Term>") and value mismatches (E0106 — e.g. "<Term>"border-style: dotted"</Term>" on "<Term>"gpui"</Term>", "<Term>"padding: 2rem"</Term>" on "<Term>"gtk4"</Term>" or "<Term>"android"</Term>", or "<Term>"opacity: 1.5"</Term>" against "<Term>"number(0..1)"</Term>")."</Text>
+      <Text>"Manifests describe platform-specific vocabulary: CSS units and custom properties on Web; "<Term>"pt"</Term>" points, materials, haptics and window-material on SwiftUI (iOS/macOS); "<Term>"dp"</Term>"/"<Term>"sp"</Term>" modifiers and elevations on Compose (Android); GtkCssProvider properties on GTK4; Mica/Acrylic backdrops on WinUI 3; Taffy/GPUI flexbox and grid on GPUI; GPU surfaces on Garnet; and "<Term>"cells"</Term>"/"<Term>"%"</Term>" with box borders on Ratatui."</Text>
+      <Heading>"Understand the web output"</Heading>
+      <Text>"The HTML driver maps corner-radius to border-radius and uses scoped selectors and custom properties. Mobile ends at 639px, tablet spans 640–1023px and desktop begins at 1024px. Scheme, width, hover and coarse touch pointers can become media queries."</Text>
+      <Text>"The CSS generator skips negated predicates and unknown capabilities. The VM evaluates predicates against the host’s target. Send "<Term>"target_changed"</Term>" when the environment changes so rendered branches and dynamic styles follow it too."</Text>
+    </Reader>
+  }
+}
