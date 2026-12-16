@@ -4,6 +4,7 @@ Run `./build.sh` with Node.js, Cargo, wasm-pack and the wasm32-unknown-unknown R
 
 - [yuai](https://github.com/yuai-design/yuai) supplies the compiler and VM. Set YUAI_CORE to use another checkout.
 - [yuai-target-web](https://github.com/yuai-design/yuai-target-web) supplies the browser driver. Set YUAI_TARGET_WEB to override the location.
+- [yuai-target-gtk4](https://github.com/yuai-design/yuai-target-gtk4) supplies the GTK4 port and Adwaita pack used by the Banner tests.
 - [yuai-target-garnet](https://github.com/yuai-design/yuai-target-garnet) supplies the actual chart contract. The sample configuration resolves its sibling path relative to samples/Chart.
 
 Edit the homepage in site/ and chapters in guide/. Register each chapter once in chapters.mjs. Its group, position, title, URL and description determine the generated sidebar, heading, previous and next links, and metadata. Keep published slugs stable. The build stages one chapter with the shared reader and code window. Only the homepage hydrates.

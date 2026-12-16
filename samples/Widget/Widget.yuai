@@ -22,9 +22,9 @@ component Main {
   fun render {
     <Meter percent={level} onChange={v => level = v} />
   }
-}
 
-test "a basic target can still display the page" {
-  render Main target basic
-  expect "Meter unavailable"
+  test "a basic target can still display the page" {
+    render target basic
+    expect "Meter unavailable"
+  }
 }

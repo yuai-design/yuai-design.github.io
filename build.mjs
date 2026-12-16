@@ -80,6 +80,7 @@ samples(fixtures, exampleTokens(), {
   widget: "Widget.yuai", workspace: "Workspace.yuai", memory: "Memory.yuai", panel: "Panel.yuai", chart: "Chart.yuai",
   collect: "Collect.yuai", metrics: "Metrics.yuai", patch: "patch.json",
   filter: "Filter.yuai", signals: "Signals.yuai", navigation: "Navigation.yuai",
+  card: "TaskCard.yuai", queue: "Queue.yuai", banner: "Banner.yuai", "banner.toml": "Banner/yuai.toml",
   notebook: "Notebook.yuai",
   modules: "Modules.yuai",
   status: "Status.yuai",
@@ -101,8 +102,18 @@ for (const [sample, view, tests] of [["shared", "task-view", "task-tests"], ["pr
   const full = excerpts[key(sample)];
   const split = full.findIndex(token => token.kind === "kw" && token.text === "test");
   if (split < 1) throw Error("Missing tests in " + sample);
-  excerpts[key(view)] = full.slice(0, split);
-  if (tests) excerpts[key(tests)] = full.slice(split);
+  // Local tests sit inside the component. Keep its closing brace in the view
+  // and exclude it from the excerpt readers paste inside the component.
+  const body = structuredClone(full.slice(0, split));
+  const tail = structuredClone(full.slice(split));
+  if (!body.at(-1).text.endsWith("\n  ") || !tail.at(-1).text.endsWith("\n}\n")) {
+    throw Error("Expected trailing component-local tests in " + sample);
+  }
+  body.at(-1).text = body.at(-1).text.trimEnd() + "\n}\n";
+  tail[0] = { ...tail[0], text: "  " + tail[0].text };
+  tail.at(-1).text = tail.at(-1).text.slice(0, -2);
+  excerpts[key(view)] = body;
+  if (tests) excerpts[key(tests)] = tail;
 }
 writeJSON(fixtures, excerpts);
 

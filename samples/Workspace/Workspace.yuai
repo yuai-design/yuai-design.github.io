@@ -33,19 +33,14 @@ component Main {
   }
 }
 
-test "shared and local changes" {
-  render Main route "/"
-  click "Finish"
-  expect "Finished: 1"
-  click "Double: 0"
+test "the badge follows the shared store" {
+  render <Main /> route "/"
+  expect <Badge>"Finished: 0"</Badge>
+  send click() <Button>"Finish"</Button>
+  expect <Badge>"Finished: 1"</Badge>
+  send click() <Button>"Double: 0"</Button>
   expect "Double: 2"
-  navigate "/history"
+  send route("/history")
   expect "/history"
-}
-
-test "a local change skips the badge" {
-  render Main
-  click "Double: 0"
-  expect "Double: 2"
-  expect_renders <= 3
+  expect <Badge>"Finished: 1"</Badge>
 }

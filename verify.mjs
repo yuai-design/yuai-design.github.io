@@ -24,13 +24,16 @@ export async function verifySamples(cli, stage) {
     if (!dir.isDirectory() || dir.name === "bindings") continue;
     const file = `samples/${dir.name}/${dir.name}.yuai`;
     run("check", file, "--targets", "web,ios,macos,tui");
+    if (dir.name === "Banner") run("check", file, "--targets", "web,gtk4");
     if (dir.name === "Chart") run("check", file, "--targets", "web,garnet");
     if (dir.name === "Screen") run("check", file, "--targets", "web,screen");
     if (dir.name === "Widget") run("check", file, "--targets", "basic,dashboard");
     run("render", file);
     const result = run("test", file);
     const count = Number(result.match(/(\d+) passed/)[1]);
-    if (dir.name === "SharedTask") assert(count >= 2);
+    const declared = [...read(file).matchAll(/^\s*test\s+"/gm)].length;
+    assert.equal(count, declared, file + " skipped tests");
+    if (dir.name === "SharedTask") assert.equal(count, 3);
     tests += count;
     total++;
   }
@@ -60,6 +63,7 @@ export async function verifySamples(cli, stage) {
     assert.equal(exported.ports[0].name, manifest.split(".")[0]);
   }
   run("compile", "samples/SharedTask/SharedTask.yuai", "-o", stage);
+  assert.match(run("test", join(stage, "SharedTask.ybc")), /3 passed/);
   const task = new YuaiVm(readFileSync(join(stage, "SharedTask.ybc")));
   try {
     const initial = await resolveStep(task, JSON.parse(task.take_initial_output()));
@@ -133,12 +137,15 @@ export function verifySite() {
     }
   }
   const bytes = readFileSync("app.ybc");
-  assert.equal(JSON.parse(bundle_manifest(bytes)).version, 11);
+  for (const file of pages.keys()) {
+    const bundle = readFileSync(join(dirname(file), "app.ybc"));
+    assert.equal(JSON.parse(bundle_manifest(bundle)).version, 12, file);
+  }
   const snapshot = read("index.html").match(/id="yuai-snapshot"[^>]*>([^<]+)/)[1];
   const vm = YuaiVm.restore(bytes, Buffer.from(snapshot, "base64"));
   try {
     assert.equal(vm.take_initial_output(), undefined);
     assert.match(vm.render_html(), /YUAI \/ A META LANGUAGE FOR UI/);
   } finally { vm.free(); }
-  console.log(`Verified ${pages.size} pages, ${links} internal references and v11 homepage restore`);
+  console.log(`Verified ${pages.size} pages, ${links} internal references and v12 homepage restore`);
 }

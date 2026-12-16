@@ -23,16 +23,17 @@ component Main {
       <Text>{notice}</Text>
     </Column>
   }
-}
 
-test "show the error and allow a retry" {
-  render Main
-  click "Collect garbage"
-  expect "Collecting..."
-  reply_err Runtime.gc { code: 403, message: "Denied" }
-  expect "Error 403"
-  expect "Denied"
-  click "Collect garbage"
-  reply Runtime.gc "4 MB"
-  expect "Complete: 4 MB"
+  test "show the error and allow a retry" {
+    send click() <Button>"Collect garbage"</Button>
+    expect Runtime.gc(pid: 9)
+    expect <Button disabled={true} />
+    expect "Collecting..."
+    provide Runtime.gc(pid: 9) Failed({ code: 403, message: "Denied" })
+    expect "Error 403"
+    expect "Denied"
+    send click() <Button disabled={false} />
+    provide Runtime.gc(pid: 9) "4 MB"
+    expect "Complete: 4 MB"
+  }
 }

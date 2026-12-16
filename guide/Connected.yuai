@@ -3,7 +3,7 @@ component Connected {
     <Reader>
       <Text>"The first button changed local state. Now let an application own the same task. The view asks for a record and emits a command. Its host decides whether the write succeeds."</Text>
       <Heading>"Compile a shared task"</Heading>
-      <Text>"Save this file in its own directory. Run "<Term>"yuai test SharedTask.yuai"</Term>" and expect two passing tests. Then run "<Term>"yuai compile SharedTask.yuai"</Term>" to produce SharedTask.ybc beside it."</Text>
+      <Text>"Save this file in its own directory. Run "<Term>"yuai test SharedTask.yuai"</Term>" and expect three passing tests. Then run "<Term>"yuai compile SharedTask.yuai"</Term>" to produce SharedTask.ybc beside it."</Text>
       <CodeWindow filename="SharedTask.yuai" sample="shared" />
       <Heading>"Run a real provider"</Heading>
       <Text>"Choose the host that will hold the record. The Node example runs end to end. In the other bindings, add the provider to your application and connect the renderer’s button callback below."</Text>

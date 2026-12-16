@@ -25,26 +25,33 @@ component SharedTask {
       }}
     </Box>
   }
-}
 
-test "finish and refresh a task" {
-  render SharedTask
-  expect "Loading..."
-  provide Tasks.current { id: "7", title: "Pack the maps", done: false }
-  expect "Finish"
-  click "Finish"
-  reply Tasks.toggle { id: "7", title: "Pack the maps", done: true }
-  provide Tasks.current { id: "7", title: "Pack the maps", done: true }
-  expect "Reopen"
-}
+  test "finish and refresh a task" {
+    expect "Loading..."
+    expect Tasks.current()
+    provide Tasks.current() { id: "7", title: "Pack the maps", done: false }
+    expect_not Tasks.current()
+    send click() <Button>"Finish"</Button>
+    expect Tasks.toggle(id: "7")
+    provide Tasks.toggle(id: "7") { id: "7", title: "Pack the maps", done: true }
+    expect Tasks.current()
+    provide Tasks.current() { id: "7", title: "Pack the maps", done: true }
+    expect <Button>"Reopen"</Button>
+  }
 
-test "recover from a failed read and keep the task after a failed write" {
-  render SharedTask route "/tasks" target web
-  provide_err Tasks.current "Offline"
-  expect "Error: Offline"
-  provide Tasks.current { id: "7", title: "Pack the maps", done: false }
-  click "Finish"
-  reply_err Tasks.toggle "Denied"
-  expect "Finish"
-  expect_not "Reopen"
+  test "a failed read ends the request" {
+    render route "/tasks" target web
+    provide Tasks.current() Failed("Offline")
+    expect "Error: Offline"
+    expect_not Tasks.current()
+  }
+
+  test "a rejected write leaves the task alone" {
+    provide Tasks.current() { id: "7", title: "Pack the maps", done: false }
+    send click() <Button>"Finish"</Button>
+    provide Tasks.toggle(id: "7") Failed("Denied")
+    expect_not Tasks.current()
+    expect "Finish"
+    expect_not "Reopen"
+  }
 }

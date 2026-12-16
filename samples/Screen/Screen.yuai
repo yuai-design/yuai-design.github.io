@@ -12,3 +12,17 @@ component Main {
     </Column>
   }
 }
+
+test "the standard image delegates to the screen library" {
+  render <std::Image src="dock.png" alt="Dock" /> target screen
+  expect <screen::Picture uri="dock.png" label="Dock" />
+}
+
+test "switch the optional gauge on" {
+  render <Main /> target screen
+  expect "75%"
+  expect_not <meters::Gauge />
+  send target(screen, packs: [meters])
+  expect <meters::Gauge value={0.75} />
+  expect_not "75%"
+}

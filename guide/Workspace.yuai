@@ -9,7 +9,7 @@ component Workspace {
       <Text>"Press Finish. The store’s "<Term>"finish"</Term>" action increments count. The derived summary changes and Badge displays Finished followed by 1. Add another Badge and it reads the same count, even though neither badge receives a property."</Text>
       <Heading>"Choose a lifetime"</Heading>
       <Text>"Local signals belong to an instance. A store belongs to the VM and remains available as you switch views. A fresh VM starts with fresh defaults. Next, give each view an address."</Text>
-      <Link href="../test-steps/">"Check the render budget for a local change →"</Link>
+      <Link href="../test-steps/">"Test a shared store through two components →"</Link>
     </Reader>
   }
 }

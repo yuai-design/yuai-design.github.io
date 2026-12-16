@@ -15,7 +15,7 @@ export const tracks = {
     ["Streams", "streams", "Streams", "Share subscriptions and accumulate incremental data."],
     ["Styling", "styling", "Styling and themes", "Scope styles and respond to target and interaction changes."],
     ["Surfaces", "surfaces", "Native surfaces", "Choose primitives, standard adapters, native bindings and packs."],
-    ["Testing", "testing", "Testing", "Replay fixtures and run declarative tests."],
+    ["Testing", "testing", "Testing", "Test one component through its props, slots, events and source requests."],
   ],
   Integrate: [
     ["Integrations", "integrations", "Compatibility", "Choose a supported pairing and identify adapter work."],
@@ -38,7 +38,7 @@ export const tracks = {
     ["Controls", "controls", "Controls and events", "Look up primitives, named slots, event handlers and shortcuts."],
     ["StyleRules", "style-rules", "Style rules", "Check predicates, state selectors and platform units."],
     ["Effects", "effects", "Commands and stream views", "Track writes, preserve row identity and combine readings."],
-    ["TestSteps", "test-steps", "Test steps", "Replay actions, deliver results and check render counts."],
+    ["TestSteps", "test-steps", "Test steps", "Match UI patterns, control sources and test workflows across targets with six verbs."],
     ["Cli", "cli", "CLI and configuration", "Command inputs, output artifacts and project discovery."],
     ["Tooling", "tooling", "Diagnostics and LSP", "Understand E0101–E0106 and preview repairs."],
     ["Wire", "wire", "Events and patches", "Look up wire fields and delivery operations."],

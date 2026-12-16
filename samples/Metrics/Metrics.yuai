@@ -27,15 +27,22 @@ component Main {
       }}
     </Column>
   }
-}
 
-test "append a CPU reading to each view" {
-  render Main
-  stream Telemetry.cpu 20
-  stream Telemetry.cpu 85
-  stream Telemetry.cpu 40
-  expect "Now 40%"
-  expect "85, 40"
-  expect "3 samples"
-  expect "Peak 85%"
+  test "share a feed across four views" {
+    provide Telemetry.cpu() 20
+    provide Telemetry.cpu() Append(85)
+    provide Telemetry.cpu() Delta(40)
+    expect "Now 40%"
+    expect "85, 40"
+    expect "3 samples"
+    expect "Peak 85%"
+  }
+
+  test "update a keyed feed" {
+    provide Telemetry.fibers() Replace([{id: 1, name: "UI"}])
+    expect "UI"
+    provide Telemetry.fibers() Patch({remove: [1], upsert: [{id: 2, name: "GC"}]})
+    expect_not "UI"
+    expect "GC"
+  }
 }

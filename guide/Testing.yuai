@@ -1,21 +1,25 @@
 component Testing {
   fun render {
     <Reader>
-      <Text>"Return to SharedTask. Can you prove that a successful write changes the label and a rejected write leaves it alone? Run the same VM with answers you control."</Text>
-      <Link href="../sources-and-ports/">"Start with the SharedTask component →"</Link>
-      <Heading>"Check the first render"</Heading>
-      <Text>"Save this fixture as data.json beside SharedTask.yuai. Run both commands in that directory."</Text>
-      <CodeWindow filename="data.json" sample="fixture" />
-      <CodeWindow filename="Terminal" sample="test" />
-      <Text>"The first render shows Loading. The second shows Pack the maps and Finish. A fixture answers a read. To test a change, describe the interaction in order."</Text>
-      <Heading>"Exercise both outcomes"</Heading>
-      <Text>"Append these blocks to the component from Sources and commands. The complete file in A connected app already includes them."</Text>
+      <Text>"What should happen when someone finishes a task? The button should change, and the parent should learn which task finished. Put a "<Term>"test"</Term>" inside the component that makes those promises. You can exercise it without writing a parent or launching a renderer."</Text>
+      <Heading>"Test one component"</Heading>
+      <Text>"Save this as TaskCard.yuai in an empty directory. Run "<Term>"yuai test TaskCard.yuai"</Term>". Both tests should pass."</Text>
+      <CodeWindow filename="TaskCard.yuai" sample="card" />
+      <Heading>"Start with the public behavior"</Heading>
+      <Text>"The enclosing component is the subject. The first test calls its pure helper directly. No UI needs to mount, even though TaskCard has a required property."</Text>
+      <Text>"The second test uses "<Term>"render(id: 7)"</Term>" to supply the typed input. It passes a title through a named slot. The "<Term>"within"</Term>" block checks where the text landed. If all required inputs have defaults, you can omit render and the runner mounts the subject before the first UI step."</Text>
+      <Heading>"Press the button once"</Heading>
+      <Text>"Read the markup after "<Term>"send click()"</Term>" as a description of the existing button. It must have the action style and contain Finish. If two buttons match, the test fails instead of choosing one."</Text>
+      <Text>"The two event assertions show that the card emits "<Term>"finish(7)"</Term>" only after the click. The final pattern checks the disabled button and its new label. Keep "<Term>"state"</Term>" and "<Term>"signal"</Term>" private. Changing how the card remembers completion should leave this test intact."</Text>
+      <Heading>"Control a source"</Heading>
+      <Text>"Return to SharedTask from Sources and commands. Place these three tests inside SharedTask, after its render function and before the component’s closing brace. The complete file in A connected app already includes them."</Text>
       <CodeWindow filename="SharedTask.yuai · tests" sample="task-tests" />
-      <Text>"Run "<Term>"yuai test SharedTask.yuai"</Term>" and expect two passes. In the first test, reply acknowledges the write. The following provide supplies the refreshed record. Change that last done to false and watch the Reopen assertion fail."</Text>
-      <Text>"The second test starts with a failed read, recovers and then rejects the write. The negative assertion guards against showing Reopen too early."</Text>
-      <Heading>"Take the same contract into your app"</Heading>
-      <Text>"These tests control the answers. The next step is to pair a provider that supplies real answers with a renderer that delivers the same events."</Text>
-      <Link href="../test-steps/">"Look up test actions, assertions and replay limits →"</Link>
+      <Text>"Run "<Term>"yuai test SharedTask.yuai"</Term>". The first test answers the initial read, presses Finish and answers the write. The second "<Term>"expect Tasks.current()"</Term>" proves the successful write requested fresh data. Only then does the test provide the updated record."</Text>
+      <Text>"Try removing "<Term>"invalidates [current]"</Term>". The refresh assertion should fail. Put it back and compare the two failures. An offline read displays an error. A rejected write keeps Finish available without requesting a refresh."</Text>
+      <Link href="../connected/">"Get the complete SharedTask file →"</Link>
+      <Heading>"When to move a test outside"</Heading>
+      <Text>"Keep tests beside the behavior they describe. Use a top-level test when the behavior spans a workflow, a shared store or a library you consume. In either case the runner drives the VM, so test the actual platform controls separately when you connect a renderer."</Text>
+      <Link href="../test-steps/">"Look up the six verbs and test a multi-component workflow →"</Link>
     </Reader>
   }
 }

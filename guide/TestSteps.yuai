@@ -1,21 +1,47 @@
 component TestSteps {
   fun render {
     <Reader>
-      <Text>"Run "<Term>"yuai test ./App.yuai"</Term>" to execute the test blocks in a sample. A zero-test result means no assertions ran."</Text>
-      <Heading>"Set up a render"</Heading>
-      <Text>"Start with render Component, optionally followed by route and a quoted path or target and a port name. Unknown targets fall back to the default profile, and a declared port starts with no packs. Check pack activation separately with an explicit host target. Text assertions use substring matching. Render budgets count executed component renders."</Text>
-      <Heading>"Drive the interface"</Heading>
-      <Text>"Use "<Term>"click"</Term>" with a button label, "<Term>"input"</Term>" with a control label and a value, or "<Term>"submit"</Term>" for a form. Use "<Term>"shortcut"</Term>" for a host listener and "<Term>"navigate"</Term>" for an incoming route change."</Text>
-      <Heading>"Deliver results"</Heading>
-      <Text>"Use "<Term>"provide"</Term>" and "<Term>"provide_err"</Term>" for reads and "<Term>"reply"</Term>" and "<Term>"reply_err"</Term>" for commands. A stream step appends an item to a list. Deliver scalar readings with provide."</Text>
+      <Text>"The same six verbs work in component-local and top-level tests. Run "<Term>"yuai test App.yuai"</Term>" or "<Term>"yuai test App.ybc"</Term>". Each test starts independently. Check the number of passing tests because a file with no tests can still exit successfully."</Text>
+      <Heading>"render"</Heading>
+      <Text>"Inside a component, use "<Term>"render"</Term>" for defaults or "<Term>"render(id: 7)"</Term>" for properties. Add "<Term>"route \"/tasks\""</Term>" or "<Term>"target web"</Term>" to set the initial environment. A trailing block supplies children. Unwrapped children fill the default slot. Use "<Term>"<Slot name=\"title\">\"Maps\"</Slot>"</Term>" for a named slot."</Text>
+      <Text>"With no explicit render, a local test mounts its subject automatically before the first step that needs it. Required properties still need values. A top-level UI test must name its root, as in "<Term>"render <TaskCard id={7} />"</Term>". A new render starts a fresh VM. You cannot render inside within."</Text>
+      <Heading>"provide"</Heading>
+      <Text>"Answer a request using its source, operation and named arguments. "<Term>"provide Tasks.current() Failed(\"Offline\")"</Term>" fails a read. For a command returning Result, supply the success value directly or wrap the error in "<Term>"Failed(...)"</Term>". The compiler checks declared argument and result types. Supply complete records when answering a request."</Text>
+      <Text>"A query accepts one answer, including a failure. Wait for a new subscription or refresh before answering again. A successful command can invalidate an active query. Check for that request before supplying new data. A failed command does not trigger that refresh."</Text>
+      <Heading>"send"</Heading>
+      <Text>"Use "<Term>"send click() <Button />"</Term>", "<Term>"send input(\"Maps\") <Input />"</Term>" or "<Term>"send submit() <Form />"</Term>" for a bound control. A child’s public event can also drive a parent binding, as in "<Term>"send pick(\"Heap\") <Panel title=\"Heap\" />"</Term>". The event arguments are positional."</Text>
+      <Text>"Host inputs take no node pattern. Use "<Term>"send route(\"/history\")"</Term>" to simulate external navigation, "<Term>"send shortcut(\"mod+k\")"</Term>" for one active shortcut listener or "<Term>"send target(gtk4, packs: [adwaita])"</Term>" to change the profile."</Text>
+      <Heading>"within"</Heading>
+      <Text>"Scope a block to the descendants of one matching node. Both within and a node-directed send require exactly one match. Zero and multiple matches fail. Narrow the pattern by a property or nest another within. The runner looks up the scope again after changes, so leave the block before checking that its root disappeared."</Text>
+      <Heading>"expect and expect_not"</Heading>
+      <Text><Term>"expect \"Saved\""</Term>" looks for one complete text node. It will not match Saved changes. "<Term>"expect <Button />"</Term>" requires at least one match. "<Term>"expect <Button /> == 2"</Term>" checks an exact count. Use "<Term>"expect_not <Button />"</Term>" to require absence."</Text>
+      <Text>"Patterns inspect the Yuai tree, including component and slot boundaries. Omit properties you do not care about. Use literal values such as "<Term>"disabled={true}"</Term>". A bare attribute means true. Supplied descendants must appear in order, with other nodes allowed between them. "<Term>"<Button::action />"</Term>" checks style identity, independently of the renderer’s final pixels."</Text>
+      <Text>"Use "<Term>"expect Tasks.current()"</Term>" for outstanding work and "<Term>"expect finish(7)"</Term>" for a public event emitted by the local subject. The latter checks recorded emissions. Put expect_not before the triggering action to check that the event has not yet occurred. A pure function assertion such as "<Term>"expect label(true) == \"Done\""</Term>" needs no render."</Text>
+      <Heading>"Distinguish concurrent commands"</Heading>
+      <Text>"Save Queue.yuai separately. Two buttons say Finish. Select each row by its task ID, then complete the second request first. The pending first button stays disabled."</Text>
+      <CodeWindow filename="Queue.yuai" sample="queue" />
+      <Text>"The outer braces of "<Term>"task={{id: 7}}"</Term>" supply a property value. The inner braces match part of a map. Nested maps also match by supplied keys. Lists require equal lengths and matching items in order. The compiler checks the types of the fields you supply."</Text>
+      <Text>"Source arguments must match the actual call. The runner rejects an unsolicited answer. If two pending commands have identical arguments, provide cannot distinguish them. Answer the first before issuing the second or include a distinguishing argument in the contract."</Text>
+      <Heading>"Deliver a stream"</Heading>
+      <Text>"A stream accepts repeated values while subscribed. A bare item replaces the raw value. A window can still accumulate successive readings. Failed reports an error and the next successful value can recover. Changing room cancels the old demand when its last reader leaves."</Text>
       <CodeWindow filename="Presence.yuai" sample="presence" />
-      <Heading>"Assert the result"</Heading>
-      <Text>"Use "<Term>"expect"</Term>" for visible text, "<Term>"expect_not"</Term>" for its absence and "<Term>"expect_renders <= 3"</Term>" to bound executed component renders."</Text>
+      <Text>"Only streams accept "<Term>"Replace(...)"</Term>", "<Term>"Append(...)"</Term>", "<Term>"Delta(...)"</Term>" and "<Term>"Patch(...)"</Term>". Replace sets the raw value, Append adds an item to a list, Delta delivers an incremental value and Patch applies remove and upsert edits to a keyed view."</Text>
+      <Link href="../effects/">"See all four delivery forms in Metrics →"</Link>
+      <Heading>"Exercise a target and pack"</Heading>
+      <Text>"Load both manifests in yuai.toml. These paths assume the Banner sample directory in the website checkout with yuai-target-gtk4 beside the website repository. Adjust them relative to your own project."</Text>
+      <CodeWindow filename="yuai.toml" sample="banner.toml" />
+      <CodeWindow filename="Banner.yuai" sample="banner" />
+      <Text>"Run "<Term>"yuai test Banner.yuai"</Term>". The initial profile includes Adwaita. Switching to GTK4 alone removes the pack. An unknown target or pack, a pack without an explicit target or an incompatible base fails validation. This checks the VM’s chosen controls without starting GTK."</Text>
+      <Heading>"Test a workflow or store"</Heading>
+      <Text>"Use a top-level block to exercise the store through its consumers. Here a click in Main changes the badge, and the same total survives a route change. A direct read of a private signal is outside the test language."</Text>
       <CodeWindow filename="Workspace.yuai" sample="workspace" />
-      <Heading>"Make the replay deterministic"</Heading>
-      <Text>"Keep the bundle, route, target and input sequence fixed. Capture the initial output and each dispatch result. Compare patches, demands, commands and listeners separately. Read node IDs from the rendered tree and demand and command IDs from their output batches."</Text>
-      <Text>"For argument-specific fixtures, "<Term>"yuai render"</Term>" looks up the full demand ID first, then falls back to Source.operation. A missing fixture leaves a fresh demand pending. The CLI resolves up to eight rounds of subscriptions. To test errors or multiple stream updates, dispatch events directly."</Text>
-      <Text>"Try the Presence example with two successful updates, a failed result and a recovery. Change rooms and assert one unsubscribe for the previous ID. Restore a snapshot with the same bundle and repeat an input to test that handlers are rebound."</Text>
+      <Text>"A top-level helper test can run "<Term>"expect formatKb(8192) == \"8 KB\""</Term>" without mounting anything. For an imported library, mount its public component directly. The Screen example renders "<Term>"<std::Image src=\"dock.png\" alt=\"Dock\" />"</Term>" on the screen target and checks the resulting native Picture."</Text>
+      <Link href="../values/">"Run the module helper test in Memory →"</Link>
+      <Link href="../manifests/">"Test a standard adapter and a library pack in Screen →"</Link>
+      <Heading>"Compare a single render"</Heading>
+      <Text>"For a quick preview, save this fixture beside SharedTask.yuai. The first command shows the pending view. The second supplies an initial answer. Use the test runner for subsequent clicks, failures and refreshes."</Text>
+      <CodeWindow filename="data.json" sample="fixture" />
+      <CodeWindow filename="Terminal" sample="test" />
     </Reader>
   }
 }

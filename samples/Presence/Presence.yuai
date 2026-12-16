@@ -25,17 +25,19 @@ component Presence {
       }}
     </Column>
   }
-}
 
-test "accumulate a bounded window and recover" {
-  render Presence
-  provide Team.online(room: "dock") 4
-  provide Team.online(room: "dock") 5
-  expect "4 / 5"
-  provide_err Team.online(room: "dock") "Offline"
-  expect "Offline"
-  provide Team.online(room: "dock") 6
-  expect "6 online"
-  input "Room" "reef"
-  expect "Connecting..."
+  test "accumulate a bounded window and recover" {
+    expect Team.online(room: "dock")
+    provide Team.online(room: "dock") 4
+    provide Team.online(room: "dock") 5
+    expect "4 / 5"
+    provide Team.online(room: "dock") Failed("Offline")
+    expect "Offline"
+    provide Team.online(room: "dock") 6
+    expect "6 online"
+    send input("reef") <Input value="dock" />
+    expect_not Team.online(room: "dock")
+    expect Team.online(room: "reef")
+    expect "Connecting..."
+  }
 }

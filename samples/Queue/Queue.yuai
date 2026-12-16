@@ -1,0 +1,48 @@
+schema Task { id: Int title: String }
+source Tasks {
+  command finish(id: Int): Result(Bool, String)
+}
+
+component TaskRow {
+  property task: Task
+  signal job = Idle
+
+  fun render {
+    <Text>{task.title}</Text>
+    <Button disabled={job.isRunning}
+      onClick={job = Tasks.finish(id: task.id)}>"Finish"</Button>
+    {when job {
+      Failed(e) => <Text>{e}</Text>
+      Succeeded(ok) => <Text>"Saved"</Text>
+    }}
+  }
+}
+
+component Main {
+  fun render {
+    <Column>
+      <TaskRow task={{id: 7, title: "Maps"}} />
+      <TaskRow task={{id: 8, title: "Water"}} />
+    </Column>
+  }
+}
+
+test "replies arrive out of order" {
+  render <Main />
+  expect <TaskRow /> == 2
+  within <TaskRow task={{id: 7}} /> {
+    send click() <Button />
+  }
+  within <TaskRow task={{id: 8}} /> {
+    send click() <Button />
+  }
+  expect Tasks.finish(id: 7)
+  expect Tasks.finish(id: 8)
+  provide Tasks.finish(id: 8) Failed("Locked")
+  expect <TaskRow task={{id: 8}}>"Locked"</TaskRow>
+  within <TaskRow task={{id: 7}} /> {
+    expect <Button disabled={true} />
+  }
+  provide Tasks.finish(id: 7) true
+  expect <TaskRow task={{id: 7}}>"Saved"</TaskRow>
+}

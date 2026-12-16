@@ -22,3 +22,7 @@ component Main {
     </Column>
   }
 }
+
+test "format a module value without a screen" {
+  expect formatKb(8192) == "8 KB"
+}

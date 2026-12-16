@@ -35,14 +35,15 @@ component Main {
       }}
     </Column>
   }
-}
 
-test "open and release the overlay" {
-  render Main
-  shortcut "mod+k"
-  expect "Overview"
-  shortcut "escape"
-  expect_not "Close"
-  click "Heap"
-  expect "Close"
+  test "open and release the overlay" {
+    send shortcut("mod+k")
+    expect "Overview"
+    send shortcut("escape")
+    expect_not <Layer />
+    within <Panel title="Heap" /> {
+      send click() <Button />
+    }
+    expect <Layer kind="modal">"Heap"</Layer>
+  }
 }

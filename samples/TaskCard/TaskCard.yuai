@@ -1,0 +1,32 @@
+component TaskCard {
+  property id: Int
+  event finish(id: Int)
+  state done = false
+
+  fun label(value: Bool): String { value ? "Done" : "Finish" }
+  style action { font-weight: bold; }
+
+  fun render {
+    <Column>
+      <slot name="title" />
+      <Button::action disabled={done} onClick={
+        done = true; emit finish(id)
+      }>{label(done)}</Button>
+    </Column>
+  }
+
+  test "label after completion" {
+    expect label(true) == "Done"
+  }
+
+  test "finish the supplied task" {
+    render(id: 7) {
+      <Slot name="title"><Text>"Pack the maps"</Text></Slot>
+    }
+    within <Slot name="title" /> { expect "Pack the maps" }
+    expect_not finish(7)
+    send click() <Button::action>"Finish"</Button>
+    expect finish(7)
+    expect <Button disabled={true}>"Done"</Button>
+  }
+}

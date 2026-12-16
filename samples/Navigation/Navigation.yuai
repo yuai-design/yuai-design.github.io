@@ -8,14 +8,14 @@ component Main {
       }}
     </Column>
   }
-}
 
-test "arrive from the host" {
-  render Main route "/"
-  navigate "/history"
-  expect "/history"
-  click "Home"
-  expect_not "/history"
-  click "History"
-  expect "/history"
+  test "arrive from the host" {
+    render route "/"
+    send route("/history")
+    expect "/history"
+    send click() <Button>"Home"</Button>
+    expect_not "/history"
+    send click() <Button>"History"</Button>
+    expect "/history"
+  }
 }

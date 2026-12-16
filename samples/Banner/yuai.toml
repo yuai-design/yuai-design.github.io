@@ -1,0 +1,3 @@
+[targets.gtk4]
+base = "../../../yuai-target-gtk4/gtk4.port.yuai"
+packs = ["../../../yuai-target-gtk4/adwaita.pack.yuai"]
