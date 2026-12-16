@@ -1,5 +1,5 @@
 component Testing {
-  fun render {
+  render {
     <Reader>
       <Text>"What should happen when someone finishes a task? The button should change, and the parent should learn which task finished. Put a "<Term>"test"</Term>" inside the component that makes those promises. You can exercise it without writing a parent or launching a renderer."</Text>
       <Heading>"Test one component"</Heading>

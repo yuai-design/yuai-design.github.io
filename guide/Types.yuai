@@ -1,0 +1,19 @@
+component Types {
+  render {
+    <Reader>
+      <Text>"A task has an ID, a title and a completion flag at the same time. A failed request has one cause at a time. Use "<Term>"type"</Term>" for both shapes."</Text>
+      <Heading>"Give a record named fields"</Heading>
+      <Text><Term>"type TaskData { id: ID, title: String, done: Bool }"</Term>" describes one task. Read a field with "<Term>"task.title"</Term>". In the next chapter a query returns this record, and a button uses "<Term>"task.id"</Term>" when it requests a change."</Text>
+      <Heading>"Give each outcome its own data"</Heading>
+      <Text>"A tagged union names the alternatives with a vertical bar. "<Term>"type Severity = Info | Warning | Critical"</Term>" needs only names. A load error can also carry information specific to the cause. Save this example as LoadError.yuai and run "<Term>"yuai test LoadError.yuai"</Term>"."</Text>
+      <CodeWindow filename="LoadError.yuai" sample="errors" />
+      <Heading>"Read the matching payload"</Heading>
+      <Text>"Choose Disconnect. "<Term>"Offline"</Term>" carries no data. Choose Expire session. "<Term>"Unauthorized(\"expired\")"</Term>" carries one value, so "<Term>"Unauthorized(reason)"</Term>" binds the string directly."</Text>
+      <Text>"Choose Server busy. "<Term>"Http(code: 503, message: \"busy\")"</Term>" carries two fields. Match "<Term>"Http(info)"</Term>" and read "<Term>"info.code"</Term>" and "<Term>"info.message"</Term>". The text changes to 503 • busy."</Text>
+      <Heading>"Decide how much to match"</Heading>
+      <Text>"Use "<Term>"when"</Term>" to unpack values. Use "<Term>"err is Unauthorized"</Term>" or "<Term>"err is Http"</Term>" for a Boolean condition when you only need the tag. The second branch in the example chooses a recovery action without unpacking the error again."</Text>
+      <Text>"Try removing the Offline arm from the match on the typed signal. The compiler can now tell you which case is missing. Restore it before continuing to the task provider."</Text>
+      <Link href="../../#live-demo">"Try LoadError.yuai in the Playground →"</Link>
+    </Reader>
+  }
+}

@@ -7,7 +7,7 @@ component Counter {
     color: #{nonzero ? "#22d3c5" : "#f4c258"};
   }
 
-  fun render {
+  render {
     <Column>
       <Text::badge(count != 0)>"#{count}"</Text>
       <Row>

@@ -1,5 +1,5 @@
 component Hosts {
-  fun render {
+  render {
     <Reader>
       <Text>"Move a task between devices by transferring the matching bundle and VM state. Keep subscriptions, controls and application resources in their owning host."</Text>
       <Link href="../integrations/">"Compare binding and renderer support →"</Link>
@@ -10,8 +10,8 @@ component Hosts {
       <Heading>"Connect ambient listeners"</Heading>
       <Text>"On "<Term>"ListenerOp::Register"</Term>", bind the supplied kind and optional spec, such as shortcut and mod+k. Dispatch "<Term>"InputEvent::HostEvent"</Term>" with listener_id and payload. On "<Term>"Unregister"</Term>", remove that binding by ID."</Text>
       <Heading>"Pass binary data"</Heading>
-      <Text>"Read typed "<Term>"props"</Term>" on "<Term>"RenderedNode::Element"</Term>" for widget inputs. The parallel "<Term>"attrs"</Term>" map holds display strings. "<Term>"Value::Bytes(Vec<u8>)"</Term>" carries inline bytes, encoded as an object with a "<Term>"$bytes"</Term>" array."</Text>
-      <Text>"For a zero-copy handoff, keep the buffer in the host. "<Term>"Value::Handle"</Term>" carries kind, id and version. In JSON, "<Term>"$handle"</Term>" names the kind alongside id and version. Resolve the reference in the widget driver and manage the buffer’s lifetime there."</Text>
+      <Text>"Read typed "<Term>"props"</Term>" on "<Term>"RenderedNode::Element"</Term>" for component inputs. The parallel "<Term>"attrs"</Term>" map holds display strings. "<Term>"Value::Bytes(Vec<u8>)"</Term>" carries inline bytes, encoded as an object with a "<Term>"$bytes"</Term>" array."</Text>
+      <Text>"For a zero-copy handoff, keep the buffer in the host. "<Term>"Value::Handle"</Term>" carries kind, id and version. In JSON, "<Term>"$handle"</Term>" names the kind alongside id and version. Resolve the reference in the component renderer and manage the buffer’s lifetime there."</Text>
       <Heading>"Preserve row identity"</Heading>
       <Text>"The VM tracks stable IDs in "<Term>"Snapshot.node_ids"</Term>". For keyed siblings apply "<Term>"InsertChild"</Term>", "<Term>"MoveChild"</Term>" and "<Term>"RemoveNode"</Term>" in order. Move the existing control to preserve its identity. Apply "<Term>"SetProp"</Term>" and "<Term>"RemoveProp"</Term>" to typed inputs separately from string attributes."</Text>
       <Heading>"Capture a checkpoint"</Heading>

@@ -49,7 +49,7 @@ component Hero {
     padding: 0.2rem 0;
   }
 
-  fun render {
+  render {
     <Column::banner yuai:role="banner" yuai:label="Yuai">
       <Text::kicker>"YUAI / A META LANGUAGE FOR UI"</Text>
       <Heading::title>"Write the UI."<Span::accent>"Run it anywhere."</Span></Heading>

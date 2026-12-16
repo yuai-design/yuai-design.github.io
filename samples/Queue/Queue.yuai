@@ -1,4 +1,4 @@
-schema Task { id: Int title: String }
+type Task { id: Int title: String }
 source Tasks {
   command finish(id: Int): Result(Bool, String)
 }
@@ -7,7 +7,7 @@ component TaskRow {
   property task: Task
   signal finish = Tasks.finish
 
-  fun render {
+  render {
     <Text>{task.title}</Text>
     <Button disabled={finish is Running}
       onClick={finish(id: task.id)}>"Finish"</Button>
@@ -19,7 +19,7 @@ component TaskRow {
 }
 
 component Main {
-  fun render {
+  render {
     <Column>
       <TaskRow task={{id: 7, title: "Maps"}} />
       <TaskRow task={{id: 8, title: "Water"}} />

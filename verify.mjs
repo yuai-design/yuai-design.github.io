@@ -29,7 +29,7 @@ export async function verifySamples(cli, stage) {
     if (dir.name === "Banner") run("check", file, "--targets", "web,gtk4");
     if (dir.name === "Chart") run("check", file, "--targets", "web,garnet");
     if (dir.name === "Screen") run("check", file, "--targets", "web,screen");
-    if (dir.name === "Widget") run("check", file, "--targets", "basic,dashboard");
+    if (dir.name === "Meter") run("check", file, "--targets", "web,dashboard");
     run("render", file);
     run("compile", file, "-o", stage);
     const binary = join(stage, dir.name + ".ybc");
@@ -44,6 +44,16 @@ export async function verifySamples(cli, stage) {
     total++;
   }
   assert.match(run("render", "samples/SharedTask/SharedTask.yuai", "-d", "samples/SharedTask/data.json"), /Pack the maps/);
+  // Both forms of type must survive the binary round trip into Contract Spec v2.
+  const contract = name => JSON.parse(run("spec", join(stage, name + ".ybc")));
+  const record = contract("SharedTask").schemas.find(t => t.name === "TaskData");
+  assert.deepEqual(record.fields.map(field => field.name), ["id", "title", "done"]);
+  const union = contract("LoadError").enums.find(t => t.name === "LoadError");
+  assert.deepEqual(union.variants, ["Offline", "Unauthorized", "Http"]);
+  assert.deepEqual(union.variant_payloads.Unauthorized, [{ name: "reason", ty: "String" }]);
+  assert.deepEqual(union.variant_payloads.Http, [
+    { name: "code", ty: "Int" }, { name: "message", ty: "String" },
+  ]);
   // Verify both the portable fallback and the actual adapter selected by packs.
   for (const [name, port, pack, marker] of [
     ["Screen", "screen", "meters", "Gauge"],

@@ -1,4 +1,4 @@
-schema CodeToken {
+type CodeToken {
   kind: String
   text: String
 }

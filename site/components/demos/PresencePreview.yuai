@@ -63,7 +63,7 @@ component PresencePreview {
     border: none;
   }
 
-  fun render {
+  render {
     <Column::wrap>
       <Row::tabRow>
         <Button::pill(room == "dock") onClick={room = "dock"}>"#dock"</Button>

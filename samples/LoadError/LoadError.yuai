@@ -1,0 +1,43 @@
+type LoadError =
+  | Offline
+  | Unauthorized(reason: String)
+  | Http(code: Int, message: String)
+
+component ErrorCard {
+  signal err: LoadError = Offline
+
+  style card { gap: 12px; padding: 16px; }
+
+  render {
+    <Column::card>
+      <Heading>"Trip sync — “#{err is Offline ? "offline" : "online"}”"</Heading>
+      {when err {
+        Offline => <Text>"No connection"</Text>
+        Unauthorized(reason) => <Text>"Session #{reason}"</Text>
+        Http(info) => <Text>"#{info.code} • #{info.message}"</Text>
+      }}
+      {if err is Unauthorized {
+        <Text>"Sign in again"</Text>
+      } else if err is Http {
+        <Text>"Retry later"</Text>
+      } else {
+        <Text>"Check the network"</Text>
+      }}
+      <Button onClick={err = Offline}>"Disconnect"</Button>
+      <Button onClick={err = Unauthorized("expired")}>"Expire session"</Button>
+      <Button onClick={err = Http(code: 503, message: "busy")}>"Server busy"</Button>
+    </Column>
+  }
+
+  test "choose a recovery action" {
+    expect "Check the network"
+    send click() <Button>"Expire session"</Button>
+    expect "Session expired"
+    expect "Sign in again"
+    send click() <Button>"Server busy"</Button>
+    expect "503 • busy"
+    expect "Retry later"
+    send click() <Button>"Disconnect"</Button>
+    expect "No connection"
+  }
+}

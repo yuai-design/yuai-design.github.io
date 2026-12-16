@@ -1,4 +1,4 @@
-schema Forecast {
+type Forecast {
   island: String
   region: String
   tempC: Float
@@ -6,7 +6,7 @@ schema Forecast {
   condition: String
 }
 
-schema DemoTodo {
+type DemoTodo {
   id: ID
   title: String
   done: Bool

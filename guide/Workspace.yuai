@@ -1,5 +1,5 @@
 component Workspace {
-  fun render {
+  render {
     <Reader>
       <Text>"Imagine a task badge in the header and a Finish button in the body. The button needs to change the badge. A second counter is private to the body. Try both updates in the same VM."</Text>
       <CodeWindow filename="Signals.yuai" sample="signals" />

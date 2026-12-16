@@ -56,7 +56,7 @@ component AdaptivePreview {
     font-size: 0.92rem;
   }
 
-  fun render {
+  render {
     <Column::wrap>
       <Text::body>{host}</Text>
       <Row::tabRow>
@@ -69,14 +69,12 @@ component AdaptivePreview {
           <Text::title>"Default layout"</Text>
           <Text::body>"Next ferry leaves at 08:30."</Text>
         </Column>
-      }}
-      {if simulated == "ios" {
+      } else if simulated == "ios" {
         <Column::iosCard>
           <Text::title>"iOS material"</Text>
           <Text::body>"Next ferry leaves at 08:30."</Text>
         </Column>
-      }}
-      {if simulated == "tui" {
+      } else {
         <Column::tuiCard>
           <Text::title>"┌─ Terminal layout ─┐"</Text>
           <Text::body>"Next ferry leaves at 08:30."</Text>

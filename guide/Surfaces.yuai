@@ -1,15 +1,15 @@
 component Surfaces {
-  fun render {
+  render {
     <Reader>
       <Text>"A button can adapt through styling. A chart may require a library the device does not have. Decide which controls the screen can assume and which need an alternative."</Text>
       <Heading>"Start with a primitive"</Heading>
       <Text>"Text, Column and Button are built into the language. A driver decides how to draw them. Use these for the parts of the screen that should remain available everywhere."</Text>
       <Heading>"Choose an adapter or a native control"</Heading>
       <Text>"For a map illustration, try "<Term>"std::Image"</Term>". Load the target manifests in yuai.toml and check the properties they expose. Each target supplies its own adapter body."</Text>
-      <Text>"For a browser-specific attribute, use "<Term>"<web::img src=\"map.png\" />"</Term>" inside a "<Term>"port(web)"</Term>" branch. The manifest defines the native properties and events. Supply a text alternative for other ports."</Text>
+      <Text>"For a browser-specific attribute, use "<Term>"<web::img src=\"map.png\" />"</Term>" inside a "<Term>"Target.port == \"web\""</Term>" branch. The manifest defines the native properties and events. Supply a text alternative for other ports."</Text>
       <Heading>"Request a chart only when available"</Heading>
       <CodeWindow filename="Chart.yuai" sample="chart" />
-      <Text>"The pack branch mounts History only when garnet_charts is active. Keeping the query signal in History avoids an unnecessary subscription on other targets. The inner guard tells the compiler where the native chart is available. A host without the pack still shows CPU usage and the fallback. The driver must implement TimeSeriesChart and agree with the provider on how to interpret series."</Text>
+      <Text>"The "<Term>"Target.pack == \"garnet_charts\""</Term>" branch mounts History only when garnet_charts is active. Keeping the query signal in History avoids an unnecessary subscription on other targets. The inner guard tells the compiler where the native chart is available. A host without the pack still shows CPU usage and the fallback. The driver must implement TimeSeriesChart and agree with the provider on how to interpret series."</Text>
       <Text>"Check both outcomes. The next lesson shows how to make a view’s expected behavior repeatable."</Text>
       <Link href="../manifests/">"Configure the chart project and write a pack →"</Link>
     </Reader>

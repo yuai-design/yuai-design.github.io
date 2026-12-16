@@ -1,5 +1,5 @@
 component Wire {
-  fun render {
+  render {
     <Reader>
       <Text>"JSON inputs use a type discriminator. Output operations use op. Every OutputBatch contains patches, demands, commands, listeners and routes, including empty arrays. Apply patches in order and process each follow-up batch."</Text>
       <Heading>"Inputs"</Heading>

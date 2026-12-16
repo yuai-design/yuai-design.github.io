@@ -3,11 +3,11 @@ source Telemetry {
 }
 
 component Chart {
-  fun render {
+  render {
     <Column yuai:role="region" yuai:label="CPU telemetry">
       <Heading>"CPU usage"</Heading>
       {when target {
-        pack(garnet_charts) => <History />
+        Target.pack == "garnet_charts" => <History />
         _ => <Text>"Chart unavailable on this target"</Text>
       }}
     </Column>
@@ -17,11 +17,11 @@ component Chart {
 component History {
   signal history => Telemetry.history(pid: 42)
 
-  fun render {
+  render {
     {when history {
       Pending => <Text>"Loading..."</Text>
       Ready(rows) => {when target {
-        pack(garnet_charts) => <garnet_charts::TimeSeriesChart series={rows} unit="%" />
+        Target.pack == "garnet_charts" => <garnet_charts::TimeSeriesChart series={rows} unit="%" />
       }}
       Failed(err) => <Text>{err}</Text>
     }}

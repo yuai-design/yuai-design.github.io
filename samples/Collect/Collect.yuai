@@ -5,7 +5,7 @@ source Runtime {
 component Main {
   signal gc = Runtime.gc
 
-  fun render {
+  render {
     <Column>
       <Button disabled={gc is Running} onClick={gc(pid: 9)}>"Collect garbage"</Button>
       {when gc {

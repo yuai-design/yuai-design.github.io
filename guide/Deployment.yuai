@@ -1,5 +1,5 @@
 component Deployment {
-  fun render {
+  render {
     <Reader>
       <Text>"When someone taps Finish, which process decides what to display next? That process runs the VM. Where it draws the button and where it stores the task are separate choices."</Text>
       <Heading>"Run beside the controls"</Heading>

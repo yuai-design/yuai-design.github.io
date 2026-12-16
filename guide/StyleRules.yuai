@@ -1,11 +1,12 @@
 component StyleRules {
-  fun render {
+  render {
     <Reader>
       <Text>"Use these rules when a style changes between renderers. Start with the target profile used by the VM, then check the property and unit against the component’s manifest."</Text>
       <Heading>"Describe a target"</Heading>
-      <Text>"Name a reusable predicate with "<Term>"target"</Term>". Test "<Term>"port(web)"</Term>", "<Term>"pack(adwaita)"</Term>", "<Term>"form(tablet)"</Term>", "<Term>"scheme(dark)"</Term>" or "<Term>"supports(touch)"</Term>". Width accepts an unsigned integer with optional px and only the comparisons "<Term>"<"</Term>" and "<Term>">="</Term>". Combine tests with "<Term>"!"</Term>", "<Term>"&&"</Term>", "<Term>"||"</Term>" and parentheses."</Text>
+      <Text>"Name a reusable predicate with "<Term>"target compact = Target.form == \"mobile\" || Target.width < 640"</Term>". Inside "<Term>"when target"</Term>", compare "<Term>"Target.port"</Term>", "<Term>"Target.form"</Term>" or "<Term>"Target.scheme"</Term>" with a quoted name using "<Term>"=="</Term>" or "<Term>"!="</Term>". Width accepts an unsigned integer, optionally followed by px, with "<Term>"<"</Term>", "<Term>"<="</Term>", "<Term>">"</Term>" or "<Term>">="</Term>". Combine conditions with "<Term>"!"</Term>", "<Term>"&&"</Term>", "<Term>"||"</Term>" and parentheses."</Text>
+      <Text><Term>"Target.pack == \"adwaita\""</Term>" tests whether the active profile includes that pack. Use this membership test in a target predicate. For a capability, use "<Term>"Target.supports(\"touch\")"</Term>"."</Text>
       <Heading>"Respond to interaction"</Heading>
-      <Text>"A target with "<Term>"supports(hover)"</Term>" has a pointer capable of hovering. The "<Term>"hover"</Term>" arm inside "<Term>"when state"</Term>" applies while the pointer is over the button. Use "<Term>"focus"</Term>" to give keyboard users a visible border."</Text>
+      <Text><Term>"Target.supports(\"hover\")"</Term>" checks whether the device supports hover. The "<Term>"hover"</Term>" arm of "<Term>"when state"</Term>" applies while the pointer is over the control. Use "<Term>"focus"</Term>" to give keyboard users a visible border."</Text>
       <Text>"The web renderer maps hover, focus, active and disabled to "<Term>":hover"</Term>", "<Term>":focus-visible"</Term>", "<Term>":active"</Term>" and "<Term>":disabled"</Term>". The rules describe appearance. The control still needs to be disabled for the last rule to match."</Text>
       <Heading>"Use Target in an expression"</Heading>
       <Text>"Read "<Term>"Target.port"</Term>", "<Term>"Target.form"</Term>", "<Term>"Target.scheme"</Term>" and "<Term>"Target.width"</Term>" like other values. "<Term>"Target.supports(\"hover\")"</Term>" returns a Boolean. Use these expressions for labels and derived signals. Keep "<Term>"when target"</Term>" for selecting platform controls and layering style rules."</Text>

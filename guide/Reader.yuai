@@ -69,7 +69,7 @@ component Reader {
     color: var(--kicker);
   }
 
-  fun render {
+  render {
     <Column>
       <Row::header>
         <Link::brand href={home}>"Yuai"</Link>

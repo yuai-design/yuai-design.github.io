@@ -1,5 +1,5 @@
 component Start {
-  fun render {
+  render {
     <Reader>
       <Text>"Build a small task tracker. First you’ll finish a task locally. Then you’ll give a host responsibility for saving it and test the view with a fixed set of data."</Text>
       <Text>"Yuai describes the interface and its data needs. The compiler turns that description into a bundle. A virtual machine (VM) reads it and produces a tree, then smaller updates called patches. A source answers requests for data. A target draws controls and sends input back."</Text>
@@ -10,6 +10,7 @@ component Start {
       <Heading>"Write your first component"</Heading>
       <Text>"In an empty directory, save this as Task.yuai. The compiler reads the other Yuai files in the directory and its subdirectories too, so keep unrelated examples in separate folders."</Text>
       <CodeWindow filename="Task.yuai" sample="task" />
+      <Text>"The "<Term>"render { ... }"</Term>" block describes the view. A component can also declare properties, signals, styles and helpers. Use "<Term>"fun"</Term>" for a named helper that calculates a value."</Text>
       <Text><Term>"signal done = false"</Term>" gives each task a writable value. The button changes it. "<Term>"signal action => done ? \"Reopen\" : \"Finish\""</Term>" derives the label from that value. The VM updates both the label and the style when done changes."</Text>
       <Heading>"Try it locally"</Heading>
       <CodeWindow filename="Terminal" sample="preview" />

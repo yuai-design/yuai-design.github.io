@@ -11,6 +11,7 @@ export const tracks = {
     ["Modules", "modules", "Modules", "Organize and import reusable components."],
     ["Workspace", "reactivity", "Signals and modules", "Derive local values and share module signals across components."],
     ["Navigation", "navigation", "Navigation", "Open a screen and respond to incoming route changes."],
+    ["Types", "types", "Records and tagged unions", "Describe a record, construct variants and unpack their payloads."],
     ["Sources", "sources-and-ports", "Sources and commands", "Observe a query and bind a command to a component instance."],
     ["Streams", "streams", "Streams", "Share subscriptions and accumulate incremental data."],
     ["Styling", "styling", "Styling and themes", "Scope styles and respond to target and interaction changes."],

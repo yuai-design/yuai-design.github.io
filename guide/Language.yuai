@@ -1,16 +1,17 @@
 component Language {
-  fun render {
+  render {
     <Reader>
       <Text>"Start with a search field for a packing list. Before connecting a database, make the screen answer two questions. What did the reader type? Should the character count be visible?"</Text>
       <CodeWindow filename="Filter.yuai" sample="filter" />
       <Heading>"Follow one keystroke"</Heading>
       <Text>"Two writable signals give each Filter its own text and visibility flag. The input reads filter through "<Term>"value"</Term>". Its "<Term>"onInput"</Term>" handler receives the next string as v and assigns it to filter. The VM now has everything it needs to update the label."</Text>
       <Heading>"Choose what to show"</Heading>
-      <Text>"Type "<Term>"maps"</Term>". The empty-string check fails, so the else branch shows Search followed by your text. Inside a quoted string, a hash followed by braces inserts the value of an expression. Use braces alone for a whole value."</Text>
+      <Text>"Start empty and the first branch shows All tasks. Type "<Term>"m"</Term>" and the "<Term>"else if"</Term>" branch asks for another character. Type "<Term>"maps"</Term>" and the final else displays the search text. Only the first matching branch runs."</Text>
+      <Text>"Inside a string, a hash followed by braces inserts an expression. The character count uses quoted words inside the interpolation, so a single character gets the singular form. Write those inner quotes directly. The same syntax works with Unicode punctuation such as “…” and an em dash."</Text>
       <Text>"The second "<Term>"if"</Term>" adds a line only when the flag is true and the field has text. Press Hide count. The button flips the flag and its inline "<Term>"? :"</Term>" expression changes the label. Clear the field to get back to All tasks."</Text>
       <Heading>"Decide who owns the value"</Heading>
       <Text>"Both controls live inside Filter. When an editor and a preview need to share text, put that text in their common parent. The next example does this with two copies of one component."</Text>
-      <Link href="../values/">"Look up operators, lists and exhaustive enum matches →"</Link>
+      <Link href="../values/">"Look up operators, lists and exhaustive matches →"</Link>
     </Reader>
   }
 }

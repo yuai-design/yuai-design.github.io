@@ -1,5 +1,5 @@
 component Wasm {
-  fun render {
+  render {
     <Reader>
       <Text>"Build the browser module from the core checkout. Run "<Term>"wasm-pack build . --target web --out-dir target/wasm-runtime --no-default-features --features wasm"</Term>". Copy yuai.js and yuai_bg.wasm together. Use wasm-compiler instead of wasm if you need compile_source."</Text>
       <Heading>"Load a bundle"</Heading>

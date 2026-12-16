@@ -46,7 +46,7 @@ component CodeWindow {
     color: #e6f7f5;
   }
 
-  fun render {
+  render {
     <Box::window>
       <Row::bar>
         <Span::dot("#ff6b4a") />

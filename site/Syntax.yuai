@@ -7,7 +7,7 @@ module syntax {
       font-weight: bold;
     }
 
-    fun render {
+    render {
       <Span::tok>{text}</Span>
     }
   }
@@ -20,7 +20,7 @@ module syntax {
       font-weight: bold;
     }
 
-    fun render {
+    render {
       <Span::tok>{text}</Span>
     }
   }
@@ -32,7 +32,7 @@ module syntax {
       color: #8be9fd;
     }
 
-    fun render {
+    render {
       <Span::tok>{text}</Span>
     }
   }
@@ -44,7 +44,7 @@ module syntax {
       color: #7ee787;
     }
 
-    fun render {
+    render {
       <Span::tok>{text}</Span>
     }
   }
@@ -56,7 +56,7 @@ module syntax {
       color: #ffb47e;
     }
 
-    fun render {
+    render {
       <Span::tok>{text}</Span>
     }
   }
@@ -69,7 +69,7 @@ module syntax {
       font-style: italic;
     }
 
-    fun render {
+    render {
       <Span::tok>{text}</Span>
     }
   }
@@ -81,7 +81,7 @@ module syntax {
       color: #ff8066;
     }
 
-    fun render {
+    render {
       <Span::tok>{text}</Span>
     }
   }
@@ -93,7 +93,7 @@ module syntax {
       color: #d8b4fe;
     }
 
-    fun render {
+    render {
       <Span::tok>{text}</Span>
     }
   }
@@ -105,7 +105,7 @@ module syntax {
       color: #e6f7f5;
     }
 
-    fun render {
+    render {
       <Span::tok>{text}</Span>
     }
   }
@@ -114,7 +114,7 @@ module syntax {
     property kind : String
     property text : String
 
-    fun render {
+    render {
       {when kind {
         "kw" => <Keyword text={text} />
         "ty" => <Type text={text} />

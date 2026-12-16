@@ -1,4 +1,4 @@
-schema Forecast {
+type Forecast {
   island: String
   tempC: Float
   windKmh: Float
@@ -13,7 +13,7 @@ component IslandWeather {
   signal island : String = "honolulu"
   signal forecast => PacificWeather.current(island: island)
 
-  fun render {
+  render {
     {if forecast is Ready { <Text>"Current conditions"</Text> }}
     {when forecast {
       Pending => <Text>"Getting current conditions from Open-Meteo..."</Text>

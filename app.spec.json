@@ -148,7 +148,34 @@
       ]
     }
   ],
-  "enums": [],
+  "enums": [
+    {
+      "name": "components::demos::LoadError",
+      "variants": [
+        "Offline",
+        "Unauthorized",
+        "Http"
+      ],
+      "variant_payloads": {
+        "Http": [
+          {
+            "name": "code",
+            "ty": "Int"
+          },
+          {
+            "name": "message",
+            "ty": "String"
+          }
+        ],
+        "Unauthorized": [
+          {
+            "name": "reason",
+            "ty": "String"
+          }
+        ]
+      }
+    }
+  ],
   "widgets": [],
   "ports": [],
   "stores": [

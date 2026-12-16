@@ -1,11 +1,13 @@
 component Values {
-  fun render {
+  render {
     <Reader>
-      <Text>"Choose a schema for a record and an enum for a closed set of names. Declare the subject’s enum type to check missing variants in when. A wildcard accepts all remaining values. Validate external data at the source boundary."</Text>
+      <Text>"Use "<Term>"type"</Term>" with braces for a record or with "<Term>"="</Term>" and "<Term>"|"</Term>" for a tagged union. A typed match checks coverage of the declared alternatives. A wildcard covers remaining variants, including future additions. Validate external data at the source boundary."</Text>
+      <Link href="../types/">"Construct and match variants with payloads →"</Link>
       <Heading>"Types"</Heading>
       <Text>"Primitive names in the contract are ID, String, Int, Float, Bool, Unit, Bytes, Handle and Any. Preserve the representation of IDs across every operation. In SharedTask, 7 is a string. Use null for a successful Unit command on the JSON wire."</Text>
       <Text>"Compose List(T), Map(K, V), Option(T) and Result(T, E). A Signal can refer to QueryState(T) or CommandState(T, E). An optional argument with a default can be omitted. A nullable argument can still be required."</Text>
       <Heading>"Conditions and lookup"</Heading>
+      <Text>"An "<Term>"if"</Term>" expression chooses a value. For example, "<Term>"if n == 0 { \"none\" } else if n == 1 { \"one\" } else { \"many\" }"</Term>" returns a string. Inside render the same chain can select markup. Omit the final else in a template to render nothing when no condition matches."</Text>
       <Text>"Null, false, numeric zero, NaN, empty strings, bytes, lists and maps are false in conditions. The idle command signal is false. Other signal references and handles are true. Missing fields and invalid indexes yield null, which displays as empty text."</Text>
       <Text>"List indexing starts at zero and negative indexes count from the end. Byte indexes must be nonnegative. A map key uses the index’s display string. List and string slice bounds are clamped to the collection and the end is exclusive."</Text>
       <Heading>"Text"</Heading>
@@ -25,7 +27,7 @@ component Values {
       <Link href="../effects/">"Choose latest, window, collect, keyed or fold →"</Link>
       <Heading>"Match a value"</Heading>
       <CodeWindow filename="Memory.yuai" sample="memory" />
-      <Text>"The first rendered line reads the route and an optional process ID from the host. The enum names three severity levels. The signal declares Severity. The expression severity is Critical drives the urgent heading, while the exhaustive match selects an explanation. Remove the Info arm and check the file to see the missing variant error. A final wildcard covers remaining variants but can hide future additions. Change the second size to 8192 and the helper returns 8 KB."</Text>
+      <Text>"The first rendered line reads the route and an optional process ID from the host. The union names three severity levels. The signal declares Severity. The expression "<Term>"severity is Critical"</Term>" drives the urgent heading, while the exhaustive match selects an explanation. Remove the Info arm and check the file to see the missing variant error. A final wildcard covers remaining variants but can hide future additions. Change the second size to 8192 and the helper returns 8 KB."</Text>
       <Text>"A "<Term>"let"</Term>" gives a local name to an expression. In render, follow it with a semicolon and the node that uses it. In a pure helper the last expression is the result."</Text>
       <Text>"Group expressions with parentheses. Use unary minus for negative numbers, "<Term>"*"</Term>", "<Term>"/"</Term>" and "<Term>"%"</Term>" for products, division and remainders, then "<Term>"+"</Term>" and "<Term>"-"</Term>" for sums and differences. Leave spaces around subtraction because identifiers can contain hyphens."</Text>
       <Text>"Compare with "<Term>"<"</Term>", "<Term>"<="</Term>", "<Term>">"</Term>", "<Term>">="</Term>", "<Term>"=="</Term>" or "<Term>"!="</Term>". Combine conditions with "<Term>"!"</Term>", "<Term>"&&"</Term>" and "<Term>"||"</Term>". Zero, empty strings, empty collections, false and null are false in a condition."</Text>

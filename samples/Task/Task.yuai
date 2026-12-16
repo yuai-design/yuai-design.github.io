@@ -6,7 +6,7 @@ component Task {
     text-decoration: #{complete ? "line-through" : "none"};
   }
 
-  fun render {
+  render {
     <Column>
       <Text::label(done)>"Pack the maps"</Text>
       <Button onClick={done = !done}>

@@ -10,7 +10,7 @@ component Presence {
   signal recent => Team.online(room: room).window(3)
   signal joining = Team.join
 
-  fun render {
+  render {
     <Column>
       <Input a11y-label="Room" value={room}
         onInput={v => room = v} />

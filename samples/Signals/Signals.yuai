@@ -5,13 +5,13 @@ module Tasks {
 }
 
 component Badge {
-  fun render { <Text>{Tasks.summary}</Text> }
+  render { <Text>{Tasks.summary}</Text> }
 }
 
 component Main {
   signal visits = 0
   signal twice => visits * 2
-  fun render {
+  render {
     <Column>
       <Badge />
       <Text>"Total: #{Tasks.count}"</Text>

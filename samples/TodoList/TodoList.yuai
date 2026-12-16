@@ -1,4 +1,4 @@
-schema Todo {
+type Todo {
   id: ID
   title: String
   done: Bool
@@ -13,7 +13,7 @@ component TodoList {
   signal filter : String = ""
   signal tasks => DemoTodos.list(filter: filter)
 
-  fun render {
+  render {
     <Column>
       <Input value={filter} onInput={v => filter = v} placeholder="Filter launch tasks..." />
       {when tasks {
@@ -37,13 +37,13 @@ component TodoRow {
     text-decoration: #{done ? "line-through" : "none"};
   }
 
-  fun render {
+  render {
     <Item::item(todo.done) onClick={toggle(id: todo.id)}>
       {when toggle {
         Idle => <Span>{todo.title}</Span>
-        Running => <Span>"Saving #{todo.title}..."</Span>
+        Running => <Span>"Saving #{todo.title}…"</Span>
         Succeeded(saved) => <Span>{saved.title}</Span>
-        Failed(e) => <Span>"#{todo.title} - #{e}"</Span>
+        Failed(e) => <Span>"#{todo.title} — #{e}"</Span>
       }}
     </Item>
   }
@@ -57,10 +57,10 @@ test "each keyed row owns its command" {
   ]
   within <TodoRow todo={{id: "7"}} /> {
     send click() <Item />
-    expect "Saving Maps..."
+    expect "Saving Maps…"
   }
   expect <TodoRow todo={{id: "8"}}>"Water"</TodoRow>
   expect_not DemoTodos.toggle(id: "8")
   provide DemoTodos.toggle(id: "7") Failed("Offline")
-  expect "Maps - Offline"
+  expect "Maps — Offline"
 }

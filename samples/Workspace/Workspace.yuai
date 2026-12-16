@@ -1,7 +1,7 @@
 theme {
   accent: "#006857"
   when target {
-    scheme(dark) => { accent: "#7ee787" }
+    Target.scheme == "dark" => { accent: "#7ee787" }
   }
 }
 
@@ -13,13 +13,13 @@ module Tasks {
 
 component Badge {
   style ink { color: $accent; }
-  fun render { <Text::ink>{Tasks.summary}</Text> }
+  render { <Text::ink>{Tasks.summary}</Text> }
 }
 
 component Main {
   signal visits = 0
   signal twice => visits * 2
-  fun render {
+  render {
     <Column>
       <Badge />
       <Button onClick={Tasks.finish()}>"Finish"</Button>

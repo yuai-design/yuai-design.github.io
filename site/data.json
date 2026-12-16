@@ -9,7 +9,7 @@
   "CodeSamples.tokens({\"name\":\"island-weather\"})": [
     {
       "kind": "kw",
-      "text": "schema"
+      "text": "type"
     },
     {
       "kind": "plain",
@@ -174,14 +174,6 @@
     {
       "kind": "plain",
       "text": "(island: island)\n\n  "
-    },
-    {
-      "kind": "kw",
-      "text": "fun"
-    },
-    {
-      "kind": "plain",
-      "text": " "
     },
     {
       "kind": "kw",
@@ -465,7 +457,7 @@
   "CodeSamples.tokens({\"name\":\"todo-list\"})": [
     {
       "kind": "kw",
-      "text": "schema"
+      "text": "type"
     },
     {
       "kind": "plain",
@@ -686,14 +678,6 @@
     {
       "kind": "plain",
       "text": "(filter: filter)\n\n  "
-    },
-    {
-      "kind": "kw",
-      "text": "fun"
-    },
-    {
-      "kind": "plain",
-      "text": " "
     },
     {
       "kind": "kw",
@@ -921,14 +905,6 @@
     },
     {
       "kind": "kw",
-      "text": "fun"
-    },
-    {
-      "kind": "plain",
-      "text": " "
-    },
-    {
-      "kind": "kw",
       "text": "render"
     },
     {
@@ -1005,7 +981,7 @@
     },
     {
       "kind": "str",
-      "text": "\"Saving #{todo.title}...\""
+      "text": "\"Saving #{todo.title}…\""
     },
     {
       "kind": "tag",
@@ -1053,7 +1029,7 @@
     },
     {
       "kind": "str",
-      "text": "\"#{todo.title} - #{e}\""
+      "text": "\"#{todo.title} — #{e}\""
     },
     {
       "kind": "tag",
@@ -1233,7 +1209,7 @@
     },
     {
       "kind": "str",
-      "text": "\"Saving Maps...\""
+      "text": "\"Saving Maps…\""
     },
     {
       "kind": "plain",
@@ -1337,7 +1313,7 @@
     },
     {
       "kind": "str",
-      "text": "\"Maps - Offline\""
+      "text": "\"Maps — Offline\""
     },
     {
       "kind": "plain",
@@ -1354,12 +1330,36 @@
       "text": " narrow = "
     },
     {
+      "kind": "ty",
+      "text": "Target"
+    },
+    {
+      "kind": "plain",
+      "text": "."
+    },
+    {
       "kind": "kw",
       "text": "form"
     },
     {
       "kind": "plain",
-      "text": "(mobile) || width < "
+      "text": " == "
+    },
+    {
+      "kind": "str",
+      "text": "\"mobile\""
+    },
+    {
+      "kind": "plain",
+      "text": " || "
+    },
+    {
+      "kind": "ty",
+      "text": "Target"
+    },
+    {
+      "kind": "plain",
+      "text": ".width < "
     },
     {
       "kind": "num",
@@ -1491,7 +1491,23 @@
     },
     {
       "kind": "str",
-      "text": "\"#{Target.port} / #{Target.scheme}\""
+      "text": "\"#{Target.port} / #{Target.scheme} • #{compact ? \""
+    },
+    {
+      "kind": "plain",
+      "text": "compact"
+    },
+    {
+      "kind": "str",
+      "text": "\" : \""
+    },
+    {
+      "kind": "plain",
+      "text": "wide"
+    },
+    {
+      "kind": "str",
+      "text": "\"}\""
     },
     {
       "kind": "plain",
@@ -1538,12 +1554,28 @@
       "text": " {\n      "
     },
     {
+      "kind": "ty",
+      "text": "Target"
+    },
+    {
+      "kind": "plain",
+      "text": "."
+    },
+    {
       "kind": "kw",
       "text": "port"
     },
     {
       "kind": "plain",
-      "text": "(ios)   => { corner-radius: "
+      "text": " == "
+    },
+    {
+      "kind": "str",
+      "text": "\"ios\""
+    },
+    {
+      "kind": "plain",
+      "text": "   => { corner-radius: "
     },
     {
       "kind": "num",
@@ -1554,12 +1586,28 @@
       "text": "px; material: ultra-thin; }\n      "
     },
     {
+      "kind": "ty",
+      "text": "Target"
+    },
+    {
+      "kind": "plain",
+      "text": "."
+    },
+    {
       "kind": "kw",
       "text": "port"
     },
     {
       "kind": "plain",
-      "text": "(macos) => { corner-radius: "
+      "text": " == "
+    },
+    {
+      "kind": "str",
+      "text": "\"macos\""
+    },
+    {
+      "kind": "plain",
+      "text": " => { corner-radius: "
     },
     {
       "kind": "num",
@@ -1570,12 +1618,28 @@
       "text": "px; }\n      "
     },
     {
+      "kind": "ty",
+      "text": "Target"
+    },
+    {
+      "kind": "plain",
+      "text": "."
+    },
+    {
       "kind": "kw",
       "text": "port"
     },
     {
       "kind": "plain",
-      "text": "(tui)   => { border-style: single; padding: "
+      "text": " == "
+    },
+    {
+      "kind": "str",
+      "text": "\"tui\""
+    },
+    {
+      "kind": "plain",
+      "text": "   => { border-style: single; padding: "
     },
     {
       "kind": "num",
@@ -1592,14 +1656,6 @@
     {
       "kind": "plain",
       "text": "rem; }\n    }\n  }\n\n  "
-    },
-    {
-      "kind": "kw",
-      "text": "fun"
-    },
-    {
-      "kind": "plain",
-      "text": " "
     },
     {
       "kind": "kw",
@@ -1634,12 +1690,28 @@
       "text": " {\n        "
     },
     {
+      "kind": "ty",
+      "text": "Target"
+    },
+    {
+      "kind": "plain",
+      "text": "."
+    },
+    {
       "kind": "kw",
       "text": "port"
     },
     {
       "kind": "plain",
-      "text": "(ios) => "
+      "text": " == "
+    },
+    {
+      "kind": "str",
+      "text": "\"ios\""
+    },
+    {
+      "kind": "plain",
+      "text": " => "
     },
     {
       "kind": "tag",
@@ -1658,12 +1730,28 @@
       "text": "\n        "
     },
     {
+      "kind": "ty",
+      "text": "Target"
+    },
+    {
+      "kind": "plain",
+      "text": "."
+    },
+    {
       "kind": "kw",
       "text": "port"
     },
     {
       "kind": "plain",
-      "text": "(tui) => "
+      "text": " == "
+    },
+    {
+      "kind": "str",
+      "text": "\"tui\""
+    },
+    {
+      "kind": "plain",
+      "text": " => "
     },
     {
       "kind": "tag",
@@ -1827,7 +1915,7 @@
     },
     {
       "kind": "str",
-      "text": "\"ios / light\""
+      "text": "\"ios / light • compact\""
     },
     {
       "kind": "plain",
@@ -2332,14 +2420,6 @@
     {
       "kind": "plain",
       "text": ".join\n\n  "
-    },
-    {
-      "kind": "kw",
-      "text": "fun"
-    },
-    {
-      "kind": "plain",
-      "text": " "
     },
     {
       "kind": "kw",
@@ -3173,14 +3253,6 @@
     },
     {
       "kind": "kw",
-      "text": "fun"
-    },
-    {
-      "kind": "plain",
-      "text": " "
-    },
-    {
-      "kind": "kw",
       "text": "render"
     },
     {
@@ -3357,14 +3429,6 @@
     },
     {
       "kind": "kw",
-      "text": "fun"
-    },
-    {
-      "kind": "plain",
-      "text": " "
-    },
-    {
-      "kind": "kw",
       "text": "render"
     },
     {
@@ -3469,7 +3533,15 @@
     },
     {
       "kind": "plain",
-      "text": " type="
+      "text": " "
+    },
+    {
+      "kind": "kw",
+      "text": "type"
+    },
+    {
+      "kind": "plain",
+      "text": "="
     },
     {
       "kind": "str",
@@ -3698,6 +3770,640 @@
     {
       "kind": "plain",
       "text": "\n}\n"
+    }
+  ],
+  "CodeSamples.tokens({\"name\":\"errors\"})": [
+    {
+      "kind": "kw",
+      "text": "type"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "ty",
+      "text": "LoadError"
+    },
+    {
+      "kind": "plain",
+      "text": " =\n  | "
+    },
+    {
+      "kind": "ty",
+      "text": "Offline"
+    },
+    {
+      "kind": "plain",
+      "text": "\n  | "
+    },
+    {
+      "kind": "ty",
+      "text": "Unauthorized"
+    },
+    {
+      "kind": "plain",
+      "text": "(reason: "
+    },
+    {
+      "kind": "ty",
+      "text": "String"
+    },
+    {
+      "kind": "plain",
+      "text": ")\n  | "
+    },
+    {
+      "kind": "ty",
+      "text": "Http"
+    },
+    {
+      "kind": "plain",
+      "text": "(code: "
+    },
+    {
+      "kind": "ty",
+      "text": "Int"
+    },
+    {
+      "kind": "plain",
+      "text": ", message: "
+    },
+    {
+      "kind": "ty",
+      "text": "String"
+    },
+    {
+      "kind": "plain",
+      "text": ")\n\n"
+    },
+    {
+      "kind": "kw",
+      "text": "component"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "ty",
+      "text": "ErrorCard"
+    },
+    {
+      "kind": "plain",
+      "text": " {\n  "
+    },
+    {
+      "kind": "kw",
+      "text": "signal"
+    },
+    {
+      "kind": "plain",
+      "text": " err: "
+    },
+    {
+      "kind": "ty",
+      "text": "LoadError"
+    },
+    {
+      "kind": "plain",
+      "text": " = "
+    },
+    {
+      "kind": "ty",
+      "text": "Offline"
+    },
+    {
+      "kind": "plain",
+      "text": "\n\n  "
+    },
+    {
+      "kind": "kw",
+      "text": "style"
+    },
+    {
+      "kind": "plain",
+      "text": " card { gap: "
+    },
+    {
+      "kind": "num",
+      "text": "12"
+    },
+    {
+      "kind": "plain",
+      "text": "px; padding: "
+    },
+    {
+      "kind": "num",
+      "text": "16"
+    },
+    {
+      "kind": "plain",
+      "text": "px; }\n\n  "
+    },
+    {
+      "kind": "kw",
+      "text": "render"
+    },
+    {
+      "kind": "plain",
+      "text": " {\n    "
+    },
+    {
+      "kind": "tag",
+      "text": "<Column::card>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n      "
+    },
+    {
+      "kind": "tag",
+      "text": "<Heading>"
+    },
+    {
+      "kind": "str",
+      "text": "\"Trip sync — “#{err is Offline ? \""
+    },
+    {
+      "kind": "plain",
+      "text": "offline"
+    },
+    {
+      "kind": "str",
+      "text": "\" : \""
+    },
+    {
+      "kind": "plain",
+      "text": "online"
+    },
+    {
+      "kind": "str",
+      "text": "\"}”\""
+    },
+    {
+      "kind": "tag",
+      "text": "</Heading>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n      {"
+    },
+    {
+      "kind": "kw",
+      "text": "when"
+    },
+    {
+      "kind": "plain",
+      "text": " err {\n        "
+    },
+    {
+      "kind": "ty",
+      "text": "Offline"
+    },
+    {
+      "kind": "plain",
+      "text": " => "
+    },
+    {
+      "kind": "tag",
+      "text": "<Text>"
+    },
+    {
+      "kind": "str",
+      "text": "\"No connection\""
+    },
+    {
+      "kind": "tag",
+      "text": "</Text>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n        "
+    },
+    {
+      "kind": "ty",
+      "text": "Unauthorized"
+    },
+    {
+      "kind": "plain",
+      "text": "(reason) => "
+    },
+    {
+      "kind": "tag",
+      "text": "<Text>"
+    },
+    {
+      "kind": "str",
+      "text": "\"Session #{reason}\""
+    },
+    {
+      "kind": "tag",
+      "text": "</Text>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n        "
+    },
+    {
+      "kind": "ty",
+      "text": "Http"
+    },
+    {
+      "kind": "plain",
+      "text": "(info) => "
+    },
+    {
+      "kind": "tag",
+      "text": "<Text>"
+    },
+    {
+      "kind": "str",
+      "text": "\"#{info.code} • #{info.message}\""
+    },
+    {
+      "kind": "tag",
+      "text": "</Text>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n      }}\n      {"
+    },
+    {
+      "kind": "kw",
+      "text": "if"
+    },
+    {
+      "kind": "plain",
+      "text": " err "
+    },
+    {
+      "kind": "kw",
+      "text": "is"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "ty",
+      "text": "Unauthorized"
+    },
+    {
+      "kind": "plain",
+      "text": " {\n        "
+    },
+    {
+      "kind": "tag",
+      "text": "<Text>"
+    },
+    {
+      "kind": "str",
+      "text": "\"Sign in again\""
+    },
+    {
+      "kind": "tag",
+      "text": "</Text>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n      } "
+    },
+    {
+      "kind": "kw",
+      "text": "else"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "kw",
+      "text": "if"
+    },
+    {
+      "kind": "plain",
+      "text": " err "
+    },
+    {
+      "kind": "kw",
+      "text": "is"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "ty",
+      "text": "Http"
+    },
+    {
+      "kind": "plain",
+      "text": " {\n        "
+    },
+    {
+      "kind": "tag",
+      "text": "<Text>"
+    },
+    {
+      "kind": "str",
+      "text": "\"Retry later\""
+    },
+    {
+      "kind": "tag",
+      "text": "</Text>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n      } "
+    },
+    {
+      "kind": "kw",
+      "text": "else"
+    },
+    {
+      "kind": "plain",
+      "text": " {\n        "
+    },
+    {
+      "kind": "tag",
+      "text": "<Text>"
+    },
+    {
+      "kind": "str",
+      "text": "\"Check the network\""
+    },
+    {
+      "kind": "tag",
+      "text": "</Text>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n      }}\n      "
+    },
+    {
+      "kind": "tag",
+      "text": "<Button"
+    },
+    {
+      "kind": "plain",
+      "text": " onClick={err = "
+    },
+    {
+      "kind": "ty",
+      "text": "Offline"
+    },
+    {
+      "kind": "plain",
+      "text": "}"
+    },
+    {
+      "kind": "tag",
+      "text": ">"
+    },
+    {
+      "kind": "str",
+      "text": "\"Disconnect\""
+    },
+    {
+      "kind": "tag",
+      "text": "</Button>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n      "
+    },
+    {
+      "kind": "tag",
+      "text": "<Button"
+    },
+    {
+      "kind": "plain",
+      "text": " onClick={err = "
+    },
+    {
+      "kind": "ty",
+      "text": "Unauthorized"
+    },
+    {
+      "kind": "plain",
+      "text": "("
+    },
+    {
+      "kind": "str",
+      "text": "\"expired\""
+    },
+    {
+      "kind": "plain",
+      "text": ")}"
+    },
+    {
+      "kind": "tag",
+      "text": ">"
+    },
+    {
+      "kind": "str",
+      "text": "\"Expire session\""
+    },
+    {
+      "kind": "tag",
+      "text": "</Button>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n      "
+    },
+    {
+      "kind": "tag",
+      "text": "<Button"
+    },
+    {
+      "kind": "plain",
+      "text": " onClick={err = "
+    },
+    {
+      "kind": "ty",
+      "text": "Http"
+    },
+    {
+      "kind": "plain",
+      "text": "(code: "
+    },
+    {
+      "kind": "num",
+      "text": "503"
+    },
+    {
+      "kind": "plain",
+      "text": ", message: "
+    },
+    {
+      "kind": "str",
+      "text": "\"busy\""
+    },
+    {
+      "kind": "plain",
+      "text": ")}"
+    },
+    {
+      "kind": "tag",
+      "text": ">"
+    },
+    {
+      "kind": "str",
+      "text": "\"Server busy\""
+    },
+    {
+      "kind": "tag",
+      "text": "</Button>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n    "
+    },
+    {
+      "kind": "tag",
+      "text": "</Column>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n  }\n\n  "
+    },
+    {
+      "kind": "kw",
+      "text": "test"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "str",
+      "text": "\"choose a recovery action\""
+    },
+    {
+      "kind": "plain",
+      "text": " {\n    expect "
+    },
+    {
+      "kind": "str",
+      "text": "\"Check the network\""
+    },
+    {
+      "kind": "plain",
+      "text": "\n    send "
+    },
+    {
+      "kind": "fn",
+      "text": "click"
+    },
+    {
+      "kind": "plain",
+      "text": "() "
+    },
+    {
+      "kind": "tag",
+      "text": "<Button>"
+    },
+    {
+      "kind": "str",
+      "text": "\"Expire session\""
+    },
+    {
+      "kind": "tag",
+      "text": "</Button>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n    expect "
+    },
+    {
+      "kind": "str",
+      "text": "\"Session expired\""
+    },
+    {
+      "kind": "plain",
+      "text": "\n    expect "
+    },
+    {
+      "kind": "str",
+      "text": "\"Sign in again\""
+    },
+    {
+      "kind": "plain",
+      "text": "\n    send "
+    },
+    {
+      "kind": "fn",
+      "text": "click"
+    },
+    {
+      "kind": "plain",
+      "text": "() "
+    },
+    {
+      "kind": "tag",
+      "text": "<Button>"
+    },
+    {
+      "kind": "str",
+      "text": "\"Server busy\""
+    },
+    {
+      "kind": "tag",
+      "text": "</Button>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n    expect "
+    },
+    {
+      "kind": "str",
+      "text": "\"503 • busy\""
+    },
+    {
+      "kind": "plain",
+      "text": "\n    expect "
+    },
+    {
+      "kind": "str",
+      "text": "\"Retry later\""
+    },
+    {
+      "kind": "plain",
+      "text": "\n    send "
+    },
+    {
+      "kind": "fn",
+      "text": "click"
+    },
+    {
+      "kind": "plain",
+      "text": "() "
+    },
+    {
+      "kind": "tag",
+      "text": "<Button>"
+    },
+    {
+      "kind": "str",
+      "text": "\"Disconnect\""
+    },
+    {
+      "kind": "tag",
+      "text": "</Button>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n    expect "
+    },
+    {
+      "kind": "str",
+      "text": "\"No connection\""
+    },
+    {
+      "kind": "plain",
+      "text": "\n  }\n}\n"
     }
   ]
 }

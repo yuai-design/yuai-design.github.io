@@ -1,5 +1,5 @@
 component Composition {
-  fun render {
+  render {
     <Reader>
       <Text>"Let the reader write a packing note in one sheet and check it in another. Both sheets open the same way. Each needs its own open flag, while the note must survive closing either sheet."</Text>
       <CodeWindow filename="Notebook.yuai" sample="notebook" />

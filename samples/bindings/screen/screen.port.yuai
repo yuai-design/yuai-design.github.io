@@ -20,9 +20,9 @@ module std {
   component Image {
     property src: String
     property alt: String = ""
-    fun render {
+    render {
       {when target {
-        port(screen) => <screen::Picture uri={src} label={alt} />
+        Target.port == "screen" => <screen::Picture uri={src} label={alt} />
         _ => <Text>{alt}</Text>
       }}
     }

@@ -1,5 +1,5 @@
 component Cli {
-  fun render {
+  render {
     <Reader>
       <Text>"Use "<Term>"yuai --version"</Term>" to record your toolchain and "<Term>"yuai COMMAND --help"</Term>" for flags. Compiling a project loads the entry directory recursively. Keep unrelated examples in separate folders."</Text>
       <Heading>"Project discovery"</Heading>

@@ -1,5 +1,5 @@
 component Remote {
-  fun render {
+  render {
     <Reader>
       <Text>"Keep the VM next to the application and send the shell only what it needs to draw. In this example the server owns Tasks and its VM. The browser owns the DOM. A native shell can consume the same patches if it implements the same node operations."</Text>
       <Heading>"Start a session"</Heading>

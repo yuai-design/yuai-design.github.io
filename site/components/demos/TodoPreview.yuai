@@ -14,13 +14,13 @@ component TodoPreviewRow {
     cursor: pointer;
   }
 
-  fun render {
+  render {
     <Item::item(todo.done) onClick={toggle(id: todo.id)}>
       {when toggle {
         Idle => <Span>{todo.title}</Span>
-        Running => <Span>"Saving #{todo.title}..."</Span>
+        Running => <Span>"Saving #{todo.title}…"</Span>
         Succeeded(saved) => <Span>{saved.title}</Span>
-        Failed(e) => <Span>"#{todo.title} - #{e}"</Span>
+        Failed(e) => <Span>"#{todo.title} — #{e}"</Span>
       }}
     </Item>
   }
@@ -46,7 +46,7 @@ component TodoPreview {
     margin: 0;
   }
 
-  fun render {
+  render {
     <Column::wrap>
       <Input value={filter} onInput={v => filter = v} placeholder="Filter launch tasks..." a11y-label="Filter launch tasks" />
       <Text::hint>"Toggle a task. The command invalidates the list, so Yuai runs the query again."</Text>

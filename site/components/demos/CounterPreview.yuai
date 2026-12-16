@@ -45,7 +45,7 @@ component CounterPreview {
     border: 1px solid rgba(34, 211, 197, 0.35);
   }
 
-  fun render {
+  render {
     <Column::wrap>
       <Text::label>"Move away from zero to change the color."</Text>
       <Text::value(count != 0)>"#{count}"</Text>

@@ -1,5 +1,5 @@
 component Abi {
-  fun render {
+  render {
     <Reader>
       <Text>"Build the core with "<Term>"cargo build --release --lib"</Term>". Link the matching static or dynamic library and include yuai.h. Pass binary arguments as a byte pointer and size_t length. JSON inputs are NUL-terminated UTF-8 strings. Serialize access to each opaque YuaiVmHandle."</Text>
       <Heading>"Drive a session"</Heading>

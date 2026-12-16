@@ -30,7 +30,7 @@ component Navbar {
     padding: 0.48rem 1.1rem;
   }
 
-  fun render {
+  render {
     <Row::nav yuai:role="navigation" yuai:label="Primary">
       <Link::brand href="#">"Yuai"</Link>
       <Row::links>

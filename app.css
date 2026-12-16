@@ -336,6 +336,34 @@
   font-weight: bold;
   border: 1px solid rgba(34, 211, 197, 0.35);
 }
+.y-ErrorPreview-choices {
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.y-ErrorPreview-choice {
+  padding: 0.6rem 0.85rem;
+  font-weight: bold;
+  font-size: 0.88rem;
+  border-radius: 2rem;
+  border: 1px solid var(--outline);
+  color: var(--y-choice--color);
+  background: var(--y-choice--background);
+}
+.y-ErrorPreview-card {
+  gap: 0.6rem;
+  padding: 1.35rem;
+  background: var(--surface);
+  border-radius: 1rem;
+}
+.y-ErrorPreview-label {
+  color: var(--kicker);
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+.y-ErrorPreview-message {
+  font-size: 1.65rem;
+  font-weight: bold;
+}
 .y-NotebookPreview-wrap {
   gap: 0.85rem;
 }

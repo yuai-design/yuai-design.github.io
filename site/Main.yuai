@@ -6,7 +6,7 @@ component Main {
     flex-direction: column;
   }
 
-  fun render {
+  render {
     <Column::shell>
       <Navbar />
       <Hero />

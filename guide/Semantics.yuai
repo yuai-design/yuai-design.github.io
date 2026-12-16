@@ -1,5 +1,5 @@
 component Semantics {
-  fun render {
+  render {
     <Reader>
       <Text>"Use unprefixed properties for native inputs. Use the twelve language-owned attributes below to describe intent. The compiler rejects unknown yuai names. Drivers determine which meanings reach the user."</Text>
       <Heading>"Accessibility"</Heading>

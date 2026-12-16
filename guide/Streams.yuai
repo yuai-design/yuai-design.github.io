@@ -1,5 +1,5 @@
 component Streams {
-  fun render {
+  render {
     <Reader>
       <Text>"The task changes when someone presses Finish. A room’s headcount can change at any time. Keep one subscription open and let the host send each new count as it arrives."</Text>
       <CodeWindow filename="Presence.yuai" sample="room" />

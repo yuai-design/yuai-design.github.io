@@ -1,5 +1,5 @@
 component Navigation {
-  fun render {
+  render {
     <Reader>
       <Text>"Give the task history a URL so the host can reopen it. The screen reads the route, while the host keeps the browser or native navigation history."</Text>
       <CodeWindow filename="Navigation.yuai" sample="navigation" />
@@ -7,7 +7,7 @@ component Navigation {
       <Text>"Press History. "<Term>"Route.go"</Term>" changes the VM path and asks the host to navigate. The matching branch shows the new path. Home uses "<Term>"Route.replace"</Term>" so the host can replace the current history entry."</Text>
       <Heading>"Handle the back button"</Heading>
       <Text>"When navigation begins outside the view, send "<Term>"route_changed"</Term>" with the new route. The test uses "<Term>"send route(\"/history\")"</Term>" to simulate that arrival. It can arrive before the reader presses any button."</Text>
-      <Text><Term>"Route.matches(\"/tasks/:id\")"</Term>" checks the shape of the path. A colon parameter or star matches one segment. Supply "<Term>"Route.params.id"</Term>" through the host if the screen needs the actual task ID. The next step is to load the record behind that ID."</Text>
+      <Text><Term>"Route.matches(\"/tasks/:id\")"</Term>" checks the shape of the path. A colon parameter or star matches one segment. Supply "<Term>"Route.params.id"</Term>" through the host if the screen needs the actual task ID. Before loading that record, describe its fields and the errors the screen can show."</Text>
     </Reader>
   }
 }

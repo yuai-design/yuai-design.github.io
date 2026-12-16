@@ -10,7 +10,7 @@ component Main {
   signal peakSoFar => Telemetry.cpu().fold(0, (peak, n) => n > peak ? n : peak)
   signal fibers => Telemetry.fibers().keyed("id")
 
-  fun render {
+  render {
     <Column>
       {when latest {
         Ready(n) => <Text>"Now #{n}%"</Text>

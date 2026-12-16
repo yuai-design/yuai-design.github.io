@@ -1,5 +1,5 @@
 component Effects {
-  fun render {
+  render {
     <Reader>
       <Text>"Use these examples to distinguish the result of one write from the data that a view keeps reading. The final events use the Presence example from Streams."</Text>
       <Heading>"Bind once, invoke on input"</Heading>

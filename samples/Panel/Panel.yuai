@@ -2,7 +2,7 @@ component Panel {
   property title : String
   event pick(name: String)
 
-  fun render {
+  render {
     <Column>
       <slot name="header" />
       <Button yuai:tooltip="Select panel"
@@ -16,7 +16,7 @@ component Main {
   signal picked : String = "Overview"
   signal open : Bool = false
 
-  fun render {
+  render {
     <Column>
       <Host onShortcut("mod+k")={open = true} />
       <Panel title="Heap" onPick={n => {

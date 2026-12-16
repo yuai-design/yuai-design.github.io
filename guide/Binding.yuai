@@ -1,5 +1,5 @@
 component Binding {
-  fun render {
+  render {
     <Reader>
       <Text>"A language binding needs two things. It must own a VM for the right lifetime and translate application callbacks into the VM’s event protocol. Implement one read and one write before adding live subscriptions."</Text>
       <Heading>"Own the runtime"</Heading>

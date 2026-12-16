@@ -15,7 +15,7 @@ module ui {
       border: 1px solid #a4b9ad;
     }
 
-    fun render {
+    render {
       <Column::box(open)>
         <Row>
           <Heading>{title}</Heading>
@@ -34,7 +34,7 @@ use ui::Sheet
 component Notebook {
   signal note : String = "Pack fins & mask"
 
-  fun render {
+  render {
     <Column>
       <Sheet title="Packing">
         <Form onSubmit={Notes.keep(note)}>

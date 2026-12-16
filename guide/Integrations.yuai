@@ -11,7 +11,7 @@ component Integrations {
     color: var(--kicker);
   }
 
-  fun render {
+  render {
     <Reader>
       <Text>"Start with the language that owns your data. For an on-device app, follow a pairing below. Across a process boundary, agree on the event and tree format and build the transport on both ends."</Text>
       <Heading>"Local pairings"</Heading>
@@ -37,14 +37,14 @@ component Integrations {
       </Box>
       <Box::pair>
         <Row::paths><Link data-host="dotnet" href="../providers/#dotnet">".NET"</Link> <Link href="../drivers/#winui">"WinUI"</Link></Row>
-        <Text>"The Windows control observes a .NET host and supports registered widgets. Its host owns a native VM handle."</Text>
+        <Text>"The Windows control observes a .NET host and supports registered native controls. Its host owns a native VM handle."</Text>
       </Box>
       <Box::pair>
         <Row::paths><Link data-host="go" href="../providers/#go">"Go"</Link> <Link data-host="python" href="../providers/#python">"Python"</Link></Row>
         <Text>"Both expose tree snapshots and event helpers. Use them for headless tests or your own renderer. A raw patch endpoint needs a lower-level bridge."</Text>
       </Box>
       <Heading>"Contracts versus controls"</Heading>
-      <Text>"The base manifests declare 71 Web, 54 iOS, 59 macOS, 25 Android, 60 GTK4, 96 WinUI, 12 GPUI, 60 Garnet and 20 terminal components. These counts measure contracts. Check the renderer’s dispatch table and widget registry for the controls your app needs."</Text>
+      <Text>"The base manifests declare 71 Web, 54 iOS, 59 macOS, 25 Android, 60 GTK4, 96 WinUI, 12 GPUI, 60 Garnet and 20 terminal components. These counts measure contracts. Check the renderer’s dispatch table and component registry for the controls your app needs."</Text>
       <Text>"Adwaita adds 44 declarations, Material 3 adds 64 and Garnet Charts adds 17. A pack must be loaded at compile time and advertised by the runtime. Some wrappers, including the JVM and Crystal target models, omit packs. Use a bridge that can carry the full target before relying on pack predicates."</Text>
       <Heading>"Before you ship"</Heading>
       <Text>"Exercise one click, an input, a failed command, a repeated stream update, a target change and a restore. Verify each accessibility mapping on the device. A successful capability check proves only the checks performed against the selected declarations."</Text>

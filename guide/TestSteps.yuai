@@ -1,5 +1,5 @@
 component TestSteps {
-  fun render {
+  render {
     <Reader>
       <Text>"The same six verbs work in component-local and top-level tests. Run "<Term>"yuai test App.yuai"</Term>" or "<Term>"yuai test App.ybc"</Term>". Each test starts independently. Check the number of passing tests because a file with no tests can still exit successfully."</Text>
       <Heading>"render"</Heading>

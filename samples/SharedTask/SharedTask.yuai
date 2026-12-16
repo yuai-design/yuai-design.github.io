@@ -1,4 +1,4 @@
-schema TaskData {
+type TaskData {
   id: ID
   title: String
   done: Bool
@@ -13,7 +13,7 @@ component SharedTask {
   signal current => Tasks.current()
   signal toggle = Tasks.toggle
 
-  fun render {
+  render {
     <Box>
       {when current {
         Pending => <Text>"Loading..."</Text>

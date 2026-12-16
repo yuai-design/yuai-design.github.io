@@ -5,11 +5,11 @@ source Inbox {
 component Refresh {
   signal refresh = Inbox.refresh
 
-  fun render {
+  render {
     <Button disabled={refresh is Running} onClick={refresh()}>
       {when refresh {
         Idle => "Refresh"
-        Running => "Checking..."
+        Running => "Checking…"
         Succeeded(n) => "#{n} new messages"
         Failed(e) => "Retry: #{e}"
       }}
@@ -18,7 +18,7 @@ component Refresh {
 
   test "retry a failed refresh" {
     send click() <Button>"Refresh"</Button>
-    expect "Checking..."
+    expect "Checking…"
     provide Inbox.refresh() Failed("Offline")
     send click() <Button>"Retry: Offline"</Button>
     provide Inbox.refresh() 2

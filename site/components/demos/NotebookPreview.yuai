@@ -35,7 +35,7 @@ module notebookUi {
       border: 1px solid var(--outline);
     }
 
-    fun render {
+    render {
       <Column::card(open)>
         <Row::bar>
           <Text::heading>{title}</Text>
@@ -78,7 +78,7 @@ component NotebookPreview {
     font-size: 0.96rem;
   }
 
-  fun render {
+  render {
     <Column::wrap>
       <Sheet title="Packing">
         <Form::formRow onSubmit={Notes.keep(note)}>

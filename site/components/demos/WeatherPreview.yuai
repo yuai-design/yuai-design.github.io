@@ -54,7 +54,7 @@ component WeatherPreview {
     font-size: 0.96rem;
   }
 
-  fun render {
+  render {
     <Column::wrap>
       <Row::tabRow>
         <Button::pill(island == "honolulu") onClick={island = "honolulu"}>"Honolulu"</Button>

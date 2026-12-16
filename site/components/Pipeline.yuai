@@ -47,7 +47,7 @@ component Pipeline {
     corner-radius: 2rem;
   }
 
-  fun render {
+  render {
     <Box::story id="why" yuai:role="region" yuai:label="Why Yuai">
       <Box>
         <Heading::title>"The UI describes. "<Span::accent>"The host acts."</Span></Heading>

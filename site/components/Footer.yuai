@@ -5,7 +5,7 @@ component Footer {
     font-size: 0.9rem;
   }
 
-  fun render {
+  render {
     <Column::footer>
       <Text>"Built with Yuai   ·   Static HTML + Wasm   ·   © Yuai Design"</Text>
     </Column>

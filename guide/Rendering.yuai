@@ -1,5 +1,5 @@
 component Rendering {
-  fun render {
+  render {
     <Reader>
       <Text>"The same compiled view can render as a web page, a native mobile screen, a desktop window or a terminal control—and because Yuai runs inside a tiny portable VM, where the VM executes is completely independent from where the pixels are drawn."</Text>
       <Heading>"Run on-device or server-hosted (SSR & SDUI)"</Heading>

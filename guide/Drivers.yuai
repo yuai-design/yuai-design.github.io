@@ -1,5 +1,5 @@
 component Drivers {
-  fun render {
+  render {
     <Reader>
       <Text>"Each recipe starts with the matching provider from Host languages. Load the same SharedTask.ybc, find Finish, press it once and confirm Reopen. Keep the VM alive across frames. Your toolkit owns controls, focus and resources."</Text>
       <Link href="../providers/">"Get the provider constructors →"</Link>

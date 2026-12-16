@@ -1,5 +1,5 @@
 component Manifests {
-  fun render {
+  render {
     <Reader>
       <Text>"A port declares a base renderer. A pack adds a library to compatible ports. An adapter in module std is ordinary Yuai that delegates to that renderer. Here a small screen driver owns Picture and an optional meters library owns Gauge."</Text>
       <Heading>"Declare the platform"</Heading>

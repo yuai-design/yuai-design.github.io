@@ -1,5 +1,5 @@
 component Styling {
-  fun render {
+  render {
     <Reader>
       <Text>"A sync button needs to show whether updates are enabled and fit the available space. Keep the interaction in one place and let the style respond to the live signal and device."</Text>
       <CodeWindow filename="Status.yuai" sample="status" />
@@ -10,8 +10,9 @@ component Styling {
       <Heading>"Read the host profile"</Heading>
       <Text><Term>"Target"</Term>" is a host signal. Derive a layout with "<Term>"signal compact => Target.form == \"mobile\" || Target.width < 640"</Term>". The host sends a target change when the window or device changes. The VM reevaluates dependent expressions."</Text>
       <Heading>"Choose rules or content"</Heading>
+      <Text>"Use the same predicate syntax in a named target, a theme, a style and a render block. Here "<Term>"Target.scheme == \"dark\""</Term>" changes both the accent token and the pill background. "<Term>"Target.port == \"tui\""</Term>" selects the terminal border and label."</Text>
       <Text>"In a style, every matching target rule applies in order. A narrow dark screen gets smaller padding and a dark background. Within render, the first matching arm wins. A terminal uses the short sync prefix even when it is wide."</Text>
-      <Text><Term>"supports(hover)"</Term>" describes the device. The hover arm of "<Term>"when state"</Term>" describes the pointer over this particular button. For a control that needs a different native implementation, choose a surface next."</Text>
+      <Text><Term>"Target.supports(\"hover\")"</Term>" describes the device. The hover arm of "<Term>"when state"</Term>" describes the pointer over this particular button. For a control that needs a different native implementation, choose a surface next."</Text>
       <Link href="../style-rules/">"Check target predicates, interaction states and units →"</Link>
     </Reader>
   }

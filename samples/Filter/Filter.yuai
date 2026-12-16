@@ -2,22 +2,34 @@ component Filter {
   signal filter : String = ""
   signal showCount : Bool = true
 
-  fun render() {
+  render {
     <Column>
       <Input value={filter} yuai:label="Search"
         onInput={v => filter = v} />
       // An empty search includes every task.
       {if filter == "" {
         <Text>"All tasks"</Text>
+      } else if filter.length == 1 {
+        <Text>"Type one more character"</Text>
       } else {
         <Text>"Search: #{filter}"</Text>
       }}
       {if showCount && filter != "" {
-        <Text>"#{filter.length} characters"</Text>
+        <Text>"#{filter.length} #{filter.length == 1 ? "character" : "characters"}"</Text>
       }}
       <Button onClick={showCount = !showCount}>
         {showCount ? "Hide count" : "Show count"}
       </Button>
     </Column>
+  }
+
+  test "guide the first keystroke" {
+    expect "All tasks"
+    send input("m") <Input />
+    expect "Type one more character"
+    expect "1 character"
+    send input("maps") <Input />
+    expect "Search: maps"
+    expect "4 characters"
   }
 }

@@ -1,5 +1,5 @@
 component Main {
-  fun render {
+  render {
     <Column>
       <Button onClick={Route.go("/history")}>"History"</Button>
       {if Route.matches("/history") {

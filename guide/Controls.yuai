@@ -1,5 +1,5 @@
 component Controls {
-  fun render {
+  render {
     <Reader>
       <Text>"Use this page to look up controls and event signatures. The Panel example shows how a child reports a selection to its parent and how a modal limits the lifetime of a shortcut."</Text>
       <Heading>"Name a slot and send an event"</Heading>

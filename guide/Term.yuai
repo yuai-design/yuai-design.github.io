@@ -6,7 +6,7 @@ component Term {
     overflow-wrap: anywhere;
   }
 
-  fun render {
+  render {
     <Span::inline><slot /></Span>
   }
 }

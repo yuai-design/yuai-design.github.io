@@ -1,5 +1,5 @@
 component Modules {
-  fun render {
+  render {
     <Reader>
       <Text>"A component can move to its own file without changing which instance owns its signals. Try this with the map key and compass for a trip. Start in an empty directory with one file named Main.yuai."</Text>
       <CodeWindow filename="Main.yuai" sample="modules" />

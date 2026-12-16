@@ -1,6 +1,6 @@
 use CodeSamples
 use syntax::Token
-use components::demos::{WeatherPreview, PresencePreview, TodoPreview, NotebookPreview, AdaptivePreview}
+use components::demos::{WeatherPreview, PresencePreview, TodoPreview, NotebookPreview, AdaptivePreview, ErrorPreview}
 
 component Playground {
   signal activeTab : String = "island-weather"
@@ -67,7 +67,7 @@ component Playground {
     align-items: stretch;
 
     when target {
-      width < 860 => { grid-template-columns: 1fr; }
+      Target.width < 860 => { grid-template-columns: 1fr; }
     }
   }
 
@@ -105,7 +105,7 @@ component Playground {
     padding-bottom: 5rem;
   }
 
-  fun render {
+  render {
     <Column::playground id="live-demo" yuai:role="region" yuai:label="Playground">
       <Text::note>"Follow a signal from input to output. Each preview adds controls and styling to the sample beside it."</Text>
       <Box::ideWindow>
@@ -122,6 +122,7 @@ component Playground {
               <Button::fileTab(activeTab == "todo-list") onClick={activeTab = "todo-list"}>"TodoList.yuai"</Button>
               <Button::fileTab(activeTab == "notebook") onClick={activeTab = "notebook"}>"NotebookDemo.yuai"</Button>
               <Button::fileTab(activeTab == "adaptive-card") onClick={activeTab = "adaptive-card"}>"AdaptiveCard.yuai"</Button>
+              <Button::fileTab(activeTab == "errors") onClick={activeTab = "errors"}>"LoadError.yuai"</Button>
             </Row>
           </Row>
           <Span::liveBadge>"●  Preview"</Span>
@@ -141,21 +142,19 @@ component Playground {
           </Box>
 
           <Column::previewPane>
-            <Text::previewHeader>{activeTab == "island-weather" ? "SAMPLE FIRST · SWITCH ISLANDS FOR LIVE WEATHER" : activeTab == "presence" ? "SIMULATED STREAM · SWITCH ROOMS OR JOIN" : activeTab == "todo-list" ? "IN-MEMORY TASKS · TOGGLE A TASK" : activeTab == "notebook" ? "MODULES, PROPS & SLOTS · EDIT & SAVE" : "SIMULATED PLATFORM STYLES"}</Text>
+            <Text::previewHeader>{activeTab == "island-weather" ? "SAMPLE FIRST · SWITCH ISLANDS FOR LIVE WEATHER" : activeTab == "presence" ? "SIMULATED STREAM · SWITCH ROOMS OR JOIN" : activeTab == "todo-list" ? "IN-MEMORY TASKS · TOGGLE A TASK" : activeTab == "notebook" ? "MODULES, PROPS & SLOTS · EDIT & SAVE" : activeTab == "adaptive-card" ? "SIMULATED PLATFORM STYLES" : "TAGGED UNION · CHOOSE A FAILURE"}</Text>
             {if activeTab == "island-weather" {
               <WeatherPreview />
-            }}
-            {if activeTab == "presence" {
+            } else if activeTab == "presence" {
               <PresencePreview />
-            }}
-            {if activeTab == "todo-list" {
+            } else if activeTab == "todo-list" {
               <TodoPreview />
-            }}
-            {if activeTab == "notebook" {
+            } else if activeTab == "notebook" {
               <NotebookPreview />
-            }}
-            {if activeTab == "adaptive-card" {
+            } else if activeTab == "adaptive-card" {
               <AdaptivePreview />
+            } else {
+              <ErrorPreview />
             }}
           </Column>
         </Box>

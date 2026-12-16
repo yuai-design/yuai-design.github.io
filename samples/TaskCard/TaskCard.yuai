@@ -6,7 +6,7 @@ component TaskCard {
   fun label(value: Bool): String { value ? "Done" : "Finish" }
   style action { font-weight: bold; }
 
-  fun render {
+  render {
     <Column>
       <slot name="title" />
       <Button::action disabled={done} onClick={
