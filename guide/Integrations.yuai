@@ -16,31 +16,31 @@ component Integrations {
       <Text>"Start with the language that owns your data. For an on-device app, follow a pairing below. Across a process boundary, agree on the event and tree format and build the transport on both ends."</Text>
       <Heading>"Local pairings"</Heading>
       <Box::pair>
-        <Row::paths><Link href="../providers/#ts">"TypeScript"</Link> <Link href="../drivers/#web">"Web"</Link></Row>
+        <Row::paths><Link data-host="ts" href="../providers/#ts">"TypeScript"</Link> <Link href="../drivers/#web">"Web"</Link></Row>
         <Text>"Node Wasm provides SSR and event round trips. Browser Wasm and the DOM driver provide local hydration. The Node entry point imports node:module."</Text>
       </Box>
       <Box::pair>
-        <Row::paths><Link href="../providers/#swift">"Swift"</Link> <Link href="../drivers/#swiftui">"SwiftUI"</Link></Row>
+        <Row::paths><Link data-host="swift" href="../providers/#swift">"Swift"</Link> <Link href="../drivers/#swiftui">"SwiftUI"</Link></Row>
         <Text>"The host registers queries and commands and publishes nodes. Its source dictionary has no dedicated stream handler. The SwiftUI view handles a subset of declared controls and falls back to a container for unknown tags."</Text>
       </Box>
       <Box::pair>
-        <Row::paths><Link href="../providers/#jvm">"JVM"</Link> <Link href="../drivers/#compose">"Compose"</Link></Row>
+        <Row::paths><Link data-host="jvm" href="../providers/#jvm">"JVM"</Link> <Link href="../drivers/#compose">"Compose"</Link></Row>
         <Text>"The JNI bridge supports snapshot listeners, target changes and incremental stream input. Android packaging and lifecycle management belong to the app."</Text>
       </Box>
       <Box::pair>
-        <Row::paths><Link href="../providers/#rust">"Rust"</Link> <Link href="../drivers/#gtk4">"GTK4"</Link> <Link href="../drivers/#gpui">"GPUI"</Link> <Link href="../drivers/#ratatui">"Ratatui"</Link></Row>
+        <Row::paths><Link data-host="rust" href="../providers/#rust">"Rust"</Link> <Link href="../drivers/#gtk4">"GTK4"</Link> <Link href="../drivers/#gpui">"GPUI"</Link> <Link href="../drivers/#ratatui">"Ratatui"</Link></Row>
         <Text>"These drivers wrap a Rust host. Enable the toolkit feature for GTK4 or GPUI. For raw initial batches and direct restoration use the core Vm."</Text>
       </Box>
       <Box::pair>
-        <Row::paths><Link href="../providers/#crystal">"Crystal"</Link> <Link href="../drivers/#garnet">"Garnet"</Link></Row>
+        <Row::paths><Link data-host="crystal" href="../providers/#crystal">"Crystal"</Link> <Link href="../drivers/#garnet">"Garnet"</Link></Row>
         <Text>"The VM exposes JSON batches. Your application resolves effects and mounts the driver’s tree into its scene."</Text>
       </Box>
       <Box::pair>
-        <Row::paths><Link href="../providers/#dotnet">".NET"</Link> <Link href="../drivers/#winui">"WinUI"</Link></Row>
+        <Row::paths><Link data-host="dotnet" href="../providers/#dotnet">".NET"</Link> <Link href="../drivers/#winui">"WinUI"</Link></Row>
         <Text>"The Windows control observes a .NET host and supports registered widgets. Its host owns a native VM handle."</Text>
       </Box>
       <Box::pair>
-        <Row::paths><Link href="../providers/#go">"Go"</Link> <Link href="../providers/#python">"Python"</Link></Row>
+        <Row::paths><Link data-host="go" href="../providers/#go">"Go"</Link> <Link data-host="python" href="../providers/#python">"Python"</Link></Row>
         <Text>"Both expose tree snapshots and event helpers. Use them for headless tests or your own renderer. A raw patch endpoint needs a lower-level bridge."</Text>
       </Box>
       <Heading>"Contracts versus controls"</Heading>

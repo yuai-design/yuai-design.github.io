@@ -30,7 +30,7 @@ component Reader {
   }
 
   style menu {
-    max-height: calc(100vh - 4rem);
+    max-height: calc(100vh - 8rem);
     overflow-y: auto;
     gap: 0.25rem;
     font-size: 0.94rem;
@@ -73,6 +73,12 @@ component Reader {
     <Column>
       <Row::header>
         <Link::brand href={home}>"Yuai"</Link>
+        <Box id="language-picker">
+          <Span>"Host language"</Span>
+          <Select yuai:label="Host language">
+            <HostLanguages />
+          </Select>
+        </Box>
         <Link href={home}>"← Home"</Link>
       </Row>
       <Box::layout>

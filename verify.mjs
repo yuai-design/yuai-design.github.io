@@ -113,7 +113,14 @@ export function verifySite() {
       assert.deepEqual(targets(nav.match(/<a [^>]*aria-current="page"[^>]*>/g).join("")), [file], file);
     }
     const groups = html.split(' data-examples="').slice(1);
-    assert.equal(html.includes("docs.js?v="), !!groups.length, file);
+    assert.equal(html.match(/docs\.js\?v=/g)?.length, 1, file);
+    for (const [, host] of html.matchAll(/ data-host="([^"]+)"/g)) {
+      assert(languages.some(lang => lang.id === host), file + " unknown host " + host);
+    }
+    const picker = html.match(/<select [^>]*aria-label="Host language"[^>]*>(.*?)<\/select>/s);
+    assert(picker, file);
+    assert.deepEqual([...picker[1].matchAll(/<option [^>]*value="([^"]+)"/g)].map(m => m[1]),
+      languages.map(lang => lang.id), file);
     for (const group of groups) {
       const ids = [...group.matchAll(/ data-example="([^"]+)"/g)].map(match => match[1]);
       assert.deepEqual(ids, languages.map(lang => lang.id), file);

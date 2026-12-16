@@ -51,7 +51,7 @@ export function expandExamples(source, recipes) {
       const body = provider ? recipes[id] :
         `<CodeWindow filename="${shell ? "Terminal" : group + "." + ext}" sample="${group}-${id}" syntax="${shell ? "shell" : syntax}" />`;
       if (!body) throw Error("Missing recipe " + id);
-      return `<Column data-example="${id}" data-label="${label}"${provider ? ` id="${id}"` : ""}>
+      return `<Column data-example="${id}"${provider ? ` id="${id}"` : ""}>
         <Heading>"${label}"</Heading>
         ${body}
       </Column>`;

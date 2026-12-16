@@ -8,7 +8,9 @@
       "Column",
       "Heading",
       "Link",
+      "Option",
       "Row",
+      "Select",
       "Span",
       "Text"
     ],

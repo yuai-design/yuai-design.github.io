@@ -1,4 +1,4 @@
-import { exampleTokens, expandExamples } from "./languages.mjs";
+import { exampleTokens, expandExamples, languages } from "./languages.mjs";
 import { highlightCode } from "./highlight.mjs";
 import { tracks } from "./chapters.mjs";
 import { verifySite, verifySamples } from "./verify.mjs";
@@ -36,6 +36,9 @@ async function samples(path, data, files) {
       data[key] = JSON.parse(execFileSync(cli, ["tokenize", input, "--lang", "yuai"]));
     } else {
       data[key] = await highlightCode(read(input), lang);
+      if (file.startsWith("bindings/tasks.") && data[key].every(token => token.kind === "plain")) {
+        throw Error("Missing provider highlighting for " + file);
+      }
     }
   }
   writeJSON(path, data);
@@ -61,8 +64,8 @@ function enhanceDocs(html, output) {
   const mobile = menu.replace(/ data-y="\d+"/g, "").replace('aria-label="Documentation"', 'aria-label="Mobile documentation"');
   const drawer = `<details class="docs-drawer"><summary>Chapters<span>${title}</span></summary>${mobile}</details>`;
   html = html.replace(menu, () => menu + drawer);
-  return html.includes("data-examples=") ? html.replace("</head>",
-    `<script defer src="${relative(output, "docs.js")}?v=${hash("docs.js")}"></script></head>`) : html;
+  return html.replace("</head>",
+    `<script defer src="${relative(output, "docs.js")}?v=${hash("docs.js")}"></script></head>`);
 }
 
 await samples("site/data.json", JSON.parse(read("site/data.json")), {
@@ -123,6 +126,9 @@ writeJSON(fixtures, excerpts);
 
 const recipes = Object.fromEntries(readdirSync("guide/recipes").map(file =>
   [file.replace(/\.yuai$/, ""), read("guide/recipes/" + file)]));
+const options = languages.map(({ id, label }) =>
+  `<Option value="${id}">${JSON.stringify(label)}</Option>`).join("\n");
+const reader = read("guide/Reader.yuai").replace("<HostLanguages />", options);
 const pages = Object.values(tracks).flat();
 const destinations = new Set(pages.map(([, slug]) => slug));
 if (destinations.size !== pages.length) throw new Error("Duplicate chapter URL");
@@ -151,7 +157,7 @@ for (const [i, [entry, slug, title, description]] of pages.entries()) {
   }
   // Only the current article and shared components belong in this entry's bundle.
   const attrs = Object.entries(props).map(([k,v]) => k + "=" + JSON.stringify(v)).join(" ");
-  writeFileSync(stage + "/Reader.yuai", read("guide/Reader.yuai").replace("<ChapterMenu />", menu));
+  writeFileSync(stage + "/Reader.yuai", reader.replace("<ChapterMenu />", menu));
   writeFileSync(stage + "/Article.yuai", chapter.replace("<Reader>", `<Reader ${attrs}>`));
   build(stage + "/Article.yuai", slug ? "docs/" + slug : "docs", fixtures, title + " — Yuai Docs", description);
 }

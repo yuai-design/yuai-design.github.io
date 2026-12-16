@@ -4,14 +4,14 @@ component Drivers {
       <Text>"Each recipe starts with the matching provider from Host languages. Load the same SharedTask.ybc, find Finish, press it once and confirm Reopen. Keep the VM alive across frames. Your toolkit owns controls, focus and resources."</Text>
       <Link href="../providers/">"Get the provider constructors →"</Link>
       <Row id="jump" yuai:role="navigation" yuai:label="On this page">
-        <Link href="#web">"Web DOM"</Link>
-        <Link href="#swiftui">"SwiftUI"</Link>
-        <Link href="#compose">"Jetpack Compose"</Link>
-        <Link href="#gtk4">"GTK4"</Link>
-        <Link href="#gpui">"GPUI"</Link>
-        <Link href="#winui">"WinUI 3"</Link>
-        <Link href="#garnet">"Garnet"</Link>
-        <Link href="#ratatui">"Ratatui"</Link>
+        <Link data-host="ts" href="#web">"Web DOM"</Link>
+        <Link data-host="swift" href="#swiftui">"SwiftUI"</Link>
+        <Link data-host="jvm" href="#compose">"Jetpack Compose"</Link>
+        <Link data-host="rust" href="#gtk4">"GTK4"</Link>
+        <Link data-host="rust" href="#gpui">"GPUI"</Link>
+        <Link data-host="dotnet" href="#winui">"WinUI 3"</Link>
+        <Link data-host="crystal" href="#garnet">"Garnet"</Link>
+        <Link data-host="rust" href="#ratatui">"Ratatui"</Link>
       </Row>
       <Heading id="web">"Web DOM"</Heading>
       <Text>"For the browser, copy the web Wasm build into wasm/ and src/dom.mjs into the published directory. Serve over HTTP. Use this module with the task resolver from Build a source binding. Call hydrate(resolveStep) once and retain its cleanup function."</Text>

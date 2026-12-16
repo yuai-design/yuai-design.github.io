@@ -1,45 +1,57 @@
-// Static HTML contains every recipe. Only hide alternatives after installing controls.
+// Without JavaScript every recipe stays readable and the inactive control stays hidden.
 (() => {
-  const groups = [...document.querySelectorAll("[data-examples]")];
-  if (!groups.length) return;
+  const picker = document.getElementById("language-picker");
+  const select = picker.querySelector("select");
+  const ids = new Set(Array.from(select.options, option => option.value));
+  const groups = document.querySelectorAll("[data-examples]");
+  const links = document.querySelectorAll("a[data-host]");
   const key = "yuai.docs.language";
-  const choices = [...groups[0].children].map(panel => panel.dataset);
-  const valid = id => choices.some(choice => choice.example === id);
-  const fragment = () => {
+
+  // Only recipe anchors select a host. Renderer and chapter anchors are independent.
+  function linkedRecipe() {
     const id = location.hash.slice(1);
-    if (valid(id) && document.getElementById(id)) return id;
-  };
-  const controls = groups.map(group => {
-    const label = document.createElement("label");
-    label.className = "language-picker";
-    label.append("Host language");
-    const select = document.createElement("select");
-    for (const choice of choices) select.add(new Option(choice.label, choice.example));
-    select.addEventListener("change", () => {
-      const id = select.value;
-      show(id);
-      try { localStorage.setItem(key, id); } catch { /* Private storage may be disabled. */ }
-      if (fragment()) history.replaceState(history.state, "", "#" + id);
-    });
-    label.append(select);
-    group.before(label);
-    return select;
-  });
+    if (ids.has(id) && document.getElementById(id)?.dataset.example === id) return id;
+  }
+
   function show(id) {
-    if (!valid(id)) id = choices[0].example;
-    for (const control of controls) control.value = id;
+    select.value = ids.has(id) ? id : select.options[0].value;
+    for (const link of links) link.classList.toggle("host-match", link.dataset.host === select.value);
     for (const group of groups) {
-      for (const panel of group.children) panel.hidden = panel.dataset.example !== id;
+      for (const panel of group.children) panel.hidden = panel.dataset.example !== select.value;
       group.classList.add("enhanced");
     }
   }
+
   function restore() {
     let stored;
-    try { stored = localStorage.getItem(key); } catch { /* Use the first recipe. */ }
-    show(fragment() || stored);
+    try { stored = localStorage.getItem(key); } catch { /* Storage is optional. */ }
+    show(linkedRecipe() || stored);
   }
+
+  select.addEventListener("change", () => {
+    const id = select.value;
+    // Different setup notes can push the code the reader is looking at off screen.
+    const header = picker.parentElement.getBoundingClientRect().bottom;
+    const code = group => group.querySelector("[data-example]:not([hidden]) pre");
+    const visible = [...groups].find(group => {
+      const box = code(group).getBoundingClientRect();
+      return box.bottom > header && box.top < innerHeight;
+    });
+    const top = visible && code(visible).getBoundingClientRect().top;
+    show(id);
+    if (visible) {
+      const box = code(visible).getBoundingClientRect();
+      const anchor = top + box.height <= header ? header : top;
+      window.scrollBy(0, box.top - anchor);
+    }
+    try { localStorage.setItem(key, id); } catch { /* Keep the current page usable. */ }
+    if (linkedRecipe()) history.replaceState(history.state, "", "#" + id);
+  });
   restore();
+  picker.classList.add("ready");
   addEventListener("hashchange", restore);
   addEventListener("pageshow", restore);
-  addEventListener("storage", event => { if (event.key === key) restore(); });
+  addEventListener("storage", event => {
+    if (event.key === key || event.key === null) restore();
+  });
 })();
