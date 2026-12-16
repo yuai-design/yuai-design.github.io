@@ -2,6 +2,12 @@ component Cli {
   render {
     <Reader>
       <Text>"Use "<Term>"yuai --version"</Term>" to record your toolchain and "<Term>"yuai COMMAND --help"</Term>" for flags. Compiling a project loads the entry directory recursively. Keep unrelated examples in separate folders."</Text>
+      <Heading>"Install a matching toolchain"</Heading>
+      <Text>"Tags matching v* trigger release builds for "<Term>"darwin-arm64"</Term>", "<Term>"linux-x86_64"</Term>" and "<Term>"windows-x86_64"</Term>" on version tags. Extract the matching archive and add the directory containing "<Term>"yuai"</Term>" or "<Term>"yuai.exe"</Term>" to PATH. Native packages also include "<Term>"include/yuai.h"</Term>" and the platform shared library. The separate "<Term>"yuai-wasm.tar.gz"</Term>" contains the browser runtime. Keep the CLI and runtime on the same revision."</Text>
+      <Link href="https://github.com/yuai-design/yuai/releases">"Check published versions and available builds ↗"</Link>
+      <Heading>"Create a project"</Heading>
+      <Text><Term>"yuai new notes --source ts --target web"</Term>" writes "<Term>"yuai.toml"</Term>", "<Term>"app/main.yuai"</Term>" and a README with SDK links. Use a new directory because existing files with these names can be overwritten. The default choices are Rust and web. The scaffold supplies a notes component and test. It leaves SDK installation and hosting to you."</Text>
+      <Text>"Use "<Term>"yuai new --help"</Term>" for SDK names. For example, "<Term>"ratatui"</Term>" names a renderer and "<Term>"tui"</Term>" names its runtime port. Use port IDs when checking compatibility and in "<Term>"Target.port"</Term>" predicates."</Text>
       <Heading>"Project discovery"</Heading>
       <Text>"A file build reads the entry directory and its descendants. In the entry file’s outer module, the compiler prefers the first Main or App, then the first component. Keep unrelated examples in separate directories. Nested directories form module paths such as travel::icons."</Text>
       <Text>"Use a qualified name, import a group with use travel::{MapKey, Compass}, or import every member with use travel::*. A missing named import is an error. When checking a subset of targets, the compiler prunes inactive target branches."</Text>
@@ -23,11 +29,12 @@ component Cli {
       <Text><Term>"dev INPUT [-d DATA] [--port 3000]"</Term>" starts local preview with shared VM state. Restart after changing fixtures. Use a separate host for persistent commands and session isolation."</Text>
       <Text><Term>"render INPUT [-d DATA]"</Term>" accepts source or .ybc. Choose --driver html or tui, override --form, --scheme, --width and --route, and request --snapshot for HTML or --no-color for terminal output."</Text>
       <Text><Term>"build-static INPUT -o DIR"</Term>" takes source. Add -d, --title, --description and --hydrate-script as needed. The output includes index.html, app.css, app.ybc and app.spec.json. Copy the browser module and dependencies separately."</Text>
-      <Heading>"Preview a change"</Heading>
-      <Text>"Run "<Term>"yuai dev ./SharedTask.yuai -d data.json --port 3000"</Term>" from the task directory. The server reads fixtures at startup and watches the entry file. It tries to restore a snapshot after recompiling and starts fresh if restoration fails. Restart after editing fixtures. Use a host harness to test writes."</Text>
+      <Heading>"Reload an edited component"</Heading>
+      <Text>"Run "<Term>"yuai dev ./SharedTask.yuai -d data.json --port 3000"</Term>". The server checks the entry directory and its descendants for changes to the most recent "<Term>".yuai"</Term>" modification time, skipping hidden directories, "<Term>"target"</Term>" and "<Term>"node_modules"</Term>". Edit a child component while a draft is open. After compilation the server tries to restore the VM snapshot. If restoration fails it initializes a fresh view. A successful restore can still display the previous markup until the next change to a signal. If a saved label looks stale, edit the draft again. Restart after changing fixture data."</Text>
       <Heading>"Editor tools"</Heading>
       <Text><Term>"tokenize INPUT --lang yuai"</Term>" returns kind and text pairs. sh, bash, shell and terminal select the shell tokenizer. Other values select Yuai. "<Term>"lsp --targets web,tui"</Term>" serves the Language Server Protocol over stdio."</Text>
       <Link href="../tooling/">"Interpret diagnostics and preview a fix →"</Link>
+      <Link href="../editors/">"Connect the language server →"</Link>
     </Reader>
   }
 }

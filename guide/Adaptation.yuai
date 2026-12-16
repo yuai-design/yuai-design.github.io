@@ -10,9 +10,10 @@ component Adaptation {
       <Text>"Name the reusable condition "<Term>"target narrow"</Term>" to use it inside "<Term>"when target"</Term>". In a style, matching rules apply in order. A narrow iOS card gets both the material and the smaller gap. A theme can use the same predicates to override tokens."</Text>
       <Text>"In render, only the first matching arm wins. The iOS heading replaces the default heading. Keep a final "<Term>"_"</Term>" arm for other platforms."</Text>
       <Heading>"Change devices without remounting"</Heading>
-      <Text>"Run "<Term>"yuai test AdaptiveCard.yuai"</Term>". The test sends "<Term>"target(ios)"</Term>" to the mounted card. Look for the shorter label and the updated profile. In a host, dispatch "<Term>"target_changed"</Term>" when the device profile changes."</Text>
+      <Text>"Run "<Term>"yuai test ./AdaptiveCard.yuai"</Term>". The test sends "<Term>"target(ios)"</Term>" to the mounted card. Look for the shorter label and the updated profile. In a host, dispatch "<Term>"target_changed"</Term>" when the device profile changes."</Text>
       <Link href="../wire/">"Inspect the target change event →"</Link>
       <Link href="../style-rules/">"Look up predicates and platform units →"</Link>
+      <Link href="../multi-target/">"Render this same file on web and terminal →"</Link>
     </Reader>
   }
 }

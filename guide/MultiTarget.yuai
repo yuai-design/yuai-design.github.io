@@ -1,0 +1,26 @@
+component MultiTarget {
+  render {
+    <Reader>
+      <Text>"A ferry departure can be a sentence in a desktop browser, a short label on a phone or a line of terminal text. The bundle carries all three choices. The host tells the VM about the device, and a renderer turns the selected tree into controls."</Text>
+      <Heading>"Run one bundle three ways"</Heading>
+      <Text>"Save AdaptiveCard.yuai in its own directory. Compile it once, then run these commands there. The first two renders produce HTML. The third prints terminal text."</Text>
+      <Link href="../adaptation/">"Get the AdaptiveCard component →"</Link>
+      <CodeWindow filename="Terminal" sample="targets" />
+      <Text>"The first render says “Next ferry leaves at 08:30.” The second says “Ferry 08:30” because the screen is narrow. It still uses the web port. The third selects “Terminal layout” because "<Term>"Target.port"</Term>" is "<Term>"\"tui\""</Term>". Width controls the wording while the port controls the heading."</Text>
+      <Link href="../../#live-demo">"Switch profiles in the AdaptiveCard demo →"</Link>
+      <Heading>"Follow a task across three clients"</Heading>
+      <Text>"The Yuai showcase runs one board against a shared task provider. Clone the showcase beside "<Term>"yuai"</Term>", "<Term>"yuai-bridge"</Term>", "<Term>"yuai-target-htmx"</Term>" and "<Term>"yuai-target-ratatui"</Term>". Run "<Term>"cargo test --locked"</Term>" in yuai-showcase. The integration test exercises these paths in sequence."</Text>
+      <Link href="https://github.com/yuai-design/yuai-showcase/blob/main/app/main.yuai">"Read the board component ↗"</Link>
+      <Text>"On the web, the server renders the initial board and sends a signed handoff. A restored VM accepts a draft through "<Term>"bind={draft}"</Term>" without a bridge request. Pressing Add calls the remote command and refreshes the list."</Text>
+      <Link href="../bridge/">"Resume the web view in Wasm →"</Link>
+      <Text>"On an htmx page, the new task is already in the provider. Checking off Ship Yuai posts an event and signed snapshot to the server. The response replaces the board’s HTML."</Text>
+      <Link href="../htmx/">"Keep the VM on the server →"</Link>
+      <Text>"In Ratatui, a terminal handoff opens the same board with Ship Yuai checked. A heartbeat reaches "<Term>"Board.pulse().window(4)"</Term>" and changes the count. Each client has its own VM state. The shared provider makes the saved task visible across sessions."</Text>
+      <Link href="https://github.com/yuai-design/yuai-showcase/blob/main/src/lib.rs">"Trace the integration test ↗"</Link>
+      <Heading>"Choose a native renderer"</Heading>
+      <Text>"For Apple devices use SwiftUI, for Android use Compose and for Windows use WinUI. GTK4 and GPUI provide desktop surfaces. Garnet maps the tree into a scene. These clients can resume a "<Term>"yuai-wire/v1"</Term>" handoff just like the browser or terminal."</Text>
+      <Text>"Keep common controls portable. Guard platform-specific controls and packs with "<Term>"when target"</Term>" and provide a fallback. Check each profile against its manifest, then test the actual renderer for input, layout and accessibility."</Text>
+      <Link href="../drivers/">"Compare all nine rendering paths →"</Link>
+    </Reader>
+  }
+}

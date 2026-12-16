@@ -107,7 +107,7 @@ component Playground {
 
   render {
     <Column::playground id="live-demo" yuai:role="region" yuai:label="Playground">
-      <Text::note>"Follow a signal from input to output. Each preview adds controls and styling to the sample beside it."</Text>
+      <Text::note>"Try AdaptiveCard to switch device profiles on one compiled component. The other demos pair sample code with interactive previews."</Text>
       <Box::ideWindow>
         <Row::titleBar>
           <Row::leftBar>
@@ -142,7 +142,7 @@ component Playground {
           </Box>
 
           <Column::previewPane>
-            <Text::previewHeader>{activeTab == "island-weather" ? "SAMPLE FIRST · SWITCH ISLANDS FOR LIVE WEATHER" : activeTab == "presence" ? "SIMULATED STREAM · SWITCH ROOMS OR JOIN" : activeTab == "todo-list" ? "IN-MEMORY TASKS · TOGGLE A TASK" : activeTab == "notebook" ? "MODULES, PROPS & SLOTS · EDIT & SAVE" : activeTab == "adaptive-card" ? "SIMULATED PLATFORM STYLES" : "TAGGED UNION · CHOOSE A FAILURE"}</Text>
+            <Text::previewHeader>{activeTab == "island-weather" ? "SAMPLE FIRST · SWITCH ISLANDS FOR LIVE WEATHER" : activeTab == "presence" ? "SIMULATED STREAM · SWITCH ROOMS OR JOIN" : activeTab == "todo-list" ? "IN-MEMORY TASKS · TOGGLE A TASK" : activeTab == "notebook" ? "MODULES, PROPS & SLOTS · EDIT & SAVE" : activeTab == "adaptive-card" ? "LIVE VM · BROWSER PREVIEW OF TARGET PROFILES" : "TAGGED UNION · CHOOSE A FAILURE"}</Text>
             {if activeTab == "island-weather" {
               <WeatherPreview />
             } else if activeTab == "presence" {

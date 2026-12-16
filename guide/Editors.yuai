@@ -1,0 +1,17 @@
+component Editors {
+  render {
+    <Reader>
+      <Text>"Use syntax highlighting to read Yuai files and a language server to check them as you edit. Confirm "<Term>"yuai --version"</Term>" works in the environment your editor launches."</Text>
+      <Heading>"Enable syntax highlighting"</Heading>
+      <Text>"For VS Code, copy the "<Term>"editors/vscode"</Term>" folder from the core repository into the editor’s extensions directory as "<Term>"yuai-vscode"</Term>" and reload the window. Check that a "<Term>".yuai"</Term>" file has the Yuai language mode. The folder contributes a TextMate grammar and language configuration. Configure an LSP client separately."</Text>
+      <Link href="https://github.com/yuai-design/yuai/tree/main/editors/vscode">"Open the VS Code language files ↗"</Link>
+      <Text>"For an editor that embeds Tree-sitter, generate a parser from "<Term>"tree-sitter-yuai/grammar.js"</Term>" and load "<Term>"queries/highlights.scm"</Term>" from that directory. The CLI’s "<Term>"yuai tokenize ./Task.yuai --lang yuai"</Term>" prints token kinds and text for custom highlighters."</Text>
+      <Link href="https://github.com/yuai-design/yuai/tree/main/tree-sitter-yuai">"Get the grammar and highlight queries ↗"</Link>
+      <Heading>"Connect the language server"</Heading>
+      <Text>"Configure your editor’s LSP client to launch "<Term>"yuai"</Term>" with arguments "<Term>"lsp --targets web,tui"</Term>" over standard input and output for Yuai files. Start it in your project. A discovered project target list overrides the server defaults. Without configuration the defaults are web, ios, macos and tui."</Text>
+      <Text>"Open a component and request completion inside a tag. The server advertises "<Term>"<"</Term>", "<Term>"."</Term>" and "<Term>":"</Term>" as triggers. Hover over "<Term>"type"</Term>", "<Term>"signal"</Term>", "<Term>"render"</Term>", "<Term>"Target"</Term>", "<Term>"is"</Term>" or "<Term>"bind"</Term>" for syntax help. The server also describes records, components and sources."</Text>
+      <Text>"Diagnostics update on open and change. For a style available only on the web, inspect the proposed target guard before applying it. Save your files before comparing with a CLI check."</Text>
+      <Link href="../tooling/">"Interpret a diagnostic and preview repairs →"</Link>
+    </Reader>
+  }
+}

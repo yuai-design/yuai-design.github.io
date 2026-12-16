@@ -1,0 +1,16 @@
+component Inputs {
+  render {
+    <Reader>
+      <Text>"When a field should display a value and write every edit back, use "<Term>"bind={draft}"</Term>". Give it the name of a writable local signal. The component reads that same signal when it draws the summary."</Text>
+      <CodeWindow filename="FormFields.yuai" sample="fields" />
+      <Heading>"Match the event to the control"</Heading>
+      <Text>"For "<Term>"Input"</Term>", "<Term>"bind={draft}"</Term>" expands to "<Term>"value={draft}"</Term>" and "<Term>"onInput={v => draft = v}"</Term>". A "<Term>"Select"</Term>" also reads "<Term>"value"</Term>" and writes the selected value on "<Term>"change"</Term>"."</Text>
+      <Text><Term>"Checkbox"</Term>" and "<Term>"Toggle"</Term>" read "<Term>"checked"</Term>". Their change handlers expect a Boolean. The renderer needs to forward the checked flag, since the string "<Term>"\"false\""</Term>" would still be a nonempty string."</Text>
+      <Text>"The compiler accepts a single identifier inside the braces. Use explicit properties and handlers for conversions, validation or a custom component. For multiline input, check the target manifest. The current portable controls do not include "<Term>"Textarea"</Term>"."</Text>
+      <Heading>"Test the whole edit"</Heading>
+      <Text>"Run "<Term>"yuai test ./FormFields.yuai"</Term>". The test sends one text edit and three changes, then checks the summary. The CLI dev preview forwards click and input. Use this test or a renderer that also forwards change for the other three controls."</Text>
+      <Link href="../reactivity/">"Review writable and derived signals →"</Link>
+      <Link href="../controls/">"Look up explicit event handlers →"</Link>
+    </Reader>
+  }
+}

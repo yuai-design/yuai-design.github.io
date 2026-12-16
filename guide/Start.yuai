@@ -1,11 +1,12 @@
 component Start {
   render {
     <Reader>
-      <Text>"Build a small task tracker. First you’ll finish a task locally. Then you’ll give a host responsibility for saving it and test the view with a fixed set of data."</Text>
+      <Text>"Build a button that marks a packing task complete. Run it locally and follow a click from the button to the updated view."</Text>
       <Text>"Yuai describes the interface and its data needs. The compiler turns that description into a bundle. A virtual machine (VM) reads it and produces a tree, then smaller updates called patches. A source answers requests for data. A target draws controls and sends input back."</Text>
       <Link href="./integrations/">"Already have an app? Choose a language and renderer →"</Link>
       <Heading>"Install the CLI"</Heading>
-      <Text>"With Rust and Cargo installed, run this once to build the Yuai command from the project repository."</Text>
+      <Text>"For a tagged release, look for an archive matching your machine on GitHub Releases. When no matching build is available, install from source with Rust and Cargo using the commands below."</Text>
+      <Link href="https://github.com/yuai-design/yuai/releases">"Check release downloads ↗"</Link>
       <CodeWindow filename="Terminal" sample="install" />
       <Heading>"Write your first component"</Heading>
       <Text>"In an empty directory, save this as Task.yuai. The compiler reads the other Yuai files in the directory and its subdirectories too, so keep unrelated examples in separate folders."</Text>
@@ -14,7 +15,13 @@ component Start {
       <Link href="./reactivity/">"Learn how signals connect a click to the view →"</Link>
       <Heading>"Try it locally"</Heading>
       <CodeWindow filename="Terminal" sample="preview" />
-      <Text>"Open http://127.0.0.1:3000 in your browser. Choose Finish to cross out the task. The button now says Reopen. Change the task title and save the file to see the dev server reload it. Press Ctrl+C in the terminal to stop."</Text>
+      <Text>"Open http://127.0.0.1:3000 in your browser. Choose Finish to cross out the task. The button now says Reopen. Change the task title and save the file. The server recompiles the view and tries to keep the task’s current value. If the old title remains, press Reopen to trigger a fresh render. Press Ctrl+C in the terminal to stop."</Text>
+      <Heading>"Scaffold a project"</Heading>
+      <Text>"For a ready-made notes app, run this in a fresh directory. The generated test supplies the data. The dev server previews the interface. You connect storage and the chosen SDK yourself."</Text>
+      <CodeWindow filename="Terminal" sample="scaffold" />
+      <Text>"Keep the generated notes project separate from Task.yuai. Stop the server with Ctrl+C before starting another preview."</Text>
+      <Link href="./editors/">"Set up highlighting and completion →"</Link>
+      <Link href="./multi-target/">"Run one bundle on web and terminal →"</Link>
     </Reader>
   }
 }

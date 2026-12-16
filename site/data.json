@@ -701,7 +701,15 @@
     },
     {
       "kind": "plain",
-      "text": " value={filter} onInput={v => filter = v} placeholder="
+      "text": " "
+    },
+    {
+      "kind": "kw",
+      "text": "bind"
+    },
+    {
+      "kind": "plain",
+      "text": "={filter} placeholder="
     },
     {
       "kind": "str",
@@ -2451,7 +2459,15 @@
     },
     {
       "kind": "plain",
-      "text": " value={room}\n        onInput={v => room = v} "
+      "text": " "
+    },
+    {
+      "kind": "kw",
+      "text": "bind"
+    },
+    {
+      "kind": "plain",
+      "text": "={room} "
     },
     {
       "kind": "tag",
@@ -3517,7 +3533,15 @@
     },
     {
       "kind": "plain",
-      "text": "\n            value={note} onInput={v => note = v} "
+      "text": "\n            "
+    },
+    {
+      "kind": "kw",
+      "text": "bind"
+    },
+    {
+      "kind": "plain",
+      "text": "={note} "
     },
     {
       "kind": "tag",
@@ -4405,5 +4429,6 @@
       "kind": "plain",
       "text": "\n  }\n}\n"
     }
-  ]
+  ],
+  "adaptiveBundle": "DQxBZGFwdGl2ZUNhcmQBBm5hcnJvdwsDBm1vYmlsZQaABQMGQ29sdW1uB0hlYWRpbmcEVGV4dAIDZ2FwB3BhZGRpbmcAAAAAAAAAAAAAAQxBZGFwdGl2ZUNhcmQAAAMHY29tcGFjdANBbnkBByoEZm9ybQAEBm1vYmlsZQ8qBXdpZHRoAAKAChIYC2ludGVyYWN0aW9uA0FueQEGAAQFaG92ZXIrGgUABA9Ib3ZlciBhdmFpbGFibGUbBgAECE5vIGhvdmVyB3Byb2ZpbGUDQW55AQoqBHBvcnQABAMgLyAqBnNjaGVtZQAEBSDigKIgAQdjb21wYWN0GggABAdjb21wYWN0GwkABAR3aWRlGQUAAAEEY2FyZBN5LUFkYXB0aXZlQ2FyZC1jYXJkAAIHcGFkZGluZwAHMS4yNXJlbQNnYXAABzAuNzVyZW0EAQNpb3MCDWNvcm5lci1yYWRpdXMABDE4cHgIbWF0ZXJpYWwACnVsdHJhLXRoaW4BBW1hY29zAQ1jb3JuZXItcmFkaXVzAAQxMHB4AQN0dWkCDGJvcmRlci1zdHlsZQAGc2luZ2xlB3BhZGRpbmcAATAIBm5hcnJvdwEDZ2FwAAYwLjRyZW0AAQIGQ29sdW1uAQRjYXJkAAAAAAQEAwEDaW9zAQIHSGVhZGluZwAAAAABAAxpT1MgbWF0ZXJpYWwBA3R1aQECB0hlYWRpbmcAAAAAAQAPVGVybWluYWwgbGF5b3V0AAECB0hlYWRpbmcAAAAAAQAORGVmYXVsdCBsYXlvdXQCBFRleHQAAAAAAQEBAQdwcm9maWxlAgRUZXh0AAAAAAEBBQEHY29tcGFjdBoEAAQLRmVycnkgMDg6MzAbBQAEG05leHQgZmVycnkgbGVhdmVzIGF0IDA4OjMwLgIEVGV4dAAAAAABAQEBC2ludGVyYWN0aW9uAQEMQWRhcHRpdmVDYXJkKmEgZGV2aWNlIGNoYW5nZSB1cGRhdGVzIHRoZSBkZXJpdmVkIGxheW91dAUADEFkYXB0aXZlQ2FyZAAAAAABA3dlYgAABxtOZXh0IGZlcnJ5IGxlYXZlcyBhdCAwODozMC4DA2lvcwAHC0ZlcnJ5IDA4OjMwBxdpb3MgLyBsaWdodCDigKIgY29tcGFjdA=="
 }

@@ -5,6 +5,7 @@ component Signals {
       <Heading>"Write one value and derive another"</Heading>
       <Text>"In Main, "<Term>"signal visits = 0"</Term>" gives each instance a writable counter. A click assigns to "<Term>"visits"</Term>". The arrow in "<Term>"signal twice => visits * 2"</Term>" defines a read-only calculation. The label reads "<Term>"twice"</Term>", so two clicks take it from 0 to 2 to 4."</Text>
       <CodeWindow filename="Signals.yuai" sample="signals" />
+      <Link href="../inputs/">"Write a signal directly from an input →"</Link>
       <Heading>"Choose who owns the value"</Heading>
       <Text>"Press Finish. The handler calls "<Term>"Tasks.finish()"</Term>", which increments "<Term>"count"</Term>". Main reads "<Term>"Tasks.count"</Term>" directly. Badge reads "<Term>"Tasks.summary"</Term>", which depends on the same count. Both labels change together while Double stays put."</Text>
       <Text>"Keep a draft or a counter on the component when each copy needs its own value. Removing that instance discards its local values. Put a signal in a "<Term>"module"</Term>" when several screens share it. It lives for the VM session. Starting a fresh VM starts a fresh count."</Text>

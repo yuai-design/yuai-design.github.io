@@ -24,7 +24,7 @@ component Main {
         <Form onSubmit={saved = note}>
           <Input yuai:label="Packing note"
             yuai:hint="Add a reminder"
-            value={note} onInput={v => note = v} />
+            bind={note} />
           <Button type="submit">"Keep"</Button>
         </Form>
       </Sheet>

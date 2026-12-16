@@ -2,11 +2,13 @@
 export const tracks = {
   Learn: [
     ["Start", "", "Getting started", "Meet the VM and run your first component."],
+    ["MultiTarget", "multi-target", "One app, many targets", "Run the same bundle on web and terminal, then follow a task across hosts."],
     ["Connected", "connected", "A connected app", "Bind a real task provider and follow a button event."],
     ["Deployment", "deployment", "Where to run the VM", "Choose local execution, SSR, remote sessions or takeover."],
   ],
   "Write Interfaces": [
     ["Signals", "reactivity", "Signals", "Follow a change through local, shared and host-provided values."],
+    ["Inputs", "inputs", "Input bindings", "Connect text, selections and checkboxes to writable signals."],
     ["Language", "language", "Conditional rendering", "Choose a branch, a label or a line of text."],
     ["Composition", "components", "Components", "Pass inputs and share an editor through slots."],
     ["Modules", "modules", "Modules", "Organize and import reusable components."],
@@ -26,6 +28,7 @@ export const tracks = {
     ["Drivers", "drivers", "Renderers", "Mount a client renderer or serve an htmx fragment."],
     ["Rendering", "rendering", "SSR and hydration", "Build HTML and resume in browser Wasm."],
     ["Bridge", "bridge", "Source Bridge", "Resume a server VM on a client and send remote operations back to the application."],
+    ["Push", "push", "Push streams", "Deliver live changes over server-sent events and clean up subscriptions."],
     ["Htmx", "htmx", "htmx fragments", "Run a component on the server and swap its HTML after each event."],
     ["Remote", "remote", "Server-driven UI", "Run a server session and apply patches on a remote shell."],
     ["Hosts", "hosts", "Snapshot handoff", "Capture, verify and resume a session on another host."],
@@ -46,7 +49,8 @@ export const tracks = {
     ["StreamViews", "stream-views", "Stream views", "Compare windows, collections, folds and keyed updates."],
     ["TestSteps", "test-steps", "Test steps", "Match UI patterns, control sources and test workflows across targets with six verbs."],
     ["Cli", "cli", "CLI and configuration", "Command inputs, output artifacts and project discovery."],
-    ["Tooling", "tooling", "Diagnostics and LSP", "Understand E0101–E0106 and preview repairs."],
+    ["Tooling", "tooling", "Diagnostics", "Understand E0101–E0106 and preview repairs."],
+    ["Editors", "editors", "Editor setup", "Connect the language server and install syntax highlighting."],
     ["Wire", "wire", "Events and patches", "Look up wire fields and delivery operations."],
     ["Wasm", "wasm", "Wasm API", "Load bytecode and drive the JavaScript VM."],
     ["Abi", "abi", "C ABI", "Initialize, inspect and release native VM resources."],

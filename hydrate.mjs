@@ -50,7 +50,34 @@ async function hydrateStaticSite() {
   const roomCounts = { dock: 4, reef: 2, studio: 7 };
   const activeStreams = new Map();
 
+  // One independent VM for the exact AdaptiveCard sample. Changing its target
+  // must not change the surrounding website’s profile or remount the card.
+  let card;
   const sources = {
+    CardPreview: {
+      queries: {
+        renderCard({ port }) {
+          if (!card) {
+            card = new YuaiVm(decodeBase64(catalogData.adaptiveBundle));
+            card.take_initial_output();
+          }
+          const profiles = {
+            web: { form: "desktop", width: 1280, scheme: "light", capabilities: ["hover"] },
+            ios: { form: "mobile", width: 390, scheme: "light", capabilities: ["touch"] },
+            tui: { form: "terminal", width: 80, scheme: "dark", capabilities: [] },
+          };
+          card.set_target(JSON.stringify({ port, ...profiles[port] }));
+          if (port === "tui") return { heading: "", text: card.render_tui(false).trim() };
+
+          // Keep the sample's node IDs separate from the homepage event tree.
+          const template = document.createElement("template");
+          template.innerHTML = card.render_html();
+          const heading = template.content.querySelector("h1").textContent;
+          const lines = Array.from(template.content.querySelectorAll("p"), p => p.textContent);
+          return { heading, text: lines.join(" · ") };
+        },
+      },
+    },
     PacificWeather: {
       queries: {
         async current({ island = "honolulu" }) {

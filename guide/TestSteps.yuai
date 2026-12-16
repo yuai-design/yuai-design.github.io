@@ -1,7 +1,7 @@
 component TestSteps {
   render {
     <Reader>
-      <Text>"The same six verbs work in component-local and top-level tests. Run "<Term>"yuai test App.yuai"</Term>" or "<Term>"yuai test App.ybc"</Term>". Each test starts independently. Check the number of passing tests because a file with no tests can still exit successfully."</Text>
+      <Text>"The same six verbs work in component-local and top-level tests. Run "<Term>"yuai test ./App.yuai"</Term>" or "<Term>"yuai test App.ybc"</Term>". Each test starts independently. Check the number of passing tests because a file with no tests can still exit successfully."</Text>
       <Heading>"render"</Heading>
       <Text>"Inside a component, use "<Term>"render"</Term>" for defaults or "<Term>"render(id: 7)"</Term>" for properties. Add "<Term>"route \"/tasks\""</Term>" or "<Term>"target web"</Term>" to set the initial environment. A trailing block supplies children. Unwrapped children fill the default slot. Use "<Term>"<Slot name=\"title\">\"Maps\"</Slot>"</Term>" for a named slot."</Text>
       <Text>"With no explicit render, a local test mounts its subject automatically before the first step that needs it. Required properties still need values. A top-level UI test must name its root, as in "<Term>"render <TaskCard id={7} />"</Term>". A new render starts a fresh VM. You cannot render inside within."</Text>
@@ -31,7 +31,7 @@ component TestSteps {
       <Text>"Load both manifests in yuai.toml. These paths assume the Banner sample directory in the website checkout with yuai-target-gtk4 beside the website repository. Adjust them relative to your own project."</Text>
       <CodeWindow filename="yuai.toml" sample="banner.toml" />
       <CodeWindow filename="Banner.yuai" sample="banner" />
-      <Text>"Run "<Term>"yuai test Banner.yuai"</Term>". The initial profile includes Adwaita. Switching to GTK4 alone removes the pack. An unknown target or pack, a pack without an explicit target or an incompatible base fails validation. This checks the VM’s chosen controls without starting GTK."</Text>
+      <Text>"Run "<Term>"yuai test ./Banner.yuai"</Term>". The initial profile includes Adwaita. Switching to GTK4 alone removes the pack. An unknown target or pack, a pack without an explicit target or an incompatible base fails validation. This checks the VM’s chosen controls without starting GTK."</Text>
       <Heading>"Test shared module signals"</Heading>
       <Text>"Use a top-level block to exercise a module action through its consumers. Here a click in Main changes the badge, and the same total survives a route change. A direct read of a private signal is outside the test language."</Text>
       <CodeWindow filename="Workspace.yuai" sample="workspace" />

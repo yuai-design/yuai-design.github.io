@@ -84,7 +84,10 @@ function enhanceDocs(html, output) {
     `<script defer src="${relative(output, "docs.js")}?v=${hash("docs.js")}"></script></head>`);
 }
 
-await samples("site/data.json", JSON.parse(read("site/data.json")), {
+const catalog = JSON.parse(read("site/data.json"));
+// Ship the tested bytecode beside the tokenized source for the profile switcher.
+catalog.adaptiveBundle = readFileSync(stage + "/AdaptiveCard.ybc").toString("base64");
+await samples("site/data.json", catalog, {
   "island-weather": "IslandWeather.yuai",
   presence: "Presence.yuai",
   "todo-list": "TodoList.yuai",
@@ -93,7 +96,7 @@ await samples("site/data.json", JSON.parse(read("site/data.json")), {
   errors: "LoadError.yuai",
 });
 build("site/Main.yuai", ".", "site/data.json", "Yuai — A meta language for UI",
-  "Try Yuai components and see how typed sources, direct target manifests and add-on packs keep effects outside the UI.", true);
+  "Run one Yuai bundle across the web, native apps and terminals. Try live target profiles and connect your application through typed sources.", true);
 
 const snippets = Object.fromEntries(readdirSync("samples/bindings").filter(file => file.includes(".")).map(file => [file, "bindings/" + file]));
 const fixtures = stage + "/data.json";
@@ -103,6 +106,7 @@ await samples(fixtures, await exampleTokens(), {
   screen: "Screen.yuai", port: "bindings/screen/screen.port.yuai", pack: "bindings/screen/meters.pack.yuai",
   meter: "Meter.yuai", errors: "LoadError.yuai", workspace: "Workspace.yuai", memory: "Memory.yuai", panel: "Panel.yuai", chart: "Chart.yuai",
   forecast: "IslandWeather.yuai", refresh: "Refresh.yuai", collect: "Collect.yuai", metrics: "Metrics.yuai", patch: "patch.json",
+  fields: "FormFields.yuai", scaffold: "scaffold.sh", targets: "targets.sh",
   filter: "Filter.yuai", signals: "Signals.yuai", navigation: "Navigation.yuai",
   card: "TaskCard.yuai", queue: "Queue.yuai", banner: "Banner.yuai", "banner.toml": "Banner/yuai.toml",
   notebook: "Notebook.yuai",

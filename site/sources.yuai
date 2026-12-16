@@ -25,3 +25,12 @@ source Team {
   stream online(room: String = "dock") : Int
   command join(room: String) : Result(Unit, String) invalidates [online]
 }
+
+type CardOutput {
+  heading: String
+  text: String
+}
+
+source CardPreview {
+  query renderCard(port: String) : CardOutput
+}

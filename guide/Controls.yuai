@@ -15,7 +15,8 @@ component Controls {
       <Text>"Use "<Term>"Layer"</Term>" with kind modal, popover, tooltip or toast to describe an overlay. The HTML renderer gives it a fixed container covering the viewport. The host handles placement, focus and dismissal. A focus-trap marker needs a host implementation. Check each native driver for accessibility support."</Text>
       <Text>"Both "<Term>"ScrollView"</Term>" and "<Term>"VirtualList"</Term>" render as scroll containers on the web. Constrain their height to see scrolling. A driver that virtualizes rows must decide which ones to mount."</Text>
       <Heading>"Handle input"</Heading>
-      <Text>"The optional arrow parameter receives the host payload (multi-argument handlers use "<Term>"(a, b) => ..."</Term>"). For example, "<Term>"onInput"</Term>" receives the typed string in the notebook. A host must forward submit for "<Term>"onSubmit"</Term>" to run. The dev preview forwards click and input only."</Text>
+      <Text>"An arrow parameter receives the host payload. For example, "<Term>"onInput={v => draft = v}"</Term>" stores the typed string. Use "<Term>"(a, b) => ..."</Term>" for multiple arguments. A host must forward submit for "<Term>"onSubmit"</Term>" to run."</Text>
+      <Link href="../inputs/">"Bind a field and test its event →"</Link>
       <Text>"The compiler lowercases the name after on. The built-in profiles advertise click, input, change and submit, and external "<Term>".port.yuai"</Term>" manifests declare both per-component and "<Term>"global event"</Term>" signatures checked at compile time."</Text>
       <Link href="../protocols/">"Map accessible names, focus and other semantics →"</Link>
     </Reader>

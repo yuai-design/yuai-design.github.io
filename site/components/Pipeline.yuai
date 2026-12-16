@@ -56,19 +56,19 @@ component Pipeline {
       <Column::steps>
         <Box>
           <Text::point>"Choose where the VM runs."</Text>
-          <Text>"Render HTML beside your data, then restore the snapshot in browser Wasm. Or keep the VM on a server and send ordered patches to a shell that speaks its protocol."</Text>
+          <Text>"Start a task board on the server. Resume it in browser Wasm or a Ratatui terminal. On an existing htmx page, keep the VM on the server and swap the board as HTML."</Text>
         </Box>
         <Box>
           <Text::point>"Connect your application."</Text>
-          <Text>"Implement reads and writes in your host language. The VM sees only the replies. Replay them with the same events to reproduce a session without a database."</Text>
+          <Text>"Choose from 13 source SDKs. Typing a draft can stay on the device. Press Add and the Source Bridge sends the command to your application."</Text>
         </Box>
         <Box>
           <Text::point>"Pick the controls."</Text>
-          <Text>"Start with portable primitives and std adapters. Bind native components directly where the driver supports them, or add a library pack such as Adwaita or Material 3."</Text>
+          <Text>"Use the same task list on SwiftUI and Compose. Adapt to the screen with Target.width and reach for native controls or a library pack when a platform needs its own treatment."</Text>
         </Box>
       </Column>
       <Row::actions>
-        <Link::start href="./docs/">"Start building →"</Link>
+        <Link::start href="./docs/multi-target/">"Explore the task board →"</Link>
         <Link href="./docs/integrations/">"Explore integrations →"</Link>
       </Row>
     </Box>

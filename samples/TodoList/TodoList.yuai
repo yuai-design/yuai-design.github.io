@@ -15,7 +15,7 @@ component TodoList {
 
   render {
     <Column>
-      <Input value={filter} onInput={v => filter = v} placeholder="Filter launch tasks..." />
+      <Input bind={filter} placeholder="Filter launch tasks..." />
       {when tasks {
         Ready(items) =>
           <List>

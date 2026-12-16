@@ -12,6 +12,7 @@ component Streams {
       <Link href="../reactivity/">"Review signal states and payloads →"</Link>
       <Link href="../stream-views/">"Compare window, collect, fold and keyed patches →"</Link>
       <Link href="../test-steps/">"Replay a failed reading and recovery →"</Link>
+      <Link href="../push/">"Deliver stream updates from a server →"</Link>
     </Reader>
   }
 }

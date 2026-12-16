@@ -1,0 +1,25 @@
+component FormFields {
+  signal draft = ""
+  signal choice = "day"
+  signal agreed = false
+  signal enabled = true
+  render {
+    <Column>
+      <Input yuai:label="Trip name" bind={draft} />
+      <Select yuai:label="Time of day" bind={choice}>
+        <Option value="day">"Day"</Option>
+        <Option value="night">"Night"</Option>
+      </Select>
+      <Checkbox yuai:label="Accept terms" bind={agreed} />
+      <Toggle yuai:label="Notifications" bind={enabled} />
+      <Text>"#{draft} #{choice} #{agreed} #{enabled}"</Text>
+    </Column>
+  }
+  test "edit a form" {
+    send input("Maps") <Input />
+    send change("night") <Select />
+    send change(true) <Checkbox />
+    send change(false) <Toggle />
+    expect "Maps night true false"
+  }
+}

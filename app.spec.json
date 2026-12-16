@@ -146,6 +146,25 @@
           }
         }
       ]
+    },
+    {
+      "name": "CardOutput",
+      "fields": [
+        {
+          "name": "heading",
+          "ty": {
+            "kind": "primitive",
+            "name": "String"
+          }
+        },
+        {
+          "name": "text",
+          "ty": {
+            "kind": "primitive",
+            "name": "String"
+          }
+        }
+      ]
     }
   ],
   "enums": [
@@ -377,6 +396,31 @@
           ]
         }
       ]
+    },
+    {
+      "name": "CardPreview",
+      "queries": [
+        {
+          "name": "renderCard",
+          "params": [
+            {
+              "name": "port",
+              "ty": {
+                "kind": "primitive",
+                "name": "String"
+              },
+              "optional": false,
+              "default": null
+            }
+          ],
+          "returns": {
+            "kind": "schema",
+            "name": "CardOutput"
+          }
+        }
+      ],
+      "streams": [],
+      "commands": []
     }
   ]
 }

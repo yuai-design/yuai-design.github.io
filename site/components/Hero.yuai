@@ -53,7 +53,7 @@ component Hero {
     <Column::banner yuai:role="banner" yuai:label="Yuai">
       <Text::kicker>"YUAI / A META LANGUAGE FOR UI"</Text>
       <Heading::title>"Write the UI."<Span::accent>"Run it anywhere."</Span></Heading>
-      <Text::lead>"Compile components and typed data contracts into a bundle for Yuai’s portable, deterministic VM. Run it on a device or a server and draw the interface with the controls your platform provides."</Text>
+      <Text::lead>"Compile one interface into a portable bundle. Run it in a browser, a native app or a terminal. The same deterministic VM can start on your server and pick up on a device."</Text>
       <Row::actions>
         <Link::primaryLink href="./docs/">"Quick start →"</Link>
         <Link::ghostLink href="#live-demo">"Try the demos ↓"</Link>

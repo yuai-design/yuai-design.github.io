@@ -82,7 +82,7 @@ component NotebookPreview {
     <Column::wrap>
       <Sheet title="Packing">
         <Form::formRow onSubmit={Notes.keep(note)}>
-          <Input a11y-label="Packing note" a11y-hint="Press Keep to save" value={note} onInput={v => note = v} />
+          <Input a11y-label="Packing note" a11y-hint="Press Keep to save" bind={note} />
           <Button::keep type="submit">"Keep"</Button>
         </Form>
       </Sheet>

@@ -12,8 +12,7 @@ component Presence {
 
   render {
     <Column>
-      <Input a11y-label="Room" value={room}
-        onInput={v => room = v} />
+      <Input a11y-label="Room" bind={room} />
       {when online {
         Pending => <Text>"Connecting..."</Text>
         Failed(err) => <Text>{err}</Text>

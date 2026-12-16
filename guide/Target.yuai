@@ -16,7 +16,7 @@ component Target {
       <Heading>"Support custom controls"</Heading>
       <CodeWindow filename="Meter.yuai" sample="meter" />
       <Text>"The dashboard port declares a native Meter component. Register a renderer for "<Term>"dashboard::Meter"</Term>" that reads percent and forwards the numeric change event. Main owns the signal and chooses a native control or text with "<Term>"when target"</Term>"."</Text>
-      <Text>"Run "<Term>"yuai test Meter.yuai"</Term>". The test changes the level on dashboard and switches to web. The same value appears as text. To distribute the control, put the port in a manifest or declare an optional library in a pack."</Text>
+      <Text>"Run "<Term>"yuai test ./Meter.yuai"</Term>". The test changes the level on dashboard and switches to web. The same value appears as text. To distribute the control, put the port in a manifest or declare an optional library in a pack."</Text>
       <Link href="../manifests/">"Publish a port or pack →"</Link>
       <Text>"Use Bytes for small inline data, or map a Handle to a host-owned buffer. Define who invalidates each version and releases the resource."</Text>
       <Heading>"Prove conformance"</Heading>

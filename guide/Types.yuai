@@ -5,7 +5,7 @@ component Types {
       <Heading>"Give a record named fields"</Heading>
       <Text><Term>"type TaskData { id: ID, title: String, done: Bool }"</Term>" describes one task. Read a field with "<Term>"task.title"</Term>". In the next chapter a query returns this record, and a button uses "<Term>"task.id"</Term>" when it requests a change."</Text>
       <Heading>"Give each outcome its own data"</Heading>
-      <Text>"A tagged union names the alternatives with a vertical bar. "<Term>"type Severity = Info | Warning | Critical"</Term>" needs only names. A load error can also carry information specific to the cause. Save this example as LoadError.yuai and run "<Term>"yuai test LoadError.yuai"</Term>"."</Text>
+      <Text>"A tagged union names the alternatives with a vertical bar. "<Term>"type Severity = Info | Warning | Critical"</Term>" needs only names. A load error can also carry information specific to the cause. Save this example as LoadError.yuai and run "<Term>"yuai test ./LoadError.yuai"</Term>"."</Text>
       <CodeWindow filename="LoadError.yuai" sample="errors" />
       <Heading>"Read the matching payload"</Heading>
       <Text>"Choose Disconnect. "<Term>"Offline"</Term>" carries no data. Choose Expire session. "<Term>"Unauthorized(\"expired\")"</Term>" carries one value, so "<Term>"Unauthorized(reason)"</Term>" binds the string directly."</Text>

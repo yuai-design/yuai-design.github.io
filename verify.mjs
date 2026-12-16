@@ -21,6 +21,18 @@ export async function verifySamples(cli, stage) {
   }
   const plugin = run("codegen", "samples/SharedTask/SharedTask.yuai", "--plugin", "./samples/bindings/names.mjs");
   assert.match(plugin, /Tasks.current.*Tasks.toggle/);
+  // Keep the generated application outside the recursively compiled guide.
+  const project = mkdtempSync(join(tmpdir(), "yuai-scaffold-"));
+  try {
+    const notes = join(project, "notes");
+    run("new", notes, "--source", "ts", "--target", "web");
+    const entry = join(notes, "app/main.yuai");
+    assert.match(read(entry), /bind=\{draft\}/);
+    assert.match(run("test", entry), /1 passed, 0 failed/);
+    run("compile", entry);
+    assert(existsSync(join(notes, "app/main.ybc")));
+  } finally { rmSync(project, { recursive: true, force: true }); }
+
   let total = 0, tests = 0;
   for (const dir of readdirSync("samples", {withFileTypes: true})) {
     if (!dir.isDirectory() || dir.name === "bindings") continue;
@@ -160,6 +172,19 @@ export function verifySite() {
     const bundle = readFileSync(join(dirname(file), "app.ybc"));
     assert.equal(JSON.parse(bundle_manifest(bundle)).version, 13, file);
   }
+  // Exercise the packaged Playground sample, including the switch back to web.
+  const card = new YuaiVm(Buffer.from(JSON.parse(read("site/data.json")).adaptiveBundle, "base64"));
+  try {
+    card.take_initial_output();
+    for (const [port, form, width, scheme] of [
+      ["ios", "mobile", 390, "light"], ["tui", "terminal", 80, "dark"], ["web", "desktop", 1280, "light"],
+    ]) {
+      card.set_target(JSON.stringify({ port, form, width, scheme, capabilities: [] }));
+      const output = port === "tui" ? card.render_tui(false) : card.render_html();
+      assert(output.includes({ios: "iOS material", tui: "Terminal layout", web: "Default layout"}[port]));
+      assert(output.includes(port === "web" ? "Next ferry leaves at 08:30." : "Ferry 08:30"));
+    }
+  } finally { card.free(); }
   const snapshot = read("index.html").match(/id="yuai-snapshot"[^>]*>([^<]+)/)[1];
   const vm = YuaiVm.restore(bytes, Buffer.from(snapshot, "base64"));
   try {

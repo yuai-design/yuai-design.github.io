@@ -1,7 +1,9 @@
-component AdaptivePreview {
-  signal simulated : String = "web"
+use CardPreview
 
-  signal host => "Host: #{Target.port} / #{Target.scheme}"
+component AdaptivePreview {
+  signal profile : String = "web"
+
+  signal card => CardPreview.renderCard(port: profile)
 
   style wrap {
     gap: 1rem;
@@ -58,28 +60,30 @@ component AdaptivePreview {
 
   render {
     <Column::wrap>
-      <Text::body>{host}</Text>
       <Row::tabRow>
-        <Button::pill(simulated == "web") onClick={simulated = "web"}>"Web"</Button>
-        <Button::pill(simulated == "ios") onClick={simulated = "ios"}>"iOS"</Button>
-        <Button::pill(simulated == "tui") onClick={simulated = "tui"}>"Terminal"</Button>
+        <Button::pill(profile == "web") onClick={profile = "web"}>"Web"</Button>
+        <Button::pill(profile == "ios") onClick={profile = "ios"}>"iOS"</Button>
+        <Button::pill(profile == "tui") onClick={profile = "tui"}>"Terminal"</Button>
       </Row>
-      {if simulated == "web" {
-        <Column::webCard>
-          <Text::title>"Default layout"</Text>
-          <Text::body>"Next ferry leaves at 08:30."</Text>
-        </Column>
-      } else if simulated == "ios" {
-        <Column::iosCard>
-          <Text::title>"iOS material"</Text>
-          <Text::body>"Next ferry leaves at 08:30."</Text>
-        </Column>
-      } else {
-        <Column::tuiCard>
-          <Text::title>"┌─ Terminal layout ─┐"</Text>
-          <Text::body>"Next ferry leaves at 08:30."</Text>
-        </Column>
+      {when card {
+        Pending => <Text>"Loading card…"</Text>
+        Failed(err) => <Text>{err}</Text>
+        Ready(view) =>
+          {if profile == "tui" {
+            <Column::tuiCard><Code::body>{view.text}</Code></Column>
+          } else if profile == "ios" {
+            <Column::iosCard>
+              <Text::title>{view.heading}</Text>
+              <Text::body>{view.text}</Text>
+            </Column>
+          } else {
+            <Column::webCard>
+              <Text::title>{view.heading}</Text>
+              <Text::body>{view.text}</Text>
+            </Column>
+          }}
       }}
+      <Link href="./docs/multi-target/">"Run one bundle on several targets →"</Link>
     </Column>
   }
 }

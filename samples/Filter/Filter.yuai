@@ -4,8 +4,7 @@ component Filter {
 
   render {
     <Column>
-      <Input value={filter} yuai:label="Search"
-        onInput={v => filter = v} />
+      <Input bind={filter} yuai:label="Search" />
       // An empty search includes every task.
       {if filter == "" {
         <Text>"All tasks"</Text>

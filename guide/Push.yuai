@@ -1,0 +1,22 @@
+component Push {
+  render {
+    <Reader>
+      <Text>"A query answers a question once. A live feed can update a mounted view even when nobody clicks. In the task board showcase, each heartbeat adds one entry to "<Term>"Board.pulse().window(4)"</Term>". The fifth heartbeat replaces the oldest entry in the visible window."</Text>
+      <Link href="../streams/">"Declare a stream in a component →"</Link>
+      <Heading>"Connect an active demand"</Heading>
+      <Text>"After handoff, find the active stream’s "<Term>"demand_id"</Term>" or capture it from a new subscribe request. Authorize the subscriber and reuse that exact ID for replies. A hub broadcasts to its listeners. Scope it to callers allowed to see the same feed and use matching IDs, or map IDs per connection."</Text>
+      <Text>"In Node, create one feed for the subscription. Pass each authorized HTTP response to "<Term>"connect"</Term>" and call "<Term>"heartbeat()"</Term>" when a new reading arrives. It returns the number of listeners notified."</Text>
+      <CodeWindow syntax="javascript" filename="pulse.mjs" sample="pulse.mjs" />
+      <Heading>"Deliver an event"</Heading>
+      <Text>"Each server-sent event uses the name "<Term>"yuai"</Term>" and one JSON response as its data. A "<Term>"stream_delta"</Term>" carries "<Term>"demand_id"</Term>", "<Term>"op"</Term>" and "<Term>"value"</Term>". Use "<Term>"append"</Term>" for a new item. The browser dispatches the message to the local VM and applies the returned patches."</Text>
+      <Text>"With "<Term>"@yuai-design/bridge"</Term>", call "<Term>"connectBridgeStream(url, vm, { onPatches, onError })"</Term>" and retain the returned cleanup function. The helper handles data, delta and command results. Handle "<Term>"invalidate"</Term>" separately by refreshing the named demands. A WebSocket can carry the same response as a text frame."</Text>
+      <Text>"Release listeners on disconnect and stop upstream work after the last unsubscribe. Reconnect with a fresh read if events might have been missed. A four-item view bounds what the component displays. It does not provide a replay log."</Text>
+      <Heading>"Choose the server API"</Heading>
+      <Text>"Rust re-exports "<Term>"StreamHub"</Term>". Call "<Term>"register_client()"</Term>" for an ID and receiver, write each response’s "<Term>"to_sse_frame()"</Term>" and call "<Term>"unregister_client(id)"</Term>" on close. Use "<Term>"push_stream_delta_to_hub"</Term>" to update both a server VM and listeners."</Text>
+      <Text>"Go exposes "<Term>"NewStreamHub()"</Term>", "<Term>"Subscribe()"</Term>", "<Term>"PushStreamDelta"</Term>", "<Term>"FormatSSEFrame"</Term>" and "<Term>"Unsubscribe(id)"</Term>". Python’s "<Term>"StreamHub"</Term>" takes callbacks through "<Term>"subscribe"</Term>", returns an ID for "<Term>"unsubscribe"</Term>" and pairs "<Term>"push_stream_delta"</Term>" with "<Term>"format_sse_frame"</Term>"."</Text>
+      <Text>"In Elixir, "<Term>"Yuai.Host.push_stream_delta(pid, demand_id, \"append\", value)"</Term>" updates the host and returns "<Term>"{:ok, frame}"</Term>" on success. Use "<Term>"Yuai.format_sse_frame/1"</Term>" for a response map. Your OTP application distributes frames to connected clients."</Text>
+      <Link href="../sdks/">"Find the source packages →"</Link>
+      <Link href="../stream-views/">"Choose a window, fold or keyed view →"</Link>
+    </Reader>
+  }
+}

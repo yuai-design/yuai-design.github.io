@@ -17,6 +17,7 @@ component Integrations {
       <Link href="../sdks/">"Find all 13 source SDKs →"</Link>
       <Link href="../bridge/">"Connect a server to a client VM →"</Link>
       <Link href="../htmx/">"Keep an existing htmx page →"</Link>
+      <Link href="../multi-target/">"See the same task board across three clients →"</Link>
       <Heading>"Local pairings"</Heading>
       <Box::pair>
         <Row::paths><Link data-host="ts" href="../providers/#ts">"TypeScript"</Link> <Link href="../drivers/#web">"Web"</Link></Row>

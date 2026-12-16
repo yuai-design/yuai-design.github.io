@@ -3,7 +3,8 @@ component Language {
     <Reader>
       <Text>"A search field can show a hint, a result or a count. Use a branch to choose which elements appear and an expression to choose the words inside one element."</Text>
       <CodeWindow filename="Filter.yuai" sample="filter" />
-      <Text>"The input passes each edit to "<Term>"onInput"</Term>" as "<Term>"v"</Term>". Try the following branches by changing the text in the field."</Text>
+      <Text>"The search field updates "<Term>"filter"</Term>" on every edit. Try each branch by changing the text."</Text>
+      <Link href="../inputs/">"See how bind connects the field to filter →"</Link>
       <Heading>"Choose what to show"</Heading>
       <Text>"Start empty and the first branch shows All tasks. Type "<Term>"m"</Term>" and the "<Term>"else if"</Term>" branch asks for another character. Type "<Term>"maps"</Term>" and the final else displays the search text. Only the first matching branch runs."</Text>
       <Text>"Inside a string, a hash followed by braces inserts an expression. The character count uses quoted words inside the interpolation, so a single character gets the singular form. Write those inner quotes directly. The same syntax works with Unicode punctuation such as “…” and an em dash."</Text>

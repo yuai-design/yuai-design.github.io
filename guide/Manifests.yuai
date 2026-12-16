@@ -8,12 +8,12 @@ component Manifests {
       <Text>"Use style_type to name a grammar. Choose any, string, color, dimension with allowed units, number with bounds such as number(0..1), or alternatives such as solid | dashed. Compose style_group declarations with styles, add component-specific rules and exclude properties with omit_styles."</Text>
       <Heading>"Add a library"</Heading>
       <CodeWindow filename="meters.pack.yuai" sample="pack" />
-      <Text>"A pack can use the base surface group. Use "<Term>"for [ios, macos]"</Term>" when the same library supports two bases. Export the dependency first. Run "<Term>"yuai to-json screen.port.yuai -o screen.port.json"</Term>" and "<Term>"yuai to-json meters.pack.yuai -p screen.port.yuai -o meters.pack.json"</Term>"."</Text>
+      <Text>"A pack can use the base surface group. Use "<Term>"for [ios, macos]"</Term>" when the same library supports two bases. Export the dependency first. Run "<Term>"yuai to-json ./screen.port.yuai -o screen.port.json"</Term>" and "<Term>"yuai to-json ./meters.pack.yuai -p screen.port.yuai -o meters.pack.json"</Term>"."</Text>
       <Heading>"Load both files"</Heading>
       <Text>"Place manifests in a sibling bindings/screen directory outside your application. Save this configuration beside Screen.yuai. Keep each example in its own project."</Text>
       <CodeWindow filename="yuai.toml" sample="screen.toml" />
       <CodeWindow filename="Screen.yuai" sample="screen" />
-      <Text>"Run "<Term>"yuai check Screen.yuai --targets web,screen"</Term>". Compare the text fallback with a host target whose port is screen and packs contains meters. The host implements Picture and Gauge and advertises the meter capability. Removing the runtime pack must select the 75% text branch."</Text>
+      <Text>"Run "<Term>"yuai check ./Screen.yuai --targets web,screen"</Term>". Compare the text fallback with a host target whose port is screen and packs contains meters. The host implements Picture and Gauge and advertises the meter capability. Removing the runtime pack must select the 75% text branch."</Text>
       <Heading>"Use the real Garnet pack"</Heading>
       <Text>"The Chart project in the website repository expects yuai-target-garnet beside the website checkout. This configuration points to its real manifests. Adjust paths relative to your own yuai.toml."</Text>
       <CodeWindow filename="yuai.toml" sample="chart.toml" />

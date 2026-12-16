@@ -48,7 +48,7 @@ component TodoPreview {
 
   render {
     <Column::wrap>
-      <Input value={filter} onInput={v => filter = v} placeholder="Filter launch tasks..." a11y-label="Filter launch tasks" />
+      <Input bind={filter} placeholder="Filter launch tasks..." a11y-label="Filter launch tasks" />
       <Text::hint>"Toggle a task. The command invalidates the list, so Yuai runs the query again."</Text>
       {when tasks {
         Pending => <Text>"Loading tasks..."</Text>

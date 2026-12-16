@@ -39,7 +39,7 @@ component Notebook {
       <Sheet title="Packing">
         <Form onSubmit={Notes.keep(note)}>
           <Input yuai:label="Packing note" yuai:hint="Press Keep to save"
-            value={note} onInput={v => note = v} />
+            bind={note} />
           <Button type="submit">"Keep"</Button>
         </Form>
       </Sheet>
