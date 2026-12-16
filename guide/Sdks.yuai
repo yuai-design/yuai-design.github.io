@@ -1,0 +1,50 @@
+component Sdks {
+  render {
+    <Reader>
+      <Text>"Choose the language that owns your data. Each of the 13 SDKs can produce a signed handoff for a browser, native app or terminal. You can pair a Ruby server with SwiftUI or an Elixir server with the web without translating the component."</Text>
+      <Text>"The sidebar switches the eight complete SharedTask walkthroughs. For each SDK below, start with the linked package and check who handles incoming Source Bridge requests."</Text>
+      <Link href="../bridge/">"Follow a task across the bridge →"</Link>
+      <Heading>"Hosts with registered operations"</Heading>
+      <Text>"Register "<Term>"Tasks.current"</Term>" as a query and "<Term>"Tasks.toggle"</Term>" as a command. Build the handoff after the initial query resolves. On the bridge route, pass validated requests to the same provider for the authenticated user."</Text>
+      <Link href="https://github.com/yuai-design/yuai-source-elixir">"Elixir SDK ↗"</Link>
+      <Text>"The SDK builds a C NIF against libyuai. Register callbacks with "<Term>"Yuai.Source.query"</Term>" and "<Term>"Yuai.Source.command"</Term>", then start the OTP GenServer with "<Term>"Yuai.Host.start_link(bundle: bundle, sources: %{\"Tasks\" => tasks})"</Term>". Match "<Term>"{:ok, envelope}"</Term>" from "<Term>"Yuai.Host.handoff(pid, secret, bundle_url, bridge_url)"</Term>". Use "<Term>"Yuai.Host.handle_bridge_batch(pid, body)"</Term>" for the POST."</Text>
+      <Link href="https://github.com/yuai-design/yuai-source-ruby">"Ruby SDK ↗"</Link>
+      <Text>"Ruby’s standard Fiddle library loads libyuai without extra gems. Register blocks on "<Term>"Yuai::Source.new"</Term>" and pass the source to "<Term>"Yuai::Host.new(bundle, sources: { \"Tasks\" => tasks })"</Term>". Call "<Term>"host.handoff(secret, bundle_url, bridge_url)"</Term>" and "<Term>"host.handle_bridge_batch(body)"</Term>". Close the host in an ensure block."</Text>
+      <Link href="https://github.com/yuai-design/yuai-source-php">"PHP SDK ↗"</Link>
+      <Text>"Enable FFI for the PHP 8.2+ process serving the route. Chain "<Term>"query"</Term>" and "<Term>"command"</Term>" on a Source and construct "<Term>"new Host($bundle, ['Tasks' => $tasks])"</Term>". Use "<Term>"$host->handoff($secret, $bundleUrl, $bridgeUrl)"</Term>" and "<Term>"$host->handleBridgeBatch($body)"</Term>" with an associative array. Close the host after use."</Text>
+      <Heading>"Hosts with full provider recipes"</Heading>
+      <Text>"Each link opens the matching provider example. The two names beside it create the envelope and answer a batch, respectively."</Text>
+      <Link href="../providers/#rust">"Rust provider →"</Link>
+      <Text><Term>"handoff"</Term>" and "<Term>"handle_bridge_batch"</Term>". Pass a BridgeBatchRequest by reference."</Text>
+      <Link href="https://github.com/yuai-design/yuai-source-rust">"Rust SDK ↗"</Link>
+      <Link href="../providers/#ts">"TypeScript provider →"</Link>
+      <Text><Term>"handoff"</Term>" and "<Term>"handleBridgeBatch"</Term>". Await both methods on the Node host."</Text>
+      <Link href="https://github.com/yuai-design/yuai-source-ts">"TypeScript SDK ↗"</Link>
+      <Link href="../providers/#python">"Python provider →"</Link>
+      <Text><Term>"handoff"</Term>" and "<Term>"handle_bridge_batch"</Term>". Keep the host open for the request."</Text>
+      <Link href="https://github.com/yuai-design/yuai-source-python">"Python SDK ↗"</Link>
+      <Link href="../providers/#go">"Go provider →"</Link>
+      <Text><Term>"Handoff"</Term>" and "<Term>"HandleBridgeBatch"</Term>". Pass the decoded slice of BridgeRequest values."</Text>
+      <Link href="https://github.com/yuai-design/yuai-source-go">"Go SDK ↗"</Link>
+      <Link href="../providers/#swift">"Swift provider →"</Link>
+      <Text><Term>"handoff"</Term>" and "<Term>"handleBridgeBatch"</Term>". Pass the request array or its envelope."</Text>
+      <Link href="https://github.com/yuai-design/yuai-source-swift">"Swift SDK ↗"</Link>
+      <Link href="../providers/#jvm">"JVM / Kotlin provider →"</Link>
+      <Text><Term>"handoff"</Term>" and "<Term>"handleBridgeBatch"</Term>". Call the methods on YuaiHost."</Text>
+      <Link href="https://github.com/yuai-design/yuai-source-jvm">"JVM / Kotlin SDK ↗"</Link>
+      <Link href="../providers/#dotnet">".NET provider →"</Link>
+      <Text><Term>"Handoff"</Term>" and "<Term>"HandleBridgeBatch"</Term>". Pass a BridgeBatchRequest or a sequence of BridgeRequest values."</Text>
+      <Link href="https://github.com/yuai-design/yuai-source-dotnet">".NET SDK ↗"</Link>
+      <Link href="../providers/#crystal">"Crystal provider →"</Link>
+      <Text><Term>"handoff"</Term>" and "<Term>"handle_bridge_batch"</Term>". The batch helper accepts JSON text, parsed JSON or an array."</Text>
+      <Link href="https://github.com/yuai-design/yuai-source-crystal">"Crystal SDK ↗"</Link>
+      <Heading>"Hosts with an application-owned resolver"</Heading>
+      <Text>"These two wrappers expose VM operations directly. For the bridge endpoint, decode "<Term>"requests"</Term>", run each operation against your application and return "<Term>"responses"</Term>" with the original IDs. The wrappers supply handoff and restore helpers. Your server implements the batch route."</Text>
+      <Link href="https://github.com/yuai-design/yuai-source-cpp">"C++ SDK ↗"</Link>
+      <Text>"Include "<Term>"yuai/source.hpp"</Term>" and link libyuai. The header-only C++20 wrapper uses RAII. Start with "<Term>"auto [vm, batch] = yuai::Vm::init(bundle)"</Term>". Resolve the initial JSON batch with "<Term>"vm.dispatch_json"</Term>" and call "<Term>"vm.handoff(secret, bundle_url, bridge_url)"</Term>". Use "<Term>"yuai::Vm::restore_from_handoff(bundle, envelope)"</Term>" on a trusted client."</Text>
+      <Link href="https://github.com/yuai-design/yuai-source-zig">"Zig SDK ↗"</Link>
+      <Text>"The Zig 0.15 module calls the C ABI. Use "<Term>"Vm.init(allocator, bundle, route_json, target_json)"</Term>", read "<Term>"batch_json"</Term>" and feed replies to "<Term>"vm.dispatchJson"</Term>". Call "<Term>"vm.handoff(allocator, secret, bundle_url, bridge_url, \"hydrate\")"</Term>". Release owned buffers, call "<Term>"envelope.deinit(allocator)"</Term>" and finish with "<Term>"vm.deinit()"</Term>"."</Text>
+      <Link href="../wire/">"Map VM events to host operations →"</Link>
+    </Reader>
+  }
+}

@@ -2,6 +2,7 @@ component Wire {
   render {
     <Reader>
       <Text>"JSON inputs use a type discriminator. Output operations use op. Every OutputBatch contains patches, demands, commands, listeners and routes, including empty arrays. Apply patches in order and process each follow-up batch."</Text>
+      <Link href="../bridge/">"Map remote demands and commands to yuai-wire/v1 →"</Link>
       <Heading>"Inputs"</Heading>
       <Text><Term>"user_event"</Term>" carries node_id, event and optional payload. "<Term>"host_event"</Term>" uses listener_id and optional payload. Missing payloads default to null. Use numeric node and command IDs and string demand and listener IDs."</Text>
       <Text><Term>"data_result"</Term>" carries demand_id, ok and value. A successful result can include op append, patch or delta to request incremental delivery. "<Term>"stream_delta"</Term>" takes demand_id, value and op, defaulting to replace. "<Term>"command_result"</Term>" carries command_id, ok and value."</Text>

@@ -13,7 +13,10 @@ component Integrations {
 
   render {
     <Reader>
-      <Text>"Start with the language that owns your data. For an on-device app, follow a pairing below. Across a process boundary, agree on the event and tree format and build the transport on both ends."</Text>
+      <Text>"Choose where input runs first. With a hydrated client VM, all 13 source ecosystems can serve the same wire contract to eight client renderers. A local, in-process binding has the toolkit constraints listed below."</Text>
+      <Link href="../sdks/">"Find all 13 source SDKs →"</Link>
+      <Link href="../bridge/">"Connect a server to a client VM →"</Link>
+      <Link href="../htmx/">"Keep an existing htmx page →"</Link>
       <Heading>"Local pairings"</Heading>
       <Box::pair>
         <Row::paths><Link data-host="ts" href="../providers/#ts">"TypeScript"</Link> <Link href="../drivers/#web">"Web"</Link></Row>

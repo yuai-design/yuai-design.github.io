@@ -1,0 +1,30 @@
+component Bridge {
+  render {
+    <Reader>
+      <Text>"Render a task on the server and pick it up on another VM. A local disclosure button can open immediately, without a network request. Finish still reaches your application because it writes a record. The client VM handles input, signals and UI patches. Only remote data requests and commands cross the Source Bridge."</Text>
+      <Link href="../sdks/">"Choose a source SDK →"</Link>
+      <Heading>"Send one consistent starting view"</Heading>
+      <Text>"Resolve the initial data for this user, route and device. Use the same VM snapshot for the rendered view and the "<Term>"HandoffEnvelope"</Term>". In Node, reuse the SharedTask provider definition from A connected app. Pass a server-only secret and a versioned URL for the exact bundle you rendered."</Text>
+      <CodeWindow syntax="javascript" filename="handoff.mjs" sample="handoff.mjs" />
+      <Text>"Serve the returned fragment inside your page. For native clients, return the envelope as JSON from "<Term>"GET /_yuai/handoff?route=<path>&target=<json>"</Term>" with the parameters URL-encoded. Provide URLs that the client can resolve."</Text>
+      <Text>"Version 1 carries "<Term>"version: 1"</Term>", "<Term>"bundle_url"</Term>", an optional "<Term>"bundle_hash"</Term>", the base64 signed "<Term>"snapshot"</Term>", "<Term>"bridge_url"</Term>" and "<Term>"mode"</Term>". The default is "<Term>"hydrate"</Term>". The spec also names "<Term>"server"</Term>" and "<Term>"auto"</Term>". Decide how to handle those modes in your application before starting hydration."</Text>
+      <Heading>"Resume in the browser"</Heading>
+      <Text>"Load the web Wasm build and bundle the following module with "<Term>"@yuai-design/target-web"</Term>". Passing null asks the helper to find the embedded envelope. It fetches the bundle and passes the decoded snapshot payload to your restore function."</Text>
+      <CodeWindow syntax="javascript" filename="resume.mjs" sample="resume.mjs" />
+      <Text>"Use trusted transport and a matching bundle. Removing the leading 32-byte HMAC tag on a client does not verify it. Keep the signing key on the server and verify any snapshot returned to the server. Authenticate the bridge separately and authorize each operation against the current user."</Text>
+      <Text>"The standalone "<Term>"@yuai-design/bridge"</Term>" package also exposes "<Term>"readHandoffEnvelope"</Term>", "<Term>"createBridgeResolver"</Term>" and "<Term>"connectBridgeStream"</Term>". Its "<Term>"hydrateFromHandoff(root, { hydrateRoot, restoreVm })"</Term>" takes the renderer as an option. Use one hydration path per root."</Text>
+      <Heading>"Follow a write over yuai-wire/v1"</Heading>
+      <Text>"Press Finish. The client VM emits a command. POST JSON to "<Term>"bridge_url"</Term>" with a "<Term>"requests"</Term>" array. Each command carries "<Term>"op: \"command\""</Term>", "<Term>"command_id"</Term>", "<Term>"source"</Term>", "<Term>"command"</Term>" and "<Term>"args"</Term>". The application returns a "<Term>"responses"</Term>" array containing "<Term>"command_result"</Term>" with the same numeric ID, "<Term>"ok"</Term>" and "<Term>"value"</Term>"."</Text>
+      <Text>"Dispatch the reply locally. A successful toggle invalidates current, so the next batch requests a refresh. A "<Term>"subscribe"</Term>" or "<Term>"refresh"</Term>" carries "<Term>"demand_id"</Term>", "<Term>"source"</Term>", "<Term>"query"</Term>" and "<Term>"args"</Term>". Echo the string ID in "<Term>"data_result"</Term>". The client now displays Reopen. For "<Term>"unsubscribe"</Term>", release the subscription by demand ID."</Text>
+      <Text>"Keep processing follow-up batches until no remote work remains. A stream can push individual "<Term>"stream_delta"</Term>", "<Term>"data_result"</Term>" or "<Term>"command_result"</Term>" events in SSE events named "<Term>"yuai"</Term>" or WebSocket text frames. Handle "<Term>"invalidate"</Term>" in the bridge by scheduling refreshes for the listed demands. It is a control message, so keep it out of VM dispatch."</Text>
+      <Heading>"Resume in a native client"</Heading>
+      <Text>"Fetch the envelope and matching bundle, restore the local VM and connect it to the renderer. Reattach listeners and subscriptions and update the device profile. The helper names below identify the transport or session layer. Your app owns authentication, lifecycle and toolkit mounting."</Text>
+      <Text>"For GTK4, GPUI and Ratatui use "<Term>"BridgeSession::from_handoff"</Term>" and supply the transport callback to "<Term>"dispatch_with_bridge"</Term>". Render the session’s updated nodes."</Text>
+      <Text>"SwiftUI and Compose expose "<Term>"YuaiBridgeClient.fetchHandoff"</Term>", "<Term>"decodeSnapshot"</Term>" and "<Term>"resolveBridgeBatch"</Term>". WinUI uses "<Term>"FetchHandoffAsync"</Term>", "<Term>"DecodeSnapshot"</Term>" and "<Term>"ResolveBridgeBatchAsync"</Term>" on YuaiBridgeClient."</Text>
+      <Text>"For Garnet use "<Term>"Yuai::Target::Garnet::BridgeClient"</Term>" with "<Term>"fetch_handoff"</Term>", "<Term>"decode_snapshot"</Term>" and "<Term>"resolve_bridge_batch"</Term>". Dispatch returned input events into the restored VM and update the scene."</Text>
+      <Link href="../drivers/">"Find the eight client renderers →"</Link>
+      <Link href="../hosts/">"Plan a safe handoff →"</Link>
+      <Link href="https://github.com/yuai-design/yuai-bridge/blob/main/SPEC.md">"Read the envelope and complete JSON examples ↗"</Link>
+    </Reader>
+  }
+}

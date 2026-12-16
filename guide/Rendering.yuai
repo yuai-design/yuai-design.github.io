@@ -3,6 +3,10 @@ component Rendering {
     <Reader>
       <Text>"Render SharedTask as HTML, then let a browser continue the session from the embedded snapshot. Start in the directory containing SharedTask.yuai."</Text>
       <Link href="../connected/">"Get the SharedTask component →"</Link>
+      <Heading>"Choose how to continue after SSR"</Heading>
+      <Text>"For live application data, "<Term>"yuai-bridge"</Term>" sends a signed snapshot with the bundle and source endpoint URLs. The browser restores the server’s VM state and sends only remote demands and commands back. Native clients use the same "<Term>"yuai-wire/v1"</Term>" envelope. For a static fixture, follow the build steps below."</Text>
+      <Link href="../bridge/">"Hydrate a live page with the Source Bridge →"</Link>
+      <Link href="../htmx/">"Swap server-rendered fragments with htmx →"</Link>
       <Heading>"Compare a single render"</Heading>
       <Text>"For a quick preview, save this fixture beside SharedTask.yuai. The first command shows the pending view. The second supplies an initial answer. Use the test runner for subsequent clicks, failures and refreshes."</Text>
       <CodeWindow filename="data.json" sample="fixture" />

@@ -1,10 +1,12 @@
 component Drivers {
   render {
     <Reader>
-      <Text>"Each recipe starts with the matching provider from Host languages. Load the same SharedTask.ybc, find Finish, press it once and confirm Reopen. Keep the VM alive across frames. Your toolkit owns controls, focus and resources."</Text>
+      <Text>"For local execution, start with the matching host from Provider recipes. Load the same SharedTask.ybc, find Finish, press it once and confirm Reopen. Keep the VM alive across frames. Your toolkit owns controls, focus and resources."</Text>
       <Link href="../providers/">"Get the provider constructors →"</Link>
+      <Link href="../bridge/">"Hydrate any of the eight clients from a server →"</Link>
       <Row id="jump" yuai:role="navigation" yuai:label="On this page">
         <Link data-host="ts" href="#web">"Web DOM"</Link>
+        <Link href="#htmx">"htmx"</Link>
         <Link data-host="swift" href="#swiftui">"SwiftUI"</Link>
         <Link data-host="jvm" href="#compose">"Jetpack Compose"</Link>
         <Link data-host="rust" href="#gtk4">"GTK4"</Link>
@@ -18,6 +20,9 @@ component Drivers {
       <CodeWindow filename="browser.mjs" sample="browser.mjs" />
       <Text>"For a bundled application the web package also exports "<Term>"hydrateRoot(root, vm, resolveStep, { onRoute })"</Term>". It binds events to the mounted tree. Keep its returned handle for applyBatch, snapshot and destroy. A fresh VM needs its initial batch applied first."</Text>
       <Link href="https://github.com/yuai-design/yuai-target-web">"Web driver ↗"</Link>
+      <Heading id="htmx">"htmx"</Heading>
+      <Text>"Use the Rust adapter to swap a server-rendered fragment after each event. The signed snapshot travels with the fragment. The browser needs only htmx."</Text>
+      <Link href="../htmx/">"Serve an interactive fragment →"</Link>
       <Heading id="swiftui">"SwiftUI"</Heading>
       <Text>"Compile YuaiView.swift alongside YuaiRuntime.swift and the Swift tasks function. Store the result of tasks(bytes) in a long-lived StateObject and return "<Term>"YuaiRootView(host: host)"</Term>" from the body. The view observes host.nodes and calls sendUserEvent. Test platform-specific tags on device. Unhandled tags use the generic container path."</Text>
       <Link href="https://github.com/yuai-design/yuai-target-swiftui/blob/main/build.sh">"Apple build script with library and bridging header ↗"</Link>

@@ -2,6 +2,8 @@ component Remote {
   render {
     <Reader>
       <Text>"Keep the VM next to the application and send the shell only what it needs to draw. In this example the server owns Tasks and its VM. The browser owns the DOM. A native shell can consume the same patches if it implements the same node operations."</Text>
+      <Link href="../bridge/">"Prefer local input with remote data? Use the Source Bridge →"</Link>
+      <Link href="../htmx/">"Return HTML fragments to htmx →"</Link>
       <Heading>"Start a session"</Heading>
       <Link href="../connected/#ts">"Open the TypeScript provider →"</Link>
       <Text>"Select TypeScript in A connected app and use its Node provider without the scripted click. Create one provider and session per authenticated client. Load the matching bundle bytes. Call start once and await each input before starting the next. The first batch contains the baseline tree and subsequent data patches."</Text>

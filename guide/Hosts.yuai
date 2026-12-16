@@ -2,6 +2,8 @@ component Hosts {
   render {
     <Reader>
       <Text>"To move a task to another device, transfer the matching bundle and a snapshot of the VM. The destination needs its own controls, provider connections and access to the application data."</Text>
+      <Text>"The "<Term>"yuai-wire/v1"</Term>" handoff wraps the signed checkpoint in a "<Term>"HandoffEnvelope"</Term>". A web or native client restores the VM locally while "<Term>"bridge_url"</Term>" points back to the server that owns your data. A local signal change needs no round trip."</Text>
+      <Link href="../bridge/">"Create the envelope and handle remote operations →"</Link>
       <Heading>"Choose a handoff point"</Heading>
       <Text>"A "<Term>".ysnap"</Term>" captures the route, target, component and module values, cached results, active demands, rendered tree and next command ID. Restore rebuilds handlers and clears outstanding command tracking. Finish pending writes or track them separately in the host before taking the snapshot."</Text>
       <Heading>"Capture a checkpoint"</Heading>

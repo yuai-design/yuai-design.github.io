@@ -6,6 +6,7 @@ component Connected {
       <Text>"Save this file in its own directory. Run "<Term>"yuai test SharedTask.yuai"</Term>" and expect three passing tests. Then run "<Term>"yuai compile SharedTask.yuai"</Term>" to produce SharedTask.ybc beside it."</Text>
       <CodeWindow filename="SharedTask.yuai" sample="shared" />
       <Heading>"Run a real provider"</Heading>
+      <Link href="../sdks/">"Find your SDK beyond the eight walkthroughs →"</Link>
       <Text>"Choose the host that will hold the record. The Node example runs end to end. In the other bindings, add the provider to your application and connect the renderer’s button callback below."</Text>
       <LanguageSamples group="provider" />
       <Heading>"Follow one click"</Heading>

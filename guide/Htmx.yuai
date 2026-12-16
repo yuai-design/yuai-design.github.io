@@ -1,0 +1,18 @@
+component Htmx {
+  render {
+    <Reader>
+      <Text>"Start with one interactive region in a page that already loads htmx. Your server runs the VM. The browser posts an event and swaps the resulting HTML. This path needs no browser VM or client patch loop."</Text>
+      <Heading>"Render the first fragment"</Heading>
+      <Text>"In a Rust endpoint, initialize the VM and answer the initial query. Call "<Term>"render_htmx_fragment(&bundle, &vm, secret, &config)"</Term>" from "<Term>"yuai-target-htmx"</Term>". Insert the returned HTML into your page. Keep the secret on the server."</Text>
+      <Text><Term>"HtmxConfig::default()"</Term>" uses "<Term>"/_yuai/htmx"</Term>" for "<Term>"event_url"</Term>" and "<Term>"yuai-app"</Term>" for "<Term>"root_id"</Term>". Give each independent fragment a unique root ID. Supply the CSS separately or enable "<Term>"include_css"</Term>" on first render."</Text>
+      <Heading>"Handle a click"</Heading>
+      <Text>"The adapter emits "<Term>"hx-post"</Term>", "<Term>"hx-trigger"</Term>", "<Term>"hx-target"</Term>" and "<Term>"hx-swap=\"outerHTML\""</Term>". Its "<Term>"hx-vals"</Term>" carries the node ID, event name and base64 signed snapshot. Decode the POST into "<Term>"HtmxEventRequest"</Term>". Convert the node ID to a number and map form values into "<Term>"payload"</Term>" for events that need it. The adapter uses the first declared event on each node."</Text>
+      <Text>"Authenticate the request and call "<Term>"handle_htmx_event(bundle, secret, &request, &config, resolve)"</Term>". The helper verifies the snapshot, restores the VM and dispatches the event. Your resolver takes a "<Term>"&BridgeRequest"</Term>" and returns an "<Term>"Option<BridgeResponse>"</Term>". Authorize writes here. The helper processes up to eight rounds and returns fresh HTML with a new signed snapshot."</Text>
+      <Text>"Return that HTML as the response. A failed verification should prompt a fresh render. A signature leaves the contents readable and cannot prevent replay, so protect sensitive data and guard against duplicate writes."</Text>
+      <Heading>"Move interaction to the browser"</Heading>
+      <Text>"Keep the component and source operations. Replace the fragment endpoint’s initial markup with standard web SSR and a handoff envelope. Mount "<Term>"yuai-target-web"</Term>" once and retire htmx handling for that root. Local changes can now render without a POST, while the same application handles remote operations through the Source Bridge."</Text>
+      <Link href="../bridge/">"Switch to a client VM →"</Link>
+      <Link href="https://github.com/yuai-design/yuai-target-htmx">"Read the Rust adapter and tests ↗"</Link>
+    </Reader>
+  }
+}

@@ -1,0 +1,125 @@
+.y-CodeWindow-window {
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--editor);
+}
+.y-CodeWindow-bar {
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.9rem 1.3rem;
+  background: var(--toolbar);
+}
+.y-CodeWindow-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+  background: var(--y-dot--background);
+}
+.y-CodeWindow-fileLabel {
+  margin-left: 0.5rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+  color: #88b5b2;
+}
+.y-CodeWindow-code {
+  white-space: var(--y-code--white-space);
+  margin: 0;
+  padding: 1.25rem 1.35rem;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.82rem;
+  line-height: 1.65;
+  overflow-x: auto;
+  color: #e6f7f5;
+}
+.y-Reader-group {
+  font-size: 0.72rem;
+  color: var(--kicker);
+  letter-spacing: 0.1em;
+  margin: 1rem 0.85rem 0.25rem;
+}
+.y-Reader-header {
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.35rem 0;
+  border-bottom: 1px solid var(--rule);
+  font-weight: bold;
+}
+.y-Reader-brand {
+  font-size: 2rem;
+  letter-spacing: -0.06em;
+}
+.y-Reader-layout {
+  display: grid;
+}
+.y-Reader-menu {
+  max-height: calc(100vh - 8rem);
+  overflow-y: auto;
+  gap: 0.25rem;
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+.y-Reader-chapter {
+  padding: 0.55rem 0.85rem;
+  background: var(--y-chapter--background);
+  color: var(--y-chapter--color);
+  border-radius: 0.45rem;
+}
+.y-Reader-article {
+  gap: 1.15rem;
+  line-height: 1.7;
+  color: var(--lead);
+  font-size: 1.06rem;
+}
+.y-Reader-title {
+  color: var(--ink);
+  font-weight: normal;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+}
+.y-Reader-turn {
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-top: 1.65rem;
+  border-top: 1px solid var(--rule);
+  padding-top: 1.4rem;
+  font-size: 0.98rem;
+  font-weight: bold;
+  color: var(--kicker);
+}
+.y-Keyword-tok {
+  color: #f4c258;
+  font-weight: bold;
+}
+.y-Type-tok {
+  color: #22d3c5;
+  font-weight: bold;
+}
+.y-Function-tok {
+  color: #8be9fd;
+}
+.y-Str-tok {
+  color: #7ee787;
+}
+.y-Number-tok {
+  color: #ffb47e;
+}
+.y-Comment-tok {
+  color: #7aa6a3;
+  font-style: italic;
+}
+.y-Tag-tok {
+  color: #ff8066;
+}
+.y-Property-tok {
+  color: #d8b4fe;
+}
+.y-Plain-tok {
+  color: #e6f7f5;
+}
+.y-Term-inline {
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.9em;
+  color: var(--kicker);
+  overflow-wrap: anywhere;
+}
