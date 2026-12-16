@@ -99,15 +99,12 @@ component Playground {
     color: var(--preview-label);
   }
 
-  style note { color: var(--muted); margin-bottom: 1rem; }
-
   style playground {
     padding-bottom: 5rem;
   }
 
   render {
     <Column::playground id="live-demo" yuai:role="region" yuai:label="Playground">
-      <Text::note>"Try AdaptiveCard to switch device profiles on one compiled component. The other demos pair sample code with interactive previews."</Text>
       <Box::ideWindow>
         <Row::titleBar>
           <Row::leftBar>

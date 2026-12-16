@@ -246,10 +246,6 @@
   letter-spacing: 0.14em;
   color: var(--preview-label);
 }
-.y-Playground-note {
-  color: var(--muted);
-  margin-bottom: 1rem;
-}
 .y-Playground-playground {
   padding-bottom: 5rem;
 }
