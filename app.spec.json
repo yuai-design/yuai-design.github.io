@@ -151,7 +151,41 @@
   "enums": [],
   "widgets": [],
   "ports": [],
-  "stores": [],
+  "stores": [
+    {
+      "name": "Notes",
+      "signals": [
+        {
+          "name": "saved",
+          "ty": {
+            "kind": "primitive",
+            "name": "Any"
+          }
+        }
+      ],
+      "derived": [],
+      "actions": [
+        {
+          "name": "keep",
+          "params": [
+            {
+              "name": "text",
+              "ty": {
+                "kind": "primitive",
+                "name": "String"
+              },
+              "optional": false,
+              "default": null
+            }
+          ],
+          "returns": {
+            "kind": "primitive",
+            "name": "Any"
+          }
+        }
+      ]
+    }
+  ],
   "sources": [
     {
       "name": "CodeSamples",
