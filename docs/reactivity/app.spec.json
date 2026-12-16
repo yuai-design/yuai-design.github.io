@@ -1,6 +1,6 @@
 {
   "spec_version": 2,
-  "entry": "Workspace",
+  "entry": "Signals",
   "requires": {
     "tags": [
       "Box",

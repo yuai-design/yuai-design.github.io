@@ -7,12 +7,10 @@ component Styling {
       <Text><Term>"::base::pill(live)"</Term>" layers a shared appearance and a parameterized style. Press the button to change live. The color and label update together. Try "<Term>"::pill(live, 18)"</Term>" to override the default size."</Text>
       <Heading>"Reuse a color"</Heading>
       <Text>"The theme names the active color. Read it as "<Term>"$accent"</Term>" in a style or "<Term>"theme.accent"</Term>" in an expression. A dark scheme can override the token for every component that reads it."</Text>
-      <Heading>"Read the host profile"</Heading>
-      <Text><Term>"Target"</Term>" is a host signal. Derive a layout with "<Term>"signal compact => Target.form == \"mobile\" || Target.width < 640"</Term>". The host sends a target change when the window or device changes. The VM reevaluates dependent expressions."</Text>
-      <Heading>"Choose rules or content"</Heading>
-      <Text>"Use the same predicate syntax in a named target, a theme, a style and a render block. Here "<Term>"Target.scheme == \"dark\""</Term>" changes both the accent token and the pill background. "<Term>"Target.port == \"tui\""</Term>" selects the terminal border and label."</Text>
-      <Text>"In a style, every matching target rule applies in order. A narrow dark screen gets smaller padding and a dark background. Within render, the first matching arm wins. A terminal uses the short sync prefix even when it is wide."</Text>
-      <Text><Term>"Target.supports(\"hover\")"</Term>" describes the device. The hover arm of "<Term>"when state"</Term>" describes the pointer over this particular button. For a control that needs a different native implementation, choose a surface next."</Text>
+      <Heading>"Respond to interaction"</Heading>
+      <Text>"Tab to the button. The "<Term>"focus"</Term>" rule in "<Term>"when state"</Term>" adds a border. Pressing the button activates a different background. The rules describe feedback for the control while the "<Term>"live"</Term>" parameter keeps its color in step with the label."</Text>
+      <Link href="../reactivity/">"Trace a style parameter back to its signal →"</Link>
+      <Link href="../adaptation/">"Choose rules for different devices →"</Link>
       <Link href="../style-rules/">"Check target predicates, interaction states and units →"</Link>
     </Reader>
   }

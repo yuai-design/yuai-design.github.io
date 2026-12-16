@@ -38,10 +38,7 @@ component TestSteps {
       <Text>"A top-level helper test can run "<Term>"expect formatKb(8192) == \"8 KB\""</Term>" without mounting anything. For an imported library, mount its public component directly. The Screen example renders "<Term>"<std::Image src=\"dock.png\" alt=\"Dock\" />"</Term>" on the screen target and checks the resulting native Picture."</Text>
       <Link href="../values/">"Run the module helper test in Memory →"</Link>
       <Link href="../manifests/">"Test a standard adapter and a library pack in Screen →"</Link>
-      <Heading>"Compare a single render"</Heading>
-      <Text>"For a quick preview, save this fixture beside SharedTask.yuai. The first command shows the pending view. The second supplies an initial answer. Use the test runner for subsequent clicks, failures and refreshes."</Text>
-      <CodeWindow filename="data.json" sample="fixture" />
-      <CodeWindow filename="Terminal" sample="test" />
+      <Link href="../rendering/">"Preview one render with a fixture →"</Link>
     </Reader>
   }
 }

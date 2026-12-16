@@ -1,30 +1,24 @@
 component Rendering {
   render {
     <Reader>
-      <Text>"The same compiled view can render as a web page, a native mobile screen, a desktop window or a terminal control—and because Yuai runs inside a tiny portable VM, where the VM executes is completely independent from where the pixels are drawn."</Text>
-      <Heading>"Run on-device or server-hosted (SSR & SDUI)"</Heading>
-      <Text>"Run the VM on the server to resolve the initial screen. A browser can keep the HTML mounted while restore reconstructs handlers and dependencies. Reconnect streams and listeners, then send the current device profile. Continuing remotely requires a transport and a shell that can consume patches."</Text>
-      <Heading>"Check the target, then compile"</Heading>
-      <Text>"From the folder containing SharedTask.yuai and data.json, check the component against three sets of capabilities. Compile it once and render the resulting bytecode in the terminal."</Text>
-      <CodeWindow filename="Terminal" sample="render" />
-      <Text>"The compiler writes SharedTask.ybc, SharedTask.css and SharedTask.manifest.json in build. The terminal driver prints a single view. A capability check can flag unsupported styles, but you still need to try the layout on the devices you care about."</Text>
-      <Heading>"Render a layer"</Heading>
-      <Text>"Use "<Term>"Layer"</Term>" with kind modal, popover, tooltip or toast to describe an overlay. The HTML renderer gives it a fixed container covering the viewport. The host handles placement, focus and dismissal. A focus-trap marker needs a host implementation. Check each native driver for accessibility support."</Text>
-      <Text>"Both "<Term>"ScrollView"</Term>" and "<Term>"VirtualList"</Term>" render as scroll containers on the web. Constrain their height to see scrolling. A driver that virtualizes rows must decide which ones to mount."</Text>
+      <Text>"Render SharedTask as HTML, then let a browser continue the session from the embedded snapshot. Start in the directory containing SharedTask.yuai."</Text>
+      <Link href="../connected/">"Get the SharedTask component →"</Link>
+      <Heading>"Compare a single render"</Heading>
+      <Text>"For a quick preview, save this fixture beside SharedTask.yuai. The first command shows the pending view. The second supplies an initial answer. Use the test runner for subsequent clicks, failures and refreshes."</Text>
+      <CodeWindow filename="data.json" sample="fixture" />
+      <CodeWindow filename="Terminal" sample="test" />
       <Heading>"Publish a static view"</Heading>
       <CodeWindow filename="Terminal" sample="static" />
       <Text>"Open dist/index.html to inspect the task with its fixture data. The directory also contains app.css, app.ybc and app.spec.json. The HTML includes a snapshot of the VM at build time."</Text>
-      <Heading>"Make it interactive"</Heading>
+      <Heading>"Include a browser module"</Heading>
+      <CodeWindow filename="Terminal" sample="host" />
+      <Text>"The first command emits an HTML fragment with styles and a base64 snapshot. Form, logical width and scheme are independent overrides. The second command builds a desktop web page with a reference to your hydration module. Supply the module and its dependencies in dist. The snapshot includes fixture data, so publish only public values."</Text>
+      <Heading>"Resume the mounted page"</Heading>
+      <Text>"Load Wasm and fetch "<Term>"app.ybc"</Term>". Decode the base64 content of "<Term>"yuai-snapshot"</Term>" into bytes. Pass the bundle and snapshot to "<Term>"YuaiVm.restore"</Term>" and bind events to the existing "<Term>"data-y"</Term>" anchors. A restored VM has no initial batch."</Text>
+      <Text>"Reconnect listeners and subscriptions, then call "<Term>"set_target"</Term>" with the browser profile. Apply patches from this update and subsequent dispatches. For SharedTask the host must also handle the toggle command and answer the refreshed query."</Text>
       <Link href="../drivers/#web">"Mount the DOM driver →"</Link>
       <Link href="../binding/">"Resolve the SharedTask effects →"</Link>
-      <Text>"A static page has no click handler running yet. Supply a browser module with --hydrate-script when building. That module must load the VM, restore the bundle and snapshot, connect DOM events and apply patches. For SharedTask it must also answer the query and handle the command."</Text>
       <Link href="https://github.com/yuai-design/yuai-design.github.io/blob/main/hydrate.mjs">"Read the Playground’s browser host ↗"</Link>
-      <Heading>"Set the render environment"</Heading>
-      <CodeWindow filename="Terminal" sample="host" />
-      <Text>"The first command emits an HTML fragment with styles and a base64 snapshot. Form, logical width and scheme are independent overrides. The web default is desktop, light and 1280 wide. TUI starts at terminal, dark and 80. Add "<Term>"--no-color"</Term>" for plain terminal output."</Text>
-      <Text>"The second command embeds a module reference in the document. Supply that file and its dependencies in dist. The build uses a desktop web target and resolves fixtures before writing the initial HTML. A snapshot contains the data rendered at build time, so publish only public fixture data."</Text>
-      <Heading>"Signal-driven updates and cleanup"</Heading>
-      <Text>"Every component instance tracks the local and module signals, queries, streams, commands, route and target it reads. When a dispatch causes no signal change, the VM skips re-rendering and diffing entirely; when one signal changes, unaffected sibling components reuse their cached trees. Unmounted component state, node IDs, stream views and unreferenced completed command states are garbage-collected automatically when no longer referenced. Cached results can survive unsubscribe, and collect retains its history. Use window for bounded feeds and measure snapshot growth as query arguments change."</Text>
     </Reader>
   }
 }

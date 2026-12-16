@@ -1,0 +1,16 @@
+component StreamViews {
+  render {
+    <Reader>
+      <Text>"Use several views of one subscription when a chart, a peak and a running log all need the same readings."</Text>
+      <Link href="../streams/">"Open and close a subscription →"</Link>
+      <Heading>"Read one stream several ways"</Heading>
+      <CodeWindow filename="Metrics.yuai" sample="metrics" />
+      <Text>"Derive one signal for each view of the stream. The four CPU views share one host subscription. Send 20, 85 and 40. The latest value is 40, the two-item window holds 85 and 40, and the fold keeps the peak of 85."</Text>
+      <Text>"The fold starts at zero and passes the accumulator and each reading to the reducer. "<Term>".collect()"</Term>" retains all three readings. Prefer "<Term>".window(N)"</Term>" for a long-running feed with a fixed display size. You can also bind a stream once with "<Term>"signal cpu => Telemetry.cpu().window(60)"</Term>" and share that signal across sibling "<Term>"when"</Term>" blocks or child components."</Text>
+      <Heading>"Apply a patch by ID"</Heading>
+      <CodeWindow filename="patch.json" sample="patch" />
+      <Text>"The fibers stream has its own demand. With "<Term>".keyed(\"id\")"</Term>", remove drops matching IDs first. Each upsert then replaces a matching row or adds a new one. The loop uses the same ID to preserve the rendered row."</Text>
+      <Text>"Send "<Term>"InputEvent::StreamDelta"</Term>" with a demand ID, operation and value. Replace sets the raw value and a replacement list resets a collection or window. Append adds one item to the raw list. Patch delivers edits for a keyed view. Delta delivers one new value, such as a CPU reading."</Text>
+    </Reader>
+  }
+}

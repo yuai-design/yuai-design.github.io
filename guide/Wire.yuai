@@ -15,6 +15,15 @@ component Wire {
       <Heading>"Tree patches"</Heading>
       <Text><Term>"replace_root"</Term>" carries nodes. "<Term>"replace_node"</Term>" carries node_id and node. "<Term>"remove_node"</Term>" carries node_id. "<Term>"append_child"</Term>" takes parent_id and node. "<Term>"insert_child"</Term>" adds index. "<Term>"move_child"</Term>" carries parent_id, node_id and to_index."</Text>
       <Text><Term>"set_text"</Term>" carries node_id and text. "<Term>"set_attr"</Term>", "<Term>"set_prop"</Term>" and "<Term>"set_style_prop"</Term>" use node_id, name and value. Their counterparts "<Term>"remove_attr"</Term>", "<Term>"remove_prop"</Term>" and "<Term>"remove_style_prop"</Term>" use node_id and name. Preserve typed values on set_prop."</Text>
+      <Heading>"Replay a Presence interaction"</Heading>
+      <Link href="../streams/">"Read the room counter →"</Link>
+      <CodeWindow filename="data_result.json" sample="live" />
+      <Text>"Send this initial result for dock before the click. A live host must echo the actual demand ID from subscribe."</Text>
+      <Heading>"Refresh after a write"</Heading>
+      <Text>"In this example the Join button has node ID 5. Dispatch the click below after the first data result. Read the returned command’s source, command name and arguments. A fresh VM issues command ID 1 here. Use the actual IDs from your render and command in an application."</Text>
+      <CodeWindow filename="user_event.json" sample="click" />
+      <CodeWindow filename="command_result.json" sample="command" />
+      <Text>"Join emits a command. On success, "<Term>"invalidates [online]"</Term>" refreshes every active online demand on Team, across argument values. A ready value moves to "<Term>"Stale(n)"</Term>" until the next result. Without a Stale branch, Ready keeps showing the old value. A command can list several query or stream names separated by commas."</Text>
       <Link href="https://github.com/yuai-design/yuai/blob/main/src/protocol.rs">"Read the JSON projections ↗"</Link>
     </Reader>
   }

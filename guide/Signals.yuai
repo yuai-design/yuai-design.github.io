@@ -1,0 +1,28 @@
+component Signals {
+  render {
+    <Reader>
+      <Text>"A signal is a value the VM can follow. When a button changes a number, every label that reads it can update. To design a screen, ask who can change each value and which parts of the view depend on it."</Text>
+      <Heading>"Write one value and derive another"</Heading>
+      <Text>"In Main, "<Term>"signal visits = 0"</Term>" gives each instance a writable counter. A click assigns to "<Term>"visits"</Term>". The arrow in "<Term>"signal twice => visits * 2"</Term>" defines a read-only calculation. The label reads "<Term>"twice"</Term>", so two clicks take it from 0 to 2 to 4."</Text>
+      <CodeWindow filename="Signals.yuai" sample="signals" />
+      <Heading>"Choose who owns the value"</Heading>
+      <Text>"Press Finish. The handler calls "<Term>"Tasks.finish()"</Term>", which increments "<Term>"count"</Term>". Main reads "<Term>"Tasks.count"</Term>" directly. Badge reads "<Term>"Tasks.summary"</Term>", which depends on the same count. Both labels change together while Double stays put."</Text>
+      <Text>"Keep a draft or a counter on the component when each copy needs its own value. Removing that instance discards its local values. Put a signal in a "<Term>"module"</Term>" when several screens share it. It lives for the VM session. Starting a fresh VM starts a fresh count."</Text>
+      <Heading>"Follow a change from the host"</Heading>
+      <Text>"The same dependency graph reaches outside the component. In this forecast, changing "<Term>"island"</Term>" changes the request. A reply from the weather provider updates "<Term>"forecast"</Term>", which in turn selects the visible branch."</Text>
+      <CodeWindow filename="IslandWeather.yuai" sample="forecast" />
+      <Text>"A query supplies a result. A stream such as "<Term>"signal online => Team.online(room: room)"</Term>" can keep delivering new results. Both start "<Term>"Pending"</Term>". Use "<Term>"forecast is Ready"</Term>" for a Boolean check and "<Term>"when forecast"</Term>" with "<Term>"Ready(w)"</Term>" to read the payload. "<Term>"Failed(e)"</Term>" carries an error. During a refresh, "<Term>"Stale(w)"</Term>" retains the previous result."</Text>
+      <Link href="../streams/">"Follow a subscription as its arguments change →"</Link>
+      <Heading>"Track a command in the component that calls it"</Heading>
+      <Text>"Bind the operation without parentheses with "<Term>"signal toggle = Tasks.toggle"</Term>". The binding starts "<Term>"Idle"</Term>". Call "<Term>"toggle(id: task.id)"</Term>" from a handler. While the host works, "<Term>"toggle is Running"</Term>" can disable the button. Match "<Term>"Succeeded(v)"</Term>" or "<Term>"Failed(e)"</Term>" to show the reply."</Text>
+      <Text>"Each row can own a separate binding. The compiler rejects observing "<Term>"Tasks.toggle"</Term>" directly because the operation has no single current call. It also rejects calling a command during render."</Text>
+      <Link href="../sources-and-ports/">"Refresh a query after a successful command →"</Link>
+      <Heading>"Read the device profile"</Heading>
+      <Text>"The host supplies "<Term>"Target"</Term>". With "<Term>"signal compact => Target.form == \"mobile\" || Target.width < 640"</Term>", resizing the window can change a label without a click. Read "<Term>"Target.port"</Term>", "<Term>"Target.scheme"</Term>" and "<Term>"Target.supports(\"hover\")"</Term>" in the same way."</Text>
+      <Link href="../adaptation/">"Try a device change on a mounted view →"</Link>
+      <Heading>"Inspect a dependency"</Heading>
+      <Text>"For a query, stream or bound command, read "<Term>".state"</Term>", "<Term>".value"</Term>" or "<Term>".error"</Term>". The corresponding Boolean checks are "<Term>"isPending"</Term>", "<Term>"isReady"</Term>", "<Term>"isStale"</Term>", "<Term>"isIdle"</Term>", "<Term>"isRunning"</Term>", "<Term>"isSucceeded"</Term>" and "<Term>"isFailed"</Term>"."</Text>
+      <Text>"The VM tracks what each component reads. If a dispatch changes no signals, it can skip rendering and diffing. When a value does change, the VM can reuse unaffected siblings’ trees."</Text>
+    </Reader>
+  }
+}

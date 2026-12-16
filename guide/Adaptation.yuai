@@ -1,0 +1,18 @@
+component Adaptation {
+  render {
+    <Reader>
+      <Text>"A ferry card has room for a sentence on desktop and a departure time on a phone. Keep one component and decide which changes affect a value, a style or the tree."</Text>
+      <CodeWindow filename="AdaptiveCard.yuai" sample="adaptive" />
+      <Heading>"Shorten the label"</Heading>
+      <Text>"The "<Term>"compact"</Term>" expression checks both form and width. A narrow desktop window also gets the short label. The interaction hint checks "<Term>"Target.supports(\"hover\")"</Term>" separately, so it works with a mouse on a small screen."</Text>
+      <Link href="../reactivity/">"See how the host updates Target →"</Link>
+      <Heading>"Layer rules or choose one branch"</Heading>
+      <Text>"Name the reusable condition "<Term>"target narrow"</Term>" to use it inside "<Term>"when target"</Term>". In a style, matching rules apply in order. A narrow iOS card gets both the material and the smaller gap. A theme can use the same predicates to override tokens."</Text>
+      <Text>"In render, only the first matching arm wins. The iOS heading replaces the default heading. Keep a final "<Term>"_"</Term>" arm for other platforms."</Text>
+      <Heading>"Change devices without remounting"</Heading>
+      <Text>"Run "<Term>"yuai test AdaptiveCard.yuai"</Term>". The test sends "<Term>"target(ios)"</Term>" to the mounted card. Look for the shorter label and the updated profile. In a host, dispatch "<Term>"target_changed"</Term>" when the device profile changes."</Text>
+      <Link href="../wire/">"Inspect the target change event →"</Link>
+      <Link href="../style-rules/">"Look up predicates and platform units →"</Link>
+    </Reader>
+  }
+}

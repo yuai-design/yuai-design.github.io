@@ -1,14 +1,15 @@
 component Modules {
   render {
     <Reader>
-      <Text>"A component can move to its own file without changing which instance owns its signals. Try this with the map key and compass for a trip. Start in an empty directory with one file named Main.yuai."</Text>
+      <Text>"Give a map key and compass a shared namespace. Start in an empty directory with one file named Main.yuai."</Text>
       <CodeWindow filename="Main.yuai" sample="modules" />
       <Heading>"Read a qualified name"</Heading>
       <Text>"The travel module owns two components. The grouped "<Term>"use"</Term>" brings both into scope. The last line calls Compass by its full name. Render with "<Term>"yuai render Main.yuai"</Term>" and look for North up twice."</Text>
       <Heading>"Give the module a directory"</Heading>
       <Text>"Move just the MapKey definition to "<Term>"travel/Key.yuai"</Term>" and Compass to "<Term>"travel/Compass.yuai"</Term>". Remove the inline travel block. Leave the imports and notes module in Main.yuai. Render again. The directory supplies the same namespace, so all four lines stay in order."</Text>
-      <Heading>"Choose what to share"</Heading>
-      <Text>"Use "<Term>"as"</Term>" to rename a conflicting import. You can also share a pure helper at module scope. Give it arguments and return a calculated value. For a value that multiple components need to change, put a signal and an action in the module. The next example shares a task count that way."</Text>
+      <Heading>"Resolve a name collision"</Heading>
+      <Text>"If two modules export Compass, give one import a local name with "<Term>"as"</Term>" or use its full path at the call site. A module can also group related helpers and actions."</Text>
+      <Link href="../reactivity/">"Share a value through a module →"</Link>
       <Link href="../cli/">"Check project discovery and entry selection →"</Link>
     </Reader>
   }

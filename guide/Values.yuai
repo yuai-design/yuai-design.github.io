@@ -18,13 +18,7 @@ component Values {
       <Heading>"Maps and numbers"</Heading>
       <Text>"Use .has(key) or .contains(key) for membership. .set(key, value) and .remove(key) return maps. Indexed assignment such as jobs[id] = result updates a writable signal. Real fields named len or length take precedence over map size."</Text>
       <Text>"Global helpers include min(a, b), max(a, b), abs(x), floor(x), ceil(x), round(x) and clamp(x, low, high). Numbers also expose .abs(), .floor(), .ceil(), .round(), .clamp(low, high) and .toFixed(places) for formatted text."</Text>
-      <Heading>"Signals"</Heading>
-      <Text>"Declare a writable value with "<Term>"signal count = 0"</Term>". Declare a read-only calculation with "<Term>"signal doubled => count * 2"</Term>". Component signals belong to one instance. Module signals are shared within one VM."</Text>
-      <Heading>"Test a variant or bind its value"</Heading>
-      <Text><Term>"is"</Term>" returns a Boolean. Use "<Term>"forecast is Ready"</Term>" for a condition and "<Term>"when forecast"</Term>" with "<Term>"Ready(w)"</Term>" to read the payload. Queries and streams can be Pending, Ready, Stale or Failed. Stale retains the previous result while a refresh runs."</Text>
-      <CodeWindow filename="IslandWeather.yuai" sample="forecast" />
-      <Text>"Command bindings start Idle. A call moves the binding through Running to Succeeded or Failed. Inspect "<Term>".state"</Term>", "<Term>".value"</Term>" or "<Term>".error"</Term>" for individual fields. The Boolean accessors isPending, isReady, isStale, isIdle, isRunning, isSucceeded and isFailed apply to their respective lifecycles."</Text>
-      <Link href="../effects/">"Choose latest, window, collect, keyed or fold →"</Link>
+      <Link href="../reactivity/">"Look up signal declarations, lifecycle states and accessors →"</Link>
       <Heading>"Match a value"</Heading>
       <CodeWindow filename="Memory.yuai" sample="memory" />
       <Text>"The first rendered line reads the route and an optional process ID from the host. The union names three severity levels. The signal declares Severity. The expression "<Term>"severity is Critical"</Term>" drives the urgent heading, while the exhaustive match selects an explanation. Remove the Info arm and check the file to see the missing variant error. A final wildcard covers remaining variants but can hide future additions. Change the second size to 8192 and the helper returns 8 KB."</Text>

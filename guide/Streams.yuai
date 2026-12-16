@@ -9,8 +9,8 @@ component Streams {
       <Text>"The button waits until "<Term>"online is Ready"</Term>" and disables itself while "<Term>"joining is Running"</Term>". Press Join to call the bound command. On success the VM refreshes online and the Stale branch shows the last count while the host catches up. Without that branch the Ready view keeps showing the old value. A failed read can recover on the next good result."</Text>
       <Heading>"Change rooms"</Heading>
       <Text>"Enter reef. The new argument creates a new demand. When no view needs dock, the VM asks the host to unsubscribe. Close the old listener. Returning to dock can show its cached value during reconnection."</Text>
-      <Text>"The data now follows the reader. Next, adapt its presentation to the device."</Text>
-      <Link href="../effects/">"Compare window, collect, fold and keyed patches →"</Link>
+      <Link href="../reactivity/">"Review signal states and payloads →"</Link>
+      <Link href="../stream-views/">"Compare window, collect, fold and keyed patches →"</Link>
       <Link href="../test-steps/">"Replay a failed reading and recovery →"</Link>
     </Reader>
   }
