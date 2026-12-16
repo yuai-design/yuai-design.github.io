@@ -1,6 +1,6 @@
 component Filter {
-  state filter : String = ""
-  state showCount : Bool = true
+  signal filter : String = ""
+  signal showCount : Bool = true
 
   fun render() {
     <Column>

@@ -4,12 +4,12 @@ component Workspace {
       <Text>"Imagine a task badge in the header and a Finish button in the body. The button needs to change the badge. A second counter is private to the body. Try both updates in the same VM."</Text>
       <CodeWindow filename="Signals.yuai" sample="signals" />
       <Heading>"Derive a value locally"</Heading>
-      <Text>"A signal initialized with "<Term>"="</Term>" is writable. The arrow in "<Term>"signal twice => visits * 2"</Term>" defines a calculation. Press Double twice. Its label advances from 0 to 2 to 4 while the badge stays put. Assign to visits and let the VM recompute twice."</Text>
+      <Text><Term>"signal visits = 0"</Term>" creates a writable signal per Main instance. The arrow in "<Term>"signal twice => visits * 2"</Term>" defines a read-only calculation. Press Double twice. Its label advances from 0 to 2 to 4 while the badge stays put. Assign to visits and let the VM recompute twice."</Text>
       <Heading>"Share an action"</Heading>
-      <Text>"Press Finish. The store’s "<Term>"finish"</Term>" action increments count. The derived summary changes and Badge displays Finished followed by 1. Add another Badge and it reads the same count, even though neither badge receives a property."</Text>
+      <Text>"Press Finish. The handler calls "<Term>"Tasks.finish()"</Term>". Inside the module the action assigns to count, which updates the derived summary. Read "<Term>"Tasks.count"</Term>" for the number or "<Term>"Tasks.summary"</Term>" for the formatted label. Add another Badge and both see the same total."</Text>
       <Heading>"Choose a lifetime"</Heading>
-      <Text>"Local signals belong to an instance. A store belongs to the VM and remains available as you switch views. A fresh VM starts with fresh defaults. Next, give each view an address."</Text>
-      <Link href="../test-steps/">"Test a shared store through two components →"</Link>
+      <Text>"Local signals belong to an instance. Module signals belong to the VM and remain available as you switch views. A fresh VM starts with fresh defaults. The Playground notebook uses the same split. The draft belongs to the editor, while Notes.keep saves the text in a module so it survives switching tabs. Next, give each view an address."</Text>
+      <Link href="../test-steps/">"Test a module signal through two components →"</Link>
     </Reader>
   }
 }

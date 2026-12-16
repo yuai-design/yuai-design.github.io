@@ -1,5 +1,7 @@
+import { fileURLToPath } from "node:url";
+import { tmpdir } from "node:os";
 import { execFileSync } from "node:child_process";
-import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
+import { readFileSync, readdirSync, existsSync, statSync, mkdtempSync, rmSync } from "node:fs";
 import { resolve, dirname, join } from "node:path";
 import assert from "node:assert/strict";
 import { initSync, YuaiVm, bundle_manifest } from "./wasm/yuai.js";
@@ -29,10 +31,14 @@ export async function verifySamples(cli, stage) {
     if (dir.name === "Screen") run("check", file, "--targets", "web,screen");
     if (dir.name === "Widget") run("check", file, "--targets", "basic,dashboard");
     run("render", file);
+    run("compile", file, "-o", stage);
+    const binary = join(stage, dir.name + ".ybc");
+    assert.equal(JSON.parse(bundle_manifest(readFileSync(binary))).version, 13, file);
     const result = run("test", file);
     const count = Number(result.match(/(\d+) passed/)[1]);
     const declared = [...read(file).matchAll(/^\s*test\s+"/gm)].length;
     assert.equal(count, declared, file + " skipped tests");
+    assert.equal(run("test", binary), result, file + " source and bundle disagree");
     if (dir.name === "SharedTask") assert.equal(count, 3);
     tests += count;
     total++;
@@ -43,7 +49,6 @@ export async function verifySamples(cli, stage) {
     ["Screen", "screen", "meters", "Gauge"],
     ["Chart", "garnet", "garnet_charts", "Telemetry.history"],
   ]) {
-    run("compile", "samples/" + name + "/" + name + ".yuai", "-o", stage);
     const vm = new YuaiVm(readFileSync(join(stage, name + ".ybc")));
     try {
       assert(!vm.take_initial_output().includes(marker));
@@ -62,8 +67,6 @@ export async function verifySamples(cli, stage) {
       ? ["-p", "samples/bindings/screen/screen.port.yuai"] : [])));
     assert.equal(exported.ports[0].name, manifest.split(".")[0]);
   }
-  run("compile", "samples/SharedTask/SharedTask.yuai", "-o", stage);
-  assert.match(run("test", join(stage, "SharedTask.ybc")), /3 passed/);
   const task = new YuaiVm(readFileSync(join(stage, "SharedTask.ybc")));
   try {
     const initial = await resolveStep(task, JSON.parse(task.take_initial_output()));
@@ -78,7 +81,6 @@ export async function verifySamples(cli, stage) {
   } finally { task.free(); }
 
   function replay(name, events) {
-    run("compile", `samples/${name}/${name}.yuai`, "-o", stage);
     const vm = new YuaiVm(readFileSync(`${stage}/${name}.ybc`));
     try {
       const initial = JSON.parse(vm.take_initial_output());
@@ -146,7 +148,7 @@ export function verifySite() {
   const bytes = readFileSync("app.ybc");
   for (const file of pages.keys()) {
     const bundle = readFileSync(join(dirname(file), "app.ybc"));
-    assert.equal(JSON.parse(bundle_manifest(bundle)).version, 12, file);
+    assert.equal(JSON.parse(bundle_manifest(bundle)).version, 13, file);
   }
   const snapshot = read("index.html").match(/id="yuai-snapshot"[^>]*>([^<]+)/)[1];
   const vm = YuaiVm.restore(bytes, Buffer.from(snapshot, "base64"));
@@ -154,5 +156,17 @@ export function verifySite() {
     assert.equal(vm.take_initial_output(), undefined);
     assert.match(vm.render_html(), /YUAI \/ A META LANGUAGE FOR UI/);
   } finally { vm.free(); }
-  console.log(`Verified ${pages.size} pages, ${links} internal references and v12 homepage restore`);
+  console.log(`Verified ${pages.size} pages, ${links} internal references and v13 homepage restore`);
+}
+
+// Exercise the same checks against the files on disk without regenerating them.
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const stage = mkdtempSync(join(tmpdir(), "yuai-verify-"));
+  try {
+    const target = process.env.CARGO_TARGET_DIR || join(process.env.YUAI_CORE || "../yuai", "target");
+    await verifySamples(join(target, "debug", "yuai"), stage);
+    verifySite();
+  } finally {
+    rmSync(stage, { recursive: true, force: true });
+  }
 }

@@ -1,12 +1,14 @@
 component Styling {
   fun render {
     <Reader>
-      <Text>"A sync button needs to show whether updates are enabled and fit the available space. Keep the interaction in one place and let the style respond to the state and device."</Text>
+      <Text>"A sync button needs to show whether updates are enabled and fit the available space. Keep the interaction in one place and let the style respond to the live signal and device."</Text>
       <CodeWindow filename="Status.yuai" sample="status" />
       <Heading>"Bind a value"</Heading>
       <Text><Term>"::base::pill(live)"</Term>" layers a shared appearance and a parameterized style. Press the button to change live. The color and label update together. Try "<Term>"::pill(live, 18)"</Term>" to override the default size."</Text>
       <Heading>"Reuse a color"</Heading>
       <Text>"The theme names the active color. Read it as "<Term>"$accent"</Term>" in a style or "<Term>"theme.accent"</Term>" in an expression. A dark scheme can override the token for every component that reads it."</Text>
+      <Heading>"Read the host profile"</Heading>
+      <Text><Term>"Target"</Term>" is a host signal. Derive a layout with "<Term>"signal compact => Target.form == \"mobile\" || Target.width < 640"</Term>". The host sends a target change when the window or device changes. The VM reevaluates dependent expressions."</Text>
       <Heading>"Choose rules or content"</Heading>
       <Text>"In a style, every matching target rule applies in order. A narrow dark screen gets smaller padding and a dark background. Within render, the first matching arm wins. A terminal uses the short sync prefix even when it is wide."</Text>
       <Text><Term>"supports(hover)"</Term>" describes the device. The hover arm of "<Term>"when state"</Term>" describes the pointer over this particular button. For a control that needs a different native implementation, choose a surface next."</Text>

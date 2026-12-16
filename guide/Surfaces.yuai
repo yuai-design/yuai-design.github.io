@@ -9,7 +9,7 @@ component Surfaces {
       <Text>"For a browser-specific attribute, use "<Term>"<web::img src=\"map.png\" />"</Term>" inside a "<Term>"port(web)"</Term>" branch. The manifest defines the native properties and events. Supply a text alternative for other ports."</Text>
       <Heading>"Request a chart only when available"</Heading>
       <CodeWindow filename="Chart.yuai" sample="chart" />
-      <Text>"The chart branch asks for history only when the host activates garnet_charts. A host without the pack still shows CPU usage and the fallback. The driver must implement TimeSeriesChart and agree with the provider on how to interpret series."</Text>
+      <Text>"The pack branch mounts History only when garnet_charts is active. Keeping the query signal in History avoids an unnecessary subscription on other targets. The inner guard tells the compiler where the native chart is available. A host without the pack still shows CPU usage and the fallback. The driver must implement TimeSeriesChart and agree with the provider on how to interpret series."</Text>
       <Text>"Check both outcomes. The next lesson shows how to make a view’s expected behavior repeatable."</Text>
       <Link href="../manifests/">"Configure the chart project and write a pack →"</Link>
     </Reader>

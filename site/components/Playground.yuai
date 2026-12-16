@@ -3,7 +3,9 @@ use syntax::Token
 use components::demos::{WeatherPreview, PresencePreview, TodoPreview, NotebookPreview, AdaptivePreview}
 
 component Playground {
-  state activeTab : String = "island-weather"
+  signal activeTab : String = "island-weather"
+
+  signal codeTokens => CodeSamples.tokens(name: activeTab)
 
   style ideWindow {
     corner-radius: 18px;
@@ -105,7 +107,7 @@ component Playground {
 
   fun render {
     <Column::playground id="live-demo" yuai:role="region" yuai:label="Playground">
-      <Text::note>"The code shows a compact example. Each interactive preview adds its own controls and styling."</Text>
+      <Text::note>"Follow a signal from input to output. Each preview adds controls and styling to the sample beside it."</Text>
       <Box::ideWindow>
         <Row::titleBar>
           <Row::leftBar>
@@ -128,7 +130,7 @@ component Playground {
         <Box::ideBody>
           <Box::codePane>
             <Code::code>
-              {when CodeSamples.tokens(name: activeTab) {
+              {when codeTokens {
                 Pending => <Span>"Loading sample…"</Span>
                 Ready(tokens) =>
                   {for t of tokens {

@@ -1,5 +1,7 @@
 component AdaptivePreview {
-  state simulated : String = "web"
+  signal simulated : String = "web"
+
+  signal host => "Host: #{Target.port} / #{Target.scheme}"
 
   style wrap {
     gap: 1rem;
@@ -56,6 +58,7 @@ component AdaptivePreview {
 
   fun render {
     <Column::wrap>
+      <Text::body>{host}</Text>
       <Row::tabRow>
         <Button::pill(simulated == "web") onClick={simulated = "web"}>"Web"</Button>
         <Button::pill(simulated == "ios") onClick={simulated = "ios"}>"iOS"</Button>

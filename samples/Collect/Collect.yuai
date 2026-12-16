@@ -3,24 +3,17 @@ source Runtime {
 }
 
 component Main {
-  signal gc = Idle
-  signal notice = ""
+  signal gc = Runtime.gc
 
   fun render {
     <Column>
-      <Button disabled={gc.isRunning} onClick={
-        gc = Runtime.gc(pid: 9) {
-          ok(msg) => { notice = msg }
-          err(e) => { notice = e.message }
-        }
-      }>"Collect garbage"</Button>
+      <Button disabled={gc is Running} onClick={gc(pid: 9)}>"Collect garbage"</Button>
       {when gc {
         Idle => <Text>"Waiting"</Text>
         Running => <Text>"Collecting..."</Text>
         Succeeded(v) => <Text>"Complete: #{v}"</Text>
-        Failed(e) => <Text>"Error #{e.code}"</Text>
+        Failed(e) => { <Text>"Error #{e.code}"</Text> <Text>{e.message}</Text> }
       }}
-      <Text>{notice}</Text>
     </Column>
   }
 

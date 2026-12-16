@@ -13,8 +13,8 @@ component Panel {
 }
 
 component Main {
-  state picked : String = "Overview"
-  state open : Bool = false
+  signal picked : String = "Overview"
+  signal open : Bool = false
 
   fun render {
     <Column>

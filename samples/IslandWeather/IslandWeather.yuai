@@ -10,10 +10,12 @@ source PacificWeather {
 }
 
 component IslandWeather {
-  state island : String = "honolulu"
+  signal island : String = "honolulu"
+  signal forecast => PacificWeather.current(island: island)
 
   fun render {
-    {when PacificWeather.current(island: island) {
+    {if forecast is Ready { <Text>"Current conditions"</Text> }}
+    {when forecast {
       Pending => <Text>"Getting current conditions from Open-Meteo..."</Text>
       Failed(err) => <Text>"Weather unavailable. #{err}"</Text>
       Ready(w) =>
@@ -22,5 +24,14 @@ component IslandWeather {
           <Text>"#{w.tempC} C"</Text>
         </Column>
     }}
+  }
+
+  test "the host supplies the forecast" {
+    expect_not "Current conditions"
+    provide PacificWeather.current(island: "honolulu") {
+      island: "Honolulu", tempC: 27.5, windKmh: 18.2, condition: "Clear"
+    }
+    expect "Current conditions"
+    expect "Honolulu"
   }
 }

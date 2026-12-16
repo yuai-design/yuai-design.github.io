@@ -10,6 +10,7 @@ component Start {
       <Heading>"Write your first component"</Heading>
       <Text>"In an empty directory, save this as Task.yuai. The compiler reads the other Yuai files in the directory and its subdirectories too, so keep unrelated examples in separate folders."</Text>
       <CodeWindow filename="Task.yuai" sample="task" />
+      <Text><Term>"signal done = false"</Term>" gives each task a writable value. The button changes it. "<Term>"signal action => done ? \"Reopen\" : \"Finish\""</Term>" derives the label from that value. The VM updates both the label and the style when done changes."</Text>
       <Heading>"Try it locally"</Heading>
       <CodeWindow filename="Terminal" sample="preview" />
       <Text>"Open http://127.0.0.1:3000 in your browser. Choose Finish to cross out the task. The button now says Reopen. Change the task title and save the file to see the dev server reload it. Press Ctrl+C in the terminal to stop."</Text>

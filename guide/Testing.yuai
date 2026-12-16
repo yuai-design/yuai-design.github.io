@@ -10,7 +10,7 @@ component Testing {
       <Text>"The second test uses "<Term>"render(id: 7)"</Term>" to supply the typed input. It passes a title through a named slot. The "<Term>"within"</Term>" block checks where the text landed. If all required inputs have defaults, you can omit render and the runner mounts the subject before the first UI step."</Text>
       <Heading>"Press the button once"</Heading>
       <Text>"Read the markup after "<Term>"send click()"</Term>" as a description of the existing button. It must have the action style and contain Finish. If two buttons match, the test fails instead of choosing one."</Text>
-      <Text>"The two event assertions show that the card emits "<Term>"finish(7)"</Term>" only after the click. The final pattern checks the disabled button and its new label. Keep "<Term>"state"</Term>" and "<Term>"signal"</Term>" private. Changing how the card remembers completion should leave this test intact."</Text>
+      <Text>"The two event assertions show that the card emits "<Term>"finish(7)"</Term>" only after the click. The final pattern checks the disabled button and its new label. Keep writable and derived signals private. Changing how the card remembers completion should leave this test intact."</Text>
       <Heading>"Control a source"</Heading>
       <Text>"Return to SharedTask from Sources and commands. Place these three tests inside SharedTask, after its render function and before the component’s closing brace. The complete file in A connected app already includes them."</Text>
       <CodeWindow filename="SharedTask.yuai · tests" sample="task-tests" />
@@ -18,7 +18,7 @@ component Testing {
       <Text>"Try removing "<Term>"invalidates [current]"</Term>". The refresh assertion should fail. Put it back and compare the two failures. An offline read displays an error. A rejected write keeps Finish available without requesting a refresh."</Text>
       <Link href="../connected/">"Get the complete SharedTask file →"</Link>
       <Heading>"When to move a test outside"</Heading>
-      <Text>"Keep tests beside the behavior they describe. Use a top-level test when the behavior spans a workflow, a shared store or a library you consume. In either case the runner drives the VM, so test the actual platform controls separately when you connect a renderer."</Text>
+      <Text>"Keep tests beside the behavior they describe. Use a top-level test when the behavior spans a workflow, a shared module signal or a library you consume. In either case the runner drives the VM, so test the actual platform controls separately when you connect a renderer."</Text>
       <Link href="../test-steps/">"Look up the six verbs and test a multi-component workflow →"</Link>
     </Reader>
   }

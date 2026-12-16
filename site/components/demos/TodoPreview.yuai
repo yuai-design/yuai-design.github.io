@@ -1,7 +1,34 @@
 use DemoTodos
+use DemoTodo
+
+component TodoPreviewRow {
+  property todo: DemoTodo
+  signal toggle = DemoTodos.toggle
+
+  style item(done: Bool) {
+    padding: 0.75rem 1rem;
+    corner-radius: 8px;
+    background: var(--surface);
+    color: #{done ? "var(--completed)" : "var(--task)"};
+    text-decoration: #{done ? "line-through" : "none"};
+    cursor: pointer;
+  }
+
+  fun render {
+    <Item::item(todo.done) onClick={toggle(id: todo.id)}>
+      {when toggle {
+        Idle => <Span>{todo.title}</Span>
+        Running => <Span>"Saving #{todo.title}..."</Span>
+        Succeeded(saved) => <Span>{saved.title}</Span>
+        Failed(e) => <Span>"#{todo.title} - #{e}"</Span>
+      }}
+    </Item>
+  }
+}
 
 component TodoPreview {
-  state filter : String = ""
+  signal filter : String = ""
+  signal tasks => DemoTodos.list(filter: filter)
 
   style wrap {
     gap: 0.9rem;
@@ -19,27 +46,16 @@ component TodoPreview {
     margin: 0;
   }
 
-  style item(done: Bool) {
-    padding: 0.75rem 1rem;
-    corner-radius: 8px;
-    background: var(--surface);
-    color: #{done ? "var(--completed)" : "var(--task)"};
-    text-decoration: #{done ? "line-through" : "none"};
-    cursor: pointer;
-  }
-
   fun render {
     <Column::wrap>
-      <Input value={filter} onInput={v => filter = v} placeholder="Filter launch tasks…" a11y-label="Filter launch tasks" />
+      <Input value={filter} onInput={v => filter = v} placeholder="Filter launch tasks..." a11y-label="Filter launch tasks" />
       <Text::hint>"Toggle a task. The command invalidates the list, so Yuai runs the query again."</Text>
-      {when DemoTodos.list(filter: filter) {
-        Pending => <Text>"Loading tasks…"</Text>
+      {when tasks {
+        Pending => <Text>"Loading tasks..."</Text>
         Ready(items) =>
           <List::list>
             {for todo of items key todo.id {
-              <Item::item(todo.done) onClick={DemoTodos.toggle(id: todo.id)}>
-                {todo.title}
-              </Item>
+              <TodoPreviewRow todo={todo} />
             }}
           </List>
       }}

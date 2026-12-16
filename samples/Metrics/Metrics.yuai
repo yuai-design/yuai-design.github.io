@@ -4,21 +4,27 @@ source Telemetry {
 }
 
 component Main {
+  signal latest => Telemetry.cpu().latest()
+  signal recent => Telemetry.cpu().window(2)
+  signal readings => Telemetry.cpu().collect()
+  signal peakSoFar => Telemetry.cpu().fold(0, (peak, n) => n > peak ? n : peak)
+  signal fibers => Telemetry.fibers().keyed("id")
+
   fun render {
     <Column>
-      {when Telemetry.cpu().latest() {
+      {when latest {
         Ready(n) => <Text>"Now #{n}%"</Text>
       }}
-      {when Telemetry.cpu().window(2) {
+      {when recent {
         Ready(xs) => <Text>{xs.join(", ")}</Text>
       }}
-      {when Telemetry.cpu().collect() {
+      {when readings {
         Ready(xs) => <Text>"#{xs.len} samples"</Text>
       }}
-      {when Telemetry.cpu().fold(0, (peak, n) => n > peak ? n : peak) {
+      {when peakSoFar {
         Ready(peak) => <Text>"Peak #{peak}%"</Text>
       }}
-      {when Telemetry.fibers().keyed("id") {
+      {when fibers {
         Ready(rows) => <VirtualList>
           {for row of rows key row.id {
             <Text>{row.name}</Text>

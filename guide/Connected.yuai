@@ -1,7 +1,7 @@
 component Connected {
   fun render {
     <Reader>
-      <Text>"The first button changed local state. Now let an application own the same task. The view asks for a record and emits a command. Its host decides whether the write succeeds."</Text>
+      <Text>"The first button changed a local signal. Now the application owns the record. SharedTask reads it through a query signal and binds a toggle command to this instance. The host decides whether the write succeeds."</Text>
       <Heading>"Compile a shared task"</Heading>
       <Text>"Save this file in its own directory. Run "<Term>"yuai test SharedTask.yuai"</Term>" and expect three passing tests. Then run "<Term>"yuai compile SharedTask.yuai"</Term>" to produce SharedTask.ybc beside it."</Text>
       <CodeWindow filename="SharedTask.yuai" sample="shared" />

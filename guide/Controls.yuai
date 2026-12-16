@@ -5,7 +5,7 @@ component Controls {
       <Heading>"Name a slot and send an event"</Heading>
       <CodeWindow filename="Panel.yuai" sample="panel" />
       <Text>"Panel puts the caller’s capitalized "<Term>"Slot"</Term>" in the matching lowercase "<Term>"slot"</Term>". Its other children fill the default slot. Both keep the caller’s scope."</Text>
-      <Text>"Declare "<Term>"event pick(name: String)"</Term>" on the child. A click runs "<Term>"emit pick(title)"</Term>". The parent receives the title through "<Term>"onPick"</Term>", trims it in a local binding and updates two pieces of state. Separate statements with semicolons."</Text>
+      <Text>"Declare "<Term>"event pick(name: String)"</Term>" on the child. A click runs "<Term>"emit pick(title)"</Term>". The parent receives the title through "<Term>"onPick"</Term>", trims it in a local binding and updates two writable signals. Separate statements with semicolons."</Text>
       <Heading>"Listen beyond the component"</Heading>
       <Text>"The first Host listens for Mod+K while the view is mounted. The second listens for Escape only while the modal is open. The host interprets the shortcut and sends the matching listener ID back to the VM."</Text>
       <Heading>"Choose a primitive or native component"</Heading>

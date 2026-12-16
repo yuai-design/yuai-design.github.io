@@ -1,7 +1,8 @@
 use PacificWeather
 
 component WeatherPreview {
-  state island : String = "honolulu"
+  signal island : String = "honolulu"
+  signal forecast => PacificWeather.current(island: island)
 
   style wrap {
     gap: 1rem;
@@ -62,7 +63,7 @@ component WeatherPreview {
         <Button::pill(island == "suva") onClick={island = "suva"}>"Suva"</Button>
       </Row>
       <Column::card>
-        {when PacificWeather.current(island: island) {
+        {when forecast {
           Pending => <Text>"Getting current conditions from Open-Meteo…"</Text>
           Failed(err) => <Text>"Weather unavailable. #{err}"</Text>
           Ready(w) =>

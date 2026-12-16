@@ -2,17 +2,20 @@ component Effects {
   fun render {
     <Reader>
       <Text>"Use these examples to distinguish the result of one write from the data that a view keeps reading. The final events use the Presence example from Streams."</Text>
-      <Heading>"Observe a command"</Heading>
+      <Heading>"Bind once, invoke on input"</Heading>
+      <Text>"Bind the operation name without parentheses. "<Term>"signal refresh = Inbox.refresh"</Term>" starts Idle. The button calls "<Term>"refresh()"</Term>" with no arguments. Match the local signal to get the success value or error. The test answers the original source operation, just as a host would."</Text>
+      <CodeWindow filename="Refresh.yuai" sample="refresh" />
+      <Heading>"Pass arguments and retry"</Heading>
       <CodeWindow filename="Collect.yuai" sample="collect" />
-      <Text>"Calling "<Term>"Runtime.gc(pid: 9)"</Term>" returns a reactive "<Term>"Signal"</Term>" scoped to that exact invocation. Store it in a "<Term>"signal"</Term>" (type inferred, or written explicitly as "<Term>"Signal(CommandState(String, Any))"</Term>"), a map inside a loop ("<Term>"jobs[pid] = Runtime.gc(pid: pid)"</Term>"), or pass it to a child component."</Text>
-      <Text>"Match the signal with "<Term>"when gc"</Term>" across Idle, Running, Succeeded and Failed, or read fields like "<Term>"gc.isRunning"</Term>". Calling the command again replaces the signal with a fresh ID, so late replies from earlier runs never overwrite newer ones. Use "<Term>"ok"</Term>" and "<Term>"err"</Term>" on the call when completion must trigger another state update."</Text>
+      <Text><Term>"gc(pid: 9)"</Term>" invokes the operation bound by "<Term>"signal gc = Runtime.gc"</Term>". The handler supplies named arguments. "<Term>"gc is Running"</Term>" guards the button, and "<Term>"when gc"</Term>" exposes the reply to this component."</Text>
+      <Text>"The compiler rejects "<Term>"when Runtime.gc"</Term>" because a source declaration has no single current invocation. Bind the command where its lifecycle belongs. Put it on the row when two rows can save independently."</Text>
       <Heading>"Follow a keyed query"</Heading>
       <CodeWindow filename="TodoList.yuai" sample="todo" />
-      <Text>"The Ready branch binds a list. Each iteration introduces todo. Both "<Term>"of"</Term>" and "<Term>"in"</Term>" are accepted. Use "<Term>"key todo.id"</Term>" to keep nested state with its item as rows move. Without a key the VM uses the index."</Text>
+      <Text>"The list derives tasks from the filter. Each TodoRow binds its own toggle signal. Press Maps and only that row enters Running. A rejected write shows the error there while Water keeps its title. "<Term>"key todo.id"</Term>" keeps the binding with the same task through a reorder. Without a key, identity follows the index."</Text>
       <Heading>"Read one stream several ways"</Heading>
       <CodeWindow filename="Metrics.yuai" sample="metrics" />
-      <Text>"Chain a combinator onto the stream call inside "<Term>"when"</Term>". The four CPU views share one host subscription. Send 20, 85 and 40. The latest value is 40, the two-item window holds 85 and 40, and the fold keeps the peak of 85."</Text>
-      <Text>"The fold starts at zero and passes the accumulator and each reading to the reducer. "<Term>".collect()"</Term>" retains all three readings. Prefer "<Term>".window(N)"</Term>" for a long-running feed with a fixed display size. You can also bind a stream once with "<Term>"signal cpu => Metrics.cpu(pid: pid).window(60)"</Term>" (or "<Term>"let"</Term>") and share that signal across sibling "<Term>"when"</Term>" blocks or child components."</Text>
+      <Text>"Derive one signal for each view of the stream. The four CPU views share one host subscription. Send 20, 85 and 40. The latest value is 40, the two-item window holds 85 and 40, and the fold keeps the peak of 85."</Text>
+      <Text>"The fold starts at zero and passes the accumulator and each reading to the reducer. "<Term>".collect()"</Term>" retains all three readings. Prefer "<Term>".window(N)"</Term>" for a long-running feed with a fixed display size. You can also bind a stream once with "<Term>"signal cpu => Telemetry.cpu().window(60)"</Term>" and share that signal across sibling "<Term>"when"</Term>" blocks or child components."</Text>
       <Heading>"Apply a patch by ID"</Heading>
       <CodeWindow filename="patch.json" sample="patch" />
       <Text>"The fibers stream has its own demand. With "<Term>".keyed(\"id\")"</Term>", remove drops matching IDs first. Each upsert then replaces a matching row or adds a new one. The loop uses the same ID to preserve the rendered row."</Text>

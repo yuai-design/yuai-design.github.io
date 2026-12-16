@@ -1,5 +1,6 @@
 component Task {
-  state done : Bool = false
+  signal done = false
+  signal action => done ? "Reopen" : "Finish"
 
   style label(complete: Bool) {
     text-decoration: #{complete ? "line-through" : "none"};
@@ -9,7 +10,7 @@ component Task {
     <Column>
       <Text::label(done)>"Pack the maps"</Text>
       <Button onClick={done = !done}>
-        {done ? "Reopen" : "Finish"}
+        {action}
       </Button>
     </Column>
   }

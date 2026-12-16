@@ -8,7 +8,7 @@ theme {
 target compact = form(mobile) || width < 640px
 
 component Status {
-  state live : Bool = true
+  signal live : Bool = true
 
   style base {
     font-weight: bold;

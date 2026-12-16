@@ -18,7 +18,7 @@ component TestSteps {
       <Text>"Patterns inspect the Yuai tree, including component and slot boundaries. Omit properties you do not care about. Use literal values such as "<Term>"disabled={true}"</Term>". A bare attribute means true. Supplied descendants must appear in order, with other nodes allowed between them. "<Term>"<Button::action />"</Term>" checks style identity, independently of the renderer’s final pixels."</Text>
       <Text>"Use "<Term>"expect Tasks.current()"</Term>" for outstanding work and "<Term>"expect finish(7)"</Term>" for a public event emitted by the local subject. The latter checks recorded emissions. Put expect_not before the triggering action to check that the event has not yet occurred. A pure function assertion such as "<Term>"expect label(true) == \"Done\""</Term>" needs no render."</Text>
       <Heading>"Distinguish concurrent commands"</Heading>
-      <Text>"Save Queue.yuai separately. Two buttons say Finish. Select each row by its task ID, then complete the second request first. The pending first button stays disabled."</Text>
+      <Text>"Save Queue.yuai separately. Two buttons say Finish. Each TaskRow binds Tasks.finish independently. Select each row by its task ID, then complete the second request first. The pending first button stays disabled."</Text>
       <CodeWindow filename="Queue.yuai" sample="queue" />
       <Text>"The outer braces of "<Term>"task={{id: 7}}"</Term>" supply a property value. The inner braces match part of a map. Nested maps also match by supplied keys. Lists require equal lengths and matching items in order. The compiler checks the types of the fields you supply."</Text>
       <Text>"Source arguments must match the actual call. The runner rejects an unsolicited answer. If two pending commands have identical arguments, provide cannot distinguish them. Answer the first before issuing the second or include a distinguishing argument in the contract."</Text>
@@ -32,8 +32,8 @@ component TestSteps {
       <CodeWindow filename="yuai.toml" sample="banner.toml" />
       <CodeWindow filename="Banner.yuai" sample="banner" />
       <Text>"Run "<Term>"yuai test Banner.yuai"</Term>". The initial profile includes Adwaita. Switching to GTK4 alone removes the pack. An unknown target or pack, a pack without an explicit target or an incompatible base fails validation. This checks the VM’s chosen controls without starting GTK."</Text>
-      <Heading>"Test a workflow or store"</Heading>
-      <Text>"Use a top-level block to exercise the store through its consumers. Here a click in Main changes the badge, and the same total survives a route change. A direct read of a private signal is outside the test language."</Text>
+      <Heading>"Test shared module signals"</Heading>
+      <Text>"Use a top-level block to exercise a module action through its consumers. Here a click in Main changes the badge, and the same total survives a route change. A direct read of a private signal is outside the test language."</Text>
       <CodeWindow filename="Workspace.yuai" sample="workspace" />
       <Text>"A top-level helper test can run "<Term>"expect formatKb(8192) == \"8 KB\""</Term>" without mounting anything. For an imported library, mount its public component directly. The Screen example renders "<Term>"<std::Image src=\"dock.png\" alt=\"Dock\" />"</Term>" on the screen target and checks the resulting native Picture."</Text>
       <Link href="../values/">"Run the module helper test in Memory →"</Link>

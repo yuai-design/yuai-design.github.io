@@ -433,6 +433,14 @@
   color: var(--on-primary);
   border: none;
 }
+.y-TodoPreviewRow-item {
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--y-item--color);
+  text-decoration: var(--y-item--text-decoration);
+  cursor: pointer;
+}
 .y-TodoPreview-wrap {
   gap: 0.9rem;
 }
@@ -445,14 +453,6 @@
   flex-direction: column;
   gap: 0.55rem;
   margin: 0;
-}
-.y-TodoPreview-item {
-  padding: 0.75rem 1rem;
-  border-radius: 8px;
-  background: var(--surface);
-  color: var(--y-item--color);
-  text-decoration: var(--y-item--text-decoration);
-  cursor: pointer;
 }
 .y-WeatherPreview-wrap {
   gap: 1rem;

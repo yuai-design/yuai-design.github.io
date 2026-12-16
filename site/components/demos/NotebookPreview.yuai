@@ -1,8 +1,9 @@
+use Notes
 module notebookUi {
   component Sheet {
     property title : String
     property openLabel : String = "Show"
-    state open : Bool = true
+    signal open : Bool = true
 
     style card(expanded: Bool = true) {
       padding: #{expanded ? "1.1rem 1.2rem" : "0.85rem 1.2rem"};
@@ -49,8 +50,7 @@ module notebookUi {
 use components::demos::notebookUi::Sheet
 
 component NotebookPreview {
-  state note : String = "Pack fins & mask"
-  state saved : String = "Pack fins & mask"
+  signal note : String = "Pack fins & mask"
 
   style wrap {
     gap: 0.85rem;
@@ -81,13 +81,13 @@ component NotebookPreview {
   fun render {
     <Column::wrap>
       <Sheet title="Packing">
-        <Form::formRow onSubmit={saved = note}>
+        <Form::formRow onSubmit={Notes.keep(note)}>
           <Input a11y-label="Packing note" a11y-hint="Press Keep to save" value={note} onInput={v => note = v} />
           <Button::keep type="submit">"Keep"</Button>
         </Form>
       </Sheet>
       <Sheet title="Saved note" openLabel="Read">
-        <Text::savedText a11y-live="polite">{saved}</Text>
+        <Text::savedText a11y-live="polite">{Notes.saved}</Text>
       </Sheet>
     </Column>
   }

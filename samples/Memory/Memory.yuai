@@ -6,7 +6,8 @@ fun formatKb(bytes: Int) : String {
 }
 
 component Main {
-  state severity : Severity = "Critical"
+  signal severity : Severity = Critical
+  signal urgent => severity is Critical
 
   fun render {
     <Column>
@@ -14,6 +15,7 @@ component Main {
       {let sizes = [1024, 4096];
         <Text>{formatKb(sizes[1])}</Text>
       }
+      {if urgent { <Heading>"Action required"</Heading> }}
       {when severity {
         Critical => <Text>"Free up memory"</Text>
         Warn => <Text>"Watch usage"</Text>
@@ -25,4 +27,10 @@ component Main {
 
 test "format a module value without a screen" {
   expect formatKb(8192) == "8 KB"
+}
+
+test "the critical variant triggers the heading" {
+  render <Main />
+  expect "Action required"
+  expect "Free up memory"
 }

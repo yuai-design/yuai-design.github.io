@@ -1,0 +1,4 @@
+module Notes {
+  signal saved = "Pack fins & mask"
+  fun keep(text: String) { saved = text }
+}

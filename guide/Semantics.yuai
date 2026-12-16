@@ -6,7 +6,7 @@ component Semantics {
       <Text><Term>"yuai:role"</Term>" maps to role. "<Term>"yuai:label"</Term>" maps to aria-label. "<Term>"yuai:hint"</Term>" maps to aria-description. "<Term>"yuai:live"</Term>" maps to aria-live. Prefer a visible label when one is available."</Text>
       <Text><Term>"yuai:expanded"</Term>", "<Term>"yuai:selected"</Term>" and "<Term>"yuai:disabled"</Term>" map to the corresponding aria attributes. Also disable the actual control or reject activation when needed. An accessibility state alone does not enforce behavior."</Text>
       <Heading>"Testing and identity"</Heading>
-      <Text><Term>"yuai:test-id"</Term>" becomes data-testid. "<Term>"yuai:key"</Term>" is omitted from normal web attributes. Use an explicit loop key such as key item.id to preserve row state. The VM assigns numeric node IDs for dispatch."</Text>
+      <Text><Term>"yuai:test-id"</Term>" becomes data-testid. "<Term>"yuai:key"</Term>" is omitted from normal web attributes. Use an explicit loop key such as key item.id to preserve each row’s signals. The VM assigns numeric node IDs for dispatch."</Text>
       <Heading>"Focus and help"</Heading>
       <Text><Term>"yuai:tooltip"</Term>" becomes title. "<Term>"yuai:autofocus"</Term>" becomes autofocus. "<Term>"yuai:focus-trap"</Term>" becomes data-yuai-focus-trap. A host must implement the trap, move focus into the overlay and restore it when dismissed."</Text>
       <Heading>"Native implementation"</Heading>

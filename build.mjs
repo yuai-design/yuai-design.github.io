@@ -101,7 +101,7 @@ await samples(fixtures, await exampleTokens(), {
   "screen.toml": "Screen/yuai.toml", "chart.toml": "Chart/yuai.toml",
   screen: "Screen.yuai", port: "bindings/screen/screen.port.yuai", pack: "bindings/screen/meters.pack.yuai",
   widget: "Widget.yuai", workspace: "Workspace.yuai", memory: "Memory.yuai", panel: "Panel.yuai", chart: "Chart.yuai",
-  collect: "Collect.yuai", metrics: "Metrics.yuai", patch: "patch.json",
+  forecast: "IslandWeather.yuai", refresh: "Refresh.yuai", collect: "Collect.yuai", metrics: "Metrics.yuai", patch: "patch.json",
   filter: "Filter.yuai", signals: "Signals.yuai", navigation: "Navigation.yuai",
   card: "TaskCard.yuai", queue: "Queue.yuai", banner: "Banner.yuai", "banner.toml": "Banner/yuai.toml",
   notebook: "Notebook.yuai",

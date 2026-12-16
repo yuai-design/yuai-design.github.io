@@ -1,7 +1,7 @@
 component Sheet {
   property title : String
   property openLabel : String = "Show"
-  state open : Bool = false
+  signal open : Bool = false
 
   fun render {
     <Column>
@@ -15,8 +15,8 @@ component Sheet {
 }
 
 component Main {
-  state note : String = ""
-  state saved : String = ""
+  signal note : String = ""
+  signal saved : String = ""
 
   fun render {
     <Column>

@@ -5,13 +5,13 @@ source Tasks {
 
 component TaskRow {
   property task: Task
-  signal job = Idle
+  signal finish = Tasks.finish
 
   fun render {
     <Text>{task.title}</Text>
-    <Button disabled={job.isRunning}
-      onClick={job = Tasks.finish(id: task.id)}>"Finish"</Button>
-    {when job {
+    <Button disabled={finish is Running}
+      onClick={finish(id: task.id)}>"Finish"</Button>
+    {when finish {
       Failed(e) => <Text>{e}</Text>
       Succeeded(ok) => <Text>"Saved"</Text>
     }}

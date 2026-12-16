@@ -1,8 +1,13 @@
+module Notes {
+  signal saved = "Pack fins & mask"
+  fun keep(text: String) { saved = text }
+}
+
 module ui {
   component Sheet {
     property title : String
     property openLabel : String = "Show"
-    state open : Bool = true
+    signal open : Bool = true
 
     style box(expanded: Bool = true) {
       padding: #{expanded ? "1rem" : "0.75rem"};
@@ -27,21 +32,28 @@ module ui {
 use ui::Sheet
 
 component Notebook {
-  state note : String = "Pack fins & mask"
-  state saved : String = "Pack fins & mask"
+  signal note : String = "Pack fins & mask"
 
   fun render {
     <Column>
       <Sheet title="Packing">
-        <Form onSubmit={saved = note}>
+        <Form onSubmit={Notes.keep(note)}>
           <Input yuai:label="Packing note" yuai:hint="Press Keep to save"
             value={note} onInput={v => note = v} />
           <Button type="submit">"Keep"</Button>
         </Form>
       </Sheet>
       <Sheet title="Saved note" openLabel="Read">
-        <Text yuai:live="polite">{saved}</Text>
+        <Text yuai:live="polite">{Notes.saved}</Text>
       </Sheet>
     </Column>
   }
+}
+
+test "keep the draft in the shared module" {
+  render <Notebook />
+  send input("Pack a map") <Input />
+  expect "Pack fins & mask"
+  send submit() <Form />
+  expect "Pack a map"
 }

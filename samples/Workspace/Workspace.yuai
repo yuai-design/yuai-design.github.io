@@ -5,7 +5,7 @@ theme {
   }
 }
 
-store Tasks {
+module Tasks {
   signal count : Int = 0
   signal summary => "Finished: #{count}"
   fun finish() { count = count + 1 }
@@ -33,7 +33,7 @@ component Main {
   }
 }
 
-test "the badge follows the shared store" {
+test "the badge reads the module signal" {
   render <Main /> route "/"
   expect <Badge>"Finished: 0"</Badge>
   send click() <Button>"Finish"</Button>

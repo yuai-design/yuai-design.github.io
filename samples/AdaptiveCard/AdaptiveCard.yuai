@@ -1,6 +1,10 @@
-target compact = form(mobile) || width < 640
+target narrow = form(mobile) || width < 640
 
 component AdaptiveCard {
+  signal compact => Target.form == "mobile" || Target.width < 640
+  signal interaction => Target.supports("hover") ? "Hover available" : "No hover"
+  signal profile => "#{Target.port} / #{Target.scheme}"
+
   style card {
     padding: 1.25rem;
     gap: 0.75rem;
@@ -9,7 +13,7 @@ component AdaptiveCard {
       port(ios)   => { corner-radius: 18px; material: ultra-thin; }
       port(macos) => { corner-radius: 10px; }
       port(tui)   => { border-style: single; padding: 0; }
-      compact     => { gap: 0.4rem; }
+      narrow      => { gap: 0.4rem; }
     }
   }
 
@@ -20,7 +24,17 @@ component AdaptiveCard {
         port(tui) => <Heading>"Terminal layout"</Heading>
         _         => <Heading>"Default layout"</Heading>
       }}
-      <Text>"Next ferry leaves at 08:30."</Text>
+      <Text>{profile}</Text>
+      <Text>{compact ? "Ferry 08:30" : "Next ferry leaves at 08:30."}</Text>
+      <Text>{interaction}</Text>
     </Column>
+  }
+
+  test "a device change updates the derived layout" {
+    render target web
+    expect "Next ferry leaves at 08:30."
+    send target(ios)
+    expect "Ferry 08:30"
+    expect "ios / light"
   }
 }

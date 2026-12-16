@@ -1,14 +1,15 @@
 component Sources {
   fun render {
     <Reader>
-      <Text>"A store can count finished tasks in one session. To reopen the same task on another device, let the application own the record. Declare the two operations this screen needs."</Text>
+      <Text>"A module signal can count finished tasks in one session. To reopen the same task on another device, let the application own the record. Declare the two operations this screen needs."</Text>
       <CodeWindow filename="SharedTask.yuai" sample="task-view" />
       <Heading>"Read the current record"</Heading>
-      <Text>"The schema names three fields. "<Term>"Tasks.current()"</Term>" asks for one record. The VM subscribes and the host replies using the demand ID. Until then the reader sees Loading. A successful reply binds task in Ready. A failed read shows the error."</Text>
+      <Text><Term>"signal current => Tasks.current()"</Term>" describes a read. The VM subscribes and the host replies using the demand ID. Match "<Term>"when current"</Term>" to show a pending message, bind the record in Ready or show a read error in Failed."</Text>
       <Heading>"Request a change"</Heading>
-      <Text>"Press Finish. The view sends the task ID to "<Term>"toggle"</Term>". The host decides whether to accept the change and replies using the command ID. The task ID identifies a record. The command ID identifies this attempt."</Text>
+      <Text><Term>"signal toggle = Tasks.toggle"</Term>" binds the command without calling it. Each SharedTask starts with its own Idle signal. Press Finish to call "<Term>"toggle(id: task.id)"</Term>". The task ID identifies the record. The host receives a separate command ID for this attempt."</Text>
+      <Text><Term>"toggle is Running"</Term>" disables the button while the host decides. A failed write appears below the button. Observe the local binding during render. The compiler rejects observing "<Term>"Tasks.toggle"</Term>" directly or calling toggle during render. Invoke it in an event handler."</Text>
       <Heading>"Wait for fresh data"</Heading>
-      <Text>"A successful write triggers "<Term>"invalidates [current]"</Term>". The VM asks for a fresh record. When its done field is true the label becomes Reopen. A rejected write leaves the old label in place. To show the write error, observe the command separately."</Text>
+      <Text>"A successful write triggers "<Term>"invalidates [current]"</Term>". The VM asks for a fresh record. When its done field is true the label becomes Reopen. A rejected write leaves the old label in place. The query still holds the last good record."</Text>
       <Text>"This screen asks for another value after a write. For values that change while the reader is idle, open a stream."</Text>
       <Link href="../effects/">"Track an individual command or render a keyed list →"</Link>
       <Link href="../providers/">"Implement the Tasks provider →"</Link>

@@ -1,5 +1,5 @@
 component CounterPreview {
-  state count : Int = 0
+  signal count : Int = 0
 
   style wrap {
     gap: 1.25rem;

@@ -1,7 +1,7 @@
 component TaskCard {
   property id: Int
   event finish(id: Int)
-  state done = false
+  signal done = false
 
   fun label(value: Bool): String { value ? "Done" : "Finish" }
   style action { font-weight: bold; }

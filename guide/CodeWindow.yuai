@@ -5,6 +5,8 @@ component CodeWindow {
   property sample : String
   property syntax : String = "plain"
 
+  signal codeTokens => CodeSamples.tokens(name: sample)
+
   style window {
     corner-radius: 16px;
     overflow: hidden;
@@ -53,7 +55,7 @@ component CodeWindow {
         <Span::fileLabel>{filename}</Span>
       </Row>
       <Code::code(filename == "Terminal") data-syntax={syntax} data-sample={sample}>
-        {when CodeSamples.tokens(name: sample) {
+        {when codeTokens {
           Pending => <Span>"Loading..."</Span>
           Ready(tokens) =>
             {for t of tokens {

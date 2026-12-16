@@ -4,7 +4,7 @@ component Language {
       <Text>"Start with a search field for a packing list. Before connecting a database, make the screen answer two questions. What did the reader type? Should the character count be visible?"</Text>
       <CodeWindow filename="Filter.yuai" sample="filter" />
       <Heading>"Follow one keystroke"</Heading>
-      <Text><Term>"state"</Term>" gives each Filter its own text and visibility flag. The input reads filter through "<Term>"value"</Term>". Its "<Term>"onInput"</Term>" handler receives the next string as v and assigns it to filter. The VM now has everything it needs to update the label."</Text>
+      <Text>"Two writable signals give each Filter its own text and visibility flag. The input reads filter through "<Term>"value"</Term>". Its "<Term>"onInput"</Term>" handler receives the next string as v and assigns it to filter. The VM now has everything it needs to update the label."</Text>
       <Heading>"Choose what to show"</Heading>
       <Text>"Type "<Term>"maps"</Term>". The empty-string check fails, so the else branch shows Search followed by your text. Inside a quoted string, a hash followed by braces inserts the value of an expression. Use braces alone for a whole value."</Text>
       <Text>"The second "<Term>"if"</Term>" adds a line only when the flag is true and the field has text. Press Hide count. The button flips the flag and its inline "<Term>"? :"</Term>" expression changes the label. Clear the field to get back to All tasks."</Text>

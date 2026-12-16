@@ -1,4 +1,4 @@
-store Tasks {
+module Tasks {
   signal count : Int = 0
   signal summary => "Finished: #{count}"
   fun finish() { count = count + 1 }
@@ -14,8 +14,20 @@ component Main {
   fun render {
     <Column>
       <Badge />
+      <Text>"Total: #{Tasks.count}"</Text>
       <Button onClick={Tasks.finish()}>"Finish"</Button>
       <Button onClick={visits = visits + 1}>"Double: #{twice}"</Button>
     </Column>
   }
+}
+
+test "local signals and module signals update independently" {
+  render <Main />
+  send click() <Button>"Finish"</Button>
+  expect "Total: 1"
+  expect "Finished: 1"
+  expect "Double: 0"
+  send click() <Button>"Double: 0"</Button>
+  expect "Double: 2"
+  expect "Total: 1"
 }

@@ -4,7 +4,7 @@ component Composition {
       <Text>"Let the reader write a packing note in one sheet and check it in another. Both sheets open the same way. Each needs its own open flag, while the note must survive closing either sheet."</Text>
       <CodeWindow filename="Notebook.yuai" sample="notebook" />
       <Heading>"Give each sheet its own inputs"</Heading>
-      <Text><Term>"property"</Term>" describes what a caller supplies. Both calls pass a title. Packing uses the default Show label and Preview supplies Read. Open both sheets and close just one. Each instance owns its own "<Term>"open"</Term>" state."</Text>
+      <Text><Term>"property"</Term>" describes what a caller supplies. Both calls pass a title. Packing uses the default Show label and Preview supplies Read. Open both sheets and close just one. Each instance owns its own "<Term>"open"</Term>" signal."</Text>
       <Heading>"Let the caller fill the sheet"</Heading>
       <Text><Term>"<slot />"</Term>" marks where the caller’s children appear. Sheet decides when to show them. The form and preview still read values from Main, where those children were written."</Text>
       <Heading>"Trace a save"</Heading>

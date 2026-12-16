@@ -1,7 +1,10 @@
 use Team
 
 component PresencePreview {
-  state room : String = "dock"
+  signal room : String = "dock"
+  signal online => Team.online(room: room)
+  signal recent => Team.online(room: room).window(3)
+  signal joining = Team.join
 
   style wrap {
     gap: 1rem;
@@ -69,14 +72,14 @@ component PresencePreview {
       </Row>
       <Column::card>
         <Text::roomLabel>"LIVE STREAM  •  ##{room}"</Text>
-        {when Team.online(room: room) {
+        {when online {
           Pending => <Text::meta>"Connecting to ##{room}…"</Text>
           Failed(err) => <Text::meta>"Stream error: #{err}"</Text>
           Stale(n) => <Text::count>"#{n} online (refreshing…)"</Text>
           Ready(n) => <Text::count>"#{n} online"</Text>
         }}
-        <Button::action onClick={Team.join(room: room)}>"Join ##{room}"</Button>
-        {when Team.online(room: room).window(3) {
+        <Button::action disabled={joining is Running || !(online is Ready)} onClick={joining(room: room)}>"Join ##{room}"</Button>
+        {when recent {
           Ready(xs) => <Text::meta>"Recent counts  "{xs.join(" / ")}</Text>
         }}
       </Column>

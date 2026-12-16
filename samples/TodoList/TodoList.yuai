@@ -10,7 +10,27 @@ source DemoTodos {
 }
 
 component TodoList {
-  state filter : String = ""
+  signal filter : String = ""
+  signal tasks => DemoTodos.list(filter: filter)
+
+  fun render {
+    <Column>
+      <Input value={filter} onInput={v => filter = v} placeholder="Filter launch tasks..." />
+      {when tasks {
+        Ready(items) =>
+          <List>
+            {for todo of items key todo.id {
+              <TodoRow todo={todo} />
+            }}
+          </List>
+      }}
+    </Column>
+  }
+}
+
+component TodoRow {
+  property todo: Todo
+  signal toggle = DemoTodos.toggle
 
   style item(done: Bool) {
     color: #{done ? "#7aa6a3" : "#f4f1ea"};
@@ -18,18 +38,29 @@ component TodoList {
   }
 
   fun render {
-    <Column>
-      <Input value={filter} onInput={v => filter = v} placeholder="Filter launch tasks..." />
-      {when DemoTodos.list(filter: filter) {
-        Ready(items) =>
-          <List>
-            {for todo of items key todo.id {
-              <Item::item(todo.done) onClick={DemoTodos.toggle(id: todo.id)}>
-                {todo.title}
-              </Item>
-            }}
-          </List>
+    <Item::item(todo.done) onClick={toggle(id: todo.id)}>
+      {when toggle {
+        Idle => <Span>{todo.title}</Span>
+        Running => <Span>"Saving #{todo.title}..."</Span>
+        Succeeded(saved) => <Span>{saved.title}</Span>
+        Failed(e) => <Span>"#{todo.title} - #{e}"</Span>
       }}
-    </Column>
+    </Item>
   }
+}
+
+test "each keyed row owns its command" {
+  render <TodoList />
+  provide DemoTodos.list(filter: "") [
+    { id: "7", title: "Maps", done: false },
+    { id: "8", title: "Water", done: false }
+  ]
+  within <TodoRow todo={{id: "7"}} /> {
+    send click() <Item />
+    expect "Saving Maps..."
+  }
+  expect <TodoRow todo={{id: "8"}}>"Water"</TodoRow>
+  expect_not DemoTodos.toggle(id: "8")
+  provide DemoTodos.toggle(id: "7") Failed("Offline")
+  expect "Maps - Offline"
 }

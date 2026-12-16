@@ -1,5 +1,5 @@
 component Counter {
-  state count : Int = 0
+  signal count : Int = 0
 
   style badge(nonzero: Bool) {
     font-size: 2.5rem;

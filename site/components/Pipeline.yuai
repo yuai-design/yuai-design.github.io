@@ -51,11 +51,11 @@ component Pipeline {
     <Box::story id="why" yuai:role="region" yuai:label="Why Yuai">
       <Box>
         <Heading::title>"The UI describes. "<Span::accent>"The host acts."</Span></Heading>
-        <Text::lead>"A component can ask for a forecast or mark a task done without ever opening a connection. Yuai keeps those effects outside the UI."</Text>
+        <Text::lead>"A component reads a forecast through a signal. A button calls a command to finish a task. The host handles the network and storage."</Text>
       </Box>
       <Column::steps>
         <Box>
-          <Text::point>"Choose where state lives."</Text>
+          <Text::point>"Choose where the VM runs."</Text>
           <Text>"Render HTML beside your data, then restore the snapshot in browser Wasm. Or keep the VM on a server and send ordered patches to a shell that speaks its protocol."</Text>
         </Box>
         <Box>
