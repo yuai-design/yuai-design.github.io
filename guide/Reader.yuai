@@ -73,16 +73,16 @@ component Reader {
     <Column>
       <Row::header>
         <Link::brand href={home}>"Yuai"</Link>
-        <Box id="language-picker">
-          <Span>"Host language"</Span>
-          <Select yuai:label="Host language">
-            <HostLanguages />
-          </Select>
-        </Box>
         <Link href={home}>"← Home"</Link>
       </Row>
       <Box::layout>
         <Column::menu yuai:role="navigation" yuai:label="Documentation">
+          <Box id="language-picker">
+            <Span>"Host language"</Span>
+            <Select yuai:label="Host language">
+              <HostLanguages />
+            </Select>
+          </Box>
           <ChapterMenu />
         </Column>
         <Column::article yuai:role="main">

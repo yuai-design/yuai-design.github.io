@@ -277,70 +277,39 @@ li p + p { margin-top: .45rem; }
 [data-examples], [data-example] { min-width: 0; gap: 1.15rem; }
 [data-example][hidden], [data-examples].enhanced [data-example] > h1 { display: none !important; }
 [data-example] a { color: var(--kicker); text-decoration: underline; }
-/* Keep the language control available while reading long examples. */
-.y-Reader-header {
-  position: sticky;
-  top: 0;
-  z-index: 2;
-  gap: 1.5rem;
-  background: var(--paper);
-}
-.y-Reader-header .y-Reader-brand { margin-right: auto; }
-html:has(.y-Reader-header) { scroll-padding-top: 7rem; }
-#language-picker { display: none; }
-#language-picker.ready {
+/* Keep the language selector neatly placed in the docs sidebar between Yuai Docs and Learn. */
+#language-picker, [data-language-picker] { display: none; }
+#language-picker.ready, [data-language-picker].ready {
   display: flex;
-  align-items: center;
-  gap: .75rem;
-  font-size: .9rem;
+  flex-direction: column;
+  gap: .4rem;
+  margin: 0 0 .95rem .85rem;
+  font-size: .78rem;
   color: var(--muted);
-  font-weight: 500;
-}
-#language-picker select {
-  font: inherit;
   font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+#language-picker select, [data-language-picker] select {
+  width: 100%;
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
   border: 1px solid var(--outline);
   border-radius: .65rem;
-  padding: .5rem .75rem;
-  min-height: 44px;
+  padding: .48rem .7rem;
+  min-height: 40px;
   color: var(--kicker);
   background: var(--surface);
   cursor: pointer;
 }
-#language-picker select:hover { border-color: var(--kicker); }
-.lang-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .4rem;
-  margin-bottom: .35rem;
+#language-picker select:hover, [data-language-picker] select:hover { border-color: var(--kicker); }
+.docs-drawer [data-language-picker].ready {
+  margin: .35rem .5rem .85rem;
 }
-.lang-tab {
-  font: inherit;
-  font-size: .84rem;
-  font-weight: 600;
-  padding: .42rem .82rem;
-  border-radius: 999px;
-  border: 1px solid var(--outline);
-  background: transparent;
-  color: var(--option);
-  cursor: pointer;
-}
-.lang-tab:hover { border-color: var(--kicker); color: var(--kicker); transform: none; filter: none; }
-.lang-tab.active, .lang-tab[aria-selected="true"] {
-  background: var(--selected);
-  color: var(--on-selected);
-  border-color: var(--selected);
-}
-[data-examples].enhanced [data-example] > h1 { display: none; }
-@media (max-width: 600px) {
-  .y-Reader-header { gap: .6rem; }
-  .y-Reader-header > a:last-child { display: none; }
-  #language-picker select { font-size: 1rem; padding-inline: .55rem; }
-}
-@media (max-width: 430px) {
-  #language-picker > span { display: none; }
-}
-.docs-drawer summary:focus-visible, #language-picker select:focus-visible {
+.docs-drawer summary:focus-visible, #language-picker select:focus-visible, [data-language-picker] select:focus-visible {
   outline: 2px solid var(--kicker);
   outline-offset: 3px;
 }

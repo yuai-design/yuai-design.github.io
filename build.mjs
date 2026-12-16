@@ -59,11 +59,16 @@ function build(input, output, data, title, description, hydrate = false) {
 
 // Docs ship as static HTML. A native disclosure works even without a script.
 function enhanceDocs(html, output) {
-  const menu = html.match(/<div [^>]*class="y-Reader-menu"[^>]*>[\s\S]*?<\/div>/)[0];
+  const start = html.indexOf('<div ', html.indexOf('class="y-Reader-menu"') - 40);
+  const articleIdx = html.indexOf('<div ', html.indexOf('class="y-Reader-article"') - 40);
+  const menu = html.slice(start, articleIdx);
   const title = menu.match(/<a [^>]*aria-current="page"[^>]*>(.*?)<\/a>/)[1].replace(/<[^>]+>/g, "");
-  const mobile = menu.replace(/ data-y="\d+"/g, "").replace('aria-label="Documentation"', 'aria-label="Mobile documentation"');
+  const mobile = menu
+    .replace(/ data-y="\d+"/g, "")
+    .replace('id="language-picker"', 'data-language-picker="mobile"')
+    .replace('aria-label="Documentation"', 'aria-label="Mobile documentation"');
   const drawer = `<details class="docs-drawer"><summary>Chapters<span>${title}</span></summary>${mobile}</details>`;
-  html = html.replace(menu, () => menu + drawer);
+  html = html.slice(0, articleIdx) + drawer + html.slice(articleIdx);
   return html.replace("</head>",
     `<script defer src="${relative(output, "docs.js")}?v=${hash("docs.js")}"></script></head>`);
 }

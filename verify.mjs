@@ -102,7 +102,7 @@ export function verifySite() {
     const html = pages.get(file);
     const targets = part => [...part.matchAll(/<a\b[^>]*? href="([^"]+)"/g)].map(([,href]) =>
       resolve(dirname(file), href.split("#")[0], "index.html"));
-    const menu = html.split('aria-label="Documentation"')[1].split("</div>")[0];
+    const menu = html.split('aria-label="Documentation"')[1].split('<details class="docs-drawer">')[0];
     const turn = html.split('aria-label="Chapters"')[1].split("</div>")[0];
     const drawer = html.match(/<details class="docs-drawer"><summary>Chapters<span>([^<]+)<\/span><\/summary>(.*?)<\/details>/s);
     assert(drawer, file);
