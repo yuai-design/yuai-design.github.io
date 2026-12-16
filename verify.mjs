@@ -104,7 +104,7 @@ export function verifySite() {
       resolve(dirname(file), href.split("#")[0], "index.html"));
     const menu = html.split('aria-label="Documentation"')[1].split('<details class="docs-drawer">')[0];
     const turn = html.split('aria-label="Chapters"')[1].split("</div>")[0];
-    const drawer = html.match(/<details class="docs-drawer"><summary>Chapters<span>([^<]+)<\/span><\/summary>(.*?)<\/details>/s);
+    const drawer = html.match(/<details class="docs-drawer"><summary>Chapters<span>([^<]+)<\/span><\/summary>([\s\S]*)<\/details><div [^>]*class="y-Reader-article"/);
     assert(drawer, file);
     assert.equal(drawer[1], Object.values(tracks).flat()[i][2], file);
     for (const nav of [menu, drawer[2]]) {

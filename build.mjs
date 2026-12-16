@@ -57,18 +57,29 @@ function build(input, output, data, title, description, hydrate = false) {
     `src="./hydrate.mjs?v=${hash("hydrate.mjs")}&amp;bundle=${hash("app.ybc")}&amp;data=${hash(data)}&amp;wasm=${hash("wasm/yuai_bg.wasm")}"`) : enhanceDocs(html, output));
 }
 
-// Docs ship as static HTML. A native disclosure works even without a script.
+// Docs ship as static HTML. Native disclosures work even without a script.
+function collapseSections(menuHtml) {
+  return menuHtml.replace(
+    /(<p [^>]*class="y-Reader-group"[^>]*>([\s\S]*?)<\/p>)([\s\S]*?)(?=<p [^>]*class="y-Reader-group"|<\/div>\s*$)/g,
+    (_, _p, label, links) => {
+      const open = links.includes('aria-current="page"') ? " open" : "";
+      return `<details class="docs-section"${open}><summary class="y-Reader-group">${label}</summary><div class="docs-section-links">${links}</div></details>`;
+    },
+  );
+}
+
 function enhanceDocs(html, output) {
   const start = html.indexOf('<div ', html.indexOf('class="y-Reader-menu"') - 40);
   const articleIdx = html.indexOf('<div ', html.indexOf('class="y-Reader-article"') - 40);
-  const menu = html.slice(start, articleIdx);
+  const rawMenu = html.slice(start, articleIdx);
+  const menu = collapseSections(rawMenu);
   const title = menu.match(/<a [^>]*aria-current="page"[^>]*>(.*?)<\/a>/)[1].replace(/<[^>]+>/g, "");
   const mobile = menu
     .replace(/ data-y="\d+"/g, "")
     .replace('id="language-picker"', 'data-language-picker="mobile"')
     .replace('aria-label="Documentation"', 'aria-label="Mobile documentation"');
   const drawer = `<details class="docs-drawer"><summary>Chapters<span>${title}</span></summary>${mobile}</details>`;
-  html = html.slice(0, articleIdx) + drawer + html.slice(articleIdx);
+  html = html.slice(0, start) + menu + drawer + html.slice(articleIdx);
   return html.replace("</head>",
     `<script defer src="${relative(output, "docs.js")}?v=${hash("docs.js")}"></script></head>`);
 }

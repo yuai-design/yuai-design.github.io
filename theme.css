@@ -309,9 +309,39 @@ li p + p { margin-top: .45rem; }
 .docs-drawer [data-language-picker].ready {
   margin: .35rem .5rem .85rem;
 }
-.docs-drawer summary:focus-visible, #language-picker select:focus-visible, [data-language-picker] select:focus-visible {
+.docs-drawer summary:focus-visible, .docs-section summary:focus-visible, #language-picker select:focus-visible, [data-language-picker] select:focus-visible {
   outline: 2px solid var(--kicker);
   outline-offset: 3px;
+}
+.docs-section {
+  border-top: 1px solid var(--rule);
+  padding: .35rem 0;
+}
+.docs-section:first-of-type { border-top: none; padding-top: 0; }
+.docs-section summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  margin-top: 0 !important;
+  padding: .35rem .85rem !important;
+  user-select: none;
+}
+.docs-section summary::-webkit-details-marker { display: none; }
+.docs-section summary::after {
+  content: "▸";
+  font-size: .78rem;
+  color: var(--muted);
+  transition: transform .15s ease;
+}
+.docs-section[open] summary::after { transform: rotate(90deg); }
+.docs-section summary:hover { color: var(--kicker); }
+.docs-section-links {
+  display: flex;
+  flex-direction: column;
+  gap: .15rem;
+  padding-top: .15rem;
 }
 .y-Reader-article #jump, .y-Integrations-paths { flex-wrap: wrap; }
 .y-Reader-article #jump { gap: .35rem 1rem; font-size: .94rem; color: var(--kicker); }
