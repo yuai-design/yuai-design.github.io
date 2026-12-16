@@ -2,6 +2,36 @@
   display: flex;
   flex-direction: column;
 }
+.y-Keyword-tok {
+  color: #f4c258;
+  font-weight: bold;
+}
+.y-Type-tok {
+  color: #22d3c5;
+  font-weight: bold;
+}
+.y-Function-tok {
+  color: #8be9fd;
+}
+.y-Str-tok {
+  color: #7ee787;
+}
+.y-Number-tok {
+  color: #ffb47e;
+}
+.y-Comment-tok {
+  color: #7aa6a3;
+  font-style: italic;
+}
+.y-Tag-tok {
+  color: #ff8066;
+}
+.y-Property-tok {
+  color: #d8b4fe;
+}
+.y-Plain-tok {
+  color: #e6f7f5;
+}
 .y-Ethos-section {
   padding: 3rem 0;
   gap: 0.85rem;
@@ -204,10 +234,6 @@
   line-height: 1.65;
   overflow-x: auto;
   color: #e6f7f5;
-}
-.y-Playground-tok {
-  color: var(--y-tok--color);
-  font-weight: var(--y-tok--font-weight);
 }
 .y-Playground-previewPane {
   padding: 2rem;

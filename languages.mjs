@@ -1,3 +1,5 @@
+import { highlightCode } from "./highlight.mjs";
+
 // The host language controls the recipe. Syntax belongs to the individual code window.
 export const languages = [
   ["ts", "TypeScript", "ts", "typescript",
@@ -29,12 +31,13 @@ export const languages = [
   generate: `yuai spec SharedTask.ybc | yuai-codegen-${id}${id === "jvm" ? " --lang kotlin" : ""} > Contracts.${ext}`,
 }));
 
-export function exampleTokens() {
+export async function exampleTokens() {
   const tokens = {};
   for (const language of languages) {
     for (const group of ["event", "snapshot", "generate"]) {
       const name = group + "-" + language.id;
-      tokens[`CodeSamples.tokens(${JSON.stringify({ name })})`] = [{ kind: "plain", text: language[group] }];
+      const lang = group === "generate" ? "bash" : language.syntax;
+      tokens[`CodeSamples.tokens(${JSON.stringify({ name })})`] = await highlightCode(language[group], lang);
     }
   }
   return tokens;

@@ -1,4 +1,5 @@
 import { exampleTokens, expandExamples } from "./languages.mjs";
+import { highlightCode } from "./highlight.mjs";
 import { tracks } from "./chapters.mjs";
 import { verifySite, verifySamples } from "./verify.mjs";
 import { execFileSync } from "node:child_process";
@@ -24,15 +25,18 @@ const host = read("hydrate.mjs").replace(
 );
 writeFileSync("hydrate.mjs", host);
 
-function samples(path, data, files) {
+async function samples(path, data, files) {
   for (const [name, file] of Object.entries(files)) {
     const key = `CodeSamples.tokens(${JSON.stringify({ name })})`;
     const input = "samples/" + (file.endsWith(".yuai") && !file.includes("/") ? file.slice(0, -5) + "/" : "") + file;
     const lang = file.split(".").pop();
     if (lang === "sh") execFileSync("bash", ["-n", input]);
-    // JSON strings and numbers share the Yuai token palette.
     if (lang === "json") JSON.parse(read(input));
-    data[key] = !["yuai", "json", "sh"].includes(lang) ? [{ kind: "plain", text: read(input) }] : JSON.parse(execFileSync(cli, ["tokenize", input, "--lang", lang === "json" ? "yuai" : lang]));
+    if (lang === "yuai") {
+      data[key] = JSON.parse(execFileSync(cli, ["tokenize", input, "--lang", "yuai"]));
+    } else {
+      data[key] = await highlightCode(read(input), lang);
+    }
   }
   writeJSON(path, data);
 }
@@ -61,7 +65,7 @@ function enhanceDocs(html, output) {
     `<script defer src="${relative(output, "docs.js")}?v=${hash("docs.js")}"></script></head>`) : html;
 }
 
-samples("site/data.json", JSON.parse(read("site/data.json")), {
+await samples("site/data.json", JSON.parse(read("site/data.json")), {
   "island-weather": "IslandWeather.yuai",
   presence: "Presence.yuai",
   "todo-list": "TodoList.yuai",
@@ -73,7 +77,7 @@ build("site/Main.yuai", ".", "site/data.json", "Yuai — A meta language for UI"
 
 const snippets = Object.fromEntries(readdirSync("samples/bindings").filter(file => file.includes(".")).map(file => [file, "bindings/" + file]));
 const fixtures = stage + "/data.json";
-samples(fixtures, exampleTokens(), {
+await samples(fixtures, await exampleTokens(), {
   ...snippets,
   "screen.toml": "Screen/yuai.toml", "chart.toml": "Chart/yuai.toml",
   screen: "Screen.yuai", port: "bindings/screen/screen.port.yuai", pack: "bindings/screen/meters.pack.yuai",

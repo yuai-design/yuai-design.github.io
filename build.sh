@@ -16,5 +16,5 @@ cp "$YUAI_TARGET_WEB/src/dom.mjs" dom.mjs
 # Yuai recursively loads the entry directory. Keep the guide out of the live VM.
 stage="$(mktemp -d)"
 trap 'rm -rf "$stage"' EXIT
-cp guide/Term.yuai guide/CodeWindow.yuai site/CodeSamples.yuai "$stage/"
-node build.mjs "${CARGO_TARGET_DIR:-$YUAI_CORE/target}/debug/yuai" "$stage"
+cp guide/Term.yuai guide/Syntax.yuai guide/CodeWindow.yuai site/CodeSamples.yuai "$stage/"
+node --liftoff-only build.mjs "${CARGO_TARGET_DIR:-$YUAI_CORE/target}/debug/yuai" "$stage"

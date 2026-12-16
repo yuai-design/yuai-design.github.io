@@ -1,0 +1,131 @@
+module syntax {
+  component Keyword {
+    property text : String
+
+    style tok {
+      color: #f4c258;
+      font-weight: bold;
+    }
+
+    fun render {
+      <Span::tok>{text}</Span>
+    }
+  }
+
+  component Type {
+    property text : String
+
+    style tok {
+      color: #22d3c5;
+      font-weight: bold;
+    }
+
+    fun render {
+      <Span::tok>{text}</Span>
+    }
+  }
+
+  component Function {
+    property text : String
+
+    style tok {
+      color: #8be9fd;
+    }
+
+    fun render {
+      <Span::tok>{text}</Span>
+    }
+  }
+
+  component Str {
+    property text : String
+
+    style tok {
+      color: #7ee787;
+    }
+
+    fun render {
+      <Span::tok>{text}</Span>
+    }
+  }
+
+  component Number {
+    property text : String
+
+    style tok {
+      color: #ffb47e;
+    }
+
+    fun render {
+      <Span::tok>{text}</Span>
+    }
+  }
+
+  component Comment {
+    property text : String
+
+    style tok {
+      color: #7aa6a3;
+      font-style: italic;
+    }
+
+    fun render {
+      <Span::tok>{text}</Span>
+    }
+  }
+
+  component Tag {
+    property text : String
+
+    style tok {
+      color: #ff8066;
+    }
+
+    fun render {
+      <Span::tok>{text}</Span>
+    }
+  }
+
+  component Property {
+    property text : String
+
+    style tok {
+      color: #d8b4fe;
+    }
+
+    fun render {
+      <Span::tok>{text}</Span>
+    }
+  }
+
+  component Plain {
+    property text : String
+
+    style tok {
+      color: #e6f7f5;
+    }
+
+    fun render {
+      <Span::tok>{text}</Span>
+    }
+  }
+
+  component Token {
+    property kind : String
+    property text : String
+
+    fun render {
+      {when kind {
+        "kw" => <Keyword text={text} />
+        "ty" => <Type text={text} />
+        "fn" => <Function text={text} />
+        "str" => <Str text={text} />
+        "num" => <Number text={text} />
+        "comment" => <Comment text={text} />
+        "tag" => <Tag text={text} />
+        "prop" => <Property text={text} />
+        _ => <Plain text={text} />
+      }}
+    }
+  }
+}

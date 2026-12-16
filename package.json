@@ -1,0 +1,9 @@
+{
+  "name": "yuai-site-build",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "tree-sitter-wasms": "^0.1.13",
+    "web-tree-sitter": "^0.25.0"
+  }
+}

@@ -1,3 +1,5 @@
+use syntax::Token
+
 component CodeWindow {
   property filename : String
   property sample : String
@@ -42,11 +44,6 @@ component CodeWindow {
     color: #e6f7f5;
   }
 
-  style tok(kind: String) {
-    color: #{kind == "kw" ? "#f4c258" : kind == "ty" ? "#22d3c5" : kind == "fn" ? "#8be9fd" : kind == "str" ? "#7ee787" : kind == "tag" ? "#ff8066" : kind == "comment" ? "#7aa6a3" : "#e6f7f5"};
-    font-weight: #{kind == "kw" || kind == "ty" ? "bold" : "normal"};
-  }
-
   fun render {
     <Box::window>
       <Row::bar>
@@ -60,7 +57,7 @@ component CodeWindow {
           Pending => <Span>"Loading..."</Span>
           Ready(tokens) =>
             {for t of tokens {
-              <Span::tok(t.kind)>{t.text}</Span>
+              <Token kind={t.kind} text={t.text} />
             }}
         }}
       </Code>
