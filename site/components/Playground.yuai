@@ -101,12 +101,15 @@ component Playground {
     color: var(--preview-label);
   }
 
+  style note { color: var(--muted); margin-bottom: 1rem; }
+
   style playground {
     padding-bottom: 5rem;
   }
 
   fun render {
     <Column::playground id="live-demo" yuai:role="region" yuai:label="Playground">
+      <Text::note>"The code shows a compact example. Each interactive preview adds its own controls and styling."</Text>
       <Box::ideWindow>
         <Row::titleBar>
           <Row::leftBar>
@@ -119,11 +122,11 @@ component Playground {
               <Button::fileTab(activeTab == "island-weather") onClick={activeTab = "island-weather"}>"IslandWeather.yuai"</Button>
               <Button::fileTab(activeTab == "presence") onClick={activeTab = "presence"}>"Presence.yuai"</Button>
               <Button::fileTab(activeTab == "todo-list") onClick={activeTab = "todo-list"}>"TodoList.yuai"</Button>
-              <Button::fileTab(activeTab == "notebook") onClick={activeTab = "notebook"}>"Notebook.yuai"</Button>
+              <Button::fileTab(activeTab == "notebook") onClick={activeTab = "notebook"}>"NotebookDemo.yuai"</Button>
               <Button::fileTab(activeTab == "adaptive-card") onClick={activeTab = "adaptive-card"}>"AdaptiveCard.yuai"</Button>
             </Row>
           </Row>
-          <Span::liveBadge>"●  Live"</Span>
+          <Span::liveBadge>"●  Preview"</Span>
         </Row>
 
         <Box::ideBody>
@@ -140,7 +143,7 @@ component Playground {
           </Box>
 
           <Column::previewPane>
-            <Text::previewHeader>{activeTab == "island-weather" ? "LIVE QUERY · PICK AN ISLAND" : activeTab == "presence" ? "STREAM WINDOW · SWITCH ROOMS OR JOIN" : activeTab == "todo-list" ? "COMMAND & INVALIDATION · TOGGLE A TASK" : activeTab == "notebook" ? "MODULES, PROPS & SLOTS · EDIT & SAVE" : "TARGET PREDICATES · SWITCH PLATFORM"}</Text>
+            <Text::previewHeader>{activeTab == "island-weather" ? "SAMPLE FIRST · SWITCH ISLANDS FOR LIVE WEATHER" : activeTab == "presence" ? "SIMULATED STREAM · SWITCH ROOMS OR JOIN" : activeTab == "todo-list" ? "IN-MEMORY TASKS · TOGGLE A TASK" : activeTab == "notebook" ? "MODULES, PROPS & SLOTS · EDIT & SAVE" : "SIMULATED PLATFORM STYLES"}</Text>
             {if activeTab == "island-weather" {
               <WeatherPreview />
             }}

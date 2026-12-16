@@ -1,0 +1,47 @@
+module ui {
+  component Sheet {
+    property title : String
+    property openLabel : String = "Show"
+    state open : Bool = true
+
+    style box(expanded: Bool = true) {
+      padding: #{expanded ? "1rem" : "0.75rem"};
+      gap: 0.75rem;
+      border: 1px solid #a4b9ad;
+    }
+
+    fun render {
+      <Column::box(open)>
+        <Row>
+          <Heading>{title}</Heading>
+          <Button onClick={open = !open}>
+            {open ? "Hide" : openLabel}
+          </Button>
+        </Row>
+        {if open { <slot /> }}
+      </Column>
+    }
+  }
+}
+
+use ui::Sheet
+
+component Notebook {
+  state note : String = "Pack fins & mask"
+  state saved : String = "Pack fins & mask"
+
+  fun render {
+    <Column>
+      <Sheet title="Packing">
+        <Form onSubmit={saved = note}>
+          <Input yuai:label="Packing note" yuai:hint="Press Keep to save"
+            value={note} onInput={v => note = v} />
+          <Button type="submit">"Keep"</Button>
+        </Form>
+      </Sheet>
+      <Sheet title="Saved note" openLabel="Read">
+        <Text yuai:live="polite">{saved}</Text>
+      </Sheet>
+    </Column>
+  }
+}

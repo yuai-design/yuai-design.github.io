@@ -1,6 +1,6 @@
 component Modules {
   fun render {
-    <Reader page="Modules" previous="Styling" back="../styling/" following="Sources and ports" onward="../sources-and-ports/">
+    <Reader>
       <Text>"A namespace comes from a directory or an inline module. Start with one file, then move definitions without changing their callers."</Text>
       <CodeWindow filename="Modules.yuai" sample="modules" />
       <Heading>"Choose the entry"</Heading>

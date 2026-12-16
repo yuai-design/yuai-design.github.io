@@ -1,0 +1,3 @@
+[targets.garnet]
+base = "../../../yuai-target-garnet/garnet.port.yuai"
+packs = ["../../../yuai-target-garnet/garnet-charts.pack.yuai"]

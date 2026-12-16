@@ -1,0 +1,24 @@
+component Values {
+  fun render {
+    <Reader>
+      <Text>"Choose a schema for a record and an enum for a closed set of names. Declare the subject’s enum type to check missing variants in when. A wildcard accepts all remaining values. Validate external data at the source boundary."</Text>
+      <Heading>"Types"</Heading>
+      <Text>"Primitive names in the contract are ID, String, Int, Float, Bool, Unit, Bytes, Handle and Any. Preserve the representation of IDs across every operation. In SharedTask, 7 is a string. Use null for a successful Unit command on the JSON wire."</Text>
+      <Text>"Compose List(T), Map(K, V), Option(T) and Result(T, E). A Signal can refer to QueryState(T) or CommandState(T, E). An optional argument with a default can be omitted. A nullable argument can still be required."</Text>
+      <Heading>"Conditions and lookup"</Heading>
+      <Text>"Null, false, numeric zero, NaN, empty strings, bytes, lists and maps are false in conditions. The idle command signal is false. Other signal references and handles are true. Missing fields and invalid indexes yield null, which displays as empty text."</Text>
+      <Text>"List indexing starts at zero and negative indexes count from the end. Byte indexes must be nonnegative. A map key uses the index’s display string. List and string slice bounds are clamped to the collection and the end is exclusive."</Text>
+      <Heading>"Text"</Heading>
+      <Text>"Use .len or .length, .isEmpty(), .contains(text), .startsWith(prefix), .endsWith(suffix), .replace(from, to), .split(separator), .substring(start, end) or .slice(start, end). .trim(), .toLower() and .toUpper() return transformed strings. Length and slicing count Unicode scalar values, so a combined character can occupy several positions."</Text>
+      <Heading>"Lists"</Heading>
+      <Text>"Read .first, .last, .len and .length. Test .isEmpty() and .contains(value). Use .slice(start, end), .take(n), .skip(n), .reverse(), .push(item) or .append(item) to produce another list. Assign the result to keep it. Use .join(separator), .sum(), .min() and .max() for summaries."</Text>
+      <Text>"Use .map(x => x.name), .flatMap(x => x.items), .filter(x => x.done), .find(x => x.id == id), .any(x => x.done), .all(x => x.done), .sortBy(x => x.name), .sortByDesc(x => x.score) and .reduce(0, (n, x) => n + x.score). Keep transforms pure."</Text>
+      <Heading>"Maps and numbers"</Heading>
+      <Text>"Use .has(key) or .contains(key) for membership. .set(key, value) and .remove(key) return maps. Indexed assignment such as jobs[id] = result updates writable state. Real fields named len or length take precedence over map size."</Text>
+      <Text>"Global helpers include min(a, b), max(a, b), abs(x), floor(x), ceil(x), round(x) and clamp(x, low, high). Numbers also expose .abs(), .floor(), .ceil(), .round(), .clamp(low, high) and .toFixed(places) for formatted text."</Text>
+      <Heading>"Signals"</Heading>
+      <Text>"Read .state, .value and .error. Query and stream signals expose isPending, isReady, isStale and isFailed. Both ready and stale retain a value. Command signals expose isIdle, isRunning, isSucceeded and isFailed. Match the invocation signal to distinguish overlapping requests."</Text>
+      <Link href="../streams/">"Choose latest, window, collect, keyed or fold →"</Link>
+    </Reader>
+  }
+}

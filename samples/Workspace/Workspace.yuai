@@ -1,0 +1,51 @@
+theme {
+  accent: "#006857"
+  when target {
+    scheme(dark) => { accent: "#7ee787" }
+  }
+}
+
+store Tasks {
+  signal count : Int = 0
+  signal summary => "Finished: #{count}"
+  fun finish() { count = count + 1 }
+}
+
+component Badge {
+  style ink { color: $accent; }
+  fun render { <Text::ink>{Tasks.summary}</Text> }
+}
+
+component Main {
+  signal visits = 0
+  signal twice => visits * 2
+  fun render {
+    <Column>
+      <Badge />
+      <Button onClick={Tasks.finish()}>"Finish"</Button>
+      <Button onClick={visits = visits + 1}>"Double: #{twice}"</Button>
+      <Button onClick={Route.go("/history")}>"History"</Button>
+      {if Route.matches("/history") {
+        <Text>{Route.path}</Text>
+        <Button onClick={Route.replace("/")}>"Home"</Button>
+      }}
+    </Column>
+  }
+}
+
+test "shared and local changes" {
+  render Main route "/"
+  click "Finish"
+  expect "Finished: 1"
+  click "Double: 0"
+  expect "Double: 2"
+  navigate "/history"
+  expect "/history"
+}
+
+test "a local change skips the badge" {
+  render Main
+  click "Double: 0"
+  expect "Double: 2"
+  expect_renders <= 3
+}

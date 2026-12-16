@@ -1,7 +1,7 @@
 {
   "PacificWeather.current": {
     "island": "Honolulu, Oʻahu",
-    "region": "HAWAIʻI  •  PACIFIC",
+    "region": "HAWAIʻI  •  SAMPLE",
     "tempC": 27.4,
     "windKmh": 18.2,
     "condition": "Warm Trade Winds"
@@ -1735,7 +1735,215 @@
     },
     {
       "kind": "plain",
-      "text": "\n  }\n}\n"
+      "text": "\n  }\n}\n\n"
+    },
+    {
+      "kind": "kw",
+      "text": "test"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "str",
+      "text": "\"accumulate a bounded window and recover\""
+    },
+    {
+      "kind": "plain",
+      "text": " {\n  "
+    },
+    {
+      "kind": "kw",
+      "text": "render"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "ty",
+      "text": "Presence"
+    },
+    {
+      "kind": "plain",
+      "text": "\n  provide "
+    },
+    {
+      "kind": "ty",
+      "text": "Team"
+    },
+    {
+      "kind": "plain",
+      "text": "."
+    },
+    {
+      "kind": "fn",
+      "text": "online"
+    },
+    {
+      "kind": "plain",
+      "text": "(room: "
+    },
+    {
+      "kind": "str",
+      "text": "\"dock\""
+    },
+    {
+      "kind": "plain",
+      "text": ") "
+    },
+    {
+      "kind": "num",
+      "text": "4"
+    },
+    {
+      "kind": "plain",
+      "text": "\n  provide "
+    },
+    {
+      "kind": "ty",
+      "text": "Team"
+    },
+    {
+      "kind": "plain",
+      "text": "."
+    },
+    {
+      "kind": "fn",
+      "text": "online"
+    },
+    {
+      "kind": "plain",
+      "text": "(room: "
+    },
+    {
+      "kind": "str",
+      "text": "\"dock\""
+    },
+    {
+      "kind": "plain",
+      "text": ") "
+    },
+    {
+      "kind": "num",
+      "text": "5"
+    },
+    {
+      "kind": "plain",
+      "text": "\n  expect "
+    },
+    {
+      "kind": "str",
+      "text": "\"4 / 5\""
+    },
+    {
+      "kind": "plain",
+      "text": "\n  provide_err "
+    },
+    {
+      "kind": "ty",
+      "text": "Team"
+    },
+    {
+      "kind": "plain",
+      "text": "."
+    },
+    {
+      "kind": "fn",
+      "text": "online"
+    },
+    {
+      "kind": "plain",
+      "text": "(room: "
+    },
+    {
+      "kind": "str",
+      "text": "\"dock\""
+    },
+    {
+      "kind": "plain",
+      "text": ") "
+    },
+    {
+      "kind": "str",
+      "text": "\"Offline\""
+    },
+    {
+      "kind": "plain",
+      "text": "\n  expect "
+    },
+    {
+      "kind": "str",
+      "text": "\"Offline\""
+    },
+    {
+      "kind": "plain",
+      "text": "\n  provide "
+    },
+    {
+      "kind": "ty",
+      "text": "Team"
+    },
+    {
+      "kind": "plain",
+      "text": "."
+    },
+    {
+      "kind": "fn",
+      "text": "online"
+    },
+    {
+      "kind": "plain",
+      "text": "(room: "
+    },
+    {
+      "kind": "str",
+      "text": "\"dock\""
+    },
+    {
+      "kind": "plain",
+      "text": ") "
+    },
+    {
+      "kind": "num",
+      "text": "6"
+    },
+    {
+      "kind": "plain",
+      "text": "\n  expect "
+    },
+    {
+      "kind": "str",
+      "text": "\"6 online\""
+    },
+    {
+      "kind": "plain",
+      "text": "\n  input "
+    },
+    {
+      "kind": "str",
+      "text": "\"Room\""
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "str",
+      "text": "\"reef\""
+    },
+    {
+      "kind": "plain",
+      "text": "\n  expect "
+    },
+    {
+      "kind": "str",
+      "text": "\"Connecting...\""
+    },
+    {
+      "kind": "plain",
+      "text": "\n}\n"
     }
   ],
   "CodeSamples.tokens({\"name\":\"notebook\"})": [
@@ -2165,7 +2373,7 @@
     },
     {
       "kind": "plain",
-      "text": " a11y-label="
+      "text": " yuai:label="
     },
     {
       "kind": "str",
@@ -2173,7 +2381,7 @@
     },
     {
       "kind": "plain",
-      "text": " a11y-hint="
+      "text": " yuai:hint="
     },
     {
       "kind": "str",
@@ -2269,7 +2477,7 @@
     },
     {
       "kind": "plain",
-      "text": " a11y-live="
+      "text": " yuai:live="
     },
     {
       "kind": "str",

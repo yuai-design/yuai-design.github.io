@@ -34,10 +34,11 @@ async function hydrateStaticSite() {
   const params = new URL(import.meta.url).searchParams;
   const bundle = params.get("bundle");
   const [, ybcRes, dataRes] = await Promise.all([
-    initWasm(`./wasm/yuai_bg.wasm?v=${params.get("wasm")}`),
+    initWasm({ module_or_path: `./wasm/yuai_bg.wasm?v=${params.get("wasm")}` }),
     fetch(bundle ? `./app.ybc?v=${bundle}` : "./app.ybc"),
     fetch(`./site/data.json?v=${params.get("data")}`),
   ]);
+  if (!ybcRes.ok || !dataRes.ok) throw Error("Missing homepage bundle or fixtures");
   const bundleBytes = new Uint8Array(await ybcRes.arrayBuffer());
   const catalogData = await dataRes.json();
   const snapBytes = decodeBase64(snapEl.textContent || "");
@@ -49,23 +50,6 @@ async function hydrateStaticSite() {
   const roomCounts = { dock: 4, reef: 2, studio: 7 };
   const activeStreams = new Map();
 
-  function emitStreamValue(demandId, value) {
-    const stepOut = JSON.parse(
-      vm.dispatch(
-        JSON.stringify({
-          type: "data_result",
-          demand_id: demandId,
-          ok: true,
-          value,
-        }),
-      ),
-    );
-    updateView(stepOut.patches);
-    if ((stepOut.demands || []).length > 0 || (stepOut.commands || []).length > 0) {
-      runStep({ patches: [], demands: stepOut.demands, commands: stepOut.commands });
-    }
-  }
-
   const sources = {
     PacificWeather: {
       queries: {
@@ -76,12 +60,15 @@ async function hydrateStaticSite() {
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const json = await res.json();
           const cur = json.current || {};
+          if (![cur.temperature_2m, cur.wind_speed_10m, cur.weather_code].every(Number.isFinite)) {
+            throw Error("Incomplete weather observation");
+          }
           return {
             island: meta.label,
             region: meta.region,
-            tempC: cur.temperature_2m ?? 27.0,
-            windKmh: cur.wind_speed_10m ?? 15.0,
-            condition: describeWeatherCode(cur.weather_code ?? 1),
+            tempC: cur.temperature_2m,
+            windKmh: cur.wind_speed_10m,
+            condition: describeWeatherCode(cur.weather_code),
           };
         },
       },
@@ -99,8 +86,9 @@ async function hydrateStaticSite() {
       commands: {
         toggle({ id }) {
           const found = demoTodos.find((t) => String(t.id) === String(id));
-          if (found) found.done = !found.done;
-          return found ? { ...found } : null;
+          if (!found) throw Error("Unknown task");
+          found.done = !found.done;
+          return { ...found };
         },
       },
     },
@@ -114,7 +102,7 @@ async function hydrateStaticSite() {
             const timer = setInterval(() => {
               roomCounts[key] = Math.max(1, roomCounts[key] + dir);
               dir = -dir;
-              emitStreamValue(demandId, roomCounts[key]);
+              dispatch({ type: "data_result", demand_id: demandId, ok: true, value: roomCounts[key] });
             }, 3200);
             activeStreams.set(demandId, () => clearInterval(timer));
           }
@@ -139,110 +127,48 @@ async function hydrateStaticSite() {
     },
   };
 
-  function updateView(patches) {
-    applyPatches(rootEl, patches);
-  }
-
-  async function runStep(initialBatch) {
-    let batch = initialBatch;
-    updateView(batch.patches);
-
-    for (let round = 0; round < 6; round++) {
-      let nextDemands = [...(batch.demands || [])];
-      let nextCommands = [];
-
-      // 1. Execute outbound commands (triggers declarative `invalidates` -> Refresh!)
-      for (const cmd of batch.commands || []) {
-        const fn = sources?.[cmd.source]?.commands?.[cmd.command];
-        try {
-          const value = fn ? await fn(cmd.args || {}) : null;
-          const stepOut = JSON.parse(
-            vm.dispatch(
-              JSON.stringify({
-                type: "command_result",
-                command_id: cmd.command_id,
-                ok: true,
-                value,
-              }),
-            ),
-          );
-          updateView(stepOut.patches);
-          nextDemands.push(...(stepOut.demands || []));
-          nextCommands.push(...(stepOut.commands || []));
-        } catch (err) {
-          const stepOut = JSON.parse(
-            vm.dispatch(
-              JSON.stringify({
-                type: "command_result",
-                command_id: cmd.command_id,
-                ok: false,
-                value: String(err),
-              }),
-            ),
-          );
-          updateView(stepOut.patches);
-        }
+  // Only this demo's effects are bound here. A generation token prevents an
+  // old request from overwriting a newer subscription to the same island.
+  const requests = new Map();
+  function dispatch(event, depth = 0) {
+    if (depth >= 32) throw Error("Playground effects did not settle");
+    const out = JSON.parse(vm.dispatch(JSON.stringify(event)));
+    applyPatches(rootEl, out.patches);
+    if (out.listeners.length || out.routes.length) throw Error("Unexpected playground effect");
+    for (const op of [...out.commands, ...out.demands]) {
+      if (op.op === "unsubscribe") {
+        requests.delete(op.demand_id);
+        activeStreams.get(op.demand_id)?.();
+        activeStreams.delete(op.demand_id);
+        continue;
       }
-
-      // 2. Release cancelled subscriptions
-      for (const unsub of nextDemands.filter((d) => d.op === "unsubscribe")) {
-        const stop = activeStreams.get(unsub.demand_id);
-        if (stop) {
-          stop();
-          activeStreams.delete(unsub.demand_id);
-        }
-      }
-
-      // 3. Resolve subscribed or refreshed demands (queries & live streams)
-      const subs = nextDemands.filter(
-        (d) => d.op === "subscribe" || d.op === "refresh",
-      );
-      if (subs.length === 0 && nextCommands.length === 0) break;
-
-      let followDemands = [];
-      for (const sub of subs) {
-        const fn =
-          sources?.[sub.source]?.streams?.[sub.query] ||
-          sources?.[sub.source]?.queries?.[sub.query];
-        try {
-          const value = fn ? await fn(sub.args || {}, sub.demand_id) : null;
-          const stepOut = JSON.parse(
-            vm.dispatch(
-              JSON.stringify({
-                type: "data_result",
-                demand_id: sub.demand_id,
-                ok: true,
-                value,
-              }),
-            ),
-          );
-          updateView(stepOut.patches);
-          followDemands.push(...(stepOut.demands || []));
-          nextCommands.push(...(stepOut.commands || []));
-        } catch (err) {
-          const stepOut = JSON.parse(
-            vm.dispatch(
-              JSON.stringify({
-                type: "data_result",
-                demand_id: sub.demand_id,
-                ok: false,
-                value: String(err),
-              }),
-            ),
-          );
-          updateView(stepOut.patches);
-        }
-      }
-
-      batch = { patches: [], demands: followDemands, commands: nextCommands };
+      resolve(op, depth).catch(err => console.error("[yuai effect]", err));
     }
   }
 
-  bindEvents(rootEl, (userEvent) => {
-    const out = JSON.parse(vm.dispatch(JSON.stringify(userEvent)));
-    runStep(out);
-  });
+  async function resolve(op, depth) {
+    const write = op.command_id !== undefined;
+    const id = op.demand_id;
+    if (!write) requests.set(id, op);
+    const source = sources[op.source];
+    const fn = write ? source?.commands?.[op.command]
+      : source?.streams?.[op.query] || source?.queries?.[op.query];
+    const reply = write ? { type: "command_result", command_id: op.command_id }
+      : { type: "data_result", demand_id: id };
+    try {
+      if (!fn) throw Error("Unbound playground operation");
+      reply.value = await fn(op.args || {}, id);
+      reply.ok = true;
+    } catch (error) {
+      reply.ok = false;
+      reply.value = String(error);
+    }
+    if (!write && requests.get(id) !== op) return;
+    if (!write) requests.delete(id);
+    dispatch(reply, depth + 1);
+  }
 
+  bindEvents(rootEl, dispatch);
   rootEl.setAttribute("data-yuai-hydrated", "true");
 }
 

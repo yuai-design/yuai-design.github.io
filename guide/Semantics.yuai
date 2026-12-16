@@ -1,0 +1,17 @@
+component Semantics {
+  fun render {
+    <Reader>
+      <Text>"Use unprefixed properties for native inputs. Use the twelve language-owned attributes below to describe intent. The compiler rejects unknown yuai names. Drivers determine which meanings reach the user."</Text>
+      <Heading>"Accessibility"</Heading>
+      <Text><Term>"yuai:role"</Term>" maps to role. "<Term>"yuai:label"</Term>" maps to aria-label. "<Term>"yuai:hint"</Term>" maps to aria-description. "<Term>"yuai:live"</Term>" maps to aria-live. Prefer a visible label when one is available."</Text>
+      <Text><Term>"yuai:expanded"</Term>", "<Term>"yuai:selected"</Term>" and "<Term>"yuai:disabled"</Term>" map to the corresponding aria attributes. Also disable the actual control or reject activation when needed. An accessibility state alone does not enforce behavior."</Text>
+      <Heading>"Testing and identity"</Heading>
+      <Text><Term>"yuai:test-id"</Term>" becomes data-testid. "<Term>"yuai:key"</Term>" is omitted from normal web attributes. Use an explicit loop key such as key item.id to preserve row state. The VM assigns numeric node IDs for dispatch."</Text>
+      <Heading>"Focus and help"</Heading>
+      <Text><Term>"yuai:tooltip"</Term>" becomes title. "<Term>"yuai:autofocus"</Term>" becomes autofocus. "<Term>"yuai:focus-trap"</Term>" becomes data-yuai-focus-trap. A host must implement the trap, move focus into the overlay and restore it when dismissed."</Text>
+      <Heading>"Native implementation"</Heading>
+      <Text>"Map intent on creation, update and removal. Check the accessible tree and keyboard behavior, including after an incremental patch. SwiftUI currently reads a11y-label, a11y-hint and a11y-role. Compose reads a11y-label and a11y-role. The declarative test selectors also use legacy labels. Keep a compatibility mapping where required and verify each control on the real device."</Text>
+      <Link href="https://github.com/yuai-design/yuai/blob/main/src/html.rs">"Compare the HTML mapping ↗"</Link>
+    </Reader>
+  }
+}

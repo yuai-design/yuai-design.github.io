@@ -1,0 +1,25 @@
+component Cli {
+  fun render {
+    <Reader>
+      <Text>"Use "<Term>"yuai --version"</Term>" to record your toolchain and "<Term>"yuai COMMAND --help"</Term>" for flags. Compiling a project loads the entry directory recursively. Keep unrelated examples in separate folders."</Text>
+      <Heading>"Project discovery"</Heading>
+      <Text>"The compiler searches upward from the entry for yuai.toml. Paths are relative to that file. Top-level targets and ports accept arrays of quoted names and paths. A composed [targets.name] section declares a base path and an optional packs array. The section name is a check target alias. Verify configuration paths when a port is missing, because discovery can skip an unreadable or invalid configuration."</Text>
+      <Text>"Pass repeated -p or --port-manifest arguments to compile, check and to-json for explicit definitions, base first. Use project configuration for complete bundles containing executable std adapters. The four built-in check profiles are web, ios, macos and tui."</Text>
+      <Link href="../manifests/">"Copy a project configuration →"</Link>
+      <Heading>"Build and inspect"</Heading>
+      <Text><Term>"compile INPUT [-o DIR]"</Term>" writes stem.ybc, stem.css and stem.manifest.json beside the entry by default. "<Term>"inspect BUNDLE"</Term>" reads a .ybc or full bundle JSON and prints its summary."</Text>
+      <Text><Term>"to-json INPUT [-o FILE] [--port-only]"</Term>" exports source, bytecode or full bundle JSON. Omitting -o writes to stdout. The port-only flag selects the first declared port or pack."</Text>
+      <Text><Term>"spec INPUT [-o FILE]"</Term>" emits Contract Spec v2. "<Term>"codegen INPUT --plugin EXE [-o FILE]"</Term>" runs the external generator. Both accept application source or .ybc."</Text>
+      <Heading>"Check and test"</Heading>
+      <Text><Term>"check INPUT --targets web,ios"</Term>" checks source or .ybc. Omit targets only when project configuration supplies them. The CLI checks a single source first and can fall back to project compilation. Compile and test the project as well."</Text>
+      <Text><Term>"fix INPUT --targets web,tui"</Term>" prints a proposed rewrite. --write applies it. Unfixable properties can still cause failure after a write. Review the diff. "<Term>"test INPUT"</Term>" runs embedded tests from source or .ybc and exits unsuccessfully on failed assertions."</Text>
+      <Heading>"Preview and publish"</Heading>
+      <Text><Term>"dev INPUT [-d DATA] [--port 3000]"</Term>" starts local preview with shared VM state. Restart after changing fixtures. Use a separate host for persistent commands and session isolation."</Text>
+      <Text><Term>"render INPUT [-d DATA]"</Term>" accepts source or .ybc. Choose --driver html or tui, override --form, --scheme, --width and --route, and request --snapshot for HTML or --no-color for terminal output."</Text>
+      <Text><Term>"build-static INPUT -o DIR"</Term>" takes source. Add -d, --title, --description and --hydrate-script as needed. The output includes index.html, app.css, app.ybc and app.spec.json. Copy the browser module and dependencies separately."</Text>
+      <Heading>"Editor tools"</Heading>
+      <Text><Term>"tokenize INPUT --lang yuai"</Term>" returns kind and text pairs. sh, bash, shell and terminal select the shell tokenizer. Other values select Yuai. "<Term>"lsp --targets web,tui"</Term>" serves the Language Server Protocol over stdio."</Text>
+      <Link href="../tooling/">"Interpret diagnostics and preview a fix →"</Link>
+    </Reader>
+  }
+}

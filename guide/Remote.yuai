@@ -1,0 +1,20 @@
+component Remote {
+  fun render {
+    <Reader>
+      <Text>"Keep the VM next to the application and send the shell only what it needs to draw. In this example the server owns Tasks and its VM. The browser owns the DOM. A native shell can consume the same patches if it implements the same node operations."</Text>
+      <Heading>"Start a session"</Heading>
+      <Text>"Use the Node provider from A connected app without the scripted click. Create one provider and session per authenticated client. Load the matching bundle bytes. Call start once and await each input before starting the next. The first batch contains the baseline tree and subsequent data patches."</Text>
+      <CodeWindow filename="session.mjs" sample="session.mjs" />
+      <Text>"The revision belongs to this example’s transport. Yuai supplies the patch list. This small resolver handles the task’s query and command. For ambient listeners or subscriptions use the full output loop. Resolve commands only on the server and authorize writes there."</Text>
+      <Heading>"Connect a browser shell"</Heading>
+      <CodeWindow filename="client.mjs" sample="client.mjs" />
+      <Text>"The application supplies channel. Have start request the initial batch. Send user events over your ordered connection and deliver each response to the receive callback. Return a function that detaches it. Map navigate to host history. On a gap, dispose the old mount and establish a new baseline and revision sequence. Close the server VM when the session expires."</Text>
+      <Heading>"Connect a native shell"</Heading>
+      <Text>"First exchange the supported bundle version, device profile and implemented component set. Initialize the server with that target. Send style and theme tables with the baseline or supply them from the matching bundle. Use stable node IDs for controls and return target_changed on rotation or appearance changes."</Text>
+      <Text>"The local SwiftUI and Compose roots expect concrete hosts. A remote implementation needs a tree store that applies patches and a view adapter that forwards events instead of calling a local VM. A renderer that redraws from snapshots can start with full tree updates and add incremental patches later."</Text>
+      <Heading>"Checkpoint or continue locally"</Heading>
+      <Text>"In a stateless endpoint, verify the client snapshot before passing it to handleEvent and sign the updated bytes. Bind the session to the user and bundle in your own envelope. Reject duplicate writes and expired revisions. For local takeover, settle commands, transfer trusted bytes and reconnect listeners once. Stop the old event producer before accepting local actions."</Text>
+      <Link href="../wire/">"Inspect the exact event fields →"</Link>
+    </Reader>
+  }
+}

@@ -1,9 +1,16 @@
 component Reader {
   property page : String
+  property home : String
   property previous : String
   property back : String
   property following : String
   property onward : String
+  style group {
+    font-size: 0.72rem;
+    color: var(--kicker);
+    letter-spacing: 0.1em;
+    margin: 1rem 0.85rem 0.25rem;
+  }
 
   style header {
     align-items: center;
@@ -65,22 +72,12 @@ component Reader {
   fun render {
     <Column>
       <Row::header>
-        <Link::brand href={page == "Getting started" ? "../" : "../../"}>"Yuai"</Link>
-        <Link href={page == "Getting started" ? "../" : "../../"}>"← Home"</Link>
+        <Link::brand href={home}>"Yuai"</Link>
+        <Link href={home}>"← Home"</Link>
       </Row>
       <Box::layout>
         <Column::menu yuai:role="navigation" yuai:label="Documentation">
-          <Link::chapter(page == "Getting started") href={page == "Getting started" ? "./" : "../"}>"Getting started"</Link>
-          <Link::chapter(page == "Language") href={page == "Getting started" ? "./language/" : "../language/"}>"Language"</Link>
-          <Link::chapter(page == "Components") href={page == "Getting started" ? "./components/" : "../components/"}>"Components"</Link>
-          <Link::chapter(page == "Styling") href={page == "Getting started" ? "./styling/" : "../styling/"}>"Styling"</Link>
-          <Link::chapter(page == "Modules") href={page == "Getting started" ? "./modules/" : "../modules/"}>"Modules"</Link>
-          <Link::chapter(page == "Sources and ports") href={page == "Getting started" ? "./sources-and-ports/" : "../sources-and-ports/"}>"Sources and ports"</Link>
-          <Link::chapter(page == "Streams") href={page == "Getting started" ? "./streams/" : "../streams/"}>"Streams"</Link>
-          <Link::chapter(page == "Testing") href={page == "Getting started" ? "./testing/" : "../testing/"}>"Testing"</Link>
-          <Link::chapter(page == "Tooling") href={page == "Getting started" ? "./tooling/" : "../tooling/"}>"Tooling"</Link>
-          <Link::chapter(page == "Rendering") href={page == "Getting started" ? "./rendering/" : "../rendering/"}>"Rendering"</Link>
-          <Link::chapter(page == "Hosts") href={page == "Getting started" ? "./hosts/" : "../hosts/"}>"Hosts"</Link>
+          <ChapterMenu />
         </Column>
         <Column::article yuai:role="main">
           <Heading::title>{page}</Heading>

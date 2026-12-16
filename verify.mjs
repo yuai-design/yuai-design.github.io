@@ -1,0 +1,129 @@
+import { execFileSync } from "node:child_process";
+import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
+import { resolve, dirname, join } from "node:path";
+import assert from "node:assert/strict";
+import { initSync, YuaiVm, bundle_manifest } from "./wasm/yuai.js";
+import { resolveStep } from "./samples/bindings/resolve.mjs";
+import { draw } from "./samples/bindings/draw.mjs";
+import { tracks } from "./chapters.mjs";
+
+const read = path => readFileSync(path, "utf8");
+const fixture = name => JSON.parse(read("samples/" + name + ".json"));
+
+export async function verifySamples(cli, stage) {
+  const run = (...args) => execFileSync(cli, args, {encoding: "utf8"});
+  initSync({ module: readFileSync("wasm/yuai_bg.wasm") });
+  for (const file of readdirSync("samples/bindings").filter(f => f.endsWith(".mjs"))) {
+    execFileSync(process.execPath, ["--check", "samples/bindings/" + file]);
+  }
+  const plugin = run("codegen", "samples/SharedTask/SharedTask.yuai", "--plugin", "./samples/bindings/names.mjs");
+  assert.match(plugin, /Tasks.current.*Tasks.toggle/);
+  let total = 0, tests = 0;
+  for (const dir of readdirSync("samples", {withFileTypes: true})) {
+    if (!dir.isDirectory() || dir.name === "bindings") continue;
+    const file = `samples/${dir.name}/${dir.name}.yuai`;
+    run("check", file, "--targets", "web,ios,macos,tui");
+    if (dir.name === "Chart") run("check", file, "--targets", "web,garnet");
+    if (dir.name === "Screen") run("check", file, "--targets", "web,screen");
+    if (dir.name === "Widget") run("check", file, "--targets", "basic,dashboard");
+    run("render", file);
+    const result = run("test", file);
+    const count = Number(result.match(/(\d+) passed/)[1]);
+    if (dir.name === "SharedTask") assert(count >= 2);
+    tests += count;
+    total++;
+  }
+  assert.match(run("render", "samples/SharedTask/SharedTask.yuai", "-d", "samples/SharedTask/data.json"), /Pack the maps/);
+  // Verify both the portable fallback and the actual adapter selected by packs.
+  for (const [name, port, pack, marker] of [
+    ["Screen", "screen", "meters", "Gauge"],
+    ["Chart", "garnet", "garnet_charts", "Telemetry.history"],
+  ]) {
+    run("compile", "samples/" + name + "/" + name + ".yuai", "-o", stage);
+    const vm = new YuaiVm(readFileSync(join(stage, name + ".ybc")));
+    try {
+      assert(!vm.take_initial_output().includes(marker));
+      const batch = vm.set_target(JSON.stringify({
+        port, packs: [pack], form: "desktop", scheme: "dark", width: 1024,
+      }));
+      assert(batch.includes(marker), name + " pack did not activate");
+      if (name === "Screen") assert(batch.includes("Picture"), "std adapter missing");
+    } finally { vm.free(); }
+  }
+  for (const manifest of ["screen.port", "meters.pack"]) {
+    const path = "samples/bindings/screen/" + manifest + ".yuai";
+    run("check", path, "--targets", "web,ios,macos,tui");
+    run("test", path);
+    const exported = JSON.parse(run("to-json", path, ...(manifest === "meters.pack"
+      ? ["-p", "samples/bindings/screen/screen.port.yuai"] : [])));
+    assert.equal(exported.ports[0].name, manifest.split(".")[0]);
+  }
+  run("compile", "samples/SharedTask/SharedTask.yuai", "-o", stage);
+  const task = new YuaiVm(readFileSync(join(stage, "SharedTask.ybc")));
+  try {
+    const initial = await resolveStep(task, JSON.parse(task.take_initial_output()));
+    const inserted = initial.patches.find(p => p.op === "append_child" || p.op === "insert_child");
+    let event;
+    assert(inserted, "expected a ready task subtree");
+    const view = draw([inserted.node], input => { event = input; });
+    assert.match(view.text, /Finish/);
+    view.actions[0]();
+    await resolveStep(task, JSON.parse(task.dispatch(JSON.stringify(event))));
+    assert.match(task.render_html(), /Reopen/);
+  } finally { task.free(); }
+
+  function replay(name, events) {
+    run("compile", `samples/${name}/${name}.yuai`, "-o", stage);
+    const vm = new YuaiVm(readFileSync(`${stage}/${name}.ybc`));
+    try {
+      const initial = JSON.parse(vm.take_initial_output());
+      return [initial, ...events.map(e => JSON.parse(vm.dispatch(JSON.stringify(fixture(e)))))];
+    } finally { vm.free(); }
+  }
+  const [initial,, click, reply] = replay("Presence", ["live", "click", "command"]);
+  assert.equal(initial.demands[0].demand_id, fixture("live").demand_id);
+  assert.equal(click.commands[0].command_id, fixture("command").command_id);
+  assert.equal(reply.demands[0].op, "refresh");
+  assert(replay("AdaptiveCard", ["target"])[1].patches.some(p => p.op === "set_style_prop"));
+  assert.match(JSON.stringify(replay("Metrics", ["patch"])[1].patches), /gc-sweep/);
+  console.log(`Verified ${total} projects, 2 manifests, ${tests} tests and 3 event replays`);
+}
+
+export function verifySite() {
+  const files = ["index.html", ...Object.values(tracks).flat().map(([,slug]) => join("docs", slug, "index.html"))];
+  const pages = new Map(files.map(file => [resolve(file), read(file)]));
+  const docs = [...pages.keys()].slice(1);
+  for (const [i, file] of docs.entries()) {
+    const html = pages.get(file);
+    const targets = part => [...part.matchAll(/<a\b[^>]*? href="([^"]+)"/g)].map(([,href]) =>
+      resolve(dirname(file), href.split("#")[0], "index.html"));
+    const menu = html.split('aria-label="Documentation"')[1].split("</div>")[0];
+    const turn = html.split('aria-label="Chapters"')[1].split("</div>")[0];
+    assert.deepEqual(targets(menu), docs, file);
+    assert.deepEqual(targets(turn), [docs[i-1] ?? resolve("index.html"), docs[i+1] ?? resolve("index.html")], file);
+    assert.equal(menu.match(/class="y-Reader-group"/g).length, Object.keys(tracks).length);
+  }
+  let links = 0;
+  for (const [file, html] of pages) {
+    for (const [,ref] of html.matchAll(/<(?:a|link|img|script)\b[^>]*?\s(?:href|src)="([^"]*)"/g)) {
+      if (/^(?:[a-z]+:|\/\/)/i.test(ref)) continue;
+      const [path, id] = ref.split("#");
+      const local = decodeURIComponent(path.split("?")[0]);
+      let dest = local ? resolve(local.startsWith("/") ? "." : dirname(file), local.replace(/^\//, "")) : file;
+      assert(existsSync(dest), `${file}: missing ${ref}`);
+      if (statSync(dest).isDirectory()) dest = join(dest, "index.html");
+      if (dest.endsWith(".html")) assert(pages.has(dest), `${file}: unknown page ${ref}`);
+      if (id) assert(pages.get(dest)?.includes(` id="${id}"`), `${file}: missing fragment ${ref}`);
+      links++;
+    }
+  }
+  const bytes = readFileSync("app.ybc");
+  assert.equal(JSON.parse(bundle_manifest(bytes)).version, 11);
+  const snapshot = read("index.html").match(/id="yuai-snapshot"[^>]*>([^<]+)/)[1];
+  const vm = YuaiVm.restore(bytes, Buffer.from(snapshot, "base64"));
+  try {
+    assert.equal(vm.take_initial_output(), undefined);
+    assert.match(vm.render_html(), /YUAI \/ A META LANGUAGE FOR UI/);
+  } finally { vm.free(); }
+  console.log(`Verified ${pages.size} pages, ${links} internal references and v11 homepage restore`);
+}

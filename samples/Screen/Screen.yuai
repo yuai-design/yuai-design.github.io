@@ -1,0 +1,14 @@
+component Main {
+  fun render {
+    <Column>
+      {when target {
+        port(screen) => <std::Image src="dock.png" alt="Dock" />
+        _ => <Text>"Dock"</Text>
+      }}
+      {when target {
+        pack(meters) => <meters::Gauge value={0.75} />
+        _ => <Text>"75%"</Text>
+      }}
+    </Column>
+  }
+}

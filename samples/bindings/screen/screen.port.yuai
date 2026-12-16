@@ -1,0 +1,30 @@
+port screen {
+  form: desktop
+  capabilities: [pointer]
+  protocols: [a11y, tooltip]
+  global property id: String = null
+  global event click()
+  style_type Length = dimension(px, %)
+  style_group surface { padding: Length; color: color; }
+  provides primitives { Column, Text }
+  normalizes { Heading => Text }
+  provides component Picture {
+    styles: [surface]
+    property uri: String
+    property label: String = ""
+    slot none
+  }
+}
+
+module std {
+  component Image {
+    property src: String
+    property alt: String = ""
+    fun render {
+      {when target {
+        port(screen) => <screen::Picture uri={src} label={alt} />
+        _ => <Text>{alt}</Text>
+      }}
+    }
+  }
+}

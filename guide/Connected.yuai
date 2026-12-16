@@ -1,0 +1,19 @@
+component Connected {
+  fun render {
+    <Reader>
+      <Text>"The first button changed local state. Now let an application own the same task. The view asks for a record and emits a command. Its host decides whether the write succeeds."</Text>
+      <Heading>"Compile a shared task"</Heading>
+      <Text>"Save this file in its own directory. Run "<Term>"yuai test SharedTask.yuai"</Term>" and expect two passing tests. Then run "<Term>"yuai compile SharedTask.yuai"</Term>" to produce SharedTask.ybc beside it."</Text>
+      <CodeWindow filename="SharedTask.yuai" sample="shared" />
+      <Heading>"Run a real provider"</Heading>
+      <Text>"Check out yuai, yuai-source-ts and your task directory as siblings. In yuai-source-ts run "<Term>"npm run build:wasm"</Term>" to prepare the Node module. In the task directory run "<Term>"npm install ../yuai-source-ts"</Term>" and save the following file beside the bundle."</Text>
+      <CodeWindow filename="tasks.mjs" sample="tasks.mjs" />
+      <Text>"Run "<Term>"node tasks.mjs"</Term>". The two true values confirm that the first response offered Finish and the next offered Reopen. The demo finds the server-rendered button by its data-y anchor. An interactive client uses the event binding in the web driver."</Text>
+      <Heading>"Follow one click"</Heading>
+      <Text>"The record ID selects the task. The node ID selects the button. The command ID pairs the write with its reply. When toggle succeeds, the VM requests a fresh current value. The provider returns the updated task and the VM changes the label."</Text>
+      <Text>"The storage behind a real provider must isolate users and validate every write. This example keeps one record in memory for the life of a process. Run it again to start fresh."</Text>
+      <Link href="../providers/">"Implement the same contract in another language →"</Link>
+      <Link href="../drivers/">"Mount a real control →"</Link>
+    </Reader>
+  }
+}

@@ -1,6 +1,6 @@
 component Sources {
   fun render {
-    <Reader page="Sources and ports" previous="Modules" back="../modules/" following="Streams" onward="../streams/">
+    <Reader>
       <Text>"A task shared between devices needs a home outside the view. A source names what the UI can ask for. Ports carry messages between the Yuai virtual machine and the host that does the work."</Text>
       <Heading>"Move ownership to the host"</Heading>
       <Text>"Save this version as SharedTask.yuai. The schema describes one task. The query reads it and the command requests a change by ID. The command declares a task on success and a string on failure."</Text>
@@ -14,10 +14,7 @@ component Sources {
       <CodeWindow filename="Collect.yuai" sample="collect" />
       <Text>"Calling "<Term>"Runtime.gc(pid: 9)"</Term>" returns a reactive "<Term>"Signal"</Term>" scoped to that exact invocation. Store it in a "<Term>"signal"</Term>" (type inferred, or written explicitly as "<Term>"Signal(CommandState(String, Any))"</Term>"), a map inside a loop ("<Term>"jobs[pid] = Runtime.gc(pid: pid)"</Term>"), or pass it to a child component."</Text>
       <Text>"Match the signal with "<Term>"when gc"</Term>" across Idle, Running, Succeeded and Failed, or read fields like "<Term>"gc.isRunning"</Term>". Calling the command again replaces the signal with a fresh ID, so late replies from earlier runs never overwrite newer ones. Use "<Term>"ok"</Term>" and "<Term>"err"</Term>" on the call when completion must trigger another state update."</Text>
-      <Heading>"Target manifests, add-on packs and native components"</Heading>
-      <CodeWindow filename="Chart.yuai" sample="chart" />
-      <Text>"Each target ships a single-file "<Term>".port.yuai"</Term>" manifest declaring its real native components (no invented wrappers), "<Term>"protocols"</Term>", "<Term>"global property"</Term>" / "<Term>"global event"</Term>" contracts, typed "<Term>"style_type"</Term>" and "<Term>"style_group"</Term>" schemas, and portable "<Term>"module std"</Term>" adapters. Add-on UI libraries ship separately as "<Term>"pack <name> for <target>"</Term>" ("<Term>"adwaita"</Term>" for "<Term>"gtk4"</Term>", "<Term>"material3"</Term>" for "<Term>"android"</Term>", "<Term>"garnet_charts"</Term>" for "<Term>"garnet"</Term>")."</Text>
-      <Text>"Combine a base target with zero or more compatible packs in "<Term>"yuai.toml"</Term>" under "<Term>"[targets.<name>]"</Term>" ("<Term>"base = ..."</Term>", "<Term>"packs = [...]"</Term>"). Every ".port.yuai" and ".pack.yuai" file also exports losslessly to JSON via "<Term>"yuai to-json"</Term>" so external drivers and tools can consume the schema without parsing Yuai. Inline "<Term>"widget"</Term>" declarations with a "<Term>"fallback"</Term>" block remain available for ad-hoc host buffers like "<Term>"Handle"</Term>"."</Text>
+      <Link href="../surfaces/">"Choose a renderer and its component contracts →"</Link>
       <Heading>"Bind your own data"</Heading>
       <Text>"Inspect the contract below. Use its schemas and source signatures to implement current and toggle in any of the eight official source packages ("<Term>"yuai-source-crystal"</Term>", "<Term>"yuai-source-ts"</Term>", "<Term>"yuai-source-swift"</Term>", "<Term>"yuai-source-rust"</Term>", "<Term>"yuai-source-jvm"</Term>", "<Term>"yuai-source-go"</Term>", "<Term>"yuai-source-python"</Term>", "<Term>"yuai-source-dotnet"</Term>"). The same interface can point to an in-memory store in a test and a database in production."</Text>
       <Text>"The first command prints the Contract Spec JSON. Run the second with any language codegen plugin on PATH (such as "<Term>"yuai-codegen-ts"</Term>", "<Term>"yuai-codegen-rust"</Term>", "<Term>"yuai-codegen-swift"</Term>" or "<Term>"yuai-codegen-crystal"</Term>")."</Text>
@@ -26,7 +23,7 @@ component Sources {
       <Text>"A plugin reads one JSON contract on standard input and writes generated code to standard output. Use "<Term>"-o"</Term>" to save either spec or codegen output. Both commands accept source or a compiled bundle."</Text>
       <Text>"Look for "<Term>"spec_version"</Term>", "<Term>"entry"</Term>", "<Term>"requires"</Term>", "<Term>"schemas"</Term>" and "<Term>"sources"</Term>". Each source separates queries, streams and commands. Parameters carry a name, type, optional flag and default. Commands also list invalidations."</Text>
       <Text>"Use ID, String, Int, Float, Bool and Unit for common values or name a schema. For binary data choose Bytes or a host-owned Handle. Check how your binding generator maps them. Compose them with "<Term>"List(TaskData)"</Term>", "<Term>"Option(String)"</Term>" or "<Term>"Result(TaskData, String)"</Term>". The spec represents these as nested type objects."</Text>
-      <Text>"Call operations with named arguments. A literal default makes a parameter optional. The VM sends only the arguments written at the call site, so apply omitted defaults in the host. Keep commands in event handlers. Rendering should only describe what the view needs."</Text>
+      <Text>"Call operations with named arguments. A literal default makes a parameter optional. Check the supplied arguments at the host boundary and apply omitted defaults. Keep commands in event handlers. Rendering should only describe what the view needs."</Text>
     </Reader>
   }
 }

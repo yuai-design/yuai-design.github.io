@@ -1,0 +1,19 @@
+component Workspace {
+  fun render {
+    <Reader>
+      <Text>"A visit counter belongs to one component. A finished-task count belongs to every screen that reads it. Make that difference explicit and keep persistent records in the host."</Text>
+      <CodeWindow filename="Workspace.yuai" sample="workspace" />
+      <Heading>"Read and write a signal"</Heading>
+      <Text>"The initializer runs once per mounted instance. The equals sign declares a writable value. The arrow declares a derived value. Click Double twice and its label advances from 0 to 2 to 4. Assigning to twice is a compile error."</Text>
+      <Text>"A derived signal can also hold a query or stream view. Pass a signal as a child property when the child needs to match its lifecycle. Keep the invocation returned by a command in a writable signal to track that particular write."</Text>
+      <Heading>"Share state across screens"</Heading>
+      <Text>"A top-level store owns shared fields and actions. Call Tasks.finish() in an event handler. Its update invalidates the derived summary and the Badge that reads it. A second mounted Badge would see the same count. A separate VM starts with its own store."</Text>
+      <Heading>"Navigate"</Heading>
+      <Text>"Route.go changes the path and emits a navigate operation. Route.replace requests replacement of the current history entry. Let the host update its history and send route_changed with path and params on browser Back or external navigation."</Text>
+      <Text>"Route.matches compares equal numbers of path segments. A colon parameter or a star matches one segment. Matching /tasks/:id does not populate Route.params.id. Supply parameters from the host."</Text>
+      <Heading>"Change the palette"</Heading>
+      <Text>"The theme supplies a default accent and a dark override. In styles use $accent. In expressions read theme.accent. Send target_changed when the system appearance changes. A native driver should resolve the new theme before drawing."</Text>
+      <Text>"Run "<Term>"yuai test Workspace.yuai"</Term>". The test changes shared and local values independently, then simulates an incoming navigation event."</Text>
+    </Reader>
+  }
+}

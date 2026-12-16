@@ -1,0 +1,18 @@
+component Deployment {
+  fun render {
+    <Reader>
+      <Text>"When someone taps Finish, which process decides what to display next? That process runs the VM. Where it draws the button and where it stores the task are separate choices."</Text>
+      <Heading>"Run beside the controls"</Heading>
+      <Text>"A local VM sends patches to the renderer without a network round trip. Bind a local database or call a service for Tasks.current. Offline writes need a local persistence and synchronization policy. A local VM alone cannot make a remote database available offline."</Text>
+      <Heading>"Render the first response"</Heading>
+      <Text>"For a public catalog, resolve fixtures at build time. For a personalized page, start the VM with the request route and resolve the current user’s data on the server. Return HTML with the matching CSS. Stop there for a read-only page."</Text>
+      <Link href="../rendering/">"Publish static HTML or hydrate in Wasm →"</Link>
+      <Heading>"Keep the session on the server"</Heading>
+      <Text>"A shell can send a button event and apply the returned patches. One long-lived VM per session preserves subscriptions. Restoring a signed snapshot per request avoids retaining a live VM between interactions, but requires separate handling for in-flight work. A disconnected shell needs an explicit recovery path."</Text>
+      <Link href="../remote/">"Follow a remote interaction →"</Link>
+      <Heading>"Move the session"</Heading>
+      <Text>"Transfer the matching bundle and snapshot. Restore rebuilds bindings while preserving serialized state. Reattach external resources, update the device profile and reconcile the mounted view. A chart buffer referenced by a process-local handle must be resolved again at the destination."</Text>
+      <Link href="../hosts/">"Plan a safe handoff →"</Link>
+    </Reader>
+  }
+}

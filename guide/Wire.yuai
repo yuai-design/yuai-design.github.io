@@ -1,0 +1,21 @@
+component Wire {
+  fun render {
+    <Reader>
+      <Text>"JSON inputs use a type discriminator. Output operations use op. Every OutputBatch contains patches, demands, commands, listeners and routes, including empty arrays. Apply patches in order and process each follow-up batch."</Text>
+      <Heading>"Inputs"</Heading>
+      <Text><Term>"user_event"</Term>" carries node_id, event and optional payload. "<Term>"host_event"</Term>" uses listener_id and optional payload. Missing payloads default to null. Use numeric node and command IDs and string demand and listener IDs."</Text>
+      <Text><Term>"data_result"</Term>" carries demand_id, ok and value. A successful result can include op append, patch or delta to request incremental delivery. "<Term>"stream_delta"</Term>" takes demand_id, value and op, defaulting to replace. "<Term>"command_result"</Term>" carries command_id, ok and value."</Text>
+      <Text><Term>"route_changed"</Term>" carries route with path and an optional string-to-string params map. "<Term>"target_changed"</Term>" carries target with port, form, scheme, width, capabilities and packs. The last two arrays default to empty."</Text>
+      <CodeWindow filename="target_changed.json" sample="target" />
+      <Heading>"Effects"</Heading>
+      <Text>"A subscribe demand contains demand_id, kind (query or stream), source, query and args. Refresh uses the same fields except kind. Unsubscribe supplies only the demand_id and op. Keep a registry keyed by the supplied ID. For data errors send ok false with the error value."</Text>
+      <Text>"A command carries command_id, source, command and args. A register listener has listener_id, kind and optional spec. Unregister uses its ID. A navigate route operation contains path and replace."</Text>
+      <Heading>"Rendered nodes"</Heading>
+      <Text>"Text has kind text, id and text. An element has kind element, id, tag, style_id, extra_style_ids, style_props, attrs, props, events and children. attrs are display strings. props retain typed values. A byte array uses a $bytes object. A $handle object carries the kind with id and version. Signal objects use $signal values command_idle, command or demand and identifiers for the latter two."</Text>
+      <Heading>"Tree patches"</Heading>
+      <Text><Term>"replace_root"</Term>" carries nodes. "<Term>"replace_node"</Term>" carries node_id and node. "<Term>"remove_node"</Term>" carries node_id. "<Term>"append_child"</Term>" takes parent_id and node. "<Term>"insert_child"</Term>" adds index. "<Term>"move_child"</Term>" carries parent_id, node_id and to_index."</Text>
+      <Text><Term>"set_text"</Term>" carries node_id and text. "<Term>"set_attr"</Term>", "<Term>"set_prop"</Term>" and "<Term>"set_style_prop"</Term>" use node_id, name and value. Their counterparts "<Term>"remove_attr"</Term>", "<Term>"remove_prop"</Term>" and "<Term>"remove_style_prop"</Term>" use node_id and name. Preserve typed values on set_prop."</Text>
+      <Link href="https://github.com/yuai-design/yuai/blob/main/src/protocol.rs">"Read the JSON projections ↗"</Link>
+    </Reader>
+  }
+}

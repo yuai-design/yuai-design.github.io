@@ -1,0 +1,19 @@
+source Telemetry {
+  query history(pid: Int) : Any
+}
+
+component Chart {
+  fun render {
+    <Column yuai:role="region" yuai:label="CPU telemetry">
+      <Heading>"CPU usage"</Heading>
+      {when target {
+        pack(garnet_charts) => {when Telemetry.history(pid: 42) {
+          Pending => <Text>"Loading..."</Text>
+          Ready(rows) => <garnet_charts::TimeSeriesChart series={rows} unit="%" />
+          Failed(err) => <Text>{err}</Text>
+        }}
+        _ => <Text>"Chart unavailable on this target"</Text>
+      }}
+    </Column>
+  }
+}

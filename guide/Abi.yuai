@@ -1,0 +1,19 @@
+component Abi {
+  fun render {
+    <Reader>
+      <Text>"Build the core with "<Term>"cargo build --release --lib"</Term>". Link the matching static or dynamic library and include yuai.h. Pass binary arguments as a byte pointer and size_t length. JSON inputs are NUL-terminated UTF-8 strings. Serialize access to each opaque YuaiVmHandle."</Text>
+      <Heading>"Drive a session"</Heading>
+      <Text>"The function below takes .ybc bytes and reads one compact JSON event per line from stdin. Keep each line under 8192 bytes for this demonstration. It prints the initial batch and every reply. A real application resolves the effects and handles malformed input explicitly."</Text>
+      <CodeWindow filename="embed.c" sample="embed.c" />
+      <Heading>"Initialize and dispatch"</Heading>
+      <Text><Term>"yuai_vm_init(bytes, len, route, &initial)"</Term>" accepts a nullable route. "<Term>"yuai_vm_init_with_target(bytes, len, route, target, &initial)"</Term>" selects the device profile before rendering. Check the handle and free the initial JSON string when consumed."</Text>
+      <Text><Term>"yuai_vm_dispatch(vm, event)"</Term>" returns a batch string. "<Term>"yuai_vm_set_target(vm, target)"</Term>" takes the target JSON directly. "<Term>"yuai_vm_tree_json(vm)"</Term>" returns nodes, styles, style_states, theme, active_demands, active_listeners, route and target."</Text>
+      <Text><Term>"yuai_vm_stats_json(vm)"</Term>" returns total_reconciles, skipped_reconciles, executed_component_renders and skipped_component_renders. Compare these across the same event trace."</Text>
+      <Heading>"Save and restore"</Heading>
+      <Text><Term>"yuai_vm_snapshot(vm, &len)"</Term>" returns binary state. "<Term>"yuai_vm_restore(bundle, bundle_len, snapshot, snapshot_len)"</Term>" returns a handle without an initial output argument. Reconnect external registrations. Snapshot signing and verification take the input pointer and length, secret pointer and length, and output length pointer. Use yuai_snapshot_sign and yuai_snapshot_verify respectively."</Text>
+      <Heading>"Ownership and errors"</Heading>
+      <Text>"The compiler feature exports "<Term>"yuai_compile(source, len, &out_len)"</Term>" for UTF-8 source bytes. Keep borrowed inputs valid for each call. Check returned pointers for null. Release owned strings with yuai_string_free, byte buffers with yuai_bytes_free using the exact returned length, and handles with yuai_vm_free. Never release a buffer twice."</Text>
+      <Link href="https://github.com/yuai-design/yuai/blob/main/include/yuai.h">"Open the C declarations ↗"</Link>
+    </Reader>
+  }
+}

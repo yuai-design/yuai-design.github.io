@@ -1,0 +1,41 @@
+source Team {
+  stream online(room: String = "dock") : Int
+  command join(room: String) : Result(Unit, String)
+    invalidates [online]
+}
+
+component Presence {
+  state room : String = "dock"
+
+  fun render {
+    <Column>
+      <Input a11y-label="Room" value={room}
+        onInput={v => room = v} />
+      {when Team.online(room: room) {
+        Pending => <Text>"Connecting..."</Text>
+        Failed(err) => <Text>{err}</Text>
+        Stale(n) => <Text>"Updating from #{n}..."</Text>
+        Ready(n) => <Text>"#{n} online"</Text>
+      }}
+      <Button onClick={Team.join(room: room)}>
+        "Join"
+      </Button>
+      {when Team.online(room: room).window(3) {
+        Ready(xs) => <Text>"Recent counts  "{xs.join(" / ")}</Text>
+      }}
+    </Column>
+  }
+}
+
+test "accumulate a bounded window and recover" {
+  render Presence
+  provide Team.online(room: "dock") 4
+  provide Team.online(room: "dock") 5
+  expect "4 / 5"
+  provide_err Team.online(room: "dock") "Offline"
+  expect "Offline"
+  provide Team.online(room: "dock") 6
+  expect "6 online"
+  input "Room" "reef"
+  expect "Connecting..."
+}

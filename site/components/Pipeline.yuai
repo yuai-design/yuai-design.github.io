@@ -55,21 +55,21 @@ component Pipeline {
       </Box>
       <Column::steps>
         <Box>
-          <Text::point>"Run on the server or on-device."</Text>
-          <Text>"The portable VM decouples where your UI runs from where it renders. Making web SSR trivial is only half of it: the exact same VM and patch stream can run locally on a phone or desktop, or inside a server-hosted kernel driving native mobile and web shells uniformly from wherever you choose."</Text>
+          <Text::point>"Choose where state lives."</Text>
+          <Text>"Render HTML beside your data, then restore the snapshot in browser Wasm. Or keep the VM on a server and send ordered patches to a shell that speaks its protocol."</Text>
         </Box>
         <Box>
-          <Text::point>"Agree on the data."</Text>
-          <Text>"One source can feed a live count and a rolling history across eight host languages. Each view chooses what to keep while the host opens a single typed subscription—and any event sequence replays deterministically with fixture data."</Text>
+          <Text::point>"Connect your application."</Text>
+          <Text>"Implement reads and writes in your host language. The VM sees only the replies. Replay them with the same events to reproduce a session without a database."</Text>
         </Box>
         <Box>
-          <Text::point>"Bind directly to every platform."</Text>
-          <Text>"Each target ships a single-file .port.yuai manifest of real native components, typed per-component style schemas, add-on library packs (Adwaita, Material 3, Garnet Charts) and portable std adapters."</Text>
+          <Text::point>"Pick the controls."</Text>
+          <Text>"Start with portable primitives and std adapters. Bind native components directly where the driver supports them, or add a library pack such as Adwaita or Material 3."</Text>
         </Box>
       </Column>
       <Row::actions>
         <Link::start href="./docs/">"Start building →"</Link>
-        <Link href="./docs/sources-and-ports/">"Explore sources and ports →"</Link>
+        <Link href="./docs/integrations/">"Explore integrations →"</Link>
       </Row>
     </Box>
   }

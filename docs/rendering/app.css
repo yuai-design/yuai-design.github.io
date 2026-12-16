@@ -36,6 +36,12 @@
   color: var(--y-tok--color);
   font-weight: var(--y-tok--font-weight);
 }
+.y-Reader-group {
+  font-size: 0.72rem;
+  color: var(--kicker);
+  letter-spacing: 0.1em;
+  margin: 1rem 0.85rem 0.25rem;
+}
 .y-Reader-header {
   align-items: center;
   justify-content: space-between;

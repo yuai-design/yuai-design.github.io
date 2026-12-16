@@ -10,9 +10,9 @@ component Main {
     <Column::shell>
       <Navbar />
       <Hero />
-      <Ethos />
-      <Playground />
       <Pipeline />
+      <Playground />
+      <Ethos />
       <components::Footer />
     </Column>
   }

@@ -1,0 +1,9 @@
+pack meters for screen {
+  capabilities: [meter]
+  provides component Gauge {
+    styles: [surface]
+    property value: Float
+    event change(value: Float)
+    slot none
+  }
+}

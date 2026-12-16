@@ -1,0 +1,20 @@
+component Formats {
+  fun render {
+    <Reader>
+      <Text>"A generator needs operation signatures. A renderer needs nodes. A new runtime needs executable instructions. Pick the smallest artifact that answers your question."</Text>
+      <Heading>"Inspect an application"</Heading>
+      <Text><Term>"yuai compile SharedTask.yuai"</Term>" writes SharedTask.ybc, SharedTask.css and SharedTask.manifest.json. The binary is a postcard encoding of the immutable Bundle. It contains definitions for components, functions, stores, sources, styles, ports, targets and tests, plus instructions and inferred requirements. Its current version is 11."</Text>
+      <Text><Term>"yuai inspect SharedTask.ybc"</Term>" prints the summary. Look here for the entry, requirements and names. A summary lacks the executable program."</Text>
+      <Heading>"Read the full representation"</Heading>
+      <Text><Term>"yuai to-json SharedTask.ybc -o task.json"</Term>" exports the full structured bundle. Use the compiled input when you want exactly the program that shipped. Source export first attempts a single-file build and falls back to the project when needed. Lossless describes the compiled representation. Formatting and comments from the source are not reconstructed."</Text>
+      <Text>"Rust can decode Bundle::from_json or Bundle::from_bytes and serialize with to_json_pretty or to_bytes. The C and Wasm initializers consume binary bundle bytes. Check the version and pin compatible runtime and compiler revisions before deployment."</Text>
+      <Heading>"Exchange a target"</Heading>
+      <Text>"Our .port.json and .pack.json companions are complete bundles. They retain executable adapters. For a schema-only consumer use "<Term>"yuai to-json screen.port.yuai --port-only"</Term>". It selects the first port or pack definition. Keep a full export for use with std."</Text>
+      <Heading>"Exchange a contract"</Heading>
+      <Text><Term>"yuai spec SharedTask.ybc"</Term>" projects Contract Spec v2 for binding generators. The static builder names this app.spec.json. Its version is independent of the bundle version."</Text>
+      <Heading>"Move state"</Heading>
+      <Text>"A .ysnap is a postcard state snapshot. Pair it with the same bundle and host resources. The wire protocol uses ordinary JSON events and ordered batches. A node tree is useful for drawing but cannot replace the state required to resume execution."</Text>
+      <Link href="https://github.com/yuai-design/yuai/blob/main/src/ir.rs">"Inspect Bundle, UiNode, Chunk and Op ↗"</Link>
+    </Reader>
+  }
+}

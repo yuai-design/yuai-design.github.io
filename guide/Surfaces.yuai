@@ -1,0 +1,18 @@
+component Surfaces {
+  fun render {
+    <Reader>
+      <Text>"Choose the narrowest dependency that delivers the interaction. A task heading can use a primitive. An illustration can use std::Image. A browser-specific image attribute may justify web::img. A GPU chart can come from a separate pack."</Text>
+      <Heading>"Portable primitives"</Heading>
+      <Text>"Primitives are built into the language. A driver decides how to draw them. Keep a meaningful fallback for a terminal or a narrow screen. A VirtualList describes a collection and leaves virtualization to its driver."</Text>
+      <Heading>"Standard adapters"</Heading>
+      <Text>"All nine base manifests define std::Box, Column, Row, Text, Heading, Button, Image, ScrollView and Dialog. Web also defines Spacer, Span, Code, Link, Input, Select, Option, Checkbox, Toggle, Form, List and Item under std. Inspect each adapter’s properties before composing targets."</Text>
+      <Text>"Load complete manifests through yuai.toml. The compiler combines matching adapter names into branches selected by port or pack. An adapter’s body can use native controls, styles and slots. Check that its driver handles the emitted controls."</Text>
+      <Heading>"Bind a platform control"</Heading>
+      <Text>"Use "<Term>"<web::img src=\"map.png\" />"</Term>" inside a port(web) branch with an alternate label in the fallback. Imports such as "<Term>"use web::img as MapImage"</Term>" make repeated native elements easier to read. Native properties, events, slots and style units come from that component’s manifest."</Text>
+      <Heading>"Add an optional library"</Heading>
+      <CodeWindow filename="Chart.yuai" sample="chart" />
+      <Text>"The Garnet charts contract takes series and unit. Its hover event carries an integer index. This view asks for history only when the pack is active. The driver must register a chart implementation and agree on the shape of the series value with the provider."</Text>
+      <Link href="../manifests/">"Configure the real chart project and write a pack →"</Link>
+    </Reader>
+  }
+}

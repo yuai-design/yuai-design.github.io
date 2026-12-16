@@ -1,0 +1,25 @@
+component Target {
+  fun render {
+    <Reader>
+      <Text>"Start with a renderer for SharedTask. It needs containers, text and a button. Use a native control for the button so keyboard input and focus work with the rest of the app."</Text>
+      <Heading>"Build a baseline"</Heading>
+      <Text>"On replace_root clear old registrations, mount each node recursively and index it by ID. A text node needs an updatable text surface. An element needs a tag factory, children and event registrations. Keep the emitted node ID with the control. Only forward events the node declares."</Text>
+      <Text>"For a declarative toolkit, read yuai_vm_tree_json after dispatch and rebuild from nodes. Preserve identity by ID. This path also supplies resolved theme, styles and style_states. A patch-only client needs those tables separately."</Text>
+      <Heading>"Draw a text control"</Heading>
+      <Text>"For a small tree reader, turn each button into a numbered action. Call draw(tree.nodes, send) with the parsed tree JSON and a function that dispatches an event to the host. Print text. Invoke actions[0]() to press Finish. Resolve the write and refresh, fetch a new tree and draw again. Discard old actions after each draw."</Text>
+      <CodeWindow filename="draw.mjs" sample="draw.mjs" />
+      <Text>"This example flattens unknown containers and skips styling. Only deploy it for the controls it implements. A full driver should also implement disabled state, focus and accessible labels."</Text>
+      <Heading>"Apply changes"</Heading>
+      <Text>"Set typed widget inputs from props. Keep attrs for display strings. Combine style_id with extra_style_ids in order, dynamic style_props and applicable state rules. Recompute on scheme and width changes. Let the toolkit perform focus, hit testing, scrolling and virtualization."</Text>
+      <Text>"Move the existing control on move_child. Recreating an input can lose selection. On removal recursively release children, event bindings and owned resources. On a missing parent or stale revision request a fresh baseline."</Text>
+      <Link href="../wire/">"Look up all thirteen patch shapes →"</Link>
+      <Heading>"Support custom controls"</Heading>
+      <CodeWindow filename="Widget.yuai" sample="widget" />
+      <Text>"Register Meter on dashboard and forward change with a numeric payload. The basic port deliberately omits Meter, so the test sees the fallback. Declare the receiving port in the bundle. When its definition is missing, the VM assumes the host can draw the widget."</Text>
+      <Text>"A widget declaration can provide a fallback body when the active port lacks a widget. Give the native implementation the same property and event names. Use Bytes for small inline data, or map a Handle to a host-owned buffer. Define who invalidates each version and releases the resource."</Text>
+      <Heading>"Prove conformance"</Heading>
+      <Text>"Run the same recording through a patch driver and a tree reader. Compare text and property values after every dispatch. Reorder keyed rows with focus in one field. Verify focus, moved identity, unsubscribe and teardown. Repeat after a snapshot restore and on an unsupported target."</Text>
+      <Link href="https://github.com/yuai-design/yuai-target-web/blob/main/src/dom.mjs">"Inspect the DOM implementation ↗"</Link>
+    </Reader>
+  }
+}

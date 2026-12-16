@@ -1,0 +1,50 @@
+schema TaskData {
+  id: ID
+  title: String
+  done: Bool
+}
+
+source Tasks {
+  query current() : TaskData
+  command toggle(id: ID) : Result(TaskData, String) invalidates [current]
+}
+
+component SharedTask {
+  fun render {
+    <Box>
+      {when Tasks.current() {
+        Pending => <Text>"Loading..."</Text>
+        Failed(err) => <Text>"Error: #{err}"</Text>
+        Ready(task) =>
+          <Column>
+            <Text>{task.title}</Text>
+            <Button onClick={Tasks.toggle(id: task.id)}>
+              {task.done ? "Reopen" : "Finish"}
+            </Button>
+          </Column>
+      }}
+    </Box>
+  }
+}
+
+test "finish and refresh a task" {
+  render SharedTask
+  expect "Loading..."
+  provide Tasks.current { id: "7", title: "Pack the maps", done: false }
+  expect "Finish"
+  click "Finish"
+  reply Tasks.toggle { id: "7", title: "Pack the maps", done: true }
+  provide Tasks.current { id: "7", title: "Pack the maps", done: true }
+  expect "Reopen"
+}
+
+test "recover from a failed read and keep the task after a failed write" {
+  render SharedTask route "/tasks" target web
+  provide_err Tasks.current "Offline"
+  expect "Error: Offline"
+  provide Tasks.current { id: "7", title: "Pack the maps", done: false }
+  click "Finish"
+  reply_err Tasks.toggle "Denied"
+  expect "Finish"
+  expect_not "Reopen"
+}

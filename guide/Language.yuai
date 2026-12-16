@@ -1,13 +1,13 @@
 component Language {
   fun render {
-    <Reader page="Language" previous="Getting started" back="../" following="Components" onward="../components/">
+    <Reader>
       <Text>"Type a search term. The input stores it, the label repeats it and a separate condition decides whether to count its characters."</Text>
       <CodeWindow filename="Filter.yuai" sample="filter" />
       <Heading>"Choose a branch"</Heading>
       <Text>"Braces switch from markup to an expression or a control block. An "<Term>"if"</Term>" can render several nodes and the "<Term>"else"</Term>" is optional. Both "<Term>"if"</Term>" and "<Term>"when"</Term>" also work inside event handlers and pure helper functions, and a "<Term>"when"</Term>" arm in render can wrap multiple sibling nodes in braces. For a single inline value, use "<Term>"condition ? yes : no"</Term>"."</Text>
       <Heading>"Match a value"</Heading>
       <CodeWindow filename="Memory.yuai" sample="memory" />
-      <Text>"The first line reads the route and an optional process ID from the host. The enum names three severity levels. Here the value is a string, so "<Term>"when"</Term>" matches Critical by name. Put "<Term>"_"</Term>" last to catch any other value. Change the second size to 8192 and the helper returns 8 KB."</Text>
+      <Text>"The first rendered line reads the route and an optional process ID from the host. The enum names three severity levels. The state declares Severity. Remove the Info arm and check the file to see the missing variant error. A final wildcard covers remaining variants but can hide future additions. Change the second size to 8192 and the helper returns 8 KB."</Text>
       <Text>"A "<Term>"let"</Term>" gives a local name to an expression. In render, follow it with a semicolon and the node that uses it. In a pure helper the last expression is the result."</Text>
       <Heading>"Read an expression"</Heading>
       <Text>"Use double quotes for strings. In the search label, a hash introduces the expression in braces. Each keystroke updates the text in place. A standalone expression such as "<Term>"{filter}"</Term>" also renders text. A line comment starts with "<Term>"//"</Term>"."</Text>

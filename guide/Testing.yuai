@@ -1,6 +1,6 @@
 component Testing {
   fun render {
-    <Reader page="Testing" previous="Streams" back="../streams/" following="Tooling" onward="../tooling/">
+    <Reader>
       <Text>"Test the view and the write separately. Start with the SharedTask component from Sources and ports. You can exercise its read path without a running service."</Text>
       <Heading>"Supply a known answer"</Heading>
       <Text>"Save this fixture beside SharedTask.yuai. Its key names the source and query. The value has the shape of TaskData."</Text>
@@ -11,14 +11,18 @@ component Testing {
       <Text>"For an interaction test, start a fresh VM with the same target and data. In your host test harness, dispatch a click for the rendered button and inspect the output commands. Expect one Tasks.toggle with id 7 as a string. No database is needed."</Text>
       <Text>"Reply with a successful CommandResult using the emitted command ID. Assert that the output includes a refresh for Tasks.current. Supply the refreshed task with done set to true and check the button label. Repeat with a failed command and check that no refresh was requested."</Text>
       <Heading>"Check what changes"</Heading>
-      <Text>"In Collect, send a failure with code 403 and message Denied. Expect Running before the reply, then Error 403 and Denied. This checks both the observable state and the inline handler."</Text>
+      <Text>"In Collect, send a failure with code 403 and message Denied. Expect the Running state to display Collecting... before the reply, then Error 403 and Denied. This checks both the observable state and the inline handler."</Text>
       <Text>"For a keyed list, start with A and B. Deliver C, B, A and compare node IDs. A and B should retain theirs. Look for an insertion at zero and a move for B. In Panel, open and close the modal and check that the host releases the Escape listener."</Text>
       <Heading>"Make the replay deterministic"</Heading>
       <Text>"Keep the bundle, route, target and input sequence fixed. Capture the initial output and each dispatch result. Compare patches, demands, commands and listeners separately. Read node IDs from the rendered tree and demand and command IDs from their output batches."</Text>
       <Text>"For argument-specific fixtures, "<Term>"yuai render"</Term>" looks up the full demand ID first, then falls back to Source.operation. A missing fixture leaves a fresh demand pending. The CLI resolves up to eight rounds of subscriptions. To test errors or multiple stream updates, dispatch events directly."</Text>
       <Text>"Try the Presence example with two successful updates, a failed result and a recovery. Change rooms and assert one unsubscribe for the previous ID. Restore a snapshot with the same bundle and repeat an input to test that handlers are rebound."</Text>
       <Heading>"Write declarative tests in Yuai"</Heading>
+      <Text>"The stream test step appends an item to a list. Metrics uses this to test several stream views. For a scalar update such as the room count in Presence, use provide so the raw value remains a number. Use provide_err to fail it and provide again to recover."</Text>
       <Text>"You can also declare "<Term>"test \"name\" { ... }"</Term>" blocks directly in a "<Term>".yuai"</Term>" file and run them with "<Term>"yuai test ./App.yuai"</Term>". Steps like "<Term>"render"</Term>", "<Term>"click"</Term>", "<Term>"input"</Term>", "<Term>"submit"</Term>", "<Term>"shortcut"</Term>", "<Term>"provide"</Term>", "<Term>"stream"</Term>", "<Term>"reply"</Term>", "<Term>"reply_err"</Term>", "<Term>"expect"</Term>" and "<Term>"expect_renders <= N"</Term>" exercise the real VM deterministically with zero external harness code."</Text>
+      <Text>"Run yuai test SharedTask.yuai. The two tests in the connected example cover a successful refresh and failed reads and writes. A zero-test result means no assertions ran. Use provide_err for a failed read, expect_not for absent text and navigate for an incoming route change."</Text>
+      <Text>"Start with render Component, optionally followed by route and a quoted path or target and a port name. Unknown targets fall back to the default profile, and a declared port starts with no packs. Check pack activation separately with an explicit host target. Text assertions use substring matching. Render budgets count executed component renders."</Text>
+      <Link href="../connected/">"Read the complete SharedTask tests →"</Link>
     </Reader>
   }
 }

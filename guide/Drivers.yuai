@@ -1,0 +1,49 @@
+component Drivers {
+  fun render {
+    <Reader>
+      <Text>"Each recipe starts with the matching provider from Host languages. Load the same SharedTask.ybc, find Finish, press it once and confirm Reopen. Keep the VM alive across frames. Your toolkit owns controls, focus and resources."</Text>
+      <Link href="../providers/">"Get the provider constructors →"</Link>
+      <Row id="jump" yuai:role="navigation" yuai:label="On this page">
+        <Link href="#web">"Web DOM"</Link>
+        <Link href="#swiftui">"SwiftUI"</Link>
+        <Link href="#compose">"Jetpack Compose"</Link>
+        <Link href="#gtk4">"GTK4"</Link>
+        <Link href="#gpui">"GPUI"</Link>
+        <Link href="#winui">"WinUI 3"</Link>
+        <Link href="#garnet">"Garnet"</Link>
+        <Link href="#ratatui">"Ratatui"</Link>
+      </Row>
+      <Heading id="web">"Web DOM"</Heading>
+      <Text>"For the browser, copy the web Wasm build into wasm/ and src/dom.mjs into the published directory. Serve over HTTP. Use this module with the task resolver from Build a source binding. Call hydrate(resolveStep) once and retain its cleanup function."</Text>
+      <CodeWindow filename="browser.mjs" sample="browser.mjs" />
+      <Text>"For a bundled application the web package also exports "<Term>"hydrateRoot(root, vm, resolveStep, { onRoute })"</Term>". It binds events to the mounted tree. Keep its returned handle for applyBatch, snapshot and destroy. A fresh VM needs its initial batch applied first."</Text>
+      <Link href="https://github.com/yuai-design/yuai-target-web">"Web driver ↗"</Link>
+      <Heading id="swiftui">"SwiftUI"</Heading>
+      <Text>"Compile YuaiView.swift alongside YuaiRuntime.swift and the Swift tasks function. Store the result of tasks(bytes) in a long-lived StateObject and return "<Term>"YuaiRootView(host: host)"</Term>" from the body. The view observes host.nodes and calls sendUserEvent. Test platform-specific tags on device. Unhandled tags use the generic container path."</Text>
+      <Link href="https://github.com/yuai-design/yuai-target-swiftui/blob/main/build.sh">"Apple build script with library and bridging header ↗"</Link>
+      <Heading id="compose">"Jetpack Compose"</Heading>
+      <Text>"Create the Kotlin host once in onCreate. Inside setContent call "<Term>"YuaiRootView(host = host)"</Term>". On a change to scheme or width in dp, call "<Term>"host.setTarget(YuaiComposeTarget.defaultTarget(scheme, widthDp))"</Term>" from a keyed effect. Close in onDestroy."</Text>
+      <Text>"Supply a widgets map keyed by the emitted tag to draw custom nodes. Each ComposeWidgetRenderer receives host, node and styles. Material 3 controls in the driver and activation of the material3 manifest pack are separate concerns."</Text>
+      <Link href="https://github.com/yuai-design/yuai-target-compose/blob/main/Examples/MainActivity.kt">"Compose activity and configuration changes ↗"</Link>
+      <Heading id="gtk4">"GTK4"</Heading>
+      <Text>"Install GTK4 development libraries and enable the gtk4 feature of yuai-target-gtk4. Inside application activation import Gtk4Driver, default_target and gtk4_render::YuaiGtkMount from that crate. Use the Rust tasks helper with "<Term>"default_target(\"light\", 1024)"</Term>"."</Text>
+      <Text>"Create "<Term>"let mount = YuaiGtkMount::new(Gtk4Driver::new(host))"</Term>" and call "<Term>"window.set_child(Some(&mount.container))"</Term>". Retain the mount. For external changes update the driver through mount.driver, release the mutable borrow, then call mount.rebuild(). Check styling after set_scheme and sync_css."</Text>
+      <Link href="https://github.com/yuai-design/yuai-target-gtk4">"GTK4 driver and Linux setup ↗"</Link>
+      <Heading id="gpui">"GPUI"</Heading>
+      <Text>"Enable the gpui feature of yuai-target-gpui. Construct the Rust host with that crate’s "<Term>"default_target(\"dark\", 1440)"</Term>". Import gpui_render::YuaiGpuiView and return "<Term>"YuaiGpuiView::new(GpuiDriver::new(host))"</Term>" from your GPUI view construction closure."</Text>
+      <Text>"Use register_widget before mounting for custom tags. Its renderer receives the node, resolved styles, window and application context and returns an AnyElement. After external updates synchronize styles and notify the view to redraw."</Text>
+      <Link href="https://github.com/yuai-design/yuai-target-gpui">"GPUI view and feature flags ↗"</Link>
+      <Heading id="winui">"WinUI 3"</Heading>
+      <Text>"Read the bundle in a Windows window constructor. Retain "<Term>"_host = Tasks(bytes)"</Term>" and set "<Term>"Content = new YuaiRootView(_host)"</Term>". The control subscribes while loaded and marshals updates to the dispatcher. For a custom control call RegisterWidget and Render with the current snapshot after registration. Dispose _host on Closed."</Text>
+      <Link href="https://github.com/yuai-design/yuai-target-winui/blob/main/Examples/MainWindow.cs">"WinUI window example ↗"</Link>
+      <Heading id="garnet">"Garnet"</Heading>
+      <Text>"Start with the Crystal loop. Read "<Term>"driver.sync!.nodes"</Term>" and walk the tree in your scene builder. Use driver.resolve_styles(node) and driver.resolve_state_styles(node, \"hover\") for visual state. Register a factory by emitted tag with driver.register_widget and invoke the matching widget_factory while mounting."</Text>
+      <Text>"Forward driver.click, input or trigger_shortcut replies to the effect loop. Update resize and set_scheme on device changes. The application owns the scene and any GPU buffers. The charts manifest provides the contract for a chart factory."</Text>
+      <Link href="https://github.com/yuai-design/yuai-target-garnet">"Garnet scene adapter ↗"</Link>
+      <Heading id="ratatui">"Ratatui"</Heading>
+      <Text>"Use the Rust tasks function with "<Term>"yuai_target_ratatui::default_target(\"dark\", 80)"</Term>". Construct "<Term>"let mut ui = RatatuiDriver::new(host)"</Term>". Inside your terminal loop call "<Term>"terminal.draw(|frame| ui.draw(frame))?"</Term>". The application supplies the terminal backend and input loop."</Text>
+      <Text>"Map Tab and Shift+Tab to focus_next and focus_prev. Map Enter to activate_focused, text to send_input_to_focused, and terminal changes to resize in columns. Call sync after external host changes. Restore terminal settings on exit."</Text>
+      <Link href="https://github.com/yuai-design/yuai-target-ratatui">"Ratatui driver ↗"</Link>
+    </Reader>
+  }
+}

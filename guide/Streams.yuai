@@ -1,6 +1,6 @@
 component Streams {
   fun render {
-    <Reader page="Streams" previous="Sources and ports" back="../sources-and-ports/" following="Testing" onward="../testing/">
+    <Reader>
       <Text>"A room’s headcount can change while nobody touches the screen. Declare a stream when the host should keep delivering values for the same subscription."</Text>
       <CodeWindow filename="Presence.yuai" sample="presence" />
       <Heading>"Open a subscription"</Heading>

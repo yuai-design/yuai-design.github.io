@@ -1,0 +1,20 @@
+component Binding {
+  fun render {
+    <Reader>
+      <Text>"A language binding needs two things. It must own a VM for the right lifetime and translate application callbacks into the VM’s event protocol. Implement one read and one write before adding live subscriptions."</Text>
+      <Heading>"Own the runtime"</Heading>
+      <Text>"Choose the C ABI, browser Wasm or Rust Vm. Copy the initial batch before releasing native buffers. Keep the VM handle alive until the last callback completes. Serialize inputs for a single session and apply every returned patch in order."</Text>
+      <Heading>"Resolve the task"</Heading>
+      <Text>"This module handles the two SharedTask operations. The browser recipe passes it the restored VM and a batch. A successful write can produce a new read, so drain replies until the queue is empty. Reject unsupported effects and report a resolution loop instead of dropping work."</Text>
+      <CodeWindow filename="resolve.mjs" sample="resolve.mjs" />
+      <Text>"Use "<Term>"import { resolveStep } from \"./resolve.mjs\""</Term>" and "<Term>"import { hydrate } from \"./browser.mjs\""</Term>" in hydrate.mjs. Call "<Term>"await hydrate(resolveStep)"</Term>" with the static task fixture. The in-memory record must agree with the snapshot at startup."</Text>
+      <Heading>"Add streams"</Heading>
+      <Text>"Index each subscription by the exact demand_id. Record its kind, arguments and disposal function. A refresh lacks kind, so consult the registry before selecting a stream provider. On unsubscribe dispose the producer and discard late callbacks, including callbacks from a previous subscription with the same ID."</Text>
+      <Heading>"Add platform effects"</Heading>
+      <Text>"Register ambient listeners once per listener_id. Return host_event and unregister on removal. Pass navigation intents to the shell. After restore, use the active registrations from the tree projection or your own saved registry when the binding lacks that API."</Text>
+      <Heading>"Test a new binding"</Heading>
+      <Text>"Record an initial batch and replay the Presence example. Compare all five batch arrays after each step. Include a failed provider, two replies in one round, a cancelled stream, a target change and a restored click. Release strings, byte buffers, subscriptions and the VM even on errors."</Text>
+      <Link href="../wire/">"Event and batch reference →"</Link>
+    </Reader>
+  }
+}

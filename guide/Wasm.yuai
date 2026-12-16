@@ -1,0 +1,16 @@
+component Wasm {
+  fun render {
+    <Reader>
+      <Text>"Build the browser module from the core checkout. Run "<Term>"wasm-pack build . --target web --out-dir target/wasm-runtime --no-default-features --features wasm"</Term>". Copy yuai.js and yuai_bg.wasm together. Use wasm-compiler instead of wasm if you need compile_source."</Text>
+      <Heading>"Load a bundle"</Heading>
+      <Text>"Import the default initializer and YuaiVm from the generated module and await the initializer. Use "<Term>"new YuaiVm(bytes, JSON.stringify(route))"</Term>" with a Uint8Array of .ybc bytes. Omit the route for the default. Parse vm.take_initial_output() once and apply its output before accepting events."</Text>
+      <Text><Term>"vm.dispatch(JSON.stringify(event))"</Term>" and "<Term>"vm.set_target(JSON.stringify(target))"</Term>" return JSON strings. Parse each and resolve the resulting effects. set_target takes the descriptor directly. dispatch takes the complete event envelope."</Text>
+      <Heading>"Render and resume"</Heading>
+      <Text><Term>"vm.render_html()"</Term>" returns anchored HTML. "<Term>"vm.render_ssr_fragment(includeSnapshot)"</Term>" adds styles and optionally embeds a snapshot. "<Term>"vm.render_tui(color)"</Term>" returns terminal text. Use bundle_css(bytes) and bundle_manifest(bytes) for CSS and the JSON summary."</Text>
+      <Text><Term>"vm.snapshot()"</Term>" returns bytes. "<Term>"YuaiVm.restore(bytes, snapshot)"</Term>" reconstructs the VM from a matching pair. take_initial_output returns undefined after restore. Keep the server DOM mounted, bind events and reconnect external effects. Free the instance with vm.free() when pending callbacks have stopped."</Text>
+      <Heading>"Compile and authenticate"</Heading>
+      <Text><Term>"compile_source(source)"</Term>" accepts a source string in compiler builds. Use the CLI for filesystem modules. "<Term>"sign_snapshot(snapshot, secret)"</Term>" and "<Term>"verify_snapshot(signed, secret)"</Term>" take byte arrays and return bytes. Keep signing secrets on a trusted server. Handle thrown decode and verification errors before applying any output."</Text>
+      <Link href="../drivers/">"Use the browser hydration module →"</Link>
+    </Reader>
+  }
+}

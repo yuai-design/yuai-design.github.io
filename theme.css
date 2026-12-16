@@ -237,3 +237,18 @@ li p + p { margin-top: .45rem; }
 @media (max-width: 520px) {
   .y-Pipeline-story .y-Pipeline-actions { gap: 1.1rem; flex-direction: column !important; align-items: start; }
 }
+
+.y-Reader-group { text-transform: uppercase; }
+.y-Reader-article, .y-CodeWindow-window { min-width: 0; }
+.y-Reader-article p { overflow-wrap: anywhere; }
+.y-Reader-menu a:hover { color: var(--kicker); background: var(--panel); }
+@media (max-width: 900px) {
+  .y-Reader-layout .y-Reader-menu { max-height: 12rem; overflow-y: auto; }
+  .y-Reader-menu .y-Reader-group { width: 100%; margin: .65rem .52rem .1rem; }
+}
+
+.y-Reader-article #jump, .y-Integrations-paths { flex-wrap: wrap; }
+.y-Reader-article #jump { gap: .35rem 1rem; font-size: .94rem; color: var(--kicker); }
+.y-Reader-article #jump a, .y-Integrations-paths a { text-decoration: underline; text-underline-offset: .23em; }
+.y-Reader-article h1[id] { scroll-margin-top: 2rem; }
+.y-Integrations-pair { display: grid; }

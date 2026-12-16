@@ -1,0 +1,101 @@
+{
+  "spec_version": 2,
+  "entry": "Wire",
+  "requires": {
+    "tags": [
+      "Box",
+      "Code",
+      "Column",
+      "Heading",
+      "Link",
+      "Row",
+      "Span",
+      "Text"
+    ],
+    "styles": [
+      "align-items",
+      "background",
+      "border-bottom",
+      "border-top",
+      "color",
+      "corner-radius",
+      "display",
+      "font-family",
+      "font-size",
+      "font-weight",
+      "gap",
+      "height",
+      "justify-content",
+      "letter-spacing",
+      "line-height",
+      "margin",
+      "margin-left",
+      "margin-top",
+      "max-height",
+      "overflow",
+      "overflow-wrap",
+      "overflow-x",
+      "overflow-y",
+      "padding",
+      "padding-top",
+      "white-space",
+      "width"
+    ],
+    "events": []
+  },
+  "schemas": [
+    {
+      "name": "CodeToken",
+      "fields": [
+        {
+          "name": "kind",
+          "ty": {
+            "kind": "primitive",
+            "name": "String"
+          }
+        },
+        {
+          "name": "text",
+          "ty": {
+            "kind": "primitive",
+            "name": "String"
+          }
+        }
+      ]
+    }
+  ],
+  "enums": [],
+  "widgets": [],
+  "ports": [],
+  "stores": [],
+  "sources": [
+    {
+      "name": "CodeSamples",
+      "queries": [
+        {
+          "name": "tokens",
+          "params": [
+            {
+              "name": "name",
+              "ty": {
+                "kind": "primitive",
+                "name": "String"
+              },
+              "optional": false,
+              "default": null
+            }
+          ],
+          "returns": {
+            "kind": "list",
+            "item": {
+              "kind": "schema",
+              "name": "CodeToken"
+            }
+          }
+        }
+      ],
+      "streams": [],
+      "commands": []
+    }
+  ]
+}
