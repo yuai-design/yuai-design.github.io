@@ -308,6 +308,30 @@ html:has(.y-Reader-header) { scroll-padding-top: 7rem; }
   cursor: pointer;
 }
 #language-picker select:hover { border-color: var(--kicker); }
+.lang-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin-bottom: .35rem;
+}
+.lang-tab {
+  font: inherit;
+  font-size: .84rem;
+  font-weight: 600;
+  padding: .42rem .82rem;
+  border-radius: 999px;
+  border: 1px solid var(--outline);
+  background: transparent;
+  color: var(--option);
+  cursor: pointer;
+}
+.lang-tab:hover { border-color: var(--kicker); color: var(--kicker); transform: none; filter: none; }
+.lang-tab.active, .lang-tab[aria-selected="true"] {
+  background: var(--selected);
+  color: var(--on-selected);
+  border-color: var(--selected);
+}
+[data-examples].enhanced [data-example] > h1 { display: none; }
 @media (max-width: 600px) {
   .y-Reader-header { gap: .6rem; }
   .y-Reader-header > a:last-child { display: none; }
