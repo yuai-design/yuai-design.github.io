@@ -14,7 +14,7 @@ component Main {
   signal left => end > 0 ? max(0, end - now) : held > 0 ? held : duration
   signal brew => left == 0 ? Ready(blend) : end > 0 ? Steeping(seconds: left, blend: blend) : Idle
   signal compact => Target.form == "mobile" || Target.width < 640
-  signal profile => "#{Target.port} · #{Target.scheme} · #{Target.width}"
+  signal progress => floor(20 * (duration - left) / duration)
 
   style tray {
     gap: #{compact ? 10 : 14}px;
@@ -25,7 +25,7 @@ component Main {
   }
 
   render {
-    <Column::tray data-demo="brew" data-blend={blend}>
+    <Column::tray data-demo="brew" data-blend={blend} data-scheme={Target.scheme}>
       {when target {
         Target.port == "tui" => <Heading>"~ ISLAND BREW ~"</Heading>
         Target.port == "ios" => <Heading>"Brew to go"</Heading>
@@ -37,6 +37,9 @@ component Main {
         <Button data-selected={blend == "Hibiscus"} onClick={blend = "Hibiscus"; held = 0; end = 0}>"Hibiscus"</Button>
       </Row>
       <Text data-ui="clock">"#{floor(left / 60)}:#{left % 60 < 10 ? "0" : ""}#{left % 60}"</Text>
+      {if Target.port == "tui" {
+        <Text data-ui="meter">"#{ "████████████████████".slice(0, progress) }#{ "░░░░░░░░░░░░░░░░░░░░".slice(progress) }"</Text>
+      }}
       {when brew {
         Idle => <Text>{held > 0 ? "Paused" : "Ready to brew"}</Text>
         Steeping(s) => <Text>"Steeping #{s.blend}…"</Text>
@@ -52,7 +55,6 @@ component Main {
         }}
         <Button onClick={held = 0; end = 0}>"Reset"</Button>
       </Row>
-      <Text data-ui="profile">{compact ? profile : "Device · #{profile}"}</Text>
     </Column>
   }
 
@@ -61,6 +63,8 @@ component Main {
     send click() <Button>"Start"</Button>
     provide Clock.seconds() 101
     expect "2:59"
+    send target(tui)
+    expect "░░░░░░░░░░░░░░░░░░░░"
     send target(ios)
     expect "2:59"
     send click() <Button>"Pause"</Button>

@@ -1,5 +1,6 @@
+import { mountGlobe } from "./globe.mjs?v=626b4ed4";
 import { applyPatches, bindEvents } from "../dom.mjs?v=e4e1145a";
-import { visitorGlobe } from "./visitors.mjs?v=c7eee9e8";
+import { visitorGlobe } from "./visitors.mjs?v=ff13b661";
 
 const profiles = {
   web: { form: "desktop", width: 1280, capabilities: ["hover", "pointer", "rich_layout"] },
@@ -96,11 +97,20 @@ function createMockSources() {
 
 // Both surfaces use the same VM loop. Queue synchronous stream replies behind
 // the command that produced them so DOM patches follow VM dispatch order.
-export function mountDemo(vm, root, terminal, port = "web") {
+export function mountDemo(vm, root, port = "web") {
   const sources = createMockSources();
   const scheme = matchMedia("(prefers-color-scheme: dark)");
   const queue = [];
   let busy = false, mounted = false;
+  let globe;
+  function syncGlobe() {
+    const element = root.querySelector('[data-ui="globe"]');
+    if (globe?.element !== element) {
+      globe?.destroy();
+      globe = element ? mountGlobe(element) : null;
+    }
+    globe?.sync();
+  }
   function send(event) {
     queue.push(event);
     if (busy) return;
@@ -119,7 +129,7 @@ export function mountDemo(vm, root, terminal, port = "web") {
         }
       }
       if (queue.length) throw Error("Too many source replies");
-      if (port === "tui") terminal.textContent = vm.render_tui(false);
+      if (mounted) syncGlobe();
     } finally { busy = false; }
   }
   function target(next) {
@@ -130,10 +140,8 @@ export function mountDemo(vm, root, terminal, port = "web") {
     }))));
     root.innerHTML = vm.render_html();
     root.dataset.port = port;
-    // Keep the real VM controls operable alongside the terminal transcript.
-    terminal.hidden = port !== "tui";
-    root.hidden = port === "tui" && !root.querySelector('[data-demo="brew"]');
     mounted = true;
+    syncGlobe();
   }
   const refresh = () => target(port);
   send(JSON.parse(vm.take_initial_output() || "{}"));
@@ -143,6 +151,7 @@ export function mountDemo(vm, root, terminal, port = "web") {
   return {
     target,
     destroy() {
+      globe?.destroy();
       unbind();
       scheme.removeEventListener("change", refresh);
       sources.close();

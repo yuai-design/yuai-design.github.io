@@ -392,27 +392,11 @@ html, body {
 
 .pg-preview-frame.is-stale { opacity: 0.55; }
 
-.pg-preview-frame.is-ios {
-  max-width: 393px;
-  border-radius: 34px;
-  border: 6px solid #1e2d32;
-  padding: 22px 16px;
-}
-
-.pg-preview-frame.is-tui {
-  background: #0b1417;
-  color: #d7f5ee;
-  border-color: #1f3940;
-  font-family: var(--mono);
-}
-
-.pg-tui {
-  margin: 0;
-  font-family: var(--mono);
-  font-size: 13px;
-  line-height: 1.45;
-  white-space: pre-wrap;
-  color: #d7f5ee;
+.pg-preview-frame:is(.is-ios,.is-tui) {
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
 }
 
 /* Sensible defaults for unstyled Yuai primitives inside preview */

@@ -154,7 +154,7 @@ export function verifySite() {
     assert.deepEqual(targets(turn), [docs[i-1] ?? resolve("index.html"), docs[i+1] ?? resolve("index.html")], file);
   }
   execFileSync(process.execPath, ["--check", "docs.js"]);
-  for (const module of ["hydrate", "playground/playground", "playground/runtime", "playground/visitors"]) {
+  for (const module of ["hydrate", "playground/playground", "playground/runtime", "playground/visitors", "playground/globe", "playground/land"]) {
     execFileSync(process.execPath, ["--check", module + ".mjs"]);
   }
   const editorPage = resolve("playground/index.html");
@@ -200,13 +200,17 @@ export function verifySite() {
     }
     const sample = new YuaiVm(Buffer.from(catalog.bundles[id], "base64"));
     try {
-      assert(sample.render_html().includes(`data-demo="${id}"`));
+      assert(sample.render_html().includes(id === "visitors" ? 'data-ui="visitors"' : `data-demo="${id}"`));
       if (id === "brew") {
         for (const [port, form, width, label] of [
           ["ios", "mobile", 390, "Brew to go"], ["tui", "terminal", 80, "ISLAND BREW"], ["web", "desktop", 1280, "Island brew"],
         ]) {
           sample.set_target(JSON.stringify({port, form, width, scheme: "light", capabilities: []}));
           assert(sample.render_tui(false).includes(label));
+          const html = sample.render_html();
+          assert(html.includes(label) && html.includes("Start") && html.includes("Reset"));
+          assert(!html.includes("Device ·") && !html.includes('data-ui="profile"'));
+          assert.equal(html.includes('data-ui="meter"'), port === "tui");
         }
       }
     } finally { sample.free(); }

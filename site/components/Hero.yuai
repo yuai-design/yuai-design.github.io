@@ -56,7 +56,7 @@ component Hero {
       <Text::lead>"Compile one interface into a portable bundle. Run it in a browser, a native app or a terminal. The same deterministic VM can start on your server and pick up on a device."</Text>
       <Row::actions>
         <Link::primaryLink href="./docs/">"Quick start →"</Link>
-        <Link::ghostLink href="#live-demo">"Try the demos ↓"</Link>
+        <Link::ghostLink href="#live-demo">"Try it live ↓"</Link>
       </Row>
     </Column>
   }

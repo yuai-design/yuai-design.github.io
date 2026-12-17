@@ -5,7 +5,7 @@ import initWasm, {
   compile_source,
   tokenize_yuai_json,
 } from "../wasm-playground/yuai.js?v=2429086a";
-import { mountDemo } from "./runtime.mjs?v=266ab98f";
+import { mountDemo } from "./runtime.mjs?v=1a3e671c";
 
 const BLANK_DEMO = {
   id: "blank",
@@ -103,7 +103,6 @@ async function main() {
   const problemsList = document.getElementById("problems-list");
   const previewFrame = document.getElementById("preview-frame");
   const previewRoot = document.getElementById("preview-root");
-  const tuiOutput = document.getElementById("tui-output");
   const errorBanner = document.getElementById("error-banner");
   const liveCss = document.getElementById("yuai-live-css");
   const shareBtn = document.getElementById("share-btn");
@@ -112,7 +111,7 @@ async function main() {
 
   let demos = [BLANK_DEMO];
   try {
-    const res = await fetch("./demos.json?v=f5e54df2");
+    const res = await fetch("./demos.json?v=9e203786");
     if (res.ok) {
       demos = [...(await res.json()), BLANK_DEMO];
     }
@@ -229,7 +228,7 @@ async function main() {
       liveCss.textContent = bundle_css(bytes);
       session?.destroy();
       session = null;
-      session = mountDemo(new YuaiVm(bytes), previewRoot, tuiOutput, activeTarget);
+      session = mountDemo(new YuaiVm(bytes), previewRoot, activeTarget);
     } catch (err) {
       errorBanner.hidden = false;
       errorBanner.textContent = String(err);

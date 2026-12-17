@@ -1,8 +1,8 @@
 {
   "bundles": {
     "tasks": "DQRNYWluAAgGQnV0dG9uBkNvbHVtbgRGb3JtB0hlYWRpbmcFSW5wdXQDUm93BFNwYW4EVGV4dAADBWNsaWNrBWlucHV0BnN1Ym1pdAIEVGFzawMCaWQCSUQFdGl0bGUGU3RyaW5nBGRvbmUEQm9vbAVCb2FyZAIFaXRlbXMKTGlzdChUYXNrKQZhY3RpdmUDSW50AQZGaWx0ZXIDA0FsbAZBY3RpdmUERG9uZQAAAAAAAAABBVRhc2tzAQRsaXN0AAVCb2FyZAAFA2FkZAEFdGl0bGUGU3RyaW5nABRSZXN1bHQoVW5pdCwgU3RyaW5nKQEEbGlzdAZ0b2dnbGUBAmlkAklEABRSZXN1bHQoVW5pdCwgU3RyaW5nKQEEbGlzdAZyZW5hbWUCAmlkAklEAAV0aXRsZQZTdHJpbmcAFFJlc3VsdChVbml0LCBTdHJpbmcpAQRsaXN0BnJlbW92ZQECaWQCSUQAFFJlc3VsdChVbml0LCBTdHJpbmcpAQRsaXN0BG1vdmUDAmlkAklEAARzdGVwA0ludAAIZmlsdGVyZWQEQm9vbAAUUmVzdWx0KFVuaXQsIFN0cmluZykBBGxpc3QCBE1haW4AAwVkcmFmdANBbnkBAQAEAAZmaWx0ZXIGRmlsdGVyAQEBA0FsbANhZGQDQW55AQEnBVRhc2tzA2FkZAIFYm9hcmQDQW55AQEpBVRhc2tzBGxpc3QAAAZjYW5BZGQDQW55AQgBBWRyYWZ0HQR0cmltAAAEABABA2FkZBEHUnVubmluZxYXAAAAAQIGQ29sdW1uAAABCWRhdGEtZGVtbwEABAV0YXNrcwAEAgNSb3cAAAEHZGF0YS11aQEABAdoZWFkaW5nAAICB0hlYWRpbmcAAAAAAQAMSXNsYW5kIHBsYW5zAwEBBWJvYXJkAQIFUmVhZHkBAWIBAgRUZXh0AAAAAAEBCAEBYgUGYWN0aXZlAAQLIGFjdGl2ZSDCtyABAWIFBWl0ZW1zBQNsZW4ABAYgdG90YWwZBAIERm9ybQAAAQdkYXRhLXVpAQAECGNvbXBvc2VyAQZzdWJtaXQACgEGY2FuQWRkGgkBBWRyYWZ0HQR0cmltACgDYWRkAQV0aXRsZTAABAADBWRyYWZ0GwoAAAICBUlucHV0AAADBXZhbHVlAQEFZHJhZnQKeXVhaTpsYWJlbAEABAhOZXcgdGFzawtwbGFjZWhvbGRlcgEABA5XaGF04oCZcyBuZXh0PwEFaW5wdXQBBWV2ZW50AgEFZXZlbnQDBWRyYWZ0AAIGQnV0dG9uAAACBHR5cGUBAAQGc3VibWl0CGRpc2FibGVkAgEGY2FuQWRkFgABAANBZGQCA1JvdwAAAQdkYXRhLXVpAQAEB2Nob2ljZXMAAwIGQnV0dG9uAAABDWRhdGEtc2VsZWN0ZWQCAQZmaWx0ZXIRA0FsbAEFY2xpY2sAAgEDQWxsAwZmaWx0ZXIBAANBbGwCBkJ1dHRvbgAAAQ1kYXRhLXNlbGVjdGVkAgEGZmlsdGVyEQZBY3RpdmUBBWNsaWNrAAIBBkFjdGl2ZQMGZmlsdGVyAQAGQWN0aXZlAgZCdXR0b24AAAENZGF0YS1zZWxlY3RlZAIBBmZpbHRlchEERG9uZQEFY2xpY2sAAgEERG9uZQMGZmlsdGVyAQAERG9uZQMBAQVib2FyZAMCB1BlbmRpbmcAAQIEVGV4dAAAAAABAAxVbnBhY2tpbmfigKYCBkZhaWxlZAEBZQECBFRleHQAAAAAAQEBAQFlAgVSZWFkeQEBYgECBkNvbHVtbgAAAQdkYXRhLXVpAQAEBHJvd3MAAgYEaXRlbQIBAWIFBWl0ZW1zAQIBBGl0ZW0FAmlkAQcIAQZmaWx0ZXIRA0FsbAEGZmlsdGVyEQREb25lAQRpdGVtBQRkb25lDxgBCAdUYXNrUm93AAACBHRhc2sBAQRpdGVtCGZpbHRlcmVkAwEGZmlsdGVyEQNBbGwWAAAABxcBAWIFBWl0ZW1zBQNsZW4AAgAPAQZmaWx0ZXIRBkFjdGl2ZQEBYgUGYWN0aXZlAAIADxcYAQZmaWx0ZXIRBERvbmUBAWIFBmFjdGl2ZQEBYgUFaXRlbXMFA2xlbg8XGAECBFRleHQAAAAAAQARTm90aGluZyBoZXJlIHlldC4AB1Rhc2tSb3cCBHRhc2sEVGFzawAIZmlsdGVyZWQEQm9vbAEBAAEABgdlZGl0aW5nA0FueQEBAAEABXRpdGxlA0FueQEBAAQABnJlbmFtZQNBbnkBAScFVGFza3MGcmVuYW1lBnRvZ2dsZQNBbnkBAScFVGFza3MGdG9nZ2xlBnJlbW92ZQNBbnkBAScFVGFza3MGcmVtb3ZlBG1vdmUDQW55AQEnBVRhc2tzBG1vdmUAAAAAAQcBAQdlZGl0aW5nAQIERm9ybQAAAQdkYXRhLXVpAQAECGNvbXBvc2VyAQZzdWJtaXQACAEEdGFzawUCaWQBBXRpdGxlHQR0cmltACgGcmVuYW1lAgJpZAV0aXRsZTAAAQADB2VkaXRpbmcDAgVJbnB1dAAAAgV2YWx1ZQEBBXRpdGxlCnl1YWk6bGFiZWwBAAQKVGFzayB0aXRsZQEFaW5wdXQBBWV2ZW50AgEFZXZlbnQDBXRpdGxlAAIGQnV0dG9uAAACBHR5cGUBAAQGc3VibWl0CGRpc2FibGVkBAEFdGl0bGUdBHRyaW0AAAQADwABAARTYXZlAgZCdXR0b24AAAEEdHlwZQEABAZidXR0b24BBWNsaWNrAAIAAQADB2VkaXRpbmcBAAZDYW5jZWwBAgNSb3cAAAIHZGF0YS11aQEABAR0YXNrCWRhdGEtZG9uZQIBBHRhc2sFBGRvbmUABQIGQnV0dG9uAAABCGRpc2FibGVkAgEGdG9nZ2xlEQdSdW5uaW5nAQVjbGljawADAQR0YXNrBQJpZCgGdG9nZ2xlAQJpZAIBBgEEdGFzawUEZG9uZRoFAAQD4pyTGwYABAPil4sCBFNwYW4AAAAAAQECAQR0YXNrBQV0aXRsZQIGQnV0dG9uAAABCnl1YWk6bGFiZWwBAAQHTW92ZSB1cAEFY2xpY2sABgEEdGFzawUCaWQAAgIOAQhmaWx0ZXJlZCgEbW92ZQMCaWQEc3RlcAhmaWx0ZXJlZAEAA+KGkQIGQnV0dG9uAAABCnl1YWk6bGFiZWwBAAQJTW92ZSBkb3duAQVjbGljawAFAQR0YXNrBQJpZAACAgEIZmlsdGVyZWQoBG1vdmUDAmlkBHN0ZXAIZmlsdGVyZWQBAAPihpMCBkJ1dHRvbgAAAQp5dWFpOmxhYmVsAQAEBkRlbGV0ZQEFY2xpY2sAAwEEdGFzawUCaWQoBnJlbW92ZQECaWQBAALDlwIGQnV0dG9uAAABCnl1YWk6bGFiZWwBAAQERWRpdAEFY2xpY2sABQEEdGFzawUFdGl0bGUDBXRpdGxlAAEBAwdlZGl0aW5nAQAD4pyOAgEETWFpbgphZGQgYSBwbGFuBQAETWFpbgAAAAAAAAAFBVRhc2tzBGxpc3QACQIGYWN0aXZlAgAFaXRlbXMIAAEAAgVpbnB1dAEEBEhpa2UFSW5wdXQAAAAAAgZzdWJtaXQABEZvcm0AAAAABAEFVGFza3MDYWRkAQV0aXRsZQQESGlrZQABB1Rhc2tSb3clcmVuYW1lIGEgdGFzayB3aXRob3V0IGNoYW5naW5nIGl0cyBJRAUAB1Rhc2tSb3cAAQR0YXNrCQMEZG9uZQEAAmlkBAE3BXRpdGxlBAdTdW5yaXNlAAAAAAACBWNsaWNrAAZCdXR0b24AAAEAAAAAAQPinI4AAgVpbnB1dAEEBlN1bnNldAVJbnB1dAAAAAACBnN1Ym1pdAAERm9ybQAAAAAEAQVUYXNrcwZyZW5hbWUCAmlkBAE3BXRpdGxlBAZTdW5zZXQA",
-    "visitors": "DQRNYWluAAcDQm94BkJ1dHRvbgZDb2x1bW4HSGVhZGluZwNSb3cEU3BhbgRUZXh0AAEFY2xpY2sCB1Zpc2l0b3IGAmlkAklEBG5hbWUGU3RyaW5nBGNpdHkGU3RyaW5nBmF2YXRhcgZTdHJpbmcEc3BvdAZTdHJpbmcGd2F2aW5nBEJvb2wJR2F0aGVyaW5nAgZwZW9wbGUNTGlzdChWaXNpdG9yKQhncmVldGluZwZTdHJpbmcAAAAAAAAAAQxWaXNpdG9yR2xvYmUAAQh2aXNpdG9ycwAJR2F0aGVyaW5nAQR3YXZlAQdtZXNzYWdlBlN0cmluZwAUUmVzdWx0KFVuaXQsIFN0cmluZykAAQRNYWluAAEEd2F2ZQNBbnkBAScMVmlzaXRvckdsb2JlBHdhdmUBBWdsb2JlA0FueQEBKQxWaXNpdG9yR2xvYmUIdmlzaXRvcnMAAAAAAAECBkNvbHVtbgAAAQlkYXRhLWRlbW8BAAQIdmlzaXRvcnMAAQMBAQVnbG9iZQMCB1BlbmRpbmcAAQIEVGV4dAAAAAABABJGaW5kaW5nIGZyaWVuZHPigKYCBkZhaWxlZAEBZQECBFRleHQAAAAAAQEBAQFlAgVSZWFkeQEFc2NlbmUBAgZDb2x1bW4AAAEHZGF0YS11aQEABAlnYXRoZXJpbmcABAIDUm93AAABB2RhdGEtdWkBAAQHaGVhZGluZwACAgdIZWFkaW5nAAAAAAEAEkFjcm9zcyB0aGUgUGFjaWZpYwIEVGV4dAAAAAABAQUBBXNjZW5lBQZwZW9wbGUFA2xlbgAEBSBoZXJlGQICA0JveAAAAQdkYXRhLXVpAQAEBWdsb2JlAAEGBnBlcnNvbgIBBXNjZW5lBQZwZW9wbGUBAgEGcGVyc29uBQJpZAECBkNvbHVtbgAAAwdkYXRhLXVpAQAEA3BpbglkYXRhLXNwb3QCAQZwZXJzb24FBHNwb3QLZGF0YS13YXZpbmcCAQZwZXJzb24FBndhdmluZwADAgRUZXh0AAAAAAEBBwEGcGVyc29uBQZ3YXZpbmcaBQAEBPCfkYsbBwEGcGVyc29uBQZhdmF0YXICBFNwYW4AAAAAAQECAQZwZXJzb24FBG5hbWUCBFNwYW4AAAAAAQECAQZwZXJzb24FBGNpdHkCBFRleHQAAAIHZGF0YS11aQEABAV0b2FzdAl5dWFpOmxpdmUBAAQGcG9saXRlAAEBAgEFc2NlbmUFCGdyZWV0aW5nAgZCdXR0b24AAAIHZGF0YS11aQEABAdwcmltYXJ5CGRpc2FibGVkAgEEd2F2ZREHUnVubmluZwEFY2xpY2sAAgAEBkFsb2hhISgEd2F2ZQEHbWVzc2FnZQEACVdhdmUg8J+RiwEBBE1haW4Rd2F2ZSB0byB0aGUgZ2xvYmUEAARNYWluAAAAAAAAAAUMVmlzaXRvckdsb2JlCHZpc2l0b3JzAAkCCGdyZWV0aW5nBAVBbG9oYQZwZW9wbGUIAAEAAgVjbGljawAGQnV0dG9uAAABAAAAAAEJV2F2ZSDwn5GLAAQBDFZpc2l0b3JHbG9iZQR3YXZlAQdtZXNzYWdlBAZBbG9oYSEA",
-    "brew": "DQRNYWluAAUGQnV0dG9uBkNvbHVtbgdIZWFkaW5nA1JvdwRUZXh0AQNnYXABBWNsaWNrAAEJQnJld1N0YXRlAwRJZGxlCFN0ZWVwaW5nBVJlYWR5AgVSZWFkeQEFYmxlbmQGU3RyaW5nCFN0ZWVwaW5nAgdzZWNvbmRzA0ludAVibGVuZAZTdHJpbmcAAAAAAAABBUNsb2NrAAEHc2Vjb25kcwADSW50AAEETWFpbgADBWJsZW5kA0FueQEBAAQES29uYQNlbmQDQW55AQEAAgAEaGVsZANBbnkBAQACAAcIZHVyYXRpb24DQW55AQ0BBWJsZW5kAAQES29uYQ8aBgAC6AIbDQEFYmxlbmQABAZNYXRjaGEPGgwAArQBGw0AAuADBXRpY2tzA0FueQEBKQVDbG9jawdzZWNvbmRzAAADbm93A0FueQEHAQV0aWNrcxEFUmVhZHkaBgEFdGlja3MFBXZhbHVlGwcAAgAEbGVmdANBbnkBEQEDZW5kAAIAFBoKAAIAAQNlbmQBA25vdwocA21heAIbEQEEaGVsZAACABQaEAEEaGVsZBsRAQhkdXJhdGlvbgRicmV3A0FueQEZAQRsZWZ0AAIADxoKAAQHdmFyaWFudAAEBVJlYWR5AAQFdmFsdWUBBWJsZW5kCAIbGQEDZW5kAAIAFBoYAAQHdmFyaWFudAAECFN0ZWVwaW5nAAQFdmFsdWUABAdzZWNvbmRzAQRsZWZ0AAQFYmxlbmQBBWJsZW5kCAIIAhsZAQRJZGxlB2NvbXBhY3QDQW55AQcqBGZvcm0ABAZtb2JpbGUPKgV3aWR0aAACgAoSGAdwcm9maWxlA0FueQEGKgRwb3J0AAQEIMK3ICoGc2NoZW1lAAQEIMK3ICoFd2lkdGgZBQAAAQR0cmF5C3ktTWFpbi10cmF5AAEDZ2FwAQcBB2NvbXBhY3QaBAACFBsFAAIcAAQCcHgZAgIBA2lvcwEDZ2FwAAQxOHB4AQN0dWkBA2dhcAABMQABAgZDb2x1bW4BBHRyYXkAAAIJZGF0YS1kZW1vAQAEBGJyZXcKZGF0YS1ibGVuZAEBBWJsZW5kAAYEAwEDdHVpAQIHSGVhZGluZwAAAAABAA9+IElTTEFORCBCUkVXIH4BA2lvcwECB0hlYWRpbmcAAAAAAQAKQnJldyB0byBnbwABAgdIZWFkaW5nAAAAAAEAC0lzbGFuZCBicmV3AgNSb3cAAAEHZGF0YS11aQEABAdjaG9pY2VzAAMCBkJ1dHRvbgAAAQ1kYXRhLXNlbGVjdGVkAwEFYmxlbmQABARLb25hDwEFY2xpY2sABgAEBEtvbmEDBWJsZW5kAAIAAwRoZWxkAAIAAwNlbmQBAARLb25hAgZCdXR0b24AAAENZGF0YS1zZWxlY3RlZAMBBWJsZW5kAAQGTWF0Y2hhDwEFY2xpY2sABgAEBk1hdGNoYQMFYmxlbmQAAgADBGhlbGQAAgADA2VuZAEABk1hdGNoYQIGQnV0dG9uAAABDWRhdGEtc2VsZWN0ZWQDAQVibGVuZAAECEhpYmlzY3VzDwEFY2xpY2sABgAECEhpYmlzY3VzAwVibGVuZAACAAMEaGVsZAACAAMDZW5kAQAISGliaXNjdXMCBFRleHQAAAEHZGF0YS11aQEABAVjbG9jawABARIBBGxlZnQAAngMHAVmbG9vcgEABAE6AQRsZWZ0AAJ4DQACFBIaDQAEATAbDgAEAAEEbGVmdAACeA0ZBAMBAQRicmV3AwIESWRsZQABAgRUZXh0AAAAAAEBBwEEaGVsZAACABQaBgAEBlBhdXNlZBsHAAQNUmVhZHkgdG8gYnJldwIIU3RlZXBpbmcBAXMBAgRUZXh0AAAAAAEBBQAECVN0ZWVwaW5nIAEBcwUFYmxlbmQABAPigKYZAwIFUmVhZHkBBG5hbWUBAgRUZXh0AAAAAAEBBAAEC0Vuam95IHlvdXIgAQRuYW1lAAQBIRkDAgNSb3cAAAEHZGF0YS11aQEABAdhY3Rpb25zAAIHAgEEYnJldxEIU3RlZXBpbmcBAgZCdXR0b24AAAABBWNsaWNrAAQBBGxlZnQDBGhlbGQAAgADA2VuZAEABVBhdXNlAQIGQnV0dG9uAAAAAQVjbGljawAMAQNub3cBBGhlbGQAAgAUGgcBBGhlbGQbCAEIZHVyYXRpb24JAwNlbmQAAgADBGhlbGQBAQcBBGhlbGQAAgAUGgYABAZSZXN1bWUbBwAEBVN0YXJ0AgZCdXR0b24AAAABBWNsaWNrAAQAAgADBGhlbGQAAgADA2VuZAEABVJlc2V0AgRUZXh0AAABB2RhdGEtdWkBAAQHcHJvZmlsZQABAQcBB2NvbXBhY3QaBAEHcHJvZmlsZRsHAAQKRGV2aWNlIMK3IAEHcHJvZmlsZRkCAQEETWFpbiFhIGJyZXcgc3Vydml2ZXMgc3dpdGNoaW5nIGRldmljZXMNAARNYWluAAAAAAAAAAUFQ2xvY2sHc2Vjb25kcwACyAEBAAIFY2xpY2sABkJ1dHRvbgAAAQAAAAABBVN0YXJ0AAUFQ2xvY2sHc2Vjb25kcwACygEBAAcEMjo1OQMDaW9zAAcEMjo1OQIFY2xpY2sABkJ1dHRvbgAAAQAAAAABBVBhdXNlAAUFQ2xvY2sHc2Vjb25kcwAC0AEBAAcEMjo1OQIFY2xpY2sABkJ1dHRvbgAAAQAAAAABBlJlc3VtZQAFBUNsb2NrB3NlY29uZHMAArYEAQAHEEVuam95IHlvdXIgS29uYSE=",
+    "visitors": "DQRNYWluAAcDQm94BkJ1dHRvbgZDb2x1bW4HSGVhZGluZwNSb3cEU3BhbgRUZXh0AAEFY2xpY2sCB1Zpc2l0b3IGAmlkAklEBG5hbWUGU3RyaW5nBGNpdHkGU3RyaW5nBmF2YXRhcgZTdHJpbmcDbGF0BUZsb2F0A2xvbgVGbG9hdAlHYXRoZXJpbmcEBXBlZXJzDUxpc3QoVmlzaXRvcikIZ3JlZXRpbmcGU3RyaW5nBnNlbmRlcgZTdHJpbmcJcmVjaXBpZW50BlN0cmluZwAAAAAAAAABDFZpc2l0b3JHbG9iZQABCHZpc2l0b3JzAAlHYXRoZXJpbmcBBHdhdmUBB21lc3NhZ2UGU3RyaW5nABRSZXN1bHQoVW5pdCwgU3RyaW5nKQACBE1haW4AAgR3YXZlA0FueQEBJwxWaXNpdG9yR2xvYmUEd2F2ZQdmcmllbmRzA0FueQEpAAQCaWQABAdzdGVwaGVuAAQEbmFtZQAEB1N0ZXBoZW4ABARjaXR5AAQJVmFuY291dmVyAAQGYXZhdGFyAAQE8J+MsgAEA2xhdAADpHA9CtejSEAABANsb24AA0jhehSux15ADggGAAQCaWQABAVtYW5pbAAEBG5hbWUABAVNYW5pbAAEBGNpdHkABAhIZWxzaW5raQAEBmF2YXRhcgAEBuKdhO+4jwAEA2xhdAAD9ihcj8IVTkAABANsb24AA3E9Ctej8DhACAYABAJpZAAECWNoYXJtYWluZQAEBG5hbWUABAlDaGFybWFpbmUABARjaXR5AAQGTWFuaWxhAAQGYXZhdGFyAAQE8J+MugAEA2xhdAADMzMzMzMzLUAABANsb24AAx+F61G4Pl5ACAYHAwEFZ2xvYmUDQW55AQEpDFZpc2l0b3JHbG9iZQh2aXNpdG9ycwAAAAAAAQIGQ29sdW1uAAABB2RhdGEtdWkBAAQIdmlzaXRvcnMAAQMBAQVnbG9iZQMCB1BlbmRpbmcAAQIEVGV4dAAAAAABABJGaW5kaW5nIGZyaWVuZHPigKYCBkZhaWxlZAEBZQECBFRleHQAAAAAAQEBAQFlAgVSZWFkeQEFc2NlbmUBAgZDb2x1bW4AAAEHZGF0YS11aQEABAlnYXRoZXJpbmcABAIDUm93AAABB2RhdGEtdWkBAAQHaGVhZGluZwACAgdIZWFkaW5nAAAAAAEADUFsb2hhLCB3b3JsZCECBFRleHQAAAAAAQEFAQVzY2VuZQUFcGVlcnMFA2xlbgAECiBjb25uZWN0ZWQZAgIDQm94AAAGB2RhdGEtdWkBAAQFZ2xvYmUPZGF0YS1wcm9qZWN0aW9uAQAEDG9ydGhvZ3JhcGhpYwhkYXRhLXJpbQEABAdjbHVzdGVyCGRhdGEtYXJjAQAEDGdyZWF0LWNpcmNsZQlkYXRhLWZyb20CAQVzY2VuZQUGc2VuZGVyB2RhdGEtdG8CAQVzY2VuZQUJcmVjaXBpZW50AAIGBnBlcnNvbgEBB2ZyaWVuZHMBAgEGcGVyc29uBQJpZAEIA1BpbgAAAQZwZXJzb24BAQZwZXJzb24AAAYEcGVlcgIBBXNjZW5lBQVwZWVycwECAQRwZWVyBQJpZAEIA1BpbgAAAQZwZXJzb24BAQRwZWVyAAACBFRleHQAAAIHZGF0YS11aQEABAV0b2FzdAl5dWFpOmxpdmUBAAQGcG9saXRlAAEBAgEFc2NlbmUFCGdyZWV0aW5nAgZCdXR0b24AAAIHZGF0YS11aQEABAdwcmltYXJ5CGRpc2FibGVkAgEEd2F2ZREHUnVubmluZwEFY2xpY2sAAgAEBkFsb2hhISgEd2F2ZQEHbWVzc2FnZQEACVdhdmUg8J+RiwNQaW4BBnBlcnNvbgdWaXNpdG9yAAAAAAAAAQIGQnV0dG9uAAAFB2RhdGEtdWkBAAQDcGluC2RhdGEtcGVyc29uAgEGcGVyc29uBQJpZAhkYXRhLWxhdAIBBnBlcnNvbgUDbGF0CGRhdGEtbG9uAgEGcGVyc29uBQNsb24KeXVhaTpsYWJlbAQABApSb3RhdGUgdG8gAQZwZXJzb24FBG5hbWUZAgADAgRTcGFuAAAAAAEBAgEGcGVyc29uBQZhdmF0YXICBFNwYW4AAAAAAQECAQZwZXJzb24FBG5hbWUCBFNwYW4AAAAAAQECAQZwZXJzb24FBGNpdHkBAQRNYWluEXdhdmUgdG8gdGhlIGdsb2JlBwAETWFpbgAAAAAAAAAFDFZpc2l0b3JHbG9iZQh2aXNpdG9ycwAJBAhncmVldGluZwQFQWxvaGEFcGVlcnMIAAlyZWNpcGllbnQEAAZzZW5kZXIEAAEABwlWYW5jb3V2ZXIHCEhlbHNpbmtpBwZNYW5pbGECBWNsaWNrAAZCdXR0b24AAAEAAAAAAQlXYXZlIPCfkYsABAEMVmlzaXRvckdsb2JlBHdhdmUBB21lc3NhZ2UEBkFsb2hhIQA=",
+    "brew": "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",
     "aloha": "DQRNYWluAAgGQnV0dG9uBkNvbHVtbgRGb3JtB0hlYWRpbmcFSW5wdXQDUm93BFNwYW4EVGV4dAADBWNsaWNrBWlucHV0BnN1Ym1pdAEETm90ZQMCaWQCSUQEdGV4dAZTdHJpbmcEZmFjZQZTdHJpbmcBBE1vb2QEBVN1bm55BkJyZWV6eQZTdG9rZWQEQ296eQAAAAEEV2FsbAEEZmFjZQNBbnkBAQAEBuKYgO+4jwABBmNob29zZQEEbmV4dARNb29kAANBbnkRAQRuZXh0EQVTdW5ueRoFAAQG4piA77iPGxABBG5leHQRBkJyZWV6eRoKAAQE8J+MihsQAQRuZXh0EQZTdG9rZWQaDwAEBPCfpJkbEAAEBPCfjLoDBGZhY2UAAAABCUNvbW11bml0eQEHd2VsY29tZQAGU3RyaW5nAQVub3RlcwAETm90ZQEEcG9zdAIEdGV4dAZTdHJpbmcABGZhY2UGU3RyaW5nABRSZXN1bHQoVW5pdCwgU3RyaW5nKQEHd2VsY29tZQIETWFpbgACBG5vdGUDQW55AQEABAAEcG9zdANBbnkBAScJQ29tbXVuaXR5BHBvc3QCBXRpdGxlA0FueQEBKQlDb21tdW5pdHkHd2VsY29tZQAABnJlY2VudANBbnkBASkJQ29tbXVuaXR5BW5vdGVzAAECBQAAAAECBkNvbHVtbgAAAQlkYXRhLWRlbW8BAAQFYWxvaGEABAIDUm93AAABB2RhdGEtdWkBAAQHaGVhZGluZwACAgdIZWFkaW5nAAAAAAEACkFsb2hhIHdhbGwDAQEFdGl0bGUBAgVSZWFkeQEBdAECBFRleHQAAAAAAQEBAQF0AgNSb3cAAAEHZGF0YS11aQEABAdjaG9pY2VzAAQICE1vb2RDaGlwAAACBmNob2ljZQEBBVN1bm55BGljb24BAAQG4piA77iPAQRwaWNrAQFtAgEBbSMEV2FsbAZjaG9vc2UBAgsEaWNvbgEABuKYgO+4jwAFU3VubnkICE1vb2RDaGlwAAACBmNob2ljZQEBBkJyZWV6eQRpY29uAQAEBPCfjIoBBHBpY2sBAW0CAQFtIwRXYWxsBmNob29zZQECCwRpY29uAQAE8J+MigAGQnJlZXp5CAhNb29kQ2hpcAAAAgZjaG9pY2UBAQZTdG9rZWQEaWNvbgEABATwn6SZAQRwaWNrAQFtAgEBbSMEV2FsbAZjaG9vc2UBAgsEaWNvbgEABPCfpJkABlN0b2tlZAgITW9vZENoaXAAAAIGY2hvaWNlAQEEQ296eQRpY29uAQAEBPCfjLoBBHBpY2sBAW0CAQFtIwRXYWxsBmNob29zZQECCwRpY29uAQAE8J+MugAEQ296eQIERm9ybQAAAQdkYXRhLXVpAQAECGNvbXBvc2VyAQZzdWJtaXQABwEEbm90ZR0EdHJpbQAgBFdhbGwEZmFjZSgEcG9zdAIEdGV4dARmYWNlMAAEAAMEbm90ZQICBUlucHV0AAADBXZhbHVlAQEEbm90ZQp5dWFpOmxhYmVsAQAEBE5vdGULcGxhY2Vob2xkZXIBAAQaTGVhdmUgYSBsaXR0bGUga2luZG5lc3PigKYBBWlucHV0AQVldmVudAIBBWV2ZW50AwRub3RlAAIGQnV0dG9uAAACBHR5cGUBAAQGc3VibWl0CGRpc2FibGVkBwEEbm90ZR0EdHJpbQAABAAPAQRwb3N0EQdSdW5uaW5nGAABAARQb3N0AwEBBnJlY2VudAECBVJlYWR5AQVub3RlcwECBkNvbHVtbgAAAQdkYXRhLXVpAQAEBHJvd3MAAQYFZW50cnkCAQVub3Rlcx0HcmV2ZXJzZQABAgEFZW50cnkFAmlkAQIDUm93AAABB2RhdGEtdWkBAAQEbm90ZQACAgRTcGFuAAAAAAEBAgEFZW50cnkFBGZhY2UCBFRleHQAAAAAAQECAQVlbnRyeQUEdGV4dAhNb29kQ2hpcAIGY2hvaWNlBE1vb2QABGljb24GU3RyaW5nAAAAAQRwaWNrAQV2YWx1ZQRNb29kAAAAAQIGQnV0dG9uAAABDWRhdGEtc2VsZWN0ZWQDAQRpY29uIARXYWxsBGZhY2UPAQVjbGljawACAQZjaG9pY2UlBHBpY2sBAgoBBGljb24KAAEBBE1haW4ec2hhcmUgYSBtb29kIHdpdGggdGhlIGNvbXBvc2VyBQAETWFpbgAAAAAAAAACBWNsaWNrAAZCdXR0b24AAAEAAAAAAQZCcmVlenkAAgVpbnB1dAEEB01haGFsbyEFSW5wdXQAAAAAAgZzdWJtaXQABEZvcm0AAAAABAEJQ29tbXVuaXR5BHBvc3QCBGZhY2UEBPCfjIoEdGV4dAQHTWFoYWxvIQA="
   },
   "CodeSamples.tokens({\"name\":\"tasks\"})": [
@@ -2310,19 +2310,19 @@
     },
     {
       "kind": "plain",
-      "text": ", spot: "
+      "text": ", lat: "
     },
     {
       "kind": "ty",
-      "text": "String"
+      "text": "Float"
     },
     {
       "kind": "plain",
-      "text": ", waving: "
+      "text": ", lon: "
     },
     {
       "kind": "ty",
-      "text": "Bool"
+      "text": "Float"
     },
     {
       "kind": "plain",
@@ -2342,7 +2342,7 @@
     },
     {
       "kind": "plain",
-      "text": " { people: "
+      "text": " {\n  peers: "
     },
     {
       "kind": "ty",
@@ -2366,7 +2366,23 @@
     },
     {
       "kind": "plain",
-      "text": " }\n\n"
+      "text": "\n  sender: "
+    },
+    {
+      "kind": "ty",
+      "text": "String"
+    },
+    {
+      "kind": "plain",
+      "text": ", recipient: "
+    },
+    {
+      "kind": "ty",
+      "text": "String"
+    },
+    {
+      "kind": "plain",
+      "text": "\n}\n\n"
     },
     {
       "kind": "kw",
@@ -2510,7 +2526,159 @@
     },
     {
       "kind": "plain",
-      "text": ".wave\n\n  "
+      "text": ".wave\n  "
+    },
+    {
+      "kind": "kw",
+      "text": "signal"
+    },
+    {
+      "kind": "plain",
+      "text": " friends = [\n    { id: "
+    },
+    {
+      "kind": "str",
+      "text": "\"stephen\""
+    },
+    {
+      "kind": "plain",
+      "text": ", name: "
+    },
+    {
+      "kind": "str",
+      "text": "\"Stephen\""
+    },
+    {
+      "kind": "plain",
+      "text": ", city: "
+    },
+    {
+      "kind": "str",
+      "text": "\"Vancouver\""
+    },
+    {
+      "kind": "plain",
+      "text": ",\n      avatar: "
+    },
+    {
+      "kind": "str",
+      "text": "\"🌲\""
+    },
+    {
+      "kind": "plain",
+      "text": ", lat: "
+    },
+    {
+      "kind": "num",
+      "text": "49.28"
+    },
+    {
+      "kind": "plain",
+      "text": ", lon: -"
+    },
+    {
+      "kind": "num",
+      "text": "123.12"
+    },
+    {
+      "kind": "plain",
+      "text": " },\n    { id: "
+    },
+    {
+      "kind": "str",
+      "text": "\"manil\""
+    },
+    {
+      "kind": "plain",
+      "text": ", name: "
+    },
+    {
+      "kind": "str",
+      "text": "\"Manil\""
+    },
+    {
+      "kind": "plain",
+      "text": ", city: "
+    },
+    {
+      "kind": "str",
+      "text": "\"Helsinki\""
+    },
+    {
+      "kind": "plain",
+      "text": ",\n      avatar: "
+    },
+    {
+      "kind": "str",
+      "text": "\"❄️\""
+    },
+    {
+      "kind": "plain",
+      "text": ", lat: "
+    },
+    {
+      "kind": "num",
+      "text": "60.17"
+    },
+    {
+      "kind": "plain",
+      "text": ", lon: "
+    },
+    {
+      "kind": "num",
+      "text": "24.94"
+    },
+    {
+      "kind": "plain",
+      "text": " },\n    { id: "
+    },
+    {
+      "kind": "str",
+      "text": "\"charmaine\""
+    },
+    {
+      "kind": "plain",
+      "text": ", name: "
+    },
+    {
+      "kind": "str",
+      "text": "\"Charmaine\""
+    },
+    {
+      "kind": "plain",
+      "text": ", city: "
+    },
+    {
+      "kind": "str",
+      "text": "\"Manila\""
+    },
+    {
+      "kind": "plain",
+      "text": ",\n      avatar: "
+    },
+    {
+      "kind": "str",
+      "text": "\"🌺\""
+    },
+    {
+      "kind": "plain",
+      "text": ", lat: "
+    },
+    {
+      "kind": "num",
+      "text": "14.60"
+    },
+    {
+      "kind": "plain",
+      "text": ", lon: "
+    },
+    {
+      "kind": "num",
+      "text": "120.98"
+    },
+    {
+      "kind": "plain",
+      "text": " }\n  ]\n\n  "
     },
     {
       "kind": "kw",
@@ -2526,7 +2694,7 @@
     },
     {
       "kind": "plain",
-      "text": " data-demo="
+      "text": " data-ui="
     },
     {
       "kind": "str",
@@ -2650,7 +2818,7 @@
     },
     {
       "kind": "str",
-      "text": "\"Across the Pacific\""
+      "text": "\"Aloha, world!\""
     },
     {
       "kind": "tag",
@@ -2674,7 +2842,7 @@
     },
     {
       "kind": "plain",
-      "text": "scene.people.len"
+      "text": "scene.peers.len"
     },
     {
       "kind": "interp",
@@ -2682,7 +2850,7 @@
     },
     {
       "kind": "str",
-      "text": " here\""
+      "text": " connected\""
     },
     {
       "kind": "tag",
@@ -2713,6 +2881,34 @@
       "text": "\"globe\""
     },
     {
+      "kind": "plain",
+      "text": " data-projection="
+    },
+    {
+      "kind": "str",
+      "text": "\"orthographic\""
+    },
+    {
+      "kind": "plain",
+      "text": "\n            data-rim="
+    },
+    {
+      "kind": "str",
+      "text": "\"cluster\""
+    },
+    {
+      "kind": "plain",
+      "text": " data-arc="
+    },
+    {
+      "kind": "str",
+      "text": "\"great-circle\""
+    },
+    {
+      "kind": "plain",
+      "text": "\n            data-from={scene.sender} data-to={scene.recipient}"
+    },
+    {
       "kind": "tag",
       "text": ">"
     },
@@ -2734,7 +2930,7 @@
     },
     {
       "kind": "plain",
-      "text": " scene.people "
+      "text": " friends "
     },
     {
       "kind": "kw",
@@ -2746,87 +2942,55 @@
     },
     {
       "kind": "tag",
-      "text": "<Column"
+      "text": "<Pin"
     },
     {
       "kind": "plain",
-      "text": " data-ui="
-    },
-    {
-      "kind": "str",
-      "text": "\"pin\""
-    },
-    {
-      "kind": "plain",
-      "text": " data-spot={person.spot}\n                data-waving={person.waving}"
+      "text": " person={person} "
     },
     {
       "kind": "tag",
-      "text": ">"
+      "text": "/>"
     },
     {
       "kind": "plain",
-      "text": "\n                "
+      "text": "\n            }}\n            {"
+    },
+    {
+      "kind": "kw",
+      "text": "for"
+    },
+    {
+      "kind": "plain",
+      "text": " peer "
+    },
+    {
+      "kind": "kw",
+      "text": "of"
+    },
+    {
+      "kind": "plain",
+      "text": " scene.peers "
+    },
+    {
+      "kind": "kw",
+      "text": "key"
+    },
+    {
+      "kind": "plain",
+      "text": " peer.id {\n              "
     },
     {
       "kind": "tag",
-      "text": "<Text>"
+      "text": "<Pin"
     },
     {
       "kind": "plain",
-      "text": "{person.waving ? "
-    },
-    {
-      "kind": "str",
-      "text": "\"👋\""
-    },
-    {
-      "kind": "plain",
-      "text": " : person.avatar}"
+      "text": " person={peer} "
     },
     {
       "kind": "tag",
-      "text": "</Text>"
-    },
-    {
-      "kind": "plain",
-      "text": "\n                "
-    },
-    {
-      "kind": "tag",
-      "text": "<Span>"
-    },
-    {
-      "kind": "plain",
-      "text": "{person.name}"
-    },
-    {
-      "kind": "tag",
-      "text": "</Span>"
-    },
-    {
-      "kind": "plain",
-      "text": "\n                "
-    },
-    {
-      "kind": "tag",
-      "text": "<Span>"
-    },
-    {
-      "kind": "plain",
-      "text": "{person.city}"
-    },
-    {
-      "kind": "tag",
-      "text": "</Span>"
-    },
-    {
-      "kind": "plain",
-      "text": "\n              "
-    },
-    {
-      "kind": "tag",
-      "text": "</Column>"
+      "text": "/>"
     },
     {
       "kind": "plain",
@@ -2986,7 +3150,7 @@
     },
     {
       "kind": "plain",
-      "text": "() {people: [], greeting: "
+      "text": "() {\n      peers: [], greeting: "
     },
     {
       "kind": "str",
@@ -2994,7 +3158,47 @@
     },
     {
       "kind": "plain",
-      "text": "}\n    send "
+      "text": ", sender: "
+    },
+    {
+      "kind": "str",
+      "text": "\"\""
+    },
+    {
+      "kind": "plain",
+      "text": ", recipient: "
+    },
+    {
+      "kind": "str",
+      "text": "\"\""
+    },
+    {
+      "kind": "plain",
+      "text": "\n    }\n    expect "
+    },
+    {
+      "kind": "str",
+      "text": "\"Vancouver\""
+    },
+    {
+      "kind": "plain",
+      "text": "\n    expect "
+    },
+    {
+      "kind": "str",
+      "text": "\"Helsinki\""
+    },
+    {
+      "kind": "plain",
+      "text": "\n    expect "
+    },
+    {
+      "kind": "str",
+      "text": "\"Manila\""
+    },
+    {
+      "kind": "plain",
+      "text": "\n    send "
     },
     {
       "kind": "fn",
@@ -3042,7 +3246,147 @@
     },
     {
       "kind": "plain",
-      "text": ")\n  }\n}\n"
+      "text": ")\n  }\n}\n\n"
+    },
+    {
+      "kind": "kw",
+      "text": "component"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "ty",
+      "text": "Pin"
+    },
+    {
+      "kind": "plain",
+      "text": " {\n  "
+    },
+    {
+      "kind": "kw",
+      "text": "property"
+    },
+    {
+      "kind": "plain",
+      "text": " person: "
+    },
+    {
+      "kind": "ty",
+      "text": "Visitor"
+    },
+    {
+      "kind": "plain",
+      "text": "\n\n  "
+    },
+    {
+      "kind": "kw",
+      "text": "render"
+    },
+    {
+      "kind": "plain",
+      "text": " {\n    "
+    },
+    {
+      "kind": "tag",
+      "text": "<Button"
+    },
+    {
+      "kind": "plain",
+      "text": " data-ui="
+    },
+    {
+      "kind": "str",
+      "text": "\"pin\""
+    },
+    {
+      "kind": "plain",
+      "text": " data-person={person.id}\n      data-lat={person.lat} data-lon={person.lon}\n      yuai:label="
+    },
+    {
+      "kind": "str",
+      "text": "\"Rotate to "
+    },
+    {
+      "kind": "interp",
+      "text": "#{"
+    },
+    {
+      "kind": "plain",
+      "text": "person.name"
+    },
+    {
+      "kind": "interp",
+      "text": "}"
+    },
+    {
+      "kind": "str",
+      "text": "\""
+    },
+    {
+      "kind": "tag",
+      "text": ">"
+    },
+    {
+      "kind": "plain",
+      "text": "\n      "
+    },
+    {
+      "kind": "tag",
+      "text": "<Span>"
+    },
+    {
+      "kind": "plain",
+      "text": "{person.avatar}"
+    },
+    {
+      "kind": "tag",
+      "text": "</Span>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n      "
+    },
+    {
+      "kind": "tag",
+      "text": "<Span>"
+    },
+    {
+      "kind": "plain",
+      "text": "{person.name}"
+    },
+    {
+      "kind": "tag",
+      "text": "</Span>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n      "
+    },
+    {
+      "kind": "tag",
+      "text": "<Span>"
+    },
+    {
+      "kind": "plain",
+      "text": "{person.city}"
+    },
+    {
+      "kind": "tag",
+      "text": "</Span>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n    "
+    },
+    {
+      "kind": "tag",
+      "text": "</Button>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n  }\n}\n"
     }
   ],
   "CodeSamples.tokens({\"name\":\"brew\"})": [
@@ -3484,79 +3828,23 @@
     },
     {
       "kind": "plain",
-      "text": " profile => "
+      "text": " progress => "
     },
     {
-      "kind": "str",
-      "text": "\""
-    },
-    {
-      "kind": "interp",
-      "text": "#{"
-    },
-    {
-      "kind": "ty",
-      "text": "Target"
+      "kind": "fn",
+      "text": "floor"
     },
     {
       "kind": "plain",
-      "text": "."
+      "text": "("
     },
     {
-      "kind": "kw",
-      "text": "port"
-    },
-    {
-      "kind": "interp",
-      "text": "}"
-    },
-    {
-      "kind": "str",
-      "text": " · "
-    },
-    {
-      "kind": "interp",
-      "text": "#{"
-    },
-    {
-      "kind": "ty",
-      "text": "Target"
+      "kind": "num",
+      "text": "20"
     },
     {
       "kind": "plain",
-      "text": ".scheme"
-    },
-    {
-      "kind": "interp",
-      "text": "}"
-    },
-    {
-      "kind": "str",
-      "text": " · "
-    },
-    {
-      "kind": "interp",
-      "text": "#{"
-    },
-    {
-      "kind": "ty",
-      "text": "Target"
-    },
-    {
-      "kind": "plain",
-      "text": ".width"
-    },
-    {
-      "kind": "interp",
-      "text": "}"
-    },
-    {
-      "kind": "str",
-      "text": "\""
-    },
-    {
-      "kind": "plain",
-      "text": "\n\n  "
+      "text": " * (duration - left) / duration)\n\n  "
     },
     {
       "kind": "kw",
@@ -3696,7 +3984,15 @@
     },
     {
       "kind": "plain",
-      "text": " data-blend={blend}"
+      "text": " data-blend={blend} data-scheme={"
+    },
+    {
+      "kind": "ty",
+      "text": "Target"
+    },
+    {
+      "kind": "plain",
+      "text": ".scheme}"
     },
     {
       "kind": "tag",
@@ -4128,6 +4424,130 @@
     },
     {
       "kind": "kw",
+      "text": "if"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "ty",
+      "text": "Target"
+    },
+    {
+      "kind": "plain",
+      "text": "."
+    },
+    {
+      "kind": "kw",
+      "text": "port"
+    },
+    {
+      "kind": "plain",
+      "text": " == "
+    },
+    {
+      "kind": "str",
+      "text": "\"tui\""
+    },
+    {
+      "kind": "plain",
+      "text": " {\n        "
+    },
+    {
+      "kind": "tag",
+      "text": "<Text"
+    },
+    {
+      "kind": "plain",
+      "text": " data-ui="
+    },
+    {
+      "kind": "str",
+      "text": "\"meter\""
+    },
+    {
+      "kind": "tag",
+      "text": ">"
+    },
+    {
+      "kind": "str",
+      "text": "\""
+    },
+    {
+      "kind": "interp",
+      "text": "#{"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "str",
+      "text": "\"████████████████████\""
+    },
+    {
+      "kind": "plain",
+      "text": "."
+    },
+    {
+      "kind": "fn",
+      "text": "slice"
+    },
+    {
+      "kind": "plain",
+      "text": "("
+    },
+    {
+      "kind": "num",
+      "text": "0"
+    },
+    {
+      "kind": "plain",
+      "text": ", progress) "
+    },
+    {
+      "kind": "interp",
+      "text": "}#{"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "str",
+      "text": "\"░░░░░░░░░░░░░░░░░░░░\""
+    },
+    {
+      "kind": "plain",
+      "text": "."
+    },
+    {
+      "kind": "fn",
+      "text": "slice"
+    },
+    {
+      "kind": "plain",
+      "text": "(progress) "
+    },
+    {
+      "kind": "interp",
+      "text": "}"
+    },
+    {
+      "kind": "str",
+      "text": "\""
+    },
+    {
+      "kind": "tag",
+      "text": "</Text>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n      }}\n      {"
+    },
+    {
+      "kind": "kw",
       "text": "when"
     },
     {
@@ -4480,58 +4900,6 @@
     },
     {
       "kind": "plain",
-      "text": "\n      "
-    },
-    {
-      "kind": "tag",
-      "text": "<Text"
-    },
-    {
-      "kind": "plain",
-      "text": " data-ui="
-    },
-    {
-      "kind": "str",
-      "text": "\"profile\""
-    },
-    {
-      "kind": "tag",
-      "text": ">"
-    },
-    {
-      "kind": "plain",
-      "text": "{compact ? profile : "
-    },
-    {
-      "kind": "str",
-      "text": "\"Device · "
-    },
-    {
-      "kind": "interp",
-      "text": "#{"
-    },
-    {
-      "kind": "plain",
-      "text": "profile"
-    },
-    {
-      "kind": "interp",
-      "text": "}"
-    },
-    {
-      "kind": "str",
-      "text": "\""
-    },
-    {
-      "kind": "plain",
-      "text": "}"
-    },
-    {
-      "kind": "tag",
-      "text": "</Text>"
-    },
-    {
-      "kind": "plain",
       "text": "\n    "
     },
     {
@@ -4633,6 +5001,22 @@
     {
       "kind": "str",
       "text": "\"2:59\""
+    },
+    {
+      "kind": "plain",
+      "text": "\n    send "
+    },
+    {
+      "kind": "kw",
+      "text": "target"
+    },
+    {
+      "kind": "plain",
+      "text": "(tui)\n    expect "
+    },
+    {
+      "kind": "str",
+      "text": "\"░░░░░░░░░░░░░░░░░░░░\""
     },
     {
       "kind": "plain",

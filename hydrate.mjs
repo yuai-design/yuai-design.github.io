@@ -1,7 +1,7 @@
 import initWasm, { YuaiVm } from "./wasm/yuai.js?v=a4c18e1b";
 import { applyPatches, bindEvents } from "./dom.mjs?v=e4e1145a";
 
-import { mountDemo } from "./playground/runtime.mjs?v=266ab98f";
+import { mountDemo } from "./playground/runtime.mjs?v=1a3e671c";
 
 function decodeBase64(b64) {
   const bin = atob(b64.trim());
@@ -37,10 +37,8 @@ async function hydrateStaticSite() {
 
   function createSession(name) {
     const preview = document.createElement("div");
-    const terminal = document.createElement("pre");
-    terminal.className = "pg-tui";
-    const session = mountDemo(new YuaiVm(decodeBase64(catalogData.bundles[name])), preview, terminal);
-    const nodes = [preview, terminal];
+    const session = mountDemo(new YuaiVm(decodeBase64(catalogData.bundles[name])), preview);
+    const nodes = [preview];
     if (name === "brew") {
       const switcher = document.createElement("div");
       switcher.className = "demo-switch";

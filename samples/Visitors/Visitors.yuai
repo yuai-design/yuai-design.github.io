@@ -1,8 +1,11 @@
 type Visitor {
   id: ID, name: String, city: String
-  avatar: String, spot: String, waving: Bool
+  avatar: String, lat: Float, lon: Float
 }
-type Gathering { people: List(Visitor), greeting: String }
+type Gathering {
+  peers: List(Visitor), greeting: String
+  sender: String, recipient: String
+}
 
 source VisitorGlobe {
   stream visitors() : Gathering
@@ -12,25 +15,33 @@ source VisitorGlobe {
 component Main {
   signal globe => VisitorGlobe.visitors()
   signal wave = VisitorGlobe.wave
+  signal friends = [
+    { id: "stephen", name: "Stephen", city: "Vancouver",
+      avatar: "🌲", lat: 49.28, lon: -123.12 },
+    { id: "manil", name: "Manil", city: "Helsinki",
+      avatar: "❄️", lat: 60.17, lon: 24.94 },
+    { id: "charmaine", name: "Charmaine", city: "Manila",
+      avatar: "🌺", lat: 14.60, lon: 120.98 }
+  ]
 
   render {
-    <Column data-demo="visitors">
+    <Column data-ui="visitors">
       {when globe {
         Pending => <Text>"Finding friends…"</Text>
         Failed(e) => <Text>{e}</Text>
         Ready(scene) => <Column data-ui="gathering">
           <Row data-ui="heading">
-            <Heading>"Across the Pacific"</Heading>
-            <Text>"#{scene.people.len} here"</Text>
+            <Heading>"Aloha, world!"</Heading>
+            <Text>"#{scene.peers.len} connected"</Text>
           </Row>
-          <Box data-ui="globe">
-            {for person of scene.people key person.id {
-              <Column data-ui="pin" data-spot={person.spot}
-                data-waving={person.waving}>
-                <Text>{person.waving ? "👋" : person.avatar}</Text>
-                <Span>{person.name}</Span>
-                <Span>{person.city}</Span>
-              </Column>
+          <Box data-ui="globe" data-projection="orthographic"
+            data-rim="cluster" data-arc="great-circle"
+            data-from={scene.sender} data-to={scene.recipient}>
+            {for person of friends key person.id {
+              <Pin person={person} />
+            }}
+            {for peer of scene.peers key peer.id {
+              <Pin person={peer} />
             }}
           </Box>
           <Text data-ui="toast" yuai:live="polite">{scene.greeting}</Text>
@@ -42,8 +53,27 @@ component Main {
   }
 
   test "wave to the globe" {
-    provide VisitorGlobe.visitors() {people: [], greeting: "Aloha"}
+    provide VisitorGlobe.visitors() {
+      peers: [], greeting: "Aloha", sender: "", recipient: ""
+    }
+    expect "Vancouver"
+    expect "Helsinki"
+    expect "Manila"
     send click() <Button>"Wave 👋"</Button>
     expect VisitorGlobe.wave(message: "Aloha!")
+  }
+}
+
+component Pin {
+  property person: Visitor
+
+  render {
+    <Button data-ui="pin" data-person={person.id}
+      data-lat={person.lat} data-lon={person.lon}
+      yuai:label="Rotate to #{person.name}">
+      <Span>{person.avatar}</Span>
+      <Span>{person.name}</Span>
+      <Span>{person.city}</Span>
+    </Button>
   }
 }

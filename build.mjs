@@ -104,6 +104,7 @@ const playgroundDemos = [...demoFiles, "FormFields"].map(name => ({
 }));
 mkdirSync("playground", { recursive: true });
 writeFileSync("playground/demos.json", JSON.stringify(playgroundDemos, null, 2));
+fingerprint("playground/globe.mjs");
 fingerprint("playground/runtime.mjs");
 fingerprint("playground/playground.mjs");
 fingerprint("playground/index.html");
