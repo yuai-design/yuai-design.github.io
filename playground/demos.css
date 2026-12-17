@@ -68,9 +68,11 @@
 [data-demo=aloha] [data-ui=choices] button span:first-child { font-size: 1.28rem; }
 [data-ui=gathering] { gap: .82rem; align-items: center; }
 [data-ui=gathering] [data-ui=heading] { width: 100%; }
-[data-ui=globe] { position: relative; width: min(100%, 24rem); aspect-ratio: 1.32; touch-action: none; user-select: none; cursor: grab; }
-[data-ui=globe]:active { cursor: grabbing; }
-[data-ui=globe] canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+[data-ui=gathering] scene { display: block; position: relative; width: min(100%, 24rem); aspect-ratio: 1.32; touch-action: none; user-select: none; cursor: grab; }
+[data-ui=gathering] scene:active { cursor: grabbing; }
+[data-ui=gathering] scene > canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+[data-ui=gathering] scene > :is(ambientlight, directionallight, sphere, boxmesh) { display: none; }
+[data-ui=gathering] scene > anchor { display: contents; }
 :is(#demo-host,#preview-root) button[data-ui=pin] {
   position: absolute; z-index: 1; transform: translate(-50%,-50%); display: inline-flex;
   align-items: center; justify-content: center; gap: .2rem;

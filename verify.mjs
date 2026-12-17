@@ -154,7 +154,7 @@ export function verifySite() {
     assert.deepEqual(targets(turn), [docs[i-1] ?? resolve("index.html"), docs[i+1] ?? resolve("index.html")], file);
   }
   execFileSync(process.execPath, ["--check", "docs.js"]);
-  for (const module of ["hydrate", "playground/playground", "playground/runtime", "playground/visitors", "playground/globe", "playground/land"]) {
+  for (const module of ["hydrate", "playground/playground", "playground/runtime", "playground/visitors", "playground/three-pack", "playground/land"]) {
     execFileSync(process.execPath, ["--check", module + ".mjs"]);
   }
   const editorPage = resolve("playground/index.html");

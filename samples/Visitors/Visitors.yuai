@@ -1,3 +1,33 @@
+// Three.js WebGL 3D scene pack widgets (`@yuai-design/pack-threejs`)
+widget Scene {
+  property orbit: Bool = true
+  property autoRotate: Float = 0.12
+}
+widget AmbientLight {
+  property color: String = "#ffffff"
+  property intensity: Float = 0.8
+}
+widget DirectionalLight {
+  property color: String = "#fff6e0"
+  property intensity: Float = 1.35
+  property x: Float = 3.0
+  property y: Float = 2.0
+  property z: Float = 4.0
+}
+widget Sphere {
+  property radius: Float = 1.0
+  property ocean: String = "#398ea1"
+  property oceanDeep: String = "#143554"
+  property land: String = "#9fd8aa"
+  property graticule: Bool = true
+}
+widget Anchor {
+  property lat: Float = 0.0
+  property lon: Float = 0.0
+  property self: Bool = false
+  property rimCluster: Bool = true
+}
+
 type Visitor {
   id: ID, avatar: String, lat: Float, lon: Float
   self: Bool, waving: Bool
@@ -18,6 +48,7 @@ component Main {
   signal nextEmoji = VisitorGlobe.nextEmoji
 
   render {
+    let dark = Target.scheme == "dark"
     <Column data-ui="visitors">
       {when globe {
         Pending => <Text>"Finding friends…"</Text>
@@ -27,11 +58,20 @@ component Main {
             <Heading>"Aloha, world!"</Heading>
             <Text>"#{scene.visitors.len} connected"</Text>
           </Row>
-          <Box data-ui="globe" data-projection="orthographic" data-rim="cluster">
+          <Scene orbit={true} autoRotate={0.12}>
+            <AmbientLight color={dark ? "#b7d8e8" : "#d9f2ff"} intensity={dark ? 0.65 : 0.9} />
+            <DirectionalLight color="#fff6e0" intensity={dark ? 1.15 : 1.4} x={3.2} y={2.4} z={3.8} />
+            <Sphere radius={1.0}
+              ocean={dark ? "#2b7788" : "#5bc4c7"}
+              oceanDeep={dark ? "#112b46" : "#2e7b90"}
+              land={dark ? "#7fbe9b" : "#cde8b6"}
+              graticule={true} />
             {for person of scene.visitors key person.id {
-              <Pin person={person} onPick={nextEmoji()} />
+              <Anchor lat={person.lat} lon={person.lon} self={person.self} rimCluster={true}>
+                <Pin person={person} onPick={nextEmoji()} />
+              </Anchor>
             }}
-          </Box>
+          </Scene>
           <Text data-ui="toast">"Drag to spin · Click your emoji to change it"</Text>
           <Button data-ui="primary" disabled={wave is Running}
             onClick={wave()}>"Wave 👋"</Button>
@@ -62,21 +102,12 @@ component Pin {
   event pick()
 
   render {
-    {if person.self {
-      <Button data-ui="pin" data-person={person.id} data-self="true"
-        data-waving={person.waving ? "true" : "false"}
-        data-lat={person.lat} data-lon={person.lon}
-        yuai:label="Change your emoji"
-        onClick={emit pick()}>
-        <Span>{person.avatar}</Span>
-      </Button>
-    } else {
-      <Button data-ui="pin" data-person={person.id}
-        data-waving={person.waving ? "true" : "false"}
-        data-lat={person.lat} data-lon={person.lon}
-        yuai:label="Rotate to visitor">
-        <Span>{person.avatar}</Span>
-      </Button>
-    }}
+    <Button data-ui="pin"
+      data-self={person.self ? "true" : null}
+      data-waving={person.waving ? "true" : null}
+      yuai:label={person.self ? "Change your emoji" : "Rotate to visitor"}
+      onClick={person.self ? emit pick() : null}>
+      <Span>{person.avatar}</Span>
+    </Button>
   }
 }

@@ -1,4 +1,5 @@
-import { mountGlobe } from "./globe.mjs?v=a2fff4ba";
+import * as THREE from "./vendor/three.module.min.js?v=55a51b90";
+import { mountThreeScene } from "./three-pack.mjs?v=6164d6cf";
 import { applyPatches, bindEvents } from "../dom.mjs?v=e4e1145a";
 import { visitorGlobe } from "./visitors.mjs?v=f4d37b00";
 
@@ -103,14 +104,15 @@ export function mountDemo(vm, root, port = "web") {
   const scheme = matchMedia("(prefers-color-scheme: dark)");
   const queue = [];
   let busy = false, mounted = false;
-  let globe;
-  function syncGlobe() {
-    const element = root.querySelector('[data-ui="globe"]');
-    if (globe?.element !== element) {
-      globe?.destroy();
-      globe = element ? mountGlobe(element) : null;
+  let threeScene;
+  const loadLand = () => import("./land.mjs?v=4f9d7245").then(m => m.default);
+  function syncThree() {
+    const element = root.querySelector("scene");
+    if (threeScene?.element !== element) {
+      threeScene?.destroy();
+      threeScene = element ? mountThreeScene(element, { THREE, loadLand }) : null;
     }
-    globe?.sync();
+    threeScene?.sync();
   }
   function send(event) {
     queue.push(event);
@@ -130,7 +132,7 @@ export function mountDemo(vm, root, port = "web") {
         }
       }
       if (queue.length) throw Error("Too many source replies");
-      if (mounted) syncGlobe();
+      if (mounted) syncThree();
     } finally { busy = false; }
   }
   function target(next) {
@@ -142,7 +144,7 @@ export function mountDemo(vm, root, port = "web") {
     root.innerHTML = vm.render_html();
     root.dataset.port = port;
     mounted = true;
-    syncGlobe();
+    syncThree();
   }
   const refresh = () => target(port);
   send(JSON.parse(vm.take_initial_output() || "{}"));
@@ -152,7 +154,7 @@ export function mountDemo(vm, root, port = "web") {
   return {
     target,
     destroy() {
-      globe?.destroy();
+      threeScene?.destroy();
       unbind();
       scheme.removeEventListener("change", refresh);
       sources.close();

@@ -4,6 +4,7 @@ set -euo pipefail
 SITE_DIR="$(cd "$(dirname "$0")" && pwd)"
 YUAI_CORE="${YUAI_CORE:-$SITE_DIR/../yuai}"
 YUAI_TARGET_WEB="${YUAI_TARGET_WEB:-$SITE_DIR/../yuai-target-web}"
+YUAI_PACK_THREEJS="${YUAI_PACK_THREEJS:-$SITE_DIR/../yuai-pack-threejs}"
 cd "$SITE_DIR"
 
 echo "==> Preparing Yuai and browser runtime"
@@ -14,6 +15,7 @@ mkdir -p wasm wasm-playground
 cp "$YUAI_CORE/target/wasm-runtime/"{yuai.js,yuai_bg.wasm} wasm/
 cp "$YUAI_CORE/target/wasm-playground/"{yuai.js,yuai_bg.wasm} wasm-playground/
 cp "$YUAI_TARGET_WEB/src/dom.mjs" dom.mjs
+cp "$YUAI_PACK_THREEJS/src/index.mjs" playground/three-pack.mjs
 
 # Yuai recursively loads the entry directory. Keep the guide out of the live VM.
 stage="$(mktemp -d)"
