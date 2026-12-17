@@ -139,10 +139,7 @@ component Playground {
               <Button::fileTab(activeTab == "errors") onClick={activeTab = "errors"}>"LoadError.yuai"</Button>
             </Row>
           </Row>
-          <Row::badgeGroup>
-            <Span::liveBadge>"●  Preview"</Span>
-            <Link::openPlayground href="./playground/?demo=#{activeTab}">"Edit in Playground ↗"</Link>
-          </Row>
+          <Link::openPlayground href="./playground/?demo=#{activeTab}">"Edit in Playground ↗"</Link>
         </Row>
 
         <Box::ideBody>
