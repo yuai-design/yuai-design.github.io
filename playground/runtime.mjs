@@ -1,6 +1,6 @@
-import { mountGlobe } from "./globe.mjs?v=626b4ed4";
+import { mountGlobe } from "./globe.mjs?v=027cd3a9";
 import { applyPatches, bindEvents } from "../dom.mjs?v=e4e1145a";
-import { visitorGlobe } from "./visitors.mjs?v=ff13b661";
+import { visitorGlobe } from "./visitors.mjs?v=5d84dbb7";
 
 const profiles = {
   web: { form: "desktop", width: 1280, capabilities: ["hover", "pointer", "rich_layout"] },
@@ -80,6 +80,7 @@ function createMockSources() {
           break;
         }
         case "VisitorGlobe.wave": globe?.wave(); break;
+        case "VisitorGlobe.nextEmoji": globe?.nextEmoji(); break;
         case "Community.post": {
           if (!args.text) break;
           const note = { ...args, id: String(nextId++) };

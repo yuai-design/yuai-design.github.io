@@ -37,7 +37,7 @@ export function mountGlobe(element) {
   const dark = matchMedia("(prefers-color-scheme: dark)").matches;
   const still = matchMedia("(prefers-reduced-motion: reduce)");
   const events = new AbortController();
-  let yaw = PI, pitch = 18*rad, vx = 0, vy = 0, drag, focus, moved;
+  let yaw = PI, pitch = 18*rad, vx = 0, vy = 0, drag, focus, moved, userMoved = false, selfCoords = "";
   let pins = [], route = [], waveStart = 0, waveKey = "";
   let frame, previous = 0, idle = 0, dirty = true, visible = false;
   let w, h, radius, project;
@@ -47,8 +47,19 @@ export function mountGlobe(element) {
     pins = Array.from(element.querySelectorAll("[data-person]"), button => {
       const { person, lat, lon } = button.dataset;
       return { button, person, point: vector(Number(lon)*rad, Number(lat)*rad),
-        label: [...button.children].slice(1).map(s => s.textContent).filter(Boolean).join(", ") };
+        emoji: button.textContent.trim() };
     });
+    const selfPin = pins.find(p => p.button.dataset.self === "true");
+    if (selfPin) {
+      const coords = `${selfPin.button.dataset.lat},${selfPin.button.dataset.lon}`;
+      if (coords !== selfCoords) {
+        selfCoords = coords;
+        if (!userMoved) {
+          focus = { lon: Number(selfPin.button.dataset.lon)*rad, lat: Number(selfPin.button.dataset.lat)*rad };
+          idle = performance.now() + 4200;
+        }
+      }
+    }
     const { from, to } = element.dataset;
     const key = JSON.stringify([from,to]);
     if (key !== waveKey) {
@@ -152,7 +163,9 @@ export function mountGlobe(element) {
     const placed = [];
     for (const { x,y,angle,back,members } of groups.sort((a,b) => b.back-a.back)) {
       const { button } = members[0];
-      const label = "Rotate to " + members.map(p => p.label).join(" · ");
+      const label = !back && members.length === 1 && button.dataset.self === "true"
+        ? "Change your emoji"
+        : "Rotate to " + members.map(p => p.emoji).join(" ");
       if (button.title !== label) {
         button.title = label;
         button.setAttribute("aria-label", label);
@@ -232,7 +245,7 @@ export function mountGlobe(element) {
     if (drag?.pointerId !== e.pointerId) return;
     const dx = drag.clientX-e.clientX, dy = e.clientY-drag.clientY;
     if (!moved && hypot(dx,dy)<4) return;
-    moved = true;
+    moved = true; userMoved = true;
     const dt = Math.max(16,e.timeStamp-drag.timeStamp)/1000;
     yaw += dx/radius;
     pitch = clamp(pitch+dy/radius,PI/2);
