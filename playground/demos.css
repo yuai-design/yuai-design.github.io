@@ -154,7 +154,7 @@
 
 :is(#demo-host [data-port=tui],#preview-root[data-port=tui]) {
   --ink: #e3f8ee; --muted: #a2bdbc; --foam: #122831; --edge: #518186; --lagoon-ink: #7ee4bc;
-  background: #0c1b24; color: var(--ink); border-radius: .85rem; padding: 0 .86rem .86rem; overflow: hidden;
+  background: #0c1b24; color: var(--ink); border-radius: 0; padding: 0 .86rem .86rem; overflow: hidden;
   font: 500 clamp(11px,3.5cqi,14px)/1.5 ui-monospace,Menlo,monospace;
   box-shadow: 0 6px 18px #07253624;
   &::before {
@@ -169,12 +169,12 @@
     border-inline: 1px solid var(--edge); margin-block: .8em;
   }
   & > div::before, & > div::after {
-    content: "╭─ ─╮"; text-align-last: justify;
+    content: "┌─ ─┐"; text-align-last: justify;
     background: linear-gradient(currentColor,currentColor) center / calc(100% - 3ch) 1px no-repeat;
     color: #76afaf; position: absolute; left: -.55ch; right: -.55ch; overflow: hidden;
     top: -.8em; white-space: nowrap; pointer-events: none;
   }
-  & > div::after { content: "╰─ ─╯"; top: auto; bottom: -.8em; }
+  & > div::after { content: "└─ ─┘"; top: auto; bottom: -.8em; }
   & h1 { font: bold 1.12em/1.5 ui-monospace,monospace; letter-spacing: .06em; color: #ffda93; }
   & [data-ui=choices], & [data-ui=actions] { background: none; gap: .25ch; flex-wrap: wrap; padding: 0; justify-content: center; }
   & [data-ui=clock] { font: bold 2.7em/1.2 ui-monospace,monospace; }
@@ -183,12 +183,16 @@
   & [data-ui=meter] + p { color: #ffdb91; border-block: 1px dashed var(--edge); padding-block: .45em; width: 96%; }
   & :is(button:not([data-ui=pin]),input,select,textarea,[data-ui=task],[data-ui=note]) {
     font: inherit; border-radius: 0; background: transparent; color: var(--ink); padding: .35em .25ch;
+    transition: none;
   }
   & :is([data-ui=choices],[data-ui=actions],[data-ui=composer],[data-ui=task]) button, & button:not([data-ui=pin]) {
     background: transparent; color: #c7f6e9; padding: .56em .25ch;
     border-radius: 0; font: inherit; min-height: 2.55em;
+    transition: none; transform: none; filter: none;
   }
-  & button:not([data-ui=pin])::before { content: "[ "; }
-  & button:not([data-ui=pin])::after { content: " ]"; }
-  & button:not([data-ui=pin]):is(:hover,:focus-visible,:active,[data-selected=true]) { color: #10232c; background: #87e9c6; }
+  & button:not([data-ui=pin])::before { content: "[ "; }
+  & button:not([data-ui=pin])::after { content: " ]"; }
+  & button:not([data-ui=pin]):is(:hover,:focus-visible,:active,[data-selected=true]) {
+    color: #10232c; background: #87e9c6; transform: none; filter: none;
+  }
 }
