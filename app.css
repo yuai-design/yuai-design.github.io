@@ -207,6 +207,21 @@
   border: none;
   border-top: var(--y-fileTab--border-top);
 }
+.y-Playground-badgeGroup {
+  align-items: center;
+  gap: 10px;
+}
+.y-Playground-openPlayground {
+  font-size: 0.72rem;
+  font-weight: bold;
+  color: #fffaf0;
+  background: rgba(255, 147, 106, 0.16);
+  border: 1px solid rgba(255, 147, 106, 0.4);
+  border-radius: 999px;
+  padding: 4px 11px;
+  text-decoration: none;
+  white-space: nowrap;
+}
 .y-Playground-liveBadge {
   font-size: 0.83rem;
   font-weight: 600;

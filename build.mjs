@@ -4,7 +4,7 @@ import { tracks } from "./chapters.mjs";
 import { verifySite, verifySamples } from "./verify.mjs";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { readFileSync, writeFileSync, readdirSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync, readdirSync } from "node:fs";
 import { relative } from "node:path";
 
 const [, , cli, stage] = process.argv;
@@ -95,6 +95,23 @@ await samples("site/data.json", catalog, {
   "adaptive-card": "AdaptiveCard.yuai",
   errors: "LoadError.yuai",
 });
+// Export raw verified demo sources for the full editable /playground/ IDE.
+const playgroundDemos = [
+  ["island-weather", "IslandWeather.yuai", "Island Weather"],
+  ["presence", "Presence.yuai", "Live Presence"],
+  ["todo-list", "TodoList.yuai", "Todo List"],
+  ["notebook", "NotebookDemo.yuai", "Notebook"],
+  ["adaptive-card", "AdaptiveCard.yuai", "Adaptive Card"],
+  ["errors", "LoadError.yuai", "LoadError Union"],
+  ["form-fields", "FormFields.yuai", "Input Bindings"],
+].map(([id, file, label]) => ({
+  id,
+  file,
+  label,
+  source: read(`samples/${file.slice(0, -5)}/${file}`).trim(),
+}));
+mkdirSync("playground", { recursive: true });
+writeFileSync("playground/demos.json", JSON.stringify(playgroundDemos, null, 2));
 build("site/Main.yuai", ".", "site/data.json", "Yuai — A meta language for UI",
   "Run one Yuai bundle across the web, native apps and terminals. Try live target profiles and connect your application through typed sources.", true);
 

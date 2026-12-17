@@ -153,6 +153,8 @@ export function verifySite() {
     assert.deepEqual(targets(turn), [docs[i-1] ?? resolve("index.html"), docs[i+1] ?? resolve("index.html")], file);
   }
   execFileSync(process.execPath, ["--check", "docs.js"]);
+  execFileSync(process.execPath, ["--check", "playground/playground.mjs"]);
+  const standalonePages = new Set([resolve("playground/index.html")]);
   let links = 0;
   for (const [file, html] of pages) {
     for (const [,ref] of html.matchAll(/<(?:a|link|img|script)\b[^>]*?\s(?:href|src)="([^"]*)"/g)) {
@@ -162,7 +164,7 @@ export function verifySite() {
       let dest = local ? resolve(local.startsWith("/") ? "." : dirname(file), local.replace(/^\//, "")) : file;
       assert(existsSync(dest), `${file}: missing ${ref}`);
       if (statSync(dest).isDirectory()) dest = join(dest, "index.html");
-      if (dest.endsWith(".html")) assert(pages.has(dest), `${file}: unknown page ${ref}`);
+      if (dest.endsWith(".html")) assert(pages.has(dest) || standalonePages.has(dest), `${file}: unknown page ${ref}`);
       if (id) assert(pages.get(dest)?.includes(` id="${id}"`), `${file}: missing fragment ${ref}`);
       links++;
     }

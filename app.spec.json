@@ -23,6 +23,7 @@
       "background",
       "border",
       "border-bottom",
+      "border-radius",
       "border-top",
       "box-shadow",
       "color",
@@ -53,6 +54,7 @@
       "padding-bottom",
       "text-align",
       "text-decoration",
+      "white-space",
       "width"
     ],
     "events": [

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Yuai Playground — Live Interactive Editor</title>
+  <meta name="description" content="Write, compile, lint, and run Yuai components live in your browser across Web, iOS, and Terminal targets." />
+  <link rel="stylesheet" href="./playground.css" />
+</head>
+<body>
+  <header class="pg-bar" role="banner">
+    <div class="pg-brand">
+      <a class="pg-home" href="../">Yuai</a>
+      <span class="pg-sep">/</span>
+      <span class="pg-title">Playground</span>
+    </div>
+
+    <div class="pg-controls">
+      <label class="pg-select-wrap" aria-label="Choose example">
+        <select id="demo-select" class="pg-select"></select>
+      </label>
+
+      <div class="pg-seg" role="group" aria-label="Target profile">
+        <button class="pg-seg-btn is-active" data-target="web" type="button">Web</button>
+        <button class="pg-seg-btn" data-target="ios" type="button">iOS</button>
+        <button class="pg-seg-btn" data-target="tui" type="button">TUI</button>
+      </div>
+
+      <button id="scheme-btn" class="pg-pill" type="button" title="Toggle Dawn / Dusk color scheme">Dawn</button>
+      <button id="share-btn" class="pg-pill" type="button" title="Copy shareable link with your current code">Share</button>
+      <a class="pg-link" href="../docs/">Docs</a>
+      <a class="pg-link" href="https://github.com/yuai-design" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </header>
+
+  <main class="pg-workspace">
+    <section class="pg-pane pg-editor-pane" aria-label="Yuai code editor">
+      <div class="pg-pane-head">
+        <div class="pg-dots" aria-hidden="true">
+          <span class="dot dot-coral"></span>
+          <span class="dot dot-gold"></span>
+          <span class="dot dot-lagoon"></span>
+        </div>
+        <span id="file-label" class="pg-filename">IslandWeather.yuai</span>
+        <span id="compile-badge" class="pg-status is-loading">Loading Wasm compiler…</span>
+      </div>
+
+      <div class="pg-editor-wrap">
+        <div id="gutter" class="pg-gutter" aria-hidden="true"></div>
+        <div class="pg-code-stack">
+          <pre id="highlight-layer" class="pg-highlight" aria-hidden="true"></pre>
+          <textarea
+            id="code-input"
+            class="pg-textarea"
+            spellcheck="false"
+            autocomplete="off"
+            autocapitalize="off"
+            aria-label="Yuai source code"
+          ></textarea>
+        </div>
+      </div>
+
+      <div id="problems-panel" class="pg-problems">
+        <button id="problems-toggle" class="pg-problems-head" type="button" aria-expanded="true">
+          <span class="pg-problems-title">Diagnostics</span>
+          <span id="problems-summary" class="pg-problems-summary">0 errors · 0 warnings</span>
+        </button>
+        <ul id="problems-list" class="pg-problems-list"></ul>
+      </div>
+    </section>
+
+    <section class="pg-pane pg-preview-pane" aria-label="Live preview">
+      <div class="pg-pane-head">
+        <span id="preview-meta" class="pg-preview-meta">LIVE VM · WEB DESKTOP · LIGHT</span>
+        <button id="reset-btn" class="pg-mini-btn" type="button">Reset</button>
+      </div>
+
+      <div id="error-banner" class="pg-error-banner" hidden></div>
+
+      <div id="preview-stage" class="pg-preview-stage">
+        <div id="preview-frame" class="pg-preview-frame">
+          <div id="preview-root" data-yuai-root></div>
+          <pre id="tui-output" class="pg-tui" hidden></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <style id="yuai-live-css"></style>
+  <script type="module" src="./playground.mjs"></script>
+</body>
+</html>

@@ -9,8 +9,10 @@ cd "$SITE_DIR"
 echo "==> Preparing Yuai and browser runtime"
 (cd "$YUAI_CORE" && cargo build -q --bin yuai)
 (cd "$YUAI_CORE" && wasm-pack build . --target web --out-dir target/wasm-runtime --no-default-features --features wasm)
-mkdir -p wasm
+(cd "$YUAI_CORE" && wasm-pack build . --target web --out-dir target/wasm-playground --no-default-features --features wasm-compiler)
+mkdir -p wasm wasm-playground
 cp "$YUAI_CORE/target/wasm-runtime/"{yuai.js,yuai_bg.wasm} wasm/
+cp "$YUAI_CORE/target/wasm-playground/"{yuai.js,yuai_bg.wasm} wasm-playground/
 cp "$YUAI_TARGET_WEB/src/dom.mjs" dom.mjs
 
 # Yuai recursively loads the entry directory. Keep the guide out of the live VM.
