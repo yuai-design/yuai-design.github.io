@@ -358,25 +358,6 @@ html, body {
   background: var(--bg);
 }
 
-.pg-preview-meta {
-  font-family: var(--mono);
-  font-size: 0.73rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--muted);
-}
-
-.pg-mini-btn {
-  background: var(--surface-alt);
-  color: var(--ink);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 3px 9px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-
 .pg-error-banner {
   background: rgba(255, 107, 74, 0.14);
   color: var(--error);

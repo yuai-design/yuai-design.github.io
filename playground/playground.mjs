@@ -204,7 +204,6 @@ async function main() {
   const problemsToggle = document.getElementById("problems-toggle");
   const problemsSummary = document.getElementById("problems-summary");
   const problemsList = document.getElementById("problems-list");
-  const previewMeta = document.getElementById("preview-meta");
   const previewFrame = document.getElementById("preview-frame");
   const previewRoot = document.getElementById("preview-root");
   const tuiOutput = document.getElementById("tui-output");
@@ -368,8 +367,6 @@ async function main() {
     if (!currentVm) return;
     previewFrame.classList.toggle("is-ios", activeTarget === "ios");
     previewFrame.classList.toggle("is-tui", activeTarget === "tui");
-    const label = activeTarget === "ios" ? "IOS MOBILE" : activeTarget === "tui" ? "TERMINAL TUI" : "WEB DESKTOP";
-    previewMeta.textContent = `LIVE VM · ${label} · ${activeScheme.toUpperCase()}`;
 
     if (activeTarget === "tui") {
       previewRoot.hidden = true;
