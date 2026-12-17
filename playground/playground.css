@@ -20,16 +20,18 @@
   --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
-:root[data-scheme="dark"] {
-  --bg: #0c171b;
-  --surface: #122127;
-  --surface-alt: #172a31;
-  --ink: #f4f1ea;
-  --muted: #9eb3b6;
-  --border: #233a42;
-  --accent: #ff8a65;
-  --accent-soft: rgba(255, 138, 101, 0.18);
-  --lagoon: #22d3c5;
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0c171b;
+    --surface: #122127;
+    --surface-alt: #172a31;
+    --ink: #f4f1ea;
+    --muted: #9eb3b6;
+    --border: #233a42;
+    --accent: #ff8a65;
+    --accent-soft: rgba(255, 138, 101, 0.18);
+    --lagoon: #22d3c5;
+  }
 }
 
 * { box-sizing: border-box; }

@@ -209,7 +209,6 @@ async function main() {
   const tuiOutput = document.getElementById("tui-output");
   const errorBanner = document.getElementById("error-banner");
   const liveCss = document.getElementById("yuai-live-css");
-  const schemeBtn = document.getElementById("scheme-btn");
   const shareBtn = document.getElementById("share-btn");
   const resetBtn = document.getElementById("reset-btn");
   const targetBtns = [...document.querySelectorAll(".pg-seg-btn")];
@@ -231,18 +230,22 @@ async function main() {
     demoSelect.appendChild(opt);
   }
 
+  const darkQuery = window.matchMedia?.("(prefers-color-scheme: dark)");
   let activeTarget = "web";
-  let activeScheme = window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  let activeScheme = darkQuery?.matches ? "dark" : "light";
   let currentVm = null;
   let unbindEvents = null;
   let mockSources = createMockSources();
   let lastDiagnostics = [];
 
-  function applySchemeUi() {
-    document.documentElement.dataset.scheme = activeScheme;
-    schemeBtn.textContent = activeScheme === "dark" ? "Dusk" : "Dawn";
-  }
-  applySchemeUi();
+  darkQuery?.addEventListener?.("change", (e) => {
+    activeScheme = e.matches ? "dark" : "light";
+    if (currentVm) {
+      const b = JSON.parse(currentVm.set_target(JSON.stringify(TARGET_PRESETS[activeTarget](activeScheme))));
+      resolveBatchOnVm(currentVm, b);
+      renderPreview();
+    }
+  });
 
   await initWasm();
 
@@ -491,16 +494,6 @@ async function main() {
       }
     });
   }
-
-  schemeBtn.addEventListener("click", () => {
-    activeScheme = activeScheme === "dark" ? "light" : "dark";
-    applySchemeUi();
-    if (currentVm) {
-      const b = JSON.parse(currentVm.set_target(JSON.stringify(TARGET_PRESETS[activeTarget](activeScheme))));
-      resolveBatchOnVm(currentVm, b);
-      renderPreview();
-    }
-  });
 
   shareBtn.addEventListener("click", async () => {
     const encoded = btoa(unescape(encodeURIComponent(codeInput.value)));
