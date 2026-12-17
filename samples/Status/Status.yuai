@@ -12,18 +12,16 @@ component Status {
 
   style base {
     font-weight: bold;
-    when state {
-      hover => { background: #e3eadb; }
-      focus => { border: 2px solid green; }
-      active => { background: #b2dab4; }
-      disabled => { color: gray; }
-    }
+    :focus { border: 2px solid green; }
+    :active { background: #b2dab4; }
+    :disabled { color: gray; }
   }
 
   style pill(active: Bool, size: Int = 14) {
     font-size: #{size}px;
     color: #{active ? theme.accent : "gray"};
     padding: 8px;
+    :hover { color: #{active ? "#125249" : "#555555"}; }
 
     when target {
       compact => { padding: 4px; }

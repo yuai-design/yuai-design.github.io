@@ -49,7 +49,7 @@ component Main {
         {if brew is Steeping {
           <Button onClick={held = left; end = 0}>"Pause"</Button>
         } else {
-          <Button onClick={end = now + (held > 0 ? held : duration); held = 0}>
+          <Button disabled={!(ticks is Ready)} onClick={end = now + (held > 0 ? held : duration); held = 0}>
             {held > 0 ? "Resume" : "Start"}
           </Button>
         }}

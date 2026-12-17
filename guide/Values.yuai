@@ -12,6 +12,8 @@ component Values {
       <Text>"List indexing starts at zero and negative indexes count from the end. Byte indexes must be nonnegative. A map key uses the index’s display string. List and string slice bounds are clamped to the collection and the end is exclusive."</Text>
       <Heading>"Text"</Heading>
       <Text>"Use .len or .length, .isEmpty(), .contains(text), .startsWith(prefix), .endsWith(suffix), .replace(from, to), .split(separator), .substring(start, end) or .slice(start, end). .trim(), .toLower() and .toUpper() return transformed strings. Length and slicing count Unicode scalar values, so a combined character can occupy several positions."</Text>
+      <Text>"Use "<Term>".padStart(width, fill)"</Term>" or "<Term>".padEnd(width, fill)"</Term>" to add text on the left or right up to a minimum width. In a string interpolation, put "<Term>":02"</Term>" after the expression for two digits with a leading zero or "<Term>":.1"</Term>" for one decimal place."</Text>
+      <Link href="../language/">"See an elapsed time and temperature in one label →"</Link>
       <Heading>"Lists"</Heading>
       <Text>"Read .first, .last, .len and .length. Test .isEmpty() and .contains(value). Use .slice(start, end), .take(n), .skip(n), .reverse(), .push(item) or .append(item) to produce another list. Assign the result to keep it. Use .join(separator), .sum(), .min() and .max() for summaries."</Text>
       <Text>"Use .map(x => x.name), .flatMap(x => x.items), .filter(x => x.done), .find(x => x.id == id), .any(x => x.done), .all(x => x.done), .sortBy(x => x.name), .sortByDesc(x => x.score) and .reduce(0, (n, x) => n + x.score). Keep transforms pure."</Text>

@@ -5,7 +5,17 @@ component Providers {
       <Text>"Each provider below serves the same SharedTask.ybc. Build it in A connected app. The host registers a Tasks source, returns a fresh TaskData record for current, and toggles record 7 on a write. Retain one host per session. The examples use memory so restarting resets the task."</Text>
       <Link href="../connected/">"Compile SharedTask and run the first interaction →"</Link>
       <LanguageSamples group="provider" />
+      <Heading>"Keep a stream alive"</Heading>
+      <Text>"A query can return once. For a stream, give the host a way to stop the producer as soon as its last reader goes away."</Text>
+      <Text>"In Rust, register "<Term>"SourceBinding::stream_live"</Term>" with a closure taking arguments and a "<Term>"StreamSink"</Term>". Send the latest value with "<Term>"sink.replace(value)"</Term>", add an item with "<Term>"append"</Term>" or update keyed items with "<Term>"patch"</Term>". Return "<Term>"Ok(SubscriptionGuard::new(move || stop()))"</Term>" where stop cancels your listener. The host drops the guard on unsubscribe."</Text>
+      <Text>"Sink calls enqueue work. In the host loop, call "<Term>"host.drain_streams()"</Term>" and apply the returned batch to the renderer. A producer can hold a cloned sink on another thread."</Text>
+      <Text>"In TypeScript, use "<Term>"const session = await host.createSession(route, { onBatch })"</Term>". Register your handler under "<Term>"streams"</Term>". Its second argument supplies "<Term>"{ push, append, patch, delta, signal }"</Term>". Use "<Term>"push"</Term>" for a replacement and pass the abort signal to upstream work."</Text>
+      <Text>"Return a cleanup function or an "<Term>"AsyncIterable"</Term>" whose items replace the current value. On unsubscribe the session aborts the signal and calls the cleanup function or the iterator’s "<Term>"return()"</Term>" if available. Call "<Term>"session.close()"</Term>" when the screen goes away."</Text>
+      <Link href="../streams/">"Test opening and closing a live panel →"</Link>
       <Heading>"Check the contract"</Heading>
+      <Text>"In Rust, "<Term>"validate_sources(&bundle, &sources)"</Term>" lists missing registrations. "<Term>"YuaiHost::new_checked(bundle, route, target, sources)"</Term>" checks before creating the VM. Use "<Term>"generate_rust_traits(&spec)"</Term>" to produce record types and source traits from a contract spec."</Text>
+      <Text>"In TypeScript, inspect "<Term>"validateSources(manifest, sources)"</Term>" for "<Term>"ok"</Term>" and "<Term>"missing"</Term>", or use "<Term>"createHost(bundleBytes, sources, { strict: true })"</Term>" to throw on missing bindings. "<Term>"generateTypeScriptSources(spec)"</Term>" produces typed interfaces. Registration checks cover operation names. Validate payloads at the provider boundary."</Text>
+      <Text>"The TypeScript package currently exposes the session, validation and generation helpers in "<Term>"src/index.mjs"</Term>" ahead of its bundled type declarations. If your editor reports a missing member, check the installed runtime and declarations together."</Text>
       <Text>"With the generator from your binding on PATH, compare its output to the handwritten provider. Match the operation names and argument types before adding storage."</Text>
       <LanguageSamples group="generate" />
       <Link href="../codegen/">"Build a generator →"</Link>

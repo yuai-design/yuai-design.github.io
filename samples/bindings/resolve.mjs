@@ -13,7 +13,7 @@ export async function resolveStep(vm, first) {
       const write = op.command_id !== undefined;
       const reply = write
         ? { type: "command_result", command_id: op.command_id }
-        : { type: "data_result", demand_id: op.demand_id };
+        : { type: "data_result", demand_id: op.demand_id, seq: op.seq };
       try {
         if (op.source !== "Tasks") throw Error("Unknown source");
         if (write ? op.command !== "toggle" : op.query !== "current")

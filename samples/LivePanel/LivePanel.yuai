@@ -1,0 +1,48 @@
+source Board {
+  query summary() : String
+  stream visitors() : Int
+}
+
+component LivePanel {
+  signal open = false
+  signal summary => Board.summary()
+  signal count => Board.visitors()
+
+  render {
+    <Column>
+      <Button onClick={summary.refresh()}>"Refresh"</Button>
+      {when summary {
+        Pending => <Text>"Loading…"</Text>
+        Stale(old) => <Text>"Updating #{old}…"</Text>
+        Ready(title) => <Heading>{title}</Heading>
+        Failed(error) => <Text>{error}</Text>
+      }}
+      <Button onClick={open = !open}>"Visitors"</Button>
+      {if open {
+        {when count {
+          Pending => <Text>"Connecting…"</Text>
+          Ready(n) => <Text>"#{n} here"</Text>
+          Failed(error) => <Text>{error}</Text>
+        }}
+      }}
+    </Column>
+  }
+
+  test "refresh the title and reconnect without an old count" {
+    expect_not Board.visitors()
+    provide Board.summary() "Harbor"
+    send click() <Button>"Refresh"</Button>
+    expect "Updating Harbor…"
+    provide Board.summary() "Pier"
+    expect "Pier"
+    send click() <Button>"Visitors"</Button>
+    provide Board.visitors() 4
+    expect "4 here"
+    send click() <Button>"Visitors"</Button>
+    expect_not Board.visitors()
+    send click() <Button>"Visitors"</Button>
+    expect Board.visitors()
+    expect "Connecting…"
+    expect_not "4 here"
+  }
+}

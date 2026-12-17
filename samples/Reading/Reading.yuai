@@ -1,0 +1,27 @@
+component Reading {
+  property active: Bool = true
+  property secs: Int = 5
+  property temp: Float = 24.56
+  event pick()
+
+  render {
+    let label = "Tea".padEnd(5, ".")
+    let time = secs.padStart(2, "0")
+    <Button data-seconds={active ? time : null}
+      onClick={active ? emit pick() : null}>
+      "#{label} #{secs:02}s at #{temp:.1}°C"
+    </Button>
+  }
+
+  test "an inactive reading stays quiet" {
+    render(active: false)
+    send click() <Button />
+    expect_not pick()
+  }
+
+  test "pick a reading" {
+    expect "Tea.. 05s at 24.6°C"
+    send click() <Button />
+    expect pick()
+  }
+}

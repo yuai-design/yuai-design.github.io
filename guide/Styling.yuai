@@ -8,7 +8,8 @@ component Styling {
       <Heading>"Reuse a color"</Heading>
       <Text>"The theme names the active color. Read it as "<Term>"$accent"</Term>" in a style or "<Term>"theme.accent"</Term>" in an expression. A dark scheme can override the token for every component that reads it."</Text>
       <Heading>"Respond to interaction"</Heading>
-      <Text>"Tab to the button. The "<Term>"focus"</Term>" rule in "<Term>"when state"</Term>" adds a border. Pressing the button activates a different background. The rules describe feedback for the control while the "<Term>"live"</Term>" parameter keeps its color in step with the label."</Text>
+      <Text>"Write "<Term>":hover"</Term>", "<Term>":focus"</Term>", "<Term>":active"</Term>" and "<Term>":disabled"</Term>" blocks directly inside a style. They are shorthand for the matching arms of "<Term>"when state"</Term>". Tab to Sync to see the focus border. Hold the button down to see the active background."</Text>
+      <Text>"Compare the two color expressions in "<Term>"pill"</Term>". The browser gets separate CSS custom properties for the base and hover values. Hovering changes the color without overwriting the base value. Toggle live, then move the pointer away to see the updated base color."</Text>
       <Link href="../reactivity/">"Trace a style parameter back to its signal →"</Link>
       <Link href="../adaptation/">"Choose rules for different devices →"</Link>
       <Link href="../style-rules/">"Check target predicates, interaction states and units →"</Link>

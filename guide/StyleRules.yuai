@@ -7,6 +7,7 @@ component StyleRules {
       <Text><Term>"Target.pack == \"adwaita\""</Term>" tests whether the active profile includes that pack. Use this membership test in a target predicate. For a capability, use "<Term>"Target.supports(\"touch\")"</Term>"."</Text>
       <Heading>"Respond to interaction"</Heading>
       <Text><Term>"Target.supports(\"hover\")"</Term>" checks whether the device supports hover. The "<Term>"hover"</Term>" arm of "<Term>"when state"</Term>" applies while the pointer is over the control. Use "<Term>"focus"</Term>" to give keyboard users a visible border."</Text>
+      <Text>"A direct "<Term>":hover { color: red; }"</Term>" block inside a style means the same thing as "<Term>"when state { hover => { color: red; } }"</Term>". Dynamic values are scoped by state so the same property can have different expressions in each rule."</Text>
       <Text>"The web renderer maps hover, focus, active and disabled to "<Term>":hover"</Term>", "<Term>":focus-visible"</Term>", "<Term>":active"</Term>" and "<Term>":disabled"</Term>". The rules describe appearance. The control still needs to be disabled for the last rule to match."</Text>
       <Link href="../adaptation/">"Compare matching rules in styles and render →"</Link>
       <Heading>"Check a component’s style schema"</Heading>

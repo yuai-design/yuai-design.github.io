@@ -19,6 +19,8 @@ component Drivers {
       <Text>"For the browser, copy the web Wasm build into wasm/ and src/dom.mjs into the published directory. Serve over HTTP. Use this module with the task resolver from Build a source binding. Call hydrate(resolveStep) once and retain its cleanup function."</Text>
       <CodeWindow filename="browser.mjs" sample="browser.mjs" />
       <Text>"For a bundled application the web package also exports "<Term>"hydrateRoot(root, vm, resolveStep, { onRoute })"</Term>". It binds events to the mounted tree. Keep its returned handle for applyBatch, snapshot and destroy. A fresh VM needs its initial batch applied first."</Text>
+      <Text>"For a 3D surface, import "<Term>"mountThreeScene"</Term>" from "<Term>"@yuai-design/pack-threejs"</Term>" and supply Three.js as "<Term>"THREE"</Term>". Once the scene element exists, call "<Term>"const controller = mountThreeScene(sceneEl, { THREE })"</Term>". Call "<Term>"controller.sync()"</Term>" after DOM patches and "<Term>"controller.destroy()"</Term>" when the scene unmounts to release the renderer and textures."</Text>
+      <Link href="https://github.com/yuai-design/yuai-pack-threejs">"Explore the WebGL scene controls ↗"</Link>
       <Link href="https://github.com/yuai-design/yuai-target-web">"Web driver ↗"</Link>
       <Heading id="htmx">"htmx"</Heading>
       <Text>"Use the Rust adapter to swap a server-rendered fragment after each event. The signed snapshot travels with the fragment. The browser needs only htmx."</Text>

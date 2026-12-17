@@ -16,6 +16,11 @@ component Deployment {
       <Text>"Transfer the matching bundle and snapshot. Restore rebuilds bindings while preserving serialized state. Reattach external resources, update the device profile and reconcile the mounted view. A chart buffer referenced by a process-local handle must be resolved again at the destination."</Text>
       <Link href="../bridge/">"Keep data remote after local takeover →"</Link>
       <Link href="../hosts/">"Plan a safe handoff →"</Link>
+      <Heading>"Bound the work in a session"</Heading>
+      <Text>"The VM resets its step counter on render. The defaults are "<Term>"max_steps = 500000"</Term>" and "<Term>"max_call_depth = 32"</Term>". An evaluation that exceeds either budget returns "<Term>"null"</Term>". Keep expensive work in the host and apply separate limits to network and storage operations."</Text>
+      <Text>"The VM prunes local state and cached trees for unmounted component instances. Keep values that must survive a remount in a parent or module. Release host listeners when their demands end."</Text>
+      <Heading>"Keep web output safe"</Heading>
+      <Text>"SSR and the web driver’s "<Term>"dom.mjs"</Term>" clear dangerous URL schemes such as "<Term>"javascript:"</Term>", "<Term>"vbscript:"</Term>" and "<Term>"data:text/html"</Term>" on URL attributes. They strip semicolons, braces, line breaks and opening comment markers from dynamic CSS custom property values. Restrict allowed destinations and validate source data in your application as well."</Text>
     </Reader>
   }
 }

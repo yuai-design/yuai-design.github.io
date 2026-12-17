@@ -1,6 +1,6 @@
 import * as THREE from "./vendor/three.module.min.js?v=55a51b90";
 import { mountThreeScene } from "./three-pack.mjs?v=9bd031ce";
-import { applyPatches, bindEvents } from "../dom.mjs?v=6e80581d";
+import { applyPatches, bindEvents } from "../dom.mjs?v=d2880c28";
 import { visitorGlobe } from "./visitors.mjs?v=10840c55";
 
 const profiles = {

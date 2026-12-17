@@ -3,8 +3,12 @@ component Filter {
   signal showCount : Bool = true
 
   render {
+    let prompt = when target {
+      Target.form == "mobile" => "Search"
+      _ => "Search tasks"
+    }
     <Column>
-      <Input bind={filter} yuai:label="Search" />
+      <Input bind={filter} yuai:label={prompt} placeholder={prompt} />
       // An empty search includes every task.
       {if filter == "" {
         <Text>"All tasks"</Text>
@@ -14,7 +18,12 @@ component Filter {
         <Text>"Search: #{filter}"</Text>
       }}
       {if showCount && filter != "" {
-        <Text>"#{filter.length} #{filter.length == 1 ? "character" : "characters"}"</Text>
+        let size = filter.length
+        let unit = when size {
+          1 => "character"
+          _ => "characters"
+        }
+        <Text>"#{size} #{unit}"</Text>
       }}
       <Button onClick={showCount = !showCount}>
         {showCount ? "Hide count" : "Show count"}

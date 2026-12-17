@@ -103,6 +103,27 @@ export async function verifySamples(cli, stage) {
     assert.match(task.render_html(), /Reopen/);
   } finally { task.free(); }
 
+  // The guide promises that a second refresh supersedes a slower first reply.
+  const panel = new YuaiVm(readFileSync(join(stage, "LivePanel.ybc")));
+  try {
+    const start = JSON.parse(panel.take_initial_output());
+    assert.deepEqual(start.demands.map(d => d.query), ["summary"]);
+    const { demand_id } = start.demands[0];
+    const reply = (value, seq) => panel.dispatch(JSON.stringify({
+      type: "data_result", demand_id, ok: true, value, seq,
+    }));
+    const view = draw(start.patches[0].nodes, event => JSON.parse(panel.dispatch(JSON.stringify(event))));
+    assert.match(view.text, /1] Refresh/);
+    reply("Original");
+    const refresh = () => view.actions[0]().demands[0].seq;
+    const first = refresh(), second = refresh();
+    assert(second > first);
+    reply("Newer", second);
+    reply("Late", first);
+    assert.match(panel.render_html(), /Newer/);
+    assert.doesNotMatch(panel.render_html(), /Late/);
+  } finally { panel.free(); }
+
   function replay(name, events) {
     const vm = new YuaiVm(readFileSync(`${stage}/${name}.ybc`));
     try {
@@ -116,7 +137,7 @@ export async function verifySamples(cli, stage) {
   assert.equal(reply.demands[0].op, "refresh");
   assert(replay("AdaptiveCard", ["target"])[1].patches.some(p => p.op === "set_style_prop"));
   assert.match(JSON.stringify(replay("Metrics", ["patch"])[1].patches), /gc-sweep/);
-  console.log(`Verified ${total} projects, 2 manifests, ${tests} tests and 3 event replays`);
+  console.log(`Verified ${total} projects, 2 manifests, ${tests} tests and 4 event replays`);
 }
 
 export function verifySite() {
@@ -202,6 +223,9 @@ export function verifySite() {
     try {
       assert(sample.render_html().includes(id === "visitors" ? 'data-ui="visitors"' : `data-demo="${id}"`));
       if (id === "brew") {
+        const init = JSON.parse(sample.take_initial_output());
+        assert(init.demands.some(d => d.source === "Clock" && d.query === "seconds"),
+          "Brew needs a clock reading before the first click");
         for (const [port, form, width, label] of [
           ["ios", "mobile", 390, "Brew to go"], ["tui", "terminal", 80, "ISLAND BREW"], ["web", "desktop", 1280, "Island brew"],
         ]) {

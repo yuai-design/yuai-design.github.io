@@ -8,7 +8,14 @@ component Streams {
       <Heading>"Keep the previous count visible"</Heading>
       <Text>"The button waits until "<Term>"online is Ready"</Term>" and disables itself while "<Term>"joining is Running"</Term>". Press Join to call the bound command. On success the VM refreshes online and the Stale branch shows the last count while the host catches up. Without that branch the Ready view keeps showing the old value. A failed read can recover on the next good result."</Text>
       <Heading>"Change rooms"</Heading>
-      <Text>"Enter reef. The new argument creates a new demand. When no view needs dock, the VM asks the host to unsubscribe. Close the old listener. Returning to dock can show its cached value during reconnection."</Text>
+      <Text>"Enter reef. The new argument creates a new demand. When the last reader leaves dock, the VM emits "<Term>"Unsubscribe"</Term>" and evicts the stream’s cached value and views. Stop the old listener. Returning to dock starts in "<Term>"Pending"</Term>" with an empty window until a new reading arrives."</Text>
+      <Heading>"Subscribe only while open"</Heading>
+      <Text>"In LivePanel the summary is always visible. The count is read only inside "<Term>"if open"</Term>". Press Visitors to start the feed, press it again to stop, then reopen it. The test checks that the previous count stays off screen."</Text>
+      <CodeWindow filename="LivePanel.yuai" sample="panel" />
+      <Heading>"Refresh a query on demand"</Heading>
+      <Text>"Use "<Term>"onClick={summary.refresh()}"</Term>" to request the same query with its current arguments. If a result is available, "<Term>"Stale(old)"</Term>" keeps it visible until the answer arrives. This button needs no write command or invalidation rule."</Text>
+      <Text>"Each refresh carries a new "<Term>"seq"</Term>" for its demand. Return it with the result so a slower earlier reply cannot replace a newer one."</Text>
+      <Link href="../wire/">"Match replies to refresh requests →"</Link>
       <Link href="../reactivity/">"Review signal states and payloads →"</Link>
       <Link href="../stream-views/">"Compare window, collect, fold and keyed patches →"</Link>
       <Link href="../test-steps/">"Replay a failed reading and recovery →"</Link>

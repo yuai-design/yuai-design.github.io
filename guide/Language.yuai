@@ -7,8 +7,16 @@ component Language {
       <Link href="../inputs/">"See how bind connects the field to filter →"</Link>
       <Heading>"Choose what to show"</Heading>
       <Text>"Start empty and the first branch shows All tasks. Type "<Term>"m"</Term>" and the "<Term>"else if"</Term>" branch asks for another character. Type "<Term>"maps"</Term>" and the final else displays the search text. Only the first matching branch runs."</Text>
-      <Text>"Inside a string, a hash followed by braces inserts an expression. The character count uses quoted words inside the interpolation, so a single character gets the singular form. Write those inner quotes directly. The same syntax works with Unicode punctuation such as “…” and an em dash."</Text>
+      <Heading>"Name a value where you use it"</Heading>
+      <Text>"Write "<Term>"let"</Term>" directly inside "<Term>"render"</Term>", a "<Term>"for"</Term>" body, an "<Term>"if"</Term>" branch or a block in a "<Term>"when"</Term>" arm. No extra braces are needed around the binding. Each loop iteration gets its own locals. Here, "<Term>"size"</Term>" and "<Term>"unit"</Term>" exist only inside the count branch."</Text>
+      <Text>"A "<Term>"when"</Term>" expression returns a value. The count chooses a singular or plural word. The same pattern works for "<Term>"when target"</Term>". The field uses the mobile prompt or falls back to the text in the "<Term>"_"</Term>" arm. Both cases share one input."</Text>
       <Text>"The second "<Term>"if"</Term>" adds a line only when the flag is true and the field has text. Press Hide count. The button flips the flag and its inline "<Term>"? :"</Term>" expression changes the label. Clear the field to get back to All tasks."</Text>
+      <Heading>"Make a click conditional"</Heading>
+      <Text>"This reading always shows a temperature. Only an active reading sends the parent a selection. Declare "<Term>"event pick()"</Term>" on the child and listen with "<Term>"onPick"</Term>" on the parent."</Text>
+      <CodeWindow filename="Reading.yuai" sample="reading" />
+      <Text>"In "<Term>"onClick={active ? emit pick() : null}"</Term>", the inactive branch does nothing. On an attribute, "<Term>"null"</Term>" leaves the attribute out. Inspect an inactive button and you’ll find no "<Term>"data-seconds"</Term>". Use "<Term>"disabled"</Term>" too if the control should be unavailable to keyboard and pointer users."</Text>
+      <Heading>"Format the label"</Heading>
+      <Text>"In the string, "<Term>":02"</Term>" displays 5 as 05 and "<Term>":.1"</Term>" rounds 24.56 to 24.6. The numbers themselves stay unchanged. For a string you can reuse, "<Term>"secs.padStart(2, \"0\")"</Term>" also gives 05. The label uses "<Term>".padEnd(5, \".\")"</Term>" to produce "<Term>"Tea.."</Term>"."</Text>
       <Link href="../reactivity/">"Review how filter and the visibility flag change →"</Link>
       <Link href="../values/">"Look up operators, lists and exhaustive matches →"</Link>
     </Reader>

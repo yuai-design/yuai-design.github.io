@@ -8,7 +8,8 @@ component Semantics {
       <Heading>"Testing and identity"</Heading>
       <Text><Term>"yuai:test-id"</Term>" becomes data-testid. "<Term>"yuai:key"</Term>" is omitted from normal web attributes. Use an explicit loop key such as key item.id to preserve each row’s signals. The VM assigns numeric node IDs for dispatch."</Text>
       <Heading>"Focus and help"</Heading>
-      <Text><Term>"yuai:tooltip"</Term>" becomes title. "<Term>"yuai:autofocus"</Term>" becomes autofocus. "<Term>"yuai:focus-trap"</Term>" becomes data-yuai-focus-trap. A host must implement the trap, move focus into the overlay and restore it when dismissed."</Text>
+      <Text><Term>"yuai:tooltip"</Term>" becomes title and "<Term>"yuai:autofocus"</Term>" becomes autofocus. Put "<Term>"yuai:focus-trap={true}"</Term>" on a modal container with at least one focusable control. It renders as "<Term>"data-yuai-focus-trap"</Term>"."</Text>
+      <Text>"The web driver tracks traps when applying patches. It remembers the previously focused element, focuses the first control and cycles Tab and Shift+Tab between the ends. Removing the trap restores focus if the previous element is still connected. Your component decides how to dismiss the modal. Other drivers must implement the equivalent behavior."</Text>
       <Heading>"Native implementation"</Heading>
       <Text>"Map intent on creation, update and removal. Check the accessible tree and keyboard behavior, including after an incremental patch. SwiftUI currently reads a11y-label, a11y-hint and a11y-role. Compose reads a11y-label and a11y-role. The declarative test selectors also use legacy labels. Keep a compatibility mapping where required and verify each control on the real device."</Text>
       <Link href="https://github.com/yuai-design/yuai/blob/main/src/html.rs">"Compare the HTML mapping ↗"</Link>

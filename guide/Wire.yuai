@@ -24,6 +24,7 @@ component Wire {
       <Text>"In this example the Join button has node ID 5. Dispatch the click below after the first data result. Read the returned command’s source, command name and arguments. A fresh VM issues command ID 1 here. Use the actual IDs from your render and command in an application."</Text>
       <CodeWindow filename="user_event.json" sample="click" />
       <CodeWindow filename="command_result.json" sample="command" />
+      <Text>"An explicit "<Term>".refresh()"</Term>" and a command invalidation can both issue "<Term>"refresh"</Term>". For a query, copy the request’s "<Term>"seq"</Term>" and "<Term>"demand_id"</Term>" onto the JSON "<Term>"data_result"</Term>", including failures. If the VM has issued sequence 2, it ignores a tagged reply for sequence 1 even while 2 is pending. A reply without "<Term>"seq"</Term>" is still accepted and bypasses this check."</Text>
       <Text>"Join emits a command. On success, "<Term>"invalidates [online]"</Term>" refreshes every active online demand on Team, across argument values. A ready value moves to "<Term>"Stale(n)"</Term>" until the next result. Without a Stale branch, Ready keeps showing the old value. A command can list several query or stream names separated by commas."</Text>
       <Link href="https://github.com/yuai-design/yuai/blob/main/src/protocol.rs">"Read the JSON projections ↗"</Link>
     </Reader>
