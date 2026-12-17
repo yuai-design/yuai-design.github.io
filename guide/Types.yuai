@@ -13,7 +13,7 @@ component Types {
       <Heading>"Decide how much to match"</Heading>
       <Text>"Use "<Term>"when"</Term>" to unpack values. Use "<Term>"err is Unauthorized"</Term>" or "<Term>"err is Http"</Term>" for a Boolean condition when you only need the tag. The second branch in the example chooses a recovery action without unpacking the error again."</Text>
       <Text>"Try removing the Offline arm from the match on the typed signal. The compiler can now tell you which case is missing. Restore it before continuing to the task provider."</Text>
-      <Link href="../../#live-demo">"Try LoadError.yuai in the Playground →"</Link>
+      <Link href="../../playground/?demo=brew">"Try tagged unions in the Brew timer →"</Link>
     </Reader>
   }
 }

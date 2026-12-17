@@ -22,7 +22,7 @@ component Rendering {
       <Text>"Reconnect listeners and subscriptions, then call "<Term>"set_target"</Term>" with the browser profile. Apply patches from this update and subsequent dispatches. For SharedTask the host must also handle the toggle command and answer the refreshed query."</Text>
       <Link href="../drivers/#web">"Mount the DOM driver →"</Link>
       <Link href="../binding/">"Resolve the SharedTask effects →"</Link>
-      <Link href="https://github.com/yuai-design/yuai-design.github.io/blob/main/hydrate.mjs">"Read the Playground’s browser host ↗"</Link>
+      <Link href="https://github.com/yuai-design/yuai-design.github.io/blob/main/playground/runtime.mjs">"Read the Playground’s browser host ↗"</Link>
     </Reader>
   }
 }

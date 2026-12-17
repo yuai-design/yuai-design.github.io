@@ -1,9 +1,7 @@
 use CodeSamples
 use syntax::Token
-use components::demos::{WeatherPreview, PresencePreview, TodoPreview, NotebookPreview, AdaptivePreview, ErrorPreview}
-
 component Playground {
-  signal activeTab : String = "island-weather"
+  signal activeTab : String = "tasks"
 
   signal codeTokens => CodeSamples.tokens(name: activeTab)
 
@@ -55,11 +53,6 @@ component Playground {
     border-top: 3px solid #{active ? "#ff936a" : "transparent"};
   }
 
-  style badgeGroup {
-    align-items: center;
-    gap: 10px;
-  }
-
   style openPlayground {
     font-size: 0.72rem;
     font-weight: bold;
@@ -70,12 +63,6 @@ component Playground {
     padding: 4px 11px;
     text-decoration: none;
     white-space: nowrap;
-  }
-
-  style liveBadge {
-    font-size: 0.83rem;
-    font-weight: 600;
-    color: #adedd0;
   }
 
   style ideBody {
@@ -109,13 +96,6 @@ component Playground {
     gap: 1rem;
   }
 
-  style previewHeader {
-    font-size: 0.72rem;
-    font-weight: bold;
-    letter-spacing: 0.14em;
-    color: var(--preview-label);
-  }
-
   style playground {
     padding-bottom: 5rem;
   }
@@ -131,12 +111,10 @@ component Playground {
               <Span::dot("#22d3c5") />
             </Row>
             <Row::tabs>
-              <Button::fileTab(activeTab == "island-weather") onClick={activeTab = "island-weather"}>"Queries"</Button>
-              <Button::fileTab(activeTab == "presence") onClick={activeTab = "presence"}>"Streams"</Button>
-              <Button::fileTab(activeTab == "todo-list") onClick={activeTab = "todo-list"}>"Commands"</Button>
-              <Button::fileTab(activeTab == "notebook") onClick={activeTab = "notebook"}>"Modules"</Button>
-              <Button::fileTab(activeTab == "adaptive-card") onClick={activeTab = "adaptive-card"}>"Targets"</Button>
-              <Button::fileTab(activeTab == "errors") onClick={activeTab = "errors"}>"Unions"</Button>
+              <Button::fileTab(activeTab == "tasks") yuai:selected={activeTab == "tasks"} onClick={activeTab = "tasks"}>"Tasks"</Button>
+              <Button::fileTab(activeTab == "visitors") yuai:selected={activeTab == "visitors"} onClick={activeTab = "visitors"}>"Visitors"</Button>
+              <Button::fileTab(activeTab == "brew") yuai:selected={activeTab == "brew"} onClick={activeTab = "brew"}>"Brew"</Button>
+              <Button::fileTab(activeTab == "aloha") yuai:selected={activeTab == "aloha"} onClick={activeTab = "aloha"}>"Aloha"</Button>
             </Row>
           </Row>
           <Link::openPlayground href="./playground/?demo=#{activeTab}">"Edit in Playground ↗"</Link>
@@ -155,22 +133,7 @@ component Playground {
             </Code>
           </Box>
 
-          <Column::previewPane>
-            <Text::previewHeader>{activeTab == "island-weather" ? "SAMPLE FIRST · SWITCH ISLANDS FOR LIVE WEATHER" : activeTab == "presence" ? "SIMULATED STREAM · SWITCH ROOMS OR JOIN" : activeTab == "todo-list" ? "IN-MEMORY TASKS · TOGGLE A TASK" : activeTab == "notebook" ? "MODULES, PROPS & SLOTS · EDIT & SAVE" : activeTab == "adaptive-card" ? "LIVE VM · BROWSER PREVIEW OF TARGET PROFILES" : "TAGGED UNION · CHOOSE A FAILURE"}</Text>
-            {if activeTab == "island-weather" {
-              <WeatherPreview />
-            } else if activeTab == "presence" {
-              <PresencePreview />
-            } else if activeTab == "todo-list" {
-              <TodoPreview />
-            } else if activeTab == "notebook" {
-              <NotebookPreview />
-            } else if activeTab == "adaptive-card" {
-              <AdaptivePreview />
-            } else {
-              <ErrorPreview />
-            }}
-          </Column>
+          <Column::previewPane id="demo-host" data-sample={activeTab} />
         </Box>
       </Box>
     </Column>

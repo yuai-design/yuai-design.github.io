@@ -1,0 +1,77 @@
+type Mood = Sunny | Breezy | Stoked | Cozy
+type Note { id: ID, text: String, face: String }
+
+module Wall {
+  signal face = "☀️"
+  fun choose(next: Mood) {
+    face = next is Sunny ? "☀️" : next is Breezy ? "🌊" : next is Stoked ? "🤙" : "🌺"
+  }
+}
+
+source Community {
+  query welcome() : String
+  stream notes() : Note
+  command post(text: String, face: String) : Result(Unit, String) invalidates [welcome]
+}
+
+component Main {
+  signal note = ""
+  signal title => Community.welcome()
+  signal recent => Community.notes().window(5)
+  signal post = Community.post
+
+  render {
+    <Column data-demo="aloha">
+      <Row data-ui="heading">
+        <Heading>"Aloha wall"</Heading>
+        {when title { Ready(t) => <Text>{t}</Text> }}
+      </Row>
+      <Row data-ui="choices">
+        <MoodChip choice={Sunny} icon="☀️" onPick={m => Wall.choose(m)}>
+          <Slot name="icon">"☀️"</Slot> "Sunny"
+        </MoodChip>
+        <MoodChip choice={Breezy} icon="🌊" onPick={m => Wall.choose(m)}>
+          <Slot name="icon">"🌊"</Slot> "Breezy"
+        </MoodChip>
+        <MoodChip choice={Stoked} icon="🤙" onPick={m => Wall.choose(m)}>
+          <Slot name="icon">"🤙"</Slot> "Stoked"
+        </MoodChip>
+        <MoodChip choice={Cozy} icon="🌺" onPick={m => Wall.choose(m)}>
+          <Slot name="icon">"🌺"</Slot> "Cozy"
+        </MoodChip>
+      </Row>
+      <Form data-ui="composer" onSubmit={post(text: note.trim(), face: Wall.face); note = ""}>
+        <Input bind={note} yuai:label="Note" placeholder="Leave a little kindness…" />
+        <Button type="submit" disabled={note.trim() == "" || post is Running}>"Post"</Button>
+      </Form>
+      {when recent {
+        Ready(notes) => <Column data-ui="rows">
+          {for entry of notes.reverse() key entry.id {
+            <Row data-ui="note">
+              <Span>{entry.face}</Span>
+              <Text>{entry.text}</Text>
+            </Row>
+          }}
+        </Column>
+      }}
+    </Column>
+  }
+  test "share a mood with the composer" {
+    send click() <Button>"Breezy"</Button>
+    send input("Mahalo!") <Input />
+    send submit() <Form />
+    expect Community.post(text: "Mahalo!", face: "🌊")
+  }
+}
+
+component MoodChip {
+  property choice: Mood
+  property icon: String
+  event pick(value: Mood)
+  render {
+    <Button data-selected={icon == Wall.face} onClick={emit pick(choice)}>
+      <slot name="icon" />
+      <slot />
+    </Button>
+  }
+}

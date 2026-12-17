@@ -12,6 +12,19 @@ module syntax {
     }
   }
 
+  component Interpolation {
+    property text : String
+
+    style tok {
+      color: #ff9bb5;
+      font-weight: bold;
+    }
+
+    render {
+      <Span::tok>{text}</Span>
+    }
+  }
+
   component Type {
     property text : String
 
@@ -117,6 +130,7 @@ module syntax {
     render {
       {when kind {
         "kw" => <Keyword text={text} />
+        "interp" => <Interpolation text={text} />
         "ty" => <Type text={text} />
         "fn" => <Function text={text} />
         "str" => <Str text={text} />

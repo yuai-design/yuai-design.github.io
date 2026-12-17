@@ -268,7 +268,8 @@ html, body {
 
 /* Syntax token palette matching site/Syntax.yuai */
 .tok-kw { color: #f4c258; font-weight: 700; }
-.tok-type { color: #22d3c5; font-weight: 700; }
+.tok-interp { color: #ff9bb5; font-weight: 700; }
+.tok-type, .tok-ty { color: #22d3c5; font-weight: 700; }
 .tok-fn { color: #8be9fd; }
 .tok-str { color: #7ee787; }
 .tok-num { color: #ffb47e; }

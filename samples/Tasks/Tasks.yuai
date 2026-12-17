@@ -1,0 +1,100 @@
+type Task { id: ID, title: String, done: Bool }
+type Filter = All | Active | Done
+type Board { items: List(Task), active: Int }
+
+source Tasks {
+  query list() : Board
+  command add(title: String) : Result(Unit, String) invalidates [list]
+  command toggle(id: ID) : Result(Unit, String) invalidates [list]
+  command rename(id: ID, title: String) : Result(Unit, String) invalidates [list]
+  command remove(id: ID) : Result(Unit, String) invalidates [list]
+  command move(id: ID, step: Int, filtered: Bool) : Result(Unit, String) invalidates [list]
+}
+
+component Main {
+  signal draft = ""
+  signal filter: Filter = All
+  signal board => Tasks.list()
+  signal add = Tasks.add
+  signal canAdd => draft.trim() != "" && !(add is Running)
+
+  render {
+    <Column data-demo="tasks">
+      <Row data-ui="heading">
+        <Heading>"Island plans"</Heading>
+        {when board {
+          Ready(b) => <Text>"#{b.active} active · #{b.items.len} total"</Text>
+        }}
+      </Row>
+      <Form data-ui="composer" onSubmit={if canAdd { add(title: draft.trim()); draft = "" }}>
+        <Input bind={draft} yuai:label="New task" placeholder="What’s next?" />
+        <Button type="submit" disabled={!canAdd}>"Add"</Button>
+      </Form>
+      <Row data-ui="choices">
+        <Button data-selected={filter is All} onClick={filter = All}>"All"</Button>
+        <Button data-selected={filter is Active} onClick={filter = Active}>"Active"</Button>
+        <Button data-selected={filter is Done} onClick={filter = Done}>"Done"</Button>
+      </Row>
+      {when board {
+        Pending => <Text>"Unpacking…"</Text>
+        Failed(e) => <Text>{e}</Text>
+        Ready(b) => <Column data-ui="rows">
+          {for item of b.items key item.id {
+            {if filter is All || (filter is Done) == item.done {
+              <TaskRow task={item} filtered={!(filter is All)} />
+            }}
+          }}
+          {if b.items.len == 0 || (filter is Active && b.active == 0) || (filter is Done && b.active == b.items.len) {
+            <Text>"Nothing here yet."</Text>
+          }}
+        </Column>
+      }}
+    </Column>
+  }
+
+  test "add a plan" {
+    provide Tasks.list() {items: [], active: 0}
+    send input("Hike") <Input />
+    send submit() <Form />
+    expect Tasks.add(title: "Hike")
+  }
+}
+
+component TaskRow {
+  property task: Task
+  property filtered: Bool = false
+  signal editing = false
+  signal title = ""
+  signal rename = Tasks.rename
+  signal toggle = Tasks.toggle
+  signal remove = Tasks.remove
+  signal move = Tasks.move
+
+  render {
+    {if editing {
+      <Form data-ui="composer" onSubmit={rename(id: task.id, title: title.trim()); editing = false}>
+        <Input bind={title} yuai:label="Task title" />
+        <Button type="submit" disabled={title.trim() == ""}>"Save"</Button>
+        <Button type="button" onClick={editing = false}>"Cancel"</Button>
+      </Form>
+    } else {
+      <Row data-ui="task" data-done={task.done}>
+        <Button disabled={toggle is Running} onClick={toggle(id: task.id)}>
+          {task.done ? "✓" : "○"} <Span>{task.title}</Span>
+        </Button>
+        <Button yuai:label="Move up" onClick={move(id: task.id, step: -1, filtered: filtered)}>"↑"</Button>
+        <Button yuai:label="Move down" onClick={move(id: task.id, step: 1, filtered: filtered)}>"↓"</Button>
+        <Button yuai:label="Delete" onClick={remove(id: task.id)}>"×"</Button>
+        <Button yuai:label="Edit" onClick={title = task.title; editing = true}>"✎"</Button>
+      </Row>
+    }}
+  }
+
+  test "rename a task without changing its ID" {
+    render(task: {id: "7", title: "Sunrise", done: false})
+    send click() <Button>"✎"</Button>
+    send input("Sunset") <Input />
+    send submit() <Form />
+    expect Tasks.rename(id: "7", title: "Sunset")
+  }
+}

@@ -7,19 +7,14 @@
       "Button",
       "Code",
       "Column",
-      "Form",
       "Heading",
-      "Input",
-      "Item",
       "Link",
-      "List",
       "Row",
       "Span",
       "Text"
     ],
     "styles": [
       "align-items",
-      "align-self",
       "background",
       "border",
       "border-bottom",
@@ -28,7 +23,6 @@
       "box-shadow",
       "color",
       "corner-radius",
-      "cursor",
       "display",
       "flex-direction",
       "flex-wrap",
@@ -47,7 +41,6 @@
       "margin-top",
       "max-height",
       "max-width",
-      "min-height",
       "overflow",
       "overflow-x",
       "padding",
@@ -58,9 +51,7 @@
       "width"
     ],
     "events": [
-      "click",
-      "input",
-      "submit"
+      "click"
     ]
   },
   "schemas": [
@@ -82,121 +73,9 @@
           }
         }
       ]
-    },
-    {
-      "name": "Forecast",
-      "fields": [
-        {
-          "name": "island",
-          "ty": {
-            "kind": "primitive",
-            "name": "String"
-          }
-        },
-        {
-          "name": "region",
-          "ty": {
-            "kind": "primitive",
-            "name": "String"
-          }
-        },
-        {
-          "name": "tempC",
-          "ty": {
-            "kind": "primitive",
-            "name": "Float"
-          }
-        },
-        {
-          "name": "windKmh",
-          "ty": {
-            "kind": "primitive",
-            "name": "Float"
-          }
-        },
-        {
-          "name": "condition",
-          "ty": {
-            "kind": "primitive",
-            "name": "String"
-          }
-        }
-      ]
-    },
-    {
-      "name": "DemoTodo",
-      "fields": [
-        {
-          "name": "id",
-          "ty": {
-            "kind": "primitive",
-            "name": "ID"
-          }
-        },
-        {
-          "name": "title",
-          "ty": {
-            "kind": "primitive",
-            "name": "String"
-          }
-        },
-        {
-          "name": "done",
-          "ty": {
-            "kind": "primitive",
-            "name": "Bool"
-          }
-        }
-      ]
-    },
-    {
-      "name": "CardOutput",
-      "fields": [
-        {
-          "name": "heading",
-          "ty": {
-            "kind": "primitive",
-            "name": "String"
-          }
-        },
-        {
-          "name": "text",
-          "ty": {
-            "kind": "primitive",
-            "name": "String"
-          }
-        }
-      ]
     }
   ],
-  "enums": [
-    {
-      "name": "components::demos::LoadError",
-      "variants": [
-        "Offline",
-        "Unauthorized",
-        "Http"
-      ],
-      "variant_payloads": {
-        "Http": [
-          {
-            "name": "code",
-            "ty": "Int"
-          },
-          {
-            "name": "message",
-            "ty": "String"
-          }
-        ],
-        "Unauthorized": [
-          {
-            "name": "reason",
-            "ty": "String"
-          }
-        ]
-      }
-    }
-  ],
+  "enums": [],
   "widgets": [],
   "ports": [],
   "stores": [
@@ -257,167 +136,6 @@
               "kind": "schema",
               "name": "CodeToken"
             }
-          }
-        }
-      ],
-      "streams": [],
-      "commands": []
-    },
-    {
-      "name": "PacificWeather",
-      "queries": [
-        {
-          "name": "current",
-          "params": [
-            {
-              "name": "island",
-              "ty": {
-                "kind": "primitive",
-                "name": "String"
-              },
-              "optional": true,
-              "default": "honolulu"
-            }
-          ],
-          "returns": {
-            "kind": "schema",
-            "name": "Forecast"
-          }
-        }
-      ],
-      "streams": [],
-      "commands": []
-    },
-    {
-      "name": "DemoTodos",
-      "queries": [
-        {
-          "name": "list",
-          "params": [
-            {
-              "name": "filter",
-              "ty": {
-                "kind": "primitive",
-                "name": "String"
-              },
-              "optional": true,
-              "default": ""
-            }
-          ],
-          "returns": {
-            "kind": "list",
-            "item": {
-              "kind": "schema",
-              "name": "DemoTodo"
-            }
-          }
-        }
-      ],
-      "streams": [],
-      "commands": [
-        {
-          "name": "toggle",
-          "params": [
-            {
-              "name": "id",
-              "ty": {
-                "kind": "primitive",
-                "name": "ID"
-              },
-              "optional": false,
-              "default": null
-            }
-          ],
-          "returns": {
-            "kind": "result",
-            "ok": {
-              "kind": "schema",
-              "name": "DemoTodo"
-            },
-            "err": {
-              "kind": "primitive",
-              "name": "String"
-            }
-          },
-          "invalidates": [
-            "list"
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Team",
-      "queries": [],
-      "streams": [
-        {
-          "name": "online",
-          "params": [
-            {
-              "name": "room",
-              "ty": {
-                "kind": "primitive",
-                "name": "String"
-              },
-              "optional": true,
-              "default": "dock"
-            }
-          ],
-          "returns": {
-            "kind": "primitive",
-            "name": "Int"
-          }
-        }
-      ],
-      "commands": [
-        {
-          "name": "join",
-          "params": [
-            {
-              "name": "room",
-              "ty": {
-                "kind": "primitive",
-                "name": "String"
-              },
-              "optional": false,
-              "default": null
-            }
-          ],
-          "returns": {
-            "kind": "result",
-            "ok": {
-              "kind": "primitive",
-              "name": "Unit"
-            },
-            "err": {
-              "kind": "primitive",
-              "name": "String"
-            }
-          },
-          "invalidates": [
-            "online"
-          ]
-        }
-      ]
-    },
-    {
-      "name": "CardPreview",
-      "queries": [
-        {
-          "name": "renderCard",
-          "params": [
-            {
-              "name": "port",
-              "ty": {
-                "kind": "primitive",
-                "name": "String"
-              },
-              "optional": false,
-              "default": null
-            }
-          ],
-          "returns": {
-            "kind": "schema",
-            "name": "CardOutput"
           }
         }
       ],

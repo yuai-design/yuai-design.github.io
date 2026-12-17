@@ -1,12 +1,11 @@
 {
-  "PacificWeather.current": {
-    "island": "Honolulu, Oʻahu",
-    "region": "HAWAIʻI  •  SAMPLE",
-    "tempC": 27.4,
-    "windKmh": 18.2,
-    "condition": "Warm Trade Winds"
+  "bundles": {
+    "tasks": "DQRNYWluAAgGQnV0dG9uBkNvbHVtbgRGb3JtB0hlYWRpbmcFSW5wdXQDUm93BFNwYW4EVGV4dAADBWNsaWNrBWlucHV0BnN1Ym1pdAIEVGFzawMCaWQCSUQFdGl0bGUGU3RyaW5nBGRvbmUEQm9vbAVCb2FyZAIFaXRlbXMKTGlzdChUYXNrKQZhY3RpdmUDSW50AQZGaWx0ZXIDA0FsbAZBY3RpdmUERG9uZQAAAAAAAAABBVRhc2tzAQRsaXN0AAVCb2FyZAAFA2FkZAEFdGl0bGUGU3RyaW5nABRSZXN1bHQoVW5pdCwgU3RyaW5nKQEEbGlzdAZ0b2dnbGUBAmlkAklEABRSZXN1bHQoVW5pdCwgU3RyaW5nKQEEbGlzdAZyZW5hbWUCAmlkAklEAAV0aXRsZQZTdHJpbmcAFFJlc3VsdChVbml0LCBTdHJpbmcpAQRsaXN0BnJlbW92ZQECaWQCSUQAFFJlc3VsdChVbml0LCBTdHJpbmcpAQRsaXN0BG1vdmUDAmlkAklEAARzdGVwA0ludAAIZmlsdGVyZWQEQm9vbAAUUmVzdWx0KFVuaXQsIFN0cmluZykBBGxpc3QCBE1haW4AAwVkcmFmdANBbnkBAQAEAAZmaWx0ZXIGRmlsdGVyAQEBA0FsbANhZGQDQW55AQEnBVRhc2tzA2FkZAIFYm9hcmQDQW55AQEpBVRhc2tzBGxpc3QAAAZjYW5BZGQDQW55AQgBBWRyYWZ0HQR0cmltAAAEABABA2FkZBEHUnVubmluZxYXAAAAAQIGQ29sdW1uAAABCWRhdGEtZGVtbwEABAV0YXNrcwAEAgNSb3cAAAEHZGF0YS11aQEABAdoZWFkaW5nAAICB0hlYWRpbmcAAAAAAQAMSXNsYW5kIHBsYW5zAwEBBWJvYXJkAQIFUmVhZHkBAWIBAgRUZXh0AAAAAAEBCAEBYgUGYWN0aXZlAAQLIGFjdGl2ZSDCtyABAWIFBWl0ZW1zBQNsZW4ABAYgdG90YWwZBAIERm9ybQAAAQdkYXRhLXVpAQAECGNvbXBvc2VyAQZzdWJtaXQACgEGY2FuQWRkGgkBBWRyYWZ0HQR0cmltACgDYWRkAQV0aXRsZTAABAADBWRyYWZ0GwoAAAICBUlucHV0AAADBXZhbHVlAQEFZHJhZnQKeXVhaTpsYWJlbAEABAhOZXcgdGFzawtwbGFjZWhvbGRlcgEABA5XaGF04oCZcyBuZXh0PwEFaW5wdXQBBWV2ZW50AgEFZXZlbnQDBWRyYWZ0AAIGQnV0dG9uAAACBHR5cGUBAAQGc3VibWl0CGRpc2FibGVkAgEGY2FuQWRkFgABAANBZGQCA1JvdwAAAQdkYXRhLXVpAQAEB2Nob2ljZXMAAwIGQnV0dG9uAAABDWRhdGEtc2VsZWN0ZWQCAQZmaWx0ZXIRA0FsbAEFY2xpY2sAAgEDQWxsAwZmaWx0ZXIBAANBbGwCBkJ1dHRvbgAAAQ1kYXRhLXNlbGVjdGVkAgEGZmlsdGVyEQZBY3RpdmUBBWNsaWNrAAIBBkFjdGl2ZQMGZmlsdGVyAQAGQWN0aXZlAgZCdXR0b24AAAENZGF0YS1zZWxlY3RlZAIBBmZpbHRlchEERG9uZQEFY2xpY2sAAgEERG9uZQMGZmlsdGVyAQAERG9uZQMBAQVib2FyZAMCB1BlbmRpbmcAAQIEVGV4dAAAAAABAAxVbnBhY2tpbmfigKYCBkZhaWxlZAEBZQECBFRleHQAAAAAAQEBAQFlAgVSZWFkeQEBYgECBkNvbHVtbgAAAQdkYXRhLXVpAQAEBHJvd3MAAgYEaXRlbQIBAWIFBWl0ZW1zAQIBBGl0ZW0FAmlkAQcIAQZmaWx0ZXIRA0FsbAEGZmlsdGVyEQREb25lAQRpdGVtBQRkb25lDxgBCAdUYXNrUm93AAACBHRhc2sBAQRpdGVtCGZpbHRlcmVkAwEGZmlsdGVyEQNBbGwWAAAABxcBAWIFBWl0ZW1zBQNsZW4AAgAPAQZmaWx0ZXIRBkFjdGl2ZQEBYgUGYWN0aXZlAAIADxcYAQZmaWx0ZXIRBERvbmUBAWIFBmFjdGl2ZQEBYgUFaXRlbXMFA2xlbg8XGAECBFRleHQAAAAAAQARTm90aGluZyBoZXJlIHlldC4AB1Rhc2tSb3cCBHRhc2sEVGFzawAIZmlsdGVyZWQEQm9vbAEBAAEABgdlZGl0aW5nA0FueQEBAAEABXRpdGxlA0FueQEBAAQABnJlbmFtZQNBbnkBAScFVGFza3MGcmVuYW1lBnRvZ2dsZQNBbnkBAScFVGFza3MGdG9nZ2xlBnJlbW92ZQNBbnkBAScFVGFza3MGcmVtb3ZlBG1vdmUDQW55AQEnBVRhc2tzBG1vdmUAAAAAAQcBAQdlZGl0aW5nAQIERm9ybQAAAQdkYXRhLXVpAQAECGNvbXBvc2VyAQZzdWJtaXQACAEEdGFzawUCaWQBBXRpdGxlHQR0cmltACgGcmVuYW1lAgJpZAV0aXRsZTAAAQADB2VkaXRpbmcDAgVJbnB1dAAAAgV2YWx1ZQEBBXRpdGxlCnl1YWk6bGFiZWwBAAQKVGFzayB0aXRsZQEFaW5wdXQBBWV2ZW50AgEFZXZlbnQDBXRpdGxlAAIGQnV0dG9uAAACBHR5cGUBAAQGc3VibWl0CGRpc2FibGVkBAEFdGl0bGUdBHRyaW0AAAQADwABAARTYXZlAgZCdXR0b24AAAEEdHlwZQEABAZidXR0b24BBWNsaWNrAAIAAQADB2VkaXRpbmcBAAZDYW5jZWwBAgNSb3cAAAIHZGF0YS11aQEABAR0YXNrCWRhdGEtZG9uZQIBBHRhc2sFBGRvbmUABQIGQnV0dG9uAAABCGRpc2FibGVkAgEGdG9nZ2xlEQdSdW5uaW5nAQVjbGljawADAQR0YXNrBQJpZCgGdG9nZ2xlAQJpZAIBBgEEdGFzawUEZG9uZRoFAAQD4pyTGwYABAPil4sCBFNwYW4AAAAAAQECAQR0YXNrBQV0aXRsZQIGQnV0dG9uAAABCnl1YWk6bGFiZWwBAAQHTW92ZSB1cAEFY2xpY2sABgEEdGFzawUCaWQAAgIOAQhmaWx0ZXJlZCgEbW92ZQMCaWQEc3RlcAhmaWx0ZXJlZAEAA+KGkQIGQnV0dG9uAAABCnl1YWk6bGFiZWwBAAQJTW92ZSBkb3duAQVjbGljawAFAQR0YXNrBQJpZAACAgEIZmlsdGVyZWQoBG1vdmUDAmlkBHN0ZXAIZmlsdGVyZWQBAAPihpMCBkJ1dHRvbgAAAQp5dWFpOmxhYmVsAQAEBkRlbGV0ZQEFY2xpY2sAAwEEdGFzawUCaWQoBnJlbW92ZQECaWQBAALDlwIGQnV0dG9uAAABCnl1YWk6bGFiZWwBAAQERWRpdAEFY2xpY2sABQEEdGFzawUFdGl0bGUDBXRpdGxlAAEBAwdlZGl0aW5nAQAD4pyOAgEETWFpbgphZGQgYSBwbGFuBQAETWFpbgAAAAAAAAAFBVRhc2tzBGxpc3QACQIGYWN0aXZlAgAFaXRlbXMIAAEAAgVpbnB1dAEEBEhpa2UFSW5wdXQAAAAAAgZzdWJtaXQABEZvcm0AAAAABAEFVGFza3MDYWRkAQV0aXRsZQQESGlrZQABB1Rhc2tSb3clcmVuYW1lIGEgdGFzayB3aXRob3V0IGNoYW5naW5nIGl0cyBJRAUAB1Rhc2tSb3cAAQR0YXNrCQMEZG9uZQEAAmlkBAE3BXRpdGxlBAdTdW5yaXNlAAAAAAACBWNsaWNrAAZCdXR0b24AAAEAAAAAAQPinI4AAgVpbnB1dAEEBlN1bnNldAVJbnB1dAAAAAACBnN1Ym1pdAAERm9ybQAAAAAEAQVUYXNrcwZyZW5hbWUCAmlkBAE3BXRpdGxlBAZTdW5zZXQA",
+    "visitors": "DQRNYWluAAcDQm94BkJ1dHRvbgZDb2x1bW4HSGVhZGluZwNSb3cEU3BhbgRUZXh0AAEFY2xpY2sCB1Zpc2l0b3IGAmlkAklEBG5hbWUGU3RyaW5nBGNpdHkGU3RyaW5nBmF2YXRhcgZTdHJpbmcEc3BvdAZTdHJpbmcGd2F2aW5nBEJvb2wJR2F0aGVyaW5nAgZwZW9wbGUNTGlzdChWaXNpdG9yKQhncmVldGluZwZTdHJpbmcAAAAAAAAAAQxWaXNpdG9yR2xvYmUAAQh2aXNpdG9ycwAJR2F0aGVyaW5nAQR3YXZlAQdtZXNzYWdlBlN0cmluZwAUUmVzdWx0KFVuaXQsIFN0cmluZykAAQRNYWluAAEEd2F2ZQNBbnkBAScMVmlzaXRvckdsb2JlBHdhdmUBBWdsb2JlA0FueQEBKQxWaXNpdG9yR2xvYmUIdmlzaXRvcnMAAAAAAAECBkNvbHVtbgAAAQlkYXRhLWRlbW8BAAQIdmlzaXRvcnMAAQMBAQVnbG9iZQMCB1BlbmRpbmcAAQIEVGV4dAAAAAABABJGaW5kaW5nIGZyaWVuZHPigKYCBkZhaWxlZAEBZQECBFRleHQAAAAAAQEBAQFlAgVSZWFkeQEFc2NlbmUBAgZDb2x1bW4AAAEHZGF0YS11aQEABAlnYXRoZXJpbmcABAIDUm93AAABB2RhdGEtdWkBAAQHaGVhZGluZwACAgdIZWFkaW5nAAAAAAEAEkFjcm9zcyB0aGUgUGFjaWZpYwIEVGV4dAAAAAABAQUBBXNjZW5lBQZwZW9wbGUFA2xlbgAEBSBoZXJlGQICA0JveAAAAQdkYXRhLXVpAQAEBWdsb2JlAAEGBnBlcnNvbgIBBXNjZW5lBQZwZW9wbGUBAgEGcGVyc29uBQJpZAECBkNvbHVtbgAAAwdkYXRhLXVpAQAEA3BpbglkYXRhLXNwb3QCAQZwZXJzb24FBHNwb3QLZGF0YS13YXZpbmcCAQZwZXJzb24FBndhdmluZwADAgRUZXh0AAAAAAEBBwEGcGVyc29uBQZ3YXZpbmcaBQAEBPCfkYsbBwEGcGVyc29uBQZhdmF0YXICBFNwYW4AAAAAAQECAQZwZXJzb24FBG5hbWUCBFNwYW4AAAAAAQECAQZwZXJzb24FBGNpdHkCBFRleHQAAAIHZGF0YS11aQEABAV0b2FzdAl5dWFpOmxpdmUBAAQGcG9saXRlAAEBAgEFc2NlbmUFCGdyZWV0aW5nAgZCdXR0b24AAAIHZGF0YS11aQEABAdwcmltYXJ5CGRpc2FibGVkAgEEd2F2ZREHUnVubmluZwEFY2xpY2sAAgAEBkFsb2hhISgEd2F2ZQEHbWVzc2FnZQEACVdhdmUg8J+RiwEBBE1haW4Rd2F2ZSB0byB0aGUgZ2xvYmUEAARNYWluAAAAAAAAAAUMVmlzaXRvckdsb2JlCHZpc2l0b3JzAAkCCGdyZWV0aW5nBAVBbG9oYQZwZW9wbGUIAAEAAgVjbGljawAGQnV0dG9uAAABAAAAAAEJV2F2ZSDwn5GLAAQBDFZpc2l0b3JHbG9iZQR3YXZlAQdtZXNzYWdlBAZBbG9oYSEA",
+    "brew": "DQRNYWluAAUGQnV0dG9uBkNvbHVtbgdIZWFkaW5nA1JvdwRUZXh0AQNnYXABBWNsaWNrAAEJQnJld1N0YXRlAwRJZGxlCFN0ZWVwaW5nBVJlYWR5AgVSZWFkeQEFYmxlbmQGU3RyaW5nCFN0ZWVwaW5nAgdzZWNvbmRzA0ludAVibGVuZAZTdHJpbmcAAAAAAAABBUNsb2NrAAEHc2Vjb25kcwADSW50AAEETWFpbgADBWJsZW5kA0FueQEBAAQES29uYQNlbmQDQW55AQEAAgAEaGVsZANBbnkBAQACAAcIZHVyYXRpb24DQW55AQ0BBWJsZW5kAAQES29uYQ8aBgAC6AIbDQEFYmxlbmQABAZNYXRjaGEPGgwAArQBGw0AAuADBXRpY2tzA0FueQEBKQVDbG9jawdzZWNvbmRzAAADbm93A0FueQEHAQV0aWNrcxEFUmVhZHkaBgEFdGlja3MFBXZhbHVlGwcAAgAEbGVmdANBbnkBEQEDZW5kAAIAFBoKAAIAAQNlbmQBA25vdwocA21heAIbEQEEaGVsZAACABQaEAEEaGVsZBsRAQhkdXJhdGlvbgRicmV3A0FueQEZAQRsZWZ0AAIADxoKAAQHdmFyaWFudAAEBVJlYWR5AAQFdmFsdWUBBWJsZW5kCAIbGQEDZW5kAAIAFBoYAAQHdmFyaWFudAAECFN0ZWVwaW5nAAQFdmFsdWUABAdzZWNvbmRzAQRsZWZ0AAQFYmxlbmQBBWJsZW5kCAIIAhsZAQRJZGxlB2NvbXBhY3QDQW55AQcqBGZvcm0ABAZtb2JpbGUPKgV3aWR0aAACgAoSGAdwcm9maWxlA0FueQEGKgRwb3J0AAQEIMK3ICoGc2NoZW1lAAQEIMK3ICoFd2lkdGgZBQAAAQR0cmF5C3ktTWFpbi10cmF5AAEDZ2FwAQcBB2NvbXBhY3QaBAACFBsFAAIcAAQCcHgZAgIBA2lvcwEDZ2FwAAQxOHB4AQN0dWkBA2dhcAABMQABAgZDb2x1bW4BBHRyYXkAAAIJZGF0YS1kZW1vAQAEBGJyZXcKZGF0YS1ibGVuZAEBBWJsZW5kAAYEAwEDdHVpAQIHSGVhZGluZwAAAAABAA9+IElTTEFORCBCUkVXIH4BA2lvcwECB0hlYWRpbmcAAAAAAQAKQnJldyB0byBnbwABAgdIZWFkaW5nAAAAAAEAC0lzbGFuZCBicmV3AgNSb3cAAAEHZGF0YS11aQEABAdjaG9pY2VzAAMCBkJ1dHRvbgAAAQ1kYXRhLXNlbGVjdGVkAwEFYmxlbmQABARLb25hDwEFY2xpY2sABgAEBEtvbmEDBWJsZW5kAAIAAwRoZWxkAAIAAwNlbmQBAARLb25hAgZCdXR0b24AAAENZGF0YS1zZWxlY3RlZAMBBWJsZW5kAAQGTWF0Y2hhDwEFY2xpY2sABgAEBk1hdGNoYQMFYmxlbmQAAgADBGhlbGQAAgADA2VuZAEABk1hdGNoYQIGQnV0dG9uAAABDWRhdGEtc2VsZWN0ZWQDAQVibGVuZAAECEhpYmlzY3VzDwEFY2xpY2sABgAECEhpYmlzY3VzAwVibGVuZAACAAMEaGVsZAACAAMDZW5kAQAISGliaXNjdXMCBFRleHQAAAEHZGF0YS11aQEABAVjbG9jawABARIBBGxlZnQAAngMHAVmbG9vcgEABAE6AQRsZWZ0AAJ4DQACFBIaDQAEATAbDgAEAAEEbGVmdAACeA0ZBAMBAQRicmV3AwIESWRsZQABAgRUZXh0AAAAAAEBBwEEaGVsZAACABQaBgAEBlBhdXNlZBsHAAQNUmVhZHkgdG8gYnJldwIIU3RlZXBpbmcBAXMBAgRUZXh0AAAAAAEBBQAECVN0ZWVwaW5nIAEBcwUFYmxlbmQABAPigKYZAwIFUmVhZHkBBG5hbWUBAgRUZXh0AAAAAAEBBAAEC0Vuam95IHlvdXIgAQRuYW1lAAQBIRkDAgNSb3cAAAEHZGF0YS11aQEABAdhY3Rpb25zAAIHAgEEYnJldxEIU3RlZXBpbmcBAgZCdXR0b24AAAABBWNsaWNrAAQBBGxlZnQDBGhlbGQAAgADA2VuZAEABVBhdXNlAQIGQnV0dG9uAAAAAQVjbGljawAMAQNub3cBBGhlbGQAAgAUGgcBBGhlbGQbCAEIZHVyYXRpb24JAwNlbmQAAgADBGhlbGQBAQcBBGhlbGQAAgAUGgYABAZSZXN1bWUbBwAEBVN0YXJ0AgZCdXR0b24AAAABBWNsaWNrAAQAAgADBGhlbGQAAgADA2VuZAEABVJlc2V0AgRUZXh0AAABB2RhdGEtdWkBAAQHcHJvZmlsZQABAQcBB2NvbXBhY3QaBAEHcHJvZmlsZRsHAAQKRGV2aWNlIMK3IAEHcHJvZmlsZRkCAQEETWFpbiFhIGJyZXcgc3Vydml2ZXMgc3dpdGNoaW5nIGRldmljZXMNAARNYWluAAAAAAAAAAUFQ2xvY2sHc2Vjb25kcwACyAEBAAIFY2xpY2sABkJ1dHRvbgAAAQAAAAABBVN0YXJ0AAUFQ2xvY2sHc2Vjb25kcwACygEBAAcEMjo1OQMDaW9zAAcEMjo1OQIFY2xpY2sABkJ1dHRvbgAAAQAAAAABBVBhdXNlAAUFQ2xvY2sHc2Vjb25kcwAC0AEBAAcEMjo1OQIFY2xpY2sABkJ1dHRvbgAAAQAAAAABBlJlc3VtZQAFBUNsb2NrB3NlY29uZHMAArYEAQAHEEVuam95IHlvdXIgS29uYSE=",
+    "aloha": "DQRNYWluAAgGQnV0dG9uBkNvbHVtbgRGb3JtB0hlYWRpbmcFSW5wdXQDUm93BFNwYW4EVGV4dAADBWNsaWNrBWlucHV0BnN1Ym1pdAEETm90ZQMCaWQCSUQEdGV4dAZTdHJpbmcEZmFjZQZTdHJpbmcBBE1vb2QEBVN1bm55BkJyZWV6eQZTdG9rZWQEQ296eQAAAAEEV2FsbAEEZmFjZQNBbnkBAQAEBuKYgO+4jwABBmNob29zZQEEbmV4dARNb29kAANBbnkRAQRuZXh0EQVTdW5ueRoFAAQG4piA77iPGxABBG5leHQRBkJyZWV6eRoKAAQE8J+MihsQAQRuZXh0EQZTdG9rZWQaDwAEBPCfpJkbEAAEBPCfjLoDBGZhY2UAAAABCUNvbW11bml0eQEHd2VsY29tZQAGU3RyaW5nAQVub3RlcwAETm90ZQEEcG9zdAIEdGV4dAZTdHJpbmcABGZhY2UGU3RyaW5nABRSZXN1bHQoVW5pdCwgU3RyaW5nKQEHd2VsY29tZQIETWFpbgACBG5vdGUDQW55AQEABAAEcG9zdANBbnkBAScJQ29tbXVuaXR5BHBvc3QCBXRpdGxlA0FueQEBKQlDb21tdW5pdHkHd2VsY29tZQAABnJlY2VudANBbnkBASkJQ29tbXVuaXR5BW5vdGVzAAECBQAAAAECBkNvbHVtbgAAAQlkYXRhLWRlbW8BAAQFYWxvaGEABAIDUm93AAABB2RhdGEtdWkBAAQHaGVhZGluZwACAgdIZWFkaW5nAAAAAAEACkFsb2hhIHdhbGwDAQEFdGl0bGUBAgVSZWFkeQEBdAECBFRleHQAAAAAAQEBAQF0AgNSb3cAAAEHZGF0YS11aQEABAdjaG9pY2VzAAQICE1vb2RDaGlwAAACBmNob2ljZQEBBVN1bm55BGljb24BAAQG4piA77iPAQRwaWNrAQFtAgEBbSMEV2FsbAZjaG9vc2UBAgsEaWNvbgEABuKYgO+4jwAFU3VubnkICE1vb2RDaGlwAAACBmNob2ljZQEBBkJyZWV6eQRpY29uAQAEBPCfjIoBBHBpY2sBAW0CAQFtIwRXYWxsBmNob29zZQECCwRpY29uAQAE8J+MigAGQnJlZXp5CAhNb29kQ2hpcAAAAgZjaG9pY2UBAQZTdG9rZWQEaWNvbgEABATwn6SZAQRwaWNrAQFtAgEBbSMEV2FsbAZjaG9vc2UBAgsEaWNvbgEABPCfpJkABlN0b2tlZAgITW9vZENoaXAAAAIGY2hvaWNlAQEEQ296eQRpY29uAQAEBPCfjLoBBHBpY2sBAW0CAQFtIwRXYWxsBmNob29zZQECCwRpY29uAQAE8J+MugAEQ296eQIERm9ybQAAAQdkYXRhLXVpAQAECGNvbXBvc2VyAQZzdWJtaXQABwEEbm90ZR0EdHJpbQAgBFdhbGwEZmFjZSgEcG9zdAIEdGV4dARmYWNlMAAEAAMEbm90ZQICBUlucHV0AAADBXZhbHVlAQEEbm90ZQp5dWFpOmxhYmVsAQAEBE5vdGULcGxhY2Vob2xkZXIBAAQaTGVhdmUgYSBsaXR0bGUga2luZG5lc3PigKYBBWlucHV0AQVldmVudAIBBWV2ZW50AwRub3RlAAIGQnV0dG9uAAACBHR5cGUBAAQGc3VibWl0CGRpc2FibGVkBwEEbm90ZR0EdHJpbQAABAAPAQRwb3N0EQdSdW5uaW5nGAABAARQb3N0AwEBBnJlY2VudAECBVJlYWR5AQVub3RlcwECBkNvbHVtbgAAAQdkYXRhLXVpAQAEBHJvd3MAAQYFZW50cnkCAQVub3Rlcx0HcmV2ZXJzZQABAgEFZW50cnkFAmlkAQIDUm93AAABB2RhdGEtdWkBAAQEbm90ZQACAgRTcGFuAAAAAAEBAgEFZW50cnkFBGZhY2UCBFRleHQAAAAAAQECAQVlbnRyeQUEdGV4dAhNb29kQ2hpcAIGY2hvaWNlBE1vb2QABGljb24GU3RyaW5nAAAAAQRwaWNrAQV2YWx1ZQRNb29kAAAAAQIGQnV0dG9uAAABDWRhdGEtc2VsZWN0ZWQDAQRpY29uIARXYWxsBGZhY2UPAQVjbGljawACAQZjaG9pY2UlBHBpY2sBAgoBBGljb24KAAEBBE1haW4ec2hhcmUgYSBtb29kIHdpdGggdGhlIGNvbXBvc2VyBQAETWFpbgAAAAAAAAACBWNsaWNrAAZCdXR0b24AAAEAAAAAAQZCcmVlenkAAgVpbnB1dAEEB01haGFsbyEFSW5wdXQAAAAAAgZzdWJtaXQABEZvcm0AAAAABAEJQ29tbXVuaXR5BHBvc3QCBGZhY2UEBPCfjIoEdGV4dAQHTWFoYWxvIQA="
   },
-  "CodeSamples.tokens({\"name\":\"island-weather\"})": [
+  "CodeSamples.tokens({\"name\":\"tasks\"})": [
     {
       "kind": "kw",
       "text": "type"
@@ -17,459 +16,11 @@
     },
     {
       "kind": "ty",
-      "text": "Forecast"
+      "text": "Task"
     },
     {
       "kind": "plain",
-      "text": " {\n  island: "
-    },
-    {
-      "kind": "ty",
-      "text": "String"
-    },
-    {
-      "kind": "plain",
-      "text": "\n  tempC: "
-    },
-    {
-      "kind": "ty",
-      "text": "Float"
-    },
-    {
-      "kind": "plain",
-      "text": "\n  windKmh: "
-    },
-    {
-      "kind": "ty",
-      "text": "Float"
-    },
-    {
-      "kind": "plain",
-      "text": "\n  condition: "
-    },
-    {
-      "kind": "ty",
-      "text": "String"
-    },
-    {
-      "kind": "plain",
-      "text": "\n}\n\n"
-    },
-    {
-      "kind": "kw",
-      "text": "source"
-    },
-    {
-      "kind": "plain",
-      "text": " "
-    },
-    {
-      "kind": "ty",
-      "text": "PacificWeather"
-    },
-    {
-      "kind": "plain",
-      "text": " {\n  "
-    },
-    {
-      "kind": "kw",
-      "text": "query"
-    },
-    {
-      "kind": "plain",
-      "text": " "
-    },
-    {
-      "kind": "fn",
-      "text": "current"
-    },
-    {
-      "kind": "plain",
-      "text": "(island: "
-    },
-    {
-      "kind": "ty",
-      "text": "String"
-    },
-    {
-      "kind": "plain",
-      "text": " = "
-    },
-    {
-      "kind": "str",
-      "text": "\"honolulu\""
-    },
-    {
-      "kind": "plain",
-      "text": ") : "
-    },
-    {
-      "kind": "ty",
-      "text": "Forecast"
-    },
-    {
-      "kind": "plain",
-      "text": "\n}\n\n"
-    },
-    {
-      "kind": "kw",
-      "text": "component"
-    },
-    {
-      "kind": "plain",
-      "text": " "
-    },
-    {
-      "kind": "ty",
-      "text": "IslandWeather"
-    },
-    {
-      "kind": "plain",
-      "text": " {\n  "
-    },
-    {
-      "kind": "kw",
-      "text": "signal"
-    },
-    {
-      "kind": "plain",
-      "text": " island : "
-    },
-    {
-      "kind": "ty",
-      "text": "String"
-    },
-    {
-      "kind": "plain",
-      "text": " = "
-    },
-    {
-      "kind": "str",
-      "text": "\"honolulu\""
-    },
-    {
-      "kind": "plain",
-      "text": "\n  "
-    },
-    {
-      "kind": "kw",
-      "text": "signal"
-    },
-    {
-      "kind": "plain",
-      "text": " forecast => "
-    },
-    {
-      "kind": "ty",
-      "text": "PacificWeather"
-    },
-    {
-      "kind": "plain",
-      "text": "."
-    },
-    {
-      "kind": "fn",
-      "text": "current"
-    },
-    {
-      "kind": "plain",
-      "text": "(island: island)\n\n  "
-    },
-    {
-      "kind": "kw",
-      "text": "render"
-    },
-    {
-      "kind": "plain",
-      "text": " {\n    {"
-    },
-    {
-      "kind": "kw",
-      "text": "if"
-    },
-    {
-      "kind": "plain",
-      "text": " forecast "
-    },
-    {
-      "kind": "kw",
-      "text": "is"
-    },
-    {
-      "kind": "plain",
-      "text": " "
-    },
-    {
-      "kind": "ty",
-      "text": "Ready"
-    },
-    {
-      "kind": "plain",
-      "text": " { "
-    },
-    {
-      "kind": "tag",
-      "text": "<Text>"
-    },
-    {
-      "kind": "str",
-      "text": "\"Current conditions\""
-    },
-    {
-      "kind": "tag",
-      "text": "</Text>"
-    },
-    {
-      "kind": "plain",
-      "text": " }}\n    {"
-    },
-    {
-      "kind": "kw",
-      "text": "when"
-    },
-    {
-      "kind": "plain",
-      "text": " forecast {\n      "
-    },
-    {
-      "kind": "ty",
-      "text": "Pending"
-    },
-    {
-      "kind": "plain",
-      "text": " => "
-    },
-    {
-      "kind": "tag",
-      "text": "<Text>"
-    },
-    {
-      "kind": "str",
-      "text": "\"Getting current conditions from Open-Meteo...\""
-    },
-    {
-      "kind": "tag",
-      "text": "</Text>"
-    },
-    {
-      "kind": "plain",
-      "text": "\n      "
-    },
-    {
-      "kind": "ty",
-      "text": "Failed"
-    },
-    {
-      "kind": "plain",
-      "text": "(err) => "
-    },
-    {
-      "kind": "tag",
-      "text": "<Text>"
-    },
-    {
-      "kind": "str",
-      "text": "\"Weather unavailable. #{err}\""
-    },
-    {
-      "kind": "tag",
-      "text": "</Text>"
-    },
-    {
-      "kind": "plain",
-      "text": "\n      "
-    },
-    {
-      "kind": "ty",
-      "text": "Ready"
-    },
-    {
-      "kind": "plain",
-      "text": "(w) =>\n        "
-    },
-    {
-      "kind": "tag",
-      "text": "<Column>"
-    },
-    {
-      "kind": "plain",
-      "text": "\n          "
-    },
-    {
-      "kind": "tag",
-      "text": "<Heading>"
-    },
-    {
-      "kind": "plain",
-      "text": "{w.island}"
-    },
-    {
-      "kind": "tag",
-      "text": "</Heading>"
-    },
-    {
-      "kind": "plain",
-      "text": "\n          "
-    },
-    {
-      "kind": "tag",
-      "text": "<Text>"
-    },
-    {
-      "kind": "str",
-      "text": "\"#{w.tempC} C\""
-    },
-    {
-      "kind": "tag",
-      "text": "</Text>"
-    },
-    {
-      "kind": "plain",
-      "text": "\n        "
-    },
-    {
-      "kind": "tag",
-      "text": "</Column>"
-    },
-    {
-      "kind": "plain",
-      "text": "\n    }}\n  }\n\n  "
-    },
-    {
-      "kind": "kw",
-      "text": "test"
-    },
-    {
-      "kind": "plain",
-      "text": " "
-    },
-    {
-      "kind": "str",
-      "text": "\"the host supplies the forecast\""
-    },
-    {
-      "kind": "plain",
-      "text": " {\n    expect_not "
-    },
-    {
-      "kind": "str",
-      "text": "\"Current conditions\""
-    },
-    {
-      "kind": "plain",
-      "text": "\n    provide "
-    },
-    {
-      "kind": "ty",
-      "text": "PacificWeather"
-    },
-    {
-      "kind": "plain",
-      "text": "."
-    },
-    {
-      "kind": "fn",
-      "text": "current"
-    },
-    {
-      "kind": "plain",
-      "text": "(island: "
-    },
-    {
-      "kind": "str",
-      "text": "\"honolulu\""
-    },
-    {
-      "kind": "plain",
-      "text": ") {\n      island: "
-    },
-    {
-      "kind": "str",
-      "text": "\"Honolulu\""
-    },
-    {
-      "kind": "plain",
-      "text": ", tempC: "
-    },
-    {
-      "kind": "num",
-      "text": "27.5"
-    },
-    {
-      "kind": "plain",
-      "text": ", windKmh: "
-    },
-    {
-      "kind": "num",
-      "text": "18.2"
-    },
-    {
-      "kind": "plain",
-      "text": ", condition: "
-    },
-    {
-      "kind": "str",
-      "text": "\"Clear\""
-    },
-    {
-      "kind": "plain",
-      "text": "\n    }\n    expect "
-    },
-    {
-      "kind": "str",
-      "text": "\"Current conditions\""
-    },
-    {
-      "kind": "plain",
-      "text": "\n    expect "
-    },
-    {
-      "kind": "str",
-      "text": "\"Honolulu\""
-    },
-    {
-      "kind": "plain",
-      "text": "\n  }\n}\n"
-    }
-  ],
-  "DemoTodos.list": [
-    {
-      "id": "1",
-      "title": "Build the forecast card",
-      "done": true
-    },
-    {
-      "id": "2",
-      "title": "Connect Open-Meteo",
-      "done": true
-    },
-    {
-      "id": "3",
-      "title": "Check the dusk theme",
-      "done": false
-    },
-    {
-      "id": "4",
-      "title": "Publish the island guide",
-      "done": false
-    }
-  ],
-  "CodeSamples.tokens({\"name\":\"todo-list\"})": [
-    {
-      "kind": "kw",
-      "text": "type"
-    },
-    {
-      "kind": "plain",
-      "text": " "
-    },
-    {
-      "kind": "ty",
-      "text": "Todo"
-    },
-    {
-      "kind": "plain",
-      "text": " {\n  id: "
+      "text": " { id: "
     },
     {
       "kind": "ty",
@@ -477,7 +28,7 @@
     },
     {
       "kind": "plain",
-      "text": "\n  title: "
+      "text": ", title: "
     },
     {
       "kind": "ty",
@@ -485,7 +36,7 @@
     },
     {
       "kind": "plain",
-      "text": "\n  done: "
+      "text": ", done: "
     },
     {
       "kind": "ty",
@@ -493,7 +44,87 @@
     },
     {
       "kind": "plain",
-      "text": "\n}\n\n"
+      "text": " }\n"
+    },
+    {
+      "kind": "kw",
+      "text": "type"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "ty",
+      "text": "Filter"
+    },
+    {
+      "kind": "plain",
+      "text": " = "
+    },
+    {
+      "kind": "ty",
+      "text": "All"
+    },
+    {
+      "kind": "plain",
+      "text": " | "
+    },
+    {
+      "kind": "ty",
+      "text": "Active"
+    },
+    {
+      "kind": "plain",
+      "text": " | "
+    },
+    {
+      "kind": "ty",
+      "text": "Done"
+    },
+    {
+      "kind": "plain",
+      "text": "\n"
+    },
+    {
+      "kind": "kw",
+      "text": "type"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "ty",
+      "text": "Board"
+    },
+    {
+      "kind": "plain",
+      "text": " { items: "
+    },
+    {
+      "kind": "ty",
+      "text": "List"
+    },
+    {
+      "kind": "plain",
+      "text": "("
+    },
+    {
+      "kind": "ty",
+      "text": "Task"
+    },
+    {
+      "kind": "plain",
+      "text": "), active: "
+    },
+    {
+      "kind": "ty",
+      "text": "Int"
+    },
+    {
+      "kind": "plain",
+      "text": " }\n\n"
     },
     {
       "kind": "kw",
@@ -505,7 +136,7 @@
     },
     {
       "kind": "ty",
-      "text": "DemoTodos"
+      "text": "Tasks"
     },
     {
       "kind": "plain",
@@ -525,7 +156,31 @@
     },
     {
       "kind": "plain",
-      "text": "(filter: "
+      "text": "() : "
+    },
+    {
+      "kind": "ty",
+      "text": "Board"
+    },
+    {
+      "kind": "plain",
+      "text": "\n  "
+    },
+    {
+      "kind": "kw",
+      "text": "command"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "fn",
+      "text": "add"
+    },
+    {
+      "kind": "plain",
+      "text": "(title: "
     },
     {
       "kind": "ty",
@@ -533,19 +188,11 @@
     },
     {
       "kind": "plain",
-      "text": " = "
-    },
-    {
-      "kind": "str",
-      "text": "\"\""
-    },
-    {
-      "kind": "plain",
       "text": ") : "
     },
     {
       "kind": "ty",
-      "text": "List"
+      "text": "Result"
     },
     {
       "kind": "plain",
@@ -553,11 +200,27 @@
     },
     {
       "kind": "ty",
-      "text": "Todo"
+      "text": "Unit"
     },
     {
       "kind": "plain",
-      "text": ")\n  "
+      "text": ", "
+    },
+    {
+      "kind": "ty",
+      "text": "String"
+    },
+    {
+      "kind": "plain",
+      "text": ") "
+    },
+    {
+      "kind": "kw",
+      "text": "invalidates"
+    },
+    {
+      "kind": "plain",
+      "text": " [list]\n  "
     },
     {
       "kind": "kw",
@@ -593,7 +256,199 @@
     },
     {
       "kind": "ty",
-      "text": "Todo"
+      "text": "Unit"
+    },
+    {
+      "kind": "plain",
+      "text": ", "
+    },
+    {
+      "kind": "ty",
+      "text": "String"
+    },
+    {
+      "kind": "plain",
+      "text": ") "
+    },
+    {
+      "kind": "kw",
+      "text": "invalidates"
+    },
+    {
+      "kind": "plain",
+      "text": " [list]\n  "
+    },
+    {
+      "kind": "kw",
+      "text": "command"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "fn",
+      "text": "rename"
+    },
+    {
+      "kind": "plain",
+      "text": "(id: "
+    },
+    {
+      "kind": "ty",
+      "text": "ID"
+    },
+    {
+      "kind": "plain",
+      "text": ", title: "
+    },
+    {
+      "kind": "ty",
+      "text": "String"
+    },
+    {
+      "kind": "plain",
+      "text": ") : "
+    },
+    {
+      "kind": "ty",
+      "text": "Result"
+    },
+    {
+      "kind": "plain",
+      "text": "("
+    },
+    {
+      "kind": "ty",
+      "text": "Unit"
+    },
+    {
+      "kind": "plain",
+      "text": ", "
+    },
+    {
+      "kind": "ty",
+      "text": "String"
+    },
+    {
+      "kind": "plain",
+      "text": ") "
+    },
+    {
+      "kind": "kw",
+      "text": "invalidates"
+    },
+    {
+      "kind": "plain",
+      "text": " [list]\n  "
+    },
+    {
+      "kind": "kw",
+      "text": "command"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "fn",
+      "text": "remove"
+    },
+    {
+      "kind": "plain",
+      "text": "(id: "
+    },
+    {
+      "kind": "ty",
+      "text": "ID"
+    },
+    {
+      "kind": "plain",
+      "text": ") : "
+    },
+    {
+      "kind": "ty",
+      "text": "Result"
+    },
+    {
+      "kind": "plain",
+      "text": "("
+    },
+    {
+      "kind": "ty",
+      "text": "Unit"
+    },
+    {
+      "kind": "plain",
+      "text": ", "
+    },
+    {
+      "kind": "ty",
+      "text": "String"
+    },
+    {
+      "kind": "plain",
+      "text": ") "
+    },
+    {
+      "kind": "kw",
+      "text": "invalidates"
+    },
+    {
+      "kind": "plain",
+      "text": " [list]\n  "
+    },
+    {
+      "kind": "kw",
+      "text": "command"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "fn",
+      "text": "move"
+    },
+    {
+      "kind": "plain",
+      "text": "(id: "
+    },
+    {
+      "kind": "ty",
+      "text": "ID"
+    },
+    {
+      "kind": "plain",
+      "text": ", step: "
+    },
+    {
+      "kind": "ty",
+      "text": "Int"
+    },
+    {
+      "kind": "plain",
+      "text": ", filtered: "
+    },
+    {
+      "kind": "ty",
+      "text": "Bool"
+    },
+    {
+      "kind": "plain",
+      "text": ") : "
+    },
+    {
+      "kind": "ty",
+      "text": "Result"
+    },
+    {
+      "kind": "plain",
+      "text": "("
+    },
+    {
+      "kind": "ty",
+      "text": "Unit"
     },
     {
       "kind": "plain",
@@ -625,7 +480,7 @@
     },
     {
       "kind": "ty",
-      "text": "TodoList"
+      "text": "Main"
     },
     {
       "kind": "plain",
@@ -637,15 +492,7 @@
     },
     {
       "kind": "plain",
-      "text": " filter : "
-    },
-    {
-      "kind": "ty",
-      "text": "String"
-    },
-    {
-      "kind": "plain",
-      "text": " = "
+      "text": " draft = "
     },
     {
       "kind": "str",
@@ -661,11 +508,35 @@
     },
     {
       "kind": "plain",
-      "text": " tasks => "
+      "text": " filter: "
     },
     {
       "kind": "ty",
-      "text": "DemoTodos"
+      "text": "Filter"
+    },
+    {
+      "kind": "plain",
+      "text": " = "
+    },
+    {
+      "kind": "ty",
+      "text": "All"
+    },
+    {
+      "kind": "plain",
+      "text": "\n  "
+    },
+    {
+      "kind": "kw",
+      "text": "signal"
+    },
+    {
+      "kind": "plain",
+      "text": " board => "
+    },
+    {
+      "kind": "ty",
+      "text": "Tasks"
     },
     {
       "kind": "plain",
@@ -677,7 +548,63 @@
     },
     {
       "kind": "plain",
-      "text": "(filter: filter)\n\n  "
+      "text": "()\n  "
+    },
+    {
+      "kind": "kw",
+      "text": "signal"
+    },
+    {
+      "kind": "plain",
+      "text": " add = "
+    },
+    {
+      "kind": "ty",
+      "text": "Tasks"
+    },
+    {
+      "kind": "plain",
+      "text": ".add\n  "
+    },
+    {
+      "kind": "kw",
+      "text": "signal"
+    },
+    {
+      "kind": "plain",
+      "text": " canAdd => draft."
+    },
+    {
+      "kind": "fn",
+      "text": "trim"
+    },
+    {
+      "kind": "plain",
+      "text": "() != "
+    },
+    {
+      "kind": "str",
+      "text": "\"\""
+    },
+    {
+      "kind": "plain",
+      "text": " && !(add "
+    },
+    {
+      "kind": "kw",
+      "text": "is"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "ty",
+      "text": "Running"
+    },
+    {
+      "kind": "plain",
+      "text": ")\n\n  "
     },
     {
       "kind": "kw",
@@ -689,11 +616,187 @@
     },
     {
       "kind": "tag",
-      "text": "<Column>"
+      "text": "<Column"
+    },
+    {
+      "kind": "plain",
+      "text": " data-demo="
+    },
+    {
+      "kind": "str",
+      "text": "\"tasks\""
+    },
+    {
+      "kind": "tag",
+      "text": ">"
     },
     {
       "kind": "plain",
       "text": "\n      "
+    },
+    {
+      "kind": "tag",
+      "text": "<Row"
+    },
+    {
+      "kind": "plain",
+      "text": " data-ui="
+    },
+    {
+      "kind": "str",
+      "text": "\"heading\""
+    },
+    {
+      "kind": "tag",
+      "text": ">"
+    },
+    {
+      "kind": "plain",
+      "text": "\n        "
+    },
+    {
+      "kind": "tag",
+      "text": "<Heading>"
+    },
+    {
+      "kind": "str",
+      "text": "\"Island plans\""
+    },
+    {
+      "kind": "tag",
+      "text": "</Heading>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n        {"
+    },
+    {
+      "kind": "kw",
+      "text": "when"
+    },
+    {
+      "kind": "plain",
+      "text": " board {\n          "
+    },
+    {
+      "kind": "ty",
+      "text": "Ready"
+    },
+    {
+      "kind": "plain",
+      "text": "(b) => "
+    },
+    {
+      "kind": "tag",
+      "text": "<Text>"
+    },
+    {
+      "kind": "str",
+      "text": "\""
+    },
+    {
+      "kind": "interp",
+      "text": "#{"
+    },
+    {
+      "kind": "plain",
+      "text": "b.active"
+    },
+    {
+      "kind": "interp",
+      "text": "}"
+    },
+    {
+      "kind": "str",
+      "text": " active · "
+    },
+    {
+      "kind": "interp",
+      "text": "#{"
+    },
+    {
+      "kind": "plain",
+      "text": "b.items.len"
+    },
+    {
+      "kind": "interp",
+      "text": "}"
+    },
+    {
+      "kind": "str",
+      "text": " total\""
+    },
+    {
+      "kind": "tag",
+      "text": "</Text>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n        }}\n      "
+    },
+    {
+      "kind": "tag",
+      "text": "</Row>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n      "
+    },
+    {
+      "kind": "tag",
+      "text": "<Form"
+    },
+    {
+      "kind": "plain",
+      "text": " data-ui="
+    },
+    {
+      "kind": "str",
+      "text": "\"composer\""
+    },
+    {
+      "kind": "plain",
+      "text": " onSubmit={"
+    },
+    {
+      "kind": "kw",
+      "text": "if"
+    },
+    {
+      "kind": "plain",
+      "text": " canAdd { "
+    },
+    {
+      "kind": "fn",
+      "text": "add"
+    },
+    {
+      "kind": "plain",
+      "text": "(title: draft."
+    },
+    {
+      "kind": "fn",
+      "text": "trim"
+    },
+    {
+      "kind": "plain",
+      "text": "()); draft = "
+    },
+    {
+      "kind": "str",
+      "text": "\"\""
+    },
+    {
+      "kind": "plain",
+      "text": " }}"
+    },
+    {
+      "kind": "tag",
+      "text": ">"
+    },
+    {
+      "kind": "plain",
+      "text": "\n        "
     },
     {
       "kind": "tag",
@@ -709,11 +812,19 @@
     },
     {
       "kind": "plain",
-      "text": "={filter} placeholder="
+      "text": "={draft} yuai:label="
     },
     {
       "kind": "str",
-      "text": "\"Filter launch tasks...\""
+      "text": "\"New task\""
+    },
+    {
+      "kind": "plain",
+      "text": " placeholder="
+    },
+    {
+      "kind": "str",
+      "text": "\"What’s next?\""
     },
     {
       "kind": "plain",
@@ -725,215 +836,67 @@
     },
     {
       "kind": "plain",
-      "text": "\n      {"
-    },
-    {
-      "kind": "kw",
-      "text": "when"
-    },
-    {
-      "kind": "plain",
-      "text": " tasks {\n        "
-    },
-    {
-      "kind": "ty",
-      "text": "Ready"
-    },
-    {
-      "kind": "plain",
-      "text": "(items) =>\n          "
+      "text": "\n        "
     },
     {
       "kind": "tag",
-      "text": "<List>"
-    },
-    {
-      "kind": "plain",
-      "text": "\n            {"
-    },
-    {
-      "kind": "kw",
-      "text": "for"
-    },
-    {
-      "kind": "plain",
-      "text": " todo "
-    },
-    {
-      "kind": "kw",
-      "text": "of"
-    },
-    {
-      "kind": "plain",
-      "text": " items "
-    },
-    {
-      "kind": "kw",
-      "text": "key"
-    },
-    {
-      "kind": "plain",
-      "text": " todo.id {\n              "
-    },
-    {
-      "kind": "tag",
-      "text": "<TodoRow"
-    },
-    {
-      "kind": "plain",
-      "text": " todo={todo} "
-    },
-    {
-      "kind": "tag",
-      "text": "/>"
-    },
-    {
-      "kind": "plain",
-      "text": "\n            }}\n          "
-    },
-    {
-      "kind": "tag",
-      "text": "</List>"
-    },
-    {
-      "kind": "plain",
-      "text": "\n      }}\n    "
-    },
-    {
-      "kind": "tag",
-      "text": "</Column>"
-    },
-    {
-      "kind": "plain",
-      "text": "\n  }\n}\n\n"
-    },
-    {
-      "kind": "kw",
-      "text": "component"
+      "text": "<Button"
     },
     {
       "kind": "plain",
       "text": " "
     },
     {
-      "kind": "ty",
-      "text": "TodoRow"
-    },
-    {
-      "kind": "plain",
-      "text": " {\n  "
-    },
-    {
       "kind": "kw",
-      "text": "property"
+      "text": "type"
     },
     {
       "kind": "plain",
-      "text": " todo: "
-    },
-    {
-      "kind": "ty",
-      "text": "Todo"
-    },
-    {
-      "kind": "plain",
-      "text": "\n  "
-    },
-    {
-      "kind": "kw",
-      "text": "signal"
-    },
-    {
-      "kind": "plain",
-      "text": " toggle = "
-    },
-    {
-      "kind": "ty",
-      "text": "DemoTodos"
-    },
-    {
-      "kind": "plain",
-      "text": ".toggle\n\n  "
-    },
-    {
-      "kind": "kw",
-      "text": "style"
-    },
-    {
-      "kind": "plain",
-      "text": " "
-    },
-    {
-      "kind": "fn",
-      "text": "item"
-    },
-    {
-      "kind": "plain",
-      "text": "(done: "
-    },
-    {
-      "kind": "ty",
-      "text": "Bool"
-    },
-    {
-      "kind": "plain",
-      "text": ") {\n    color: #{done ? "
+      "text": "="
     },
     {
       "kind": "str",
-      "text": "\"#7aa6a3\""
+      "text": "\"submit\""
     },
     {
       "kind": "plain",
-      "text": " : "
-    },
-    {
-      "kind": "str",
-      "text": "\"#f4f1ea\""
-    },
-    {
-      "kind": "plain",
-      "text": "};\n    text-decoration: #{done ? "
-    },
-    {
-      "kind": "str",
-      "text": "\"line-through\""
-    },
-    {
-      "kind": "plain",
-      "text": " : "
-    },
-    {
-      "kind": "str",
-      "text": "\"none\""
-    },
-    {
-      "kind": "plain",
-      "text": "};\n  }\n\n  "
-    },
-    {
-      "kind": "kw",
-      "text": "render"
-    },
-    {
-      "kind": "plain",
-      "text": " {\n    "
+      "text": " disabled={!canAdd}"
     },
     {
       "kind": "tag",
-      "text": "<Item::item"
+      "text": ">"
+    },
+    {
+      "kind": "str",
+      "text": "\"Add\""
+    },
+    {
+      "kind": "tag",
+      "text": "</Button>"
     },
     {
       "kind": "plain",
-      "text": "(todo.done) onClick={"
+      "text": "\n      "
     },
     {
-      "kind": "fn",
-      "text": "toggle"
+      "kind": "tag",
+      "text": "</Form>"
     },
     {
       "kind": "plain",
-      "text": "(id: todo.id)}"
+      "text": "\n      "
+    },
+    {
+      "kind": "tag",
+      "text": "<Row"
+    },
+    {
+      "kind": "plain",
+      "text": " data-ui="
+    },
+    {
+      "kind": "str",
+      "text": "\"choices\""
     },
     {
       "kind": "tag",
@@ -941,6 +904,158 @@
     },
     {
       "kind": "plain",
+      "text": "\n        "
+    },
+    {
+      "kind": "tag",
+      "text": "<Button"
+    },
+    {
+      "kind": "plain",
+      "text": " data-selected={filter "
+    },
+    {
+      "kind": "kw",
+      "text": "is"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "ty",
+      "text": "All"
+    },
+    {
+      "kind": "plain",
+      "text": "} onClick={filter = "
+    },
+    {
+      "kind": "ty",
+      "text": "All"
+    },
+    {
+      "kind": "plain",
+      "text": "}"
+    },
+    {
+      "kind": "tag",
+      "text": ">"
+    },
+    {
+      "kind": "str",
+      "text": "\"All\""
+    },
+    {
+      "kind": "tag",
+      "text": "</Button>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n        "
+    },
+    {
+      "kind": "tag",
+      "text": "<Button"
+    },
+    {
+      "kind": "plain",
+      "text": " data-selected={filter "
+    },
+    {
+      "kind": "kw",
+      "text": "is"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "ty",
+      "text": "Active"
+    },
+    {
+      "kind": "plain",
+      "text": "} onClick={filter = "
+    },
+    {
+      "kind": "ty",
+      "text": "Active"
+    },
+    {
+      "kind": "plain",
+      "text": "}"
+    },
+    {
+      "kind": "tag",
+      "text": ">"
+    },
+    {
+      "kind": "str",
+      "text": "\"Active\""
+    },
+    {
+      "kind": "tag",
+      "text": "</Button>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n        "
+    },
+    {
+      "kind": "tag",
+      "text": "<Button"
+    },
+    {
+      "kind": "plain",
+      "text": " data-selected={filter "
+    },
+    {
+      "kind": "kw",
+      "text": "is"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "ty",
+      "text": "Done"
+    },
+    {
+      "kind": "plain",
+      "text": "} onClick={filter = "
+    },
+    {
+      "kind": "ty",
+      "text": "Done"
+    },
+    {
+      "kind": "plain",
+      "text": "}"
+    },
+    {
+      "kind": "tag",
+      "text": ">"
+    },
+    {
+      "kind": "str",
+      "text": "\"Done\""
+    },
+    {
+      "kind": "tag",
+      "text": "</Button>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n      "
+    },
+    {
+      "kind": "tag",
+      "text": "</Row>"
+    },
+    {
+      "kind": "plain",
       "text": "\n      {"
     },
     {
@@ -949,11 +1064,11 @@
     },
     {
       "kind": "plain",
-      "text": " toggle {\n        "
+      "text": " board {\n        "
     },
     {
       "kind": "ty",
-      "text": "Idle"
+      "text": "Pending"
     },
     {
       "kind": "plain",
@@ -961,63 +1076,15 @@
     },
     {
       "kind": "tag",
-      "text": "<Span>"
-    },
-    {
-      "kind": "plain",
-      "text": "{todo.title}"
-    },
-    {
-      "kind": "tag",
-      "text": "</Span>"
-    },
-    {
-      "kind": "plain",
-      "text": "\n        "
-    },
-    {
-      "kind": "ty",
-      "text": "Running"
-    },
-    {
-      "kind": "plain",
-      "text": " => "
-    },
-    {
-      "kind": "tag",
-      "text": "<Span>"
+      "text": "<Text>"
     },
     {
       "kind": "str",
-      "text": "\"Saving #{todo.title}…\""
+      "text": "\"Unpacking…\""
     },
     {
       "kind": "tag",
-      "text": "</Span>"
-    },
-    {
-      "kind": "plain",
-      "text": "\n        "
-    },
-    {
-      "kind": "ty",
-      "text": "Succeeded"
-    },
-    {
-      "kind": "plain",
-      "text": "(saved) => "
-    },
-    {
-      "kind": "tag",
-      "text": "<Span>"
-    },
-    {
-      "kind": "plain",
-      "text": "{saved.title}"
-    },
-    {
-      "kind": "tag",
-      "text": "</Span>"
+      "text": "</Text>"
     },
     {
       "kind": "plain",
@@ -1033,15 +1100,219 @@
     },
     {
       "kind": "tag",
-      "text": "<Span>"
+      "text": "<Text>"
     },
     {
-      "kind": "str",
-      "text": "\"#{todo.title} — #{e}\""
+      "kind": "plain",
+      "text": "{e}"
     },
     {
       "kind": "tag",
-      "text": "</Span>"
+      "text": "</Text>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n        "
+    },
+    {
+      "kind": "ty",
+      "text": "Ready"
+    },
+    {
+      "kind": "plain",
+      "text": "(b) => "
+    },
+    {
+      "kind": "tag",
+      "text": "<Column"
+    },
+    {
+      "kind": "plain",
+      "text": " data-ui="
+    },
+    {
+      "kind": "str",
+      "text": "\"rows\""
+    },
+    {
+      "kind": "tag",
+      "text": ">"
+    },
+    {
+      "kind": "plain",
+      "text": "\n          {"
+    },
+    {
+      "kind": "kw",
+      "text": "for"
+    },
+    {
+      "kind": "plain",
+      "text": " item "
+    },
+    {
+      "kind": "kw",
+      "text": "of"
+    },
+    {
+      "kind": "plain",
+      "text": " b.items "
+    },
+    {
+      "kind": "kw",
+      "text": "key"
+    },
+    {
+      "kind": "plain",
+      "text": " item.id {\n            {"
+    },
+    {
+      "kind": "kw",
+      "text": "if"
+    },
+    {
+      "kind": "plain",
+      "text": " filter "
+    },
+    {
+      "kind": "kw",
+      "text": "is"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "ty",
+      "text": "All"
+    },
+    {
+      "kind": "plain",
+      "text": " || (filter "
+    },
+    {
+      "kind": "kw",
+      "text": "is"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "ty",
+      "text": "Done"
+    },
+    {
+      "kind": "plain",
+      "text": ") == item.done {\n              "
+    },
+    {
+      "kind": "tag",
+      "text": "<TaskRow"
+    },
+    {
+      "kind": "plain",
+      "text": " task={item} filtered={!(filter "
+    },
+    {
+      "kind": "kw",
+      "text": "is"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "ty",
+      "text": "All"
+    },
+    {
+      "kind": "plain",
+      "text": ")} "
+    },
+    {
+      "kind": "tag",
+      "text": "/>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n            }}\n          }}\n          {"
+    },
+    {
+      "kind": "kw",
+      "text": "if"
+    },
+    {
+      "kind": "plain",
+      "text": " b.items.len == "
+    },
+    {
+      "kind": "num",
+      "text": "0"
+    },
+    {
+      "kind": "plain",
+      "text": " || (filter "
+    },
+    {
+      "kind": "kw",
+      "text": "is"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "ty",
+      "text": "Active"
+    },
+    {
+      "kind": "plain",
+      "text": " && b.active == "
+    },
+    {
+      "kind": "num",
+      "text": "0"
+    },
+    {
+      "kind": "plain",
+      "text": ") || (filter "
+    },
+    {
+      "kind": "kw",
+      "text": "is"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "ty",
+      "text": "Done"
+    },
+    {
+      "kind": "plain",
+      "text": " && b.active == b.items.len) {\n            "
+    },
+    {
+      "kind": "tag",
+      "text": "<Text>"
+    },
+    {
+      "kind": "str",
+      "text": "\"Nothing here yet.\""
+    },
+    {
+      "kind": "tag",
+      "text": "</Text>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n          }}\n        "
+    },
+    {
+      "kind": "tag",
+      "text": "</Column>"
     },
     {
       "kind": "plain",
@@ -1049,11 +1320,11 @@
     },
     {
       "kind": "tag",
-      "text": "</Item>"
+      "text": "</Column>"
     },
     {
       "kind": "plain",
-      "text": "\n  }\n}\n\n"
+      "text": "\n  }\n\n  "
     },
     {
       "kind": "kw",
@@ -1065,39 +1336,15 @@
     },
     {
       "kind": "str",
-      "text": "\"each keyed row owns its command\""
+      "text": "\"add a plan\""
     },
     {
       "kind": "plain",
-      "text": " {\n  "
-    },
-    {
-      "kind": "kw",
-      "text": "render"
-    },
-    {
-      "kind": "plain",
-      "text": " "
-    },
-    {
-      "kind": "tag",
-      "text": "<TodoList"
-    },
-    {
-      "kind": "plain",
-      "text": " "
-    },
-    {
-      "kind": "tag",
-      "text": "/>"
-    },
-    {
-      "kind": "plain",
-      "text": "\n  provide "
+      "text": " {\n    provide "
     },
     {
       "kind": "ty",
-      "text": "DemoTodos"
+      "text": "Tasks"
     },
     {
       "kind": "plain",
@@ -1109,79 +1356,39 @@
     },
     {
       "kind": "plain",
-      "text": "(filter: "
+      "text": "() {items: [], active: "
+    },
+    {
+      "kind": "num",
+      "text": "0"
+    },
+    {
+      "kind": "plain",
+      "text": "}\n    send "
+    },
+    {
+      "kind": "fn",
+      "text": "input"
+    },
+    {
+      "kind": "plain",
+      "text": "("
     },
     {
       "kind": "str",
-      "text": "\"\""
+      "text": "\"Hike\""
     },
     {
       "kind": "plain",
-      "text": ") [\n    { id: "
-    },
-    {
-      "kind": "str",
-      "text": "\"7\""
-    },
-    {
-      "kind": "plain",
-      "text": ", title: "
-    },
-    {
-      "kind": "str",
-      "text": "\"Maps\""
-    },
-    {
-      "kind": "plain",
-      "text": ", done: "
-    },
-    {
-      "kind": "kw",
-      "text": "false"
-    },
-    {
-      "kind": "plain",
-      "text": " },\n    { id: "
-    },
-    {
-      "kind": "str",
-      "text": "\"8\""
-    },
-    {
-      "kind": "plain",
-      "text": ", title: "
-    },
-    {
-      "kind": "str",
-      "text": "\"Water\""
-    },
-    {
-      "kind": "plain",
-      "text": ", done: "
-    },
-    {
-      "kind": "kw",
-      "text": "false"
-    },
-    {
-      "kind": "plain",
-      "text": " }\n  ]\n  within "
+      "text": ") "
     },
     {
       "kind": "tag",
-      "text": "<TodoRow"
+      "text": "<Input"
     },
     {
       "kind": "plain",
-      "text": " todo={{id: "
-    },
-    {
-      "kind": "str",
-      "text": "\"7\""
-    },
-    {
-      "kind": "plain",
-      "text": "}} "
+      "text": " "
     },
     {
       "kind": "tag",
@@ -1189,11 +1396,11 @@
     },
     {
       "kind": "plain",
-      "text": " {\n    send "
+      "text": "\n    send "
     },
     {
       "kind": "fn",
-      "text": "click"
+      "text": "submit"
     },
     {
       "kind": "plain",
@@ -1201,7 +1408,7 @@
     },
     {
       "kind": "tag",
-      "text": "<Item"
+      "text": "<Form"
     },
     {
       "kind": "plain",
@@ -1216,48 +1423,8 @@
       "text": "\n    expect "
     },
     {
-      "kind": "str",
-      "text": "\"Saving Maps…\""
-    },
-    {
-      "kind": "plain",
-      "text": "\n  }\n  expect "
-    },
-    {
-      "kind": "tag",
-      "text": "<TodoRow"
-    },
-    {
-      "kind": "plain",
-      "text": " todo={{id: "
-    },
-    {
-      "kind": "str",
-      "text": "\"8\""
-    },
-    {
-      "kind": "plain",
-      "text": "}}"
-    },
-    {
-      "kind": "tag",
-      "text": ">"
-    },
-    {
-      "kind": "str",
-      "text": "\"Water\""
-    },
-    {
-      "kind": "tag",
-      "text": "</TodoRow>"
-    },
-    {
-      "kind": "plain",
-      "text": "\n  expect_not "
-    },
-    {
       "kind": "ty",
-      "text": "DemoTodos"
+      "text": "Tasks"
     },
     {
       "kind": "plain",
@@ -1265,117 +1432,19 @@
     },
     {
       "kind": "fn",
-      "text": "toggle"
+      "text": "add"
     },
     {
       "kind": "plain",
-      "text": "(id: "
+      "text": "(title: "
     },
     {
       "kind": "str",
-      "text": "\"8\""
+      "text": "\"Hike\""
     },
     {
       "kind": "plain",
-      "text": ")\n  provide "
-    },
-    {
-      "kind": "ty",
-      "text": "DemoTodos"
-    },
-    {
-      "kind": "plain",
-      "text": "."
-    },
-    {
-      "kind": "fn",
-      "text": "toggle"
-    },
-    {
-      "kind": "plain",
-      "text": "(id: "
-    },
-    {
-      "kind": "str",
-      "text": "\"7\""
-    },
-    {
-      "kind": "plain",
-      "text": ") "
-    },
-    {
-      "kind": "ty",
-      "text": "Failed"
-    },
-    {
-      "kind": "plain",
-      "text": "("
-    },
-    {
-      "kind": "str",
-      "text": "\"Offline\""
-    },
-    {
-      "kind": "plain",
-      "text": ")\n  expect "
-    },
-    {
-      "kind": "str",
-      "text": "\"Maps — Offline\""
-    },
-    {
-      "kind": "plain",
-      "text": "\n}\n"
-    }
-  ],
-  "CodeSamples.tokens({\"name\":\"adaptive-card\"})": [
-    {
-      "kind": "kw",
-      "text": "target"
-    },
-    {
-      "kind": "plain",
-      "text": " narrow = "
-    },
-    {
-      "kind": "ty",
-      "text": "Target"
-    },
-    {
-      "kind": "plain",
-      "text": "."
-    },
-    {
-      "kind": "kw",
-      "text": "form"
-    },
-    {
-      "kind": "plain",
-      "text": " == "
-    },
-    {
-      "kind": "str",
-      "text": "\"mobile\""
-    },
-    {
-      "kind": "plain",
-      "text": " || "
-    },
-    {
-      "kind": "ty",
-      "text": "Target"
-    },
-    {
-      "kind": "plain",
-      "text": ".width < "
-    },
-    {
-      "kind": "num",
-      "text": "640"
-    },
-    {
-      "kind": "plain",
-      "text": "\n\n"
+      "text": ")\n  }\n}\n\n"
     },
     {
       "kind": "kw",
@@ -1387,11 +1456,1979 @@
     },
     {
       "kind": "ty",
-      "text": "AdaptiveCard"
+      "text": "TaskRow"
     },
     {
       "kind": "plain",
       "text": " {\n  "
+    },
+    {
+      "kind": "kw",
+      "text": "property"
+    },
+    {
+      "kind": "plain",
+      "text": " task: "
+    },
+    {
+      "kind": "ty",
+      "text": "Task"
+    },
+    {
+      "kind": "plain",
+      "text": "\n  "
+    },
+    {
+      "kind": "kw",
+      "text": "property"
+    },
+    {
+      "kind": "plain",
+      "text": " filtered: "
+    },
+    {
+      "kind": "ty",
+      "text": "Bool"
+    },
+    {
+      "kind": "plain",
+      "text": " = "
+    },
+    {
+      "kind": "kw",
+      "text": "false"
+    },
+    {
+      "kind": "plain",
+      "text": "\n  "
+    },
+    {
+      "kind": "kw",
+      "text": "signal"
+    },
+    {
+      "kind": "plain",
+      "text": " editing = "
+    },
+    {
+      "kind": "kw",
+      "text": "false"
+    },
+    {
+      "kind": "plain",
+      "text": "\n  "
+    },
+    {
+      "kind": "kw",
+      "text": "signal"
+    },
+    {
+      "kind": "plain",
+      "text": " title = "
+    },
+    {
+      "kind": "str",
+      "text": "\"\""
+    },
+    {
+      "kind": "plain",
+      "text": "\n  "
+    },
+    {
+      "kind": "kw",
+      "text": "signal"
+    },
+    {
+      "kind": "plain",
+      "text": " rename = "
+    },
+    {
+      "kind": "ty",
+      "text": "Tasks"
+    },
+    {
+      "kind": "plain",
+      "text": ".rename\n  "
+    },
+    {
+      "kind": "kw",
+      "text": "signal"
+    },
+    {
+      "kind": "plain",
+      "text": " toggle = "
+    },
+    {
+      "kind": "ty",
+      "text": "Tasks"
+    },
+    {
+      "kind": "plain",
+      "text": ".toggle\n  "
+    },
+    {
+      "kind": "kw",
+      "text": "signal"
+    },
+    {
+      "kind": "plain",
+      "text": " remove = "
+    },
+    {
+      "kind": "ty",
+      "text": "Tasks"
+    },
+    {
+      "kind": "plain",
+      "text": ".remove\n  "
+    },
+    {
+      "kind": "kw",
+      "text": "signal"
+    },
+    {
+      "kind": "plain",
+      "text": " move = "
+    },
+    {
+      "kind": "ty",
+      "text": "Tasks"
+    },
+    {
+      "kind": "plain",
+      "text": ".move\n\n  "
+    },
+    {
+      "kind": "kw",
+      "text": "render"
+    },
+    {
+      "kind": "plain",
+      "text": " {\n    {"
+    },
+    {
+      "kind": "kw",
+      "text": "if"
+    },
+    {
+      "kind": "plain",
+      "text": " editing {\n      "
+    },
+    {
+      "kind": "tag",
+      "text": "<Form"
+    },
+    {
+      "kind": "plain",
+      "text": " data-ui="
+    },
+    {
+      "kind": "str",
+      "text": "\"composer\""
+    },
+    {
+      "kind": "plain",
+      "text": " onSubmit={"
+    },
+    {
+      "kind": "fn",
+      "text": "rename"
+    },
+    {
+      "kind": "plain",
+      "text": "(id: task.id, title: title."
+    },
+    {
+      "kind": "fn",
+      "text": "trim"
+    },
+    {
+      "kind": "plain",
+      "text": "()); editing = "
+    },
+    {
+      "kind": "kw",
+      "text": "false"
+    },
+    {
+      "kind": "plain",
+      "text": "}"
+    },
+    {
+      "kind": "tag",
+      "text": ">"
+    },
+    {
+      "kind": "plain",
+      "text": "\n        "
+    },
+    {
+      "kind": "tag",
+      "text": "<Input"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "kw",
+      "text": "bind"
+    },
+    {
+      "kind": "plain",
+      "text": "={title} yuai:label="
+    },
+    {
+      "kind": "str",
+      "text": "\"Task title\""
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "tag",
+      "text": "/>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n        "
+    },
+    {
+      "kind": "tag",
+      "text": "<Button"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "kw",
+      "text": "type"
+    },
+    {
+      "kind": "plain",
+      "text": "="
+    },
+    {
+      "kind": "str",
+      "text": "\"submit\""
+    },
+    {
+      "kind": "plain",
+      "text": " disabled={title."
+    },
+    {
+      "kind": "fn",
+      "text": "trim"
+    },
+    {
+      "kind": "plain",
+      "text": "() == "
+    },
+    {
+      "kind": "str",
+      "text": "\"\""
+    },
+    {
+      "kind": "plain",
+      "text": "}"
+    },
+    {
+      "kind": "tag",
+      "text": ">"
+    },
+    {
+      "kind": "str",
+      "text": "\"Save\""
+    },
+    {
+      "kind": "tag",
+      "text": "</Button>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n        "
+    },
+    {
+      "kind": "tag",
+      "text": "<Button"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "kw",
+      "text": "type"
+    },
+    {
+      "kind": "plain",
+      "text": "="
+    },
+    {
+      "kind": "str",
+      "text": "\"button\""
+    },
+    {
+      "kind": "plain",
+      "text": " onClick={editing = "
+    },
+    {
+      "kind": "kw",
+      "text": "false"
+    },
+    {
+      "kind": "plain",
+      "text": "}"
+    },
+    {
+      "kind": "tag",
+      "text": ">"
+    },
+    {
+      "kind": "str",
+      "text": "\"Cancel\""
+    },
+    {
+      "kind": "tag",
+      "text": "</Button>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n      "
+    },
+    {
+      "kind": "tag",
+      "text": "</Form>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n    } "
+    },
+    {
+      "kind": "kw",
+      "text": "else"
+    },
+    {
+      "kind": "plain",
+      "text": " {\n      "
+    },
+    {
+      "kind": "tag",
+      "text": "<Row"
+    },
+    {
+      "kind": "plain",
+      "text": " data-ui="
+    },
+    {
+      "kind": "str",
+      "text": "\"task\""
+    },
+    {
+      "kind": "plain",
+      "text": " data-done={task.done}"
+    },
+    {
+      "kind": "tag",
+      "text": ">"
+    },
+    {
+      "kind": "plain",
+      "text": "\n        "
+    },
+    {
+      "kind": "tag",
+      "text": "<Button"
+    },
+    {
+      "kind": "plain",
+      "text": " disabled={toggle "
+    },
+    {
+      "kind": "kw",
+      "text": "is"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "ty",
+      "text": "Running"
+    },
+    {
+      "kind": "plain",
+      "text": "} onClick={"
+    },
+    {
+      "kind": "fn",
+      "text": "toggle"
+    },
+    {
+      "kind": "plain",
+      "text": "(id: task.id)}"
+    },
+    {
+      "kind": "tag",
+      "text": ">"
+    },
+    {
+      "kind": "plain",
+      "text": "\n          {task.done ? "
+    },
+    {
+      "kind": "str",
+      "text": "\"✓\""
+    },
+    {
+      "kind": "plain",
+      "text": " : "
+    },
+    {
+      "kind": "str",
+      "text": "\"○\""
+    },
+    {
+      "kind": "plain",
+      "text": "} "
+    },
+    {
+      "kind": "tag",
+      "text": "<Span>"
+    },
+    {
+      "kind": "plain",
+      "text": "{task.title}"
+    },
+    {
+      "kind": "tag",
+      "text": "</Span>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n        "
+    },
+    {
+      "kind": "tag",
+      "text": "</Button>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n        "
+    },
+    {
+      "kind": "tag",
+      "text": "<Button"
+    },
+    {
+      "kind": "plain",
+      "text": " yuai:label="
+    },
+    {
+      "kind": "str",
+      "text": "\"Move up\""
+    },
+    {
+      "kind": "plain",
+      "text": " onClick={"
+    },
+    {
+      "kind": "fn",
+      "text": "move"
+    },
+    {
+      "kind": "plain",
+      "text": "(id: task.id, step: -"
+    },
+    {
+      "kind": "num",
+      "text": "1"
+    },
+    {
+      "kind": "plain",
+      "text": ", filtered: filtered)}"
+    },
+    {
+      "kind": "tag",
+      "text": ">"
+    },
+    {
+      "kind": "str",
+      "text": "\"↑\""
+    },
+    {
+      "kind": "tag",
+      "text": "</Button>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n        "
+    },
+    {
+      "kind": "tag",
+      "text": "<Button"
+    },
+    {
+      "kind": "plain",
+      "text": " yuai:label="
+    },
+    {
+      "kind": "str",
+      "text": "\"Move down\""
+    },
+    {
+      "kind": "plain",
+      "text": " onClick={"
+    },
+    {
+      "kind": "fn",
+      "text": "move"
+    },
+    {
+      "kind": "plain",
+      "text": "(id: task.id, step: "
+    },
+    {
+      "kind": "num",
+      "text": "1"
+    },
+    {
+      "kind": "plain",
+      "text": ", filtered: filtered)}"
+    },
+    {
+      "kind": "tag",
+      "text": ">"
+    },
+    {
+      "kind": "str",
+      "text": "\"↓\""
+    },
+    {
+      "kind": "tag",
+      "text": "</Button>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n        "
+    },
+    {
+      "kind": "tag",
+      "text": "<Button"
+    },
+    {
+      "kind": "plain",
+      "text": " yuai:label="
+    },
+    {
+      "kind": "str",
+      "text": "\"Delete\""
+    },
+    {
+      "kind": "plain",
+      "text": " onClick={"
+    },
+    {
+      "kind": "fn",
+      "text": "remove"
+    },
+    {
+      "kind": "plain",
+      "text": "(id: task.id)}"
+    },
+    {
+      "kind": "tag",
+      "text": ">"
+    },
+    {
+      "kind": "str",
+      "text": "\"×\""
+    },
+    {
+      "kind": "tag",
+      "text": "</Button>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n        "
+    },
+    {
+      "kind": "tag",
+      "text": "<Button"
+    },
+    {
+      "kind": "plain",
+      "text": " yuai:label="
+    },
+    {
+      "kind": "str",
+      "text": "\"Edit\""
+    },
+    {
+      "kind": "plain",
+      "text": " onClick={title = task.title; editing = "
+    },
+    {
+      "kind": "kw",
+      "text": "true"
+    },
+    {
+      "kind": "plain",
+      "text": "}"
+    },
+    {
+      "kind": "tag",
+      "text": ">"
+    },
+    {
+      "kind": "str",
+      "text": "\"✎\""
+    },
+    {
+      "kind": "tag",
+      "text": "</Button>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n      "
+    },
+    {
+      "kind": "tag",
+      "text": "</Row>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n    }}\n  }\n\n  "
+    },
+    {
+      "kind": "kw",
+      "text": "test"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "str",
+      "text": "\"rename a task without changing its ID\""
+    },
+    {
+      "kind": "plain",
+      "text": " {\n    "
+    },
+    {
+      "kind": "kw",
+      "text": "render"
+    },
+    {
+      "kind": "plain",
+      "text": "(task: {id: "
+    },
+    {
+      "kind": "str",
+      "text": "\"7\""
+    },
+    {
+      "kind": "plain",
+      "text": ", title: "
+    },
+    {
+      "kind": "str",
+      "text": "\"Sunrise\""
+    },
+    {
+      "kind": "plain",
+      "text": ", done: "
+    },
+    {
+      "kind": "kw",
+      "text": "false"
+    },
+    {
+      "kind": "plain",
+      "text": "})\n    send "
+    },
+    {
+      "kind": "fn",
+      "text": "click"
+    },
+    {
+      "kind": "plain",
+      "text": "() "
+    },
+    {
+      "kind": "tag",
+      "text": "<Button>"
+    },
+    {
+      "kind": "str",
+      "text": "\"✎\""
+    },
+    {
+      "kind": "tag",
+      "text": "</Button>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n    send "
+    },
+    {
+      "kind": "fn",
+      "text": "input"
+    },
+    {
+      "kind": "plain",
+      "text": "("
+    },
+    {
+      "kind": "str",
+      "text": "\"Sunset\""
+    },
+    {
+      "kind": "plain",
+      "text": ") "
+    },
+    {
+      "kind": "tag",
+      "text": "<Input"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "tag",
+      "text": "/>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n    send "
+    },
+    {
+      "kind": "fn",
+      "text": "submit"
+    },
+    {
+      "kind": "plain",
+      "text": "() "
+    },
+    {
+      "kind": "tag",
+      "text": "<Form"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "tag",
+      "text": "/>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n    expect "
+    },
+    {
+      "kind": "ty",
+      "text": "Tasks"
+    },
+    {
+      "kind": "plain",
+      "text": "."
+    },
+    {
+      "kind": "fn",
+      "text": "rename"
+    },
+    {
+      "kind": "plain",
+      "text": "(id: "
+    },
+    {
+      "kind": "str",
+      "text": "\"7\""
+    },
+    {
+      "kind": "plain",
+      "text": ", title: "
+    },
+    {
+      "kind": "str",
+      "text": "\"Sunset\""
+    },
+    {
+      "kind": "plain",
+      "text": ")\n  }\n}\n"
+    }
+  ],
+  "CodeSamples.tokens({\"name\":\"visitors\"})": [
+    {
+      "kind": "kw",
+      "text": "type"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "ty",
+      "text": "Visitor"
+    },
+    {
+      "kind": "plain",
+      "text": " {\n  id: "
+    },
+    {
+      "kind": "ty",
+      "text": "ID"
+    },
+    {
+      "kind": "plain",
+      "text": ", name: "
+    },
+    {
+      "kind": "ty",
+      "text": "String"
+    },
+    {
+      "kind": "plain",
+      "text": ", city: "
+    },
+    {
+      "kind": "ty",
+      "text": "String"
+    },
+    {
+      "kind": "plain",
+      "text": "\n  avatar: "
+    },
+    {
+      "kind": "ty",
+      "text": "String"
+    },
+    {
+      "kind": "plain",
+      "text": ", spot: "
+    },
+    {
+      "kind": "ty",
+      "text": "String"
+    },
+    {
+      "kind": "plain",
+      "text": ", waving: "
+    },
+    {
+      "kind": "ty",
+      "text": "Bool"
+    },
+    {
+      "kind": "plain",
+      "text": "\n}\n"
+    },
+    {
+      "kind": "kw",
+      "text": "type"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "ty",
+      "text": "Gathering"
+    },
+    {
+      "kind": "plain",
+      "text": " { people: "
+    },
+    {
+      "kind": "ty",
+      "text": "List"
+    },
+    {
+      "kind": "plain",
+      "text": "("
+    },
+    {
+      "kind": "ty",
+      "text": "Visitor"
+    },
+    {
+      "kind": "plain",
+      "text": "), greeting: "
+    },
+    {
+      "kind": "ty",
+      "text": "String"
+    },
+    {
+      "kind": "plain",
+      "text": " }\n\n"
+    },
+    {
+      "kind": "kw",
+      "text": "source"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "ty",
+      "text": "VisitorGlobe"
+    },
+    {
+      "kind": "plain",
+      "text": " {\n  "
+    },
+    {
+      "kind": "kw",
+      "text": "stream"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "fn",
+      "text": "visitors"
+    },
+    {
+      "kind": "plain",
+      "text": "() : "
+    },
+    {
+      "kind": "ty",
+      "text": "Gathering"
+    },
+    {
+      "kind": "plain",
+      "text": "\n  "
+    },
+    {
+      "kind": "kw",
+      "text": "command"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "fn",
+      "text": "wave"
+    },
+    {
+      "kind": "plain",
+      "text": "(message: "
+    },
+    {
+      "kind": "ty",
+      "text": "String"
+    },
+    {
+      "kind": "plain",
+      "text": ") : "
+    },
+    {
+      "kind": "ty",
+      "text": "Result"
+    },
+    {
+      "kind": "plain",
+      "text": "("
+    },
+    {
+      "kind": "ty",
+      "text": "Unit"
+    },
+    {
+      "kind": "plain",
+      "text": ", "
+    },
+    {
+      "kind": "ty",
+      "text": "String"
+    },
+    {
+      "kind": "plain",
+      "text": ")\n}\n\n"
+    },
+    {
+      "kind": "kw",
+      "text": "component"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "ty",
+      "text": "Main"
+    },
+    {
+      "kind": "plain",
+      "text": " {\n  "
+    },
+    {
+      "kind": "kw",
+      "text": "signal"
+    },
+    {
+      "kind": "plain",
+      "text": " globe => "
+    },
+    {
+      "kind": "ty",
+      "text": "VisitorGlobe"
+    },
+    {
+      "kind": "plain",
+      "text": "."
+    },
+    {
+      "kind": "fn",
+      "text": "visitors"
+    },
+    {
+      "kind": "plain",
+      "text": "()\n  "
+    },
+    {
+      "kind": "kw",
+      "text": "signal"
+    },
+    {
+      "kind": "plain",
+      "text": " wave = "
+    },
+    {
+      "kind": "ty",
+      "text": "VisitorGlobe"
+    },
+    {
+      "kind": "plain",
+      "text": ".wave\n\n  "
+    },
+    {
+      "kind": "kw",
+      "text": "render"
+    },
+    {
+      "kind": "plain",
+      "text": " {\n    "
+    },
+    {
+      "kind": "tag",
+      "text": "<Column"
+    },
+    {
+      "kind": "plain",
+      "text": " data-demo="
+    },
+    {
+      "kind": "str",
+      "text": "\"visitors\""
+    },
+    {
+      "kind": "tag",
+      "text": ">"
+    },
+    {
+      "kind": "plain",
+      "text": "\n      {"
+    },
+    {
+      "kind": "kw",
+      "text": "when"
+    },
+    {
+      "kind": "plain",
+      "text": " globe {\n        "
+    },
+    {
+      "kind": "ty",
+      "text": "Pending"
+    },
+    {
+      "kind": "plain",
+      "text": " => "
+    },
+    {
+      "kind": "tag",
+      "text": "<Text>"
+    },
+    {
+      "kind": "str",
+      "text": "\"Finding friends…\""
+    },
+    {
+      "kind": "tag",
+      "text": "</Text>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n        "
+    },
+    {
+      "kind": "ty",
+      "text": "Failed"
+    },
+    {
+      "kind": "plain",
+      "text": "(e) => "
+    },
+    {
+      "kind": "tag",
+      "text": "<Text>"
+    },
+    {
+      "kind": "plain",
+      "text": "{e}"
+    },
+    {
+      "kind": "tag",
+      "text": "</Text>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n        "
+    },
+    {
+      "kind": "ty",
+      "text": "Ready"
+    },
+    {
+      "kind": "plain",
+      "text": "(scene) => "
+    },
+    {
+      "kind": "tag",
+      "text": "<Column"
+    },
+    {
+      "kind": "plain",
+      "text": " data-ui="
+    },
+    {
+      "kind": "str",
+      "text": "\"gathering\""
+    },
+    {
+      "kind": "tag",
+      "text": ">"
+    },
+    {
+      "kind": "plain",
+      "text": "\n          "
+    },
+    {
+      "kind": "tag",
+      "text": "<Row"
+    },
+    {
+      "kind": "plain",
+      "text": " data-ui="
+    },
+    {
+      "kind": "str",
+      "text": "\"heading\""
+    },
+    {
+      "kind": "tag",
+      "text": ">"
+    },
+    {
+      "kind": "plain",
+      "text": "\n            "
+    },
+    {
+      "kind": "tag",
+      "text": "<Heading>"
+    },
+    {
+      "kind": "str",
+      "text": "\"Across the Pacific\""
+    },
+    {
+      "kind": "tag",
+      "text": "</Heading>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n            "
+    },
+    {
+      "kind": "tag",
+      "text": "<Text>"
+    },
+    {
+      "kind": "str",
+      "text": "\""
+    },
+    {
+      "kind": "interp",
+      "text": "#{"
+    },
+    {
+      "kind": "plain",
+      "text": "scene.people.len"
+    },
+    {
+      "kind": "interp",
+      "text": "}"
+    },
+    {
+      "kind": "str",
+      "text": " here\""
+    },
+    {
+      "kind": "tag",
+      "text": "</Text>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n          "
+    },
+    {
+      "kind": "tag",
+      "text": "</Row>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n          "
+    },
+    {
+      "kind": "tag",
+      "text": "<Box"
+    },
+    {
+      "kind": "plain",
+      "text": " data-ui="
+    },
+    {
+      "kind": "str",
+      "text": "\"globe\""
+    },
+    {
+      "kind": "tag",
+      "text": ">"
+    },
+    {
+      "kind": "plain",
+      "text": "\n            {"
+    },
+    {
+      "kind": "kw",
+      "text": "for"
+    },
+    {
+      "kind": "plain",
+      "text": " person "
+    },
+    {
+      "kind": "kw",
+      "text": "of"
+    },
+    {
+      "kind": "plain",
+      "text": " scene.people "
+    },
+    {
+      "kind": "kw",
+      "text": "key"
+    },
+    {
+      "kind": "plain",
+      "text": " person.id {\n              "
+    },
+    {
+      "kind": "tag",
+      "text": "<Column"
+    },
+    {
+      "kind": "plain",
+      "text": " data-ui="
+    },
+    {
+      "kind": "str",
+      "text": "\"pin\""
+    },
+    {
+      "kind": "plain",
+      "text": " data-spot={person.spot}\n                data-waving={person.waving}"
+    },
+    {
+      "kind": "tag",
+      "text": ">"
+    },
+    {
+      "kind": "plain",
+      "text": "\n                "
+    },
+    {
+      "kind": "tag",
+      "text": "<Text>"
+    },
+    {
+      "kind": "plain",
+      "text": "{person.waving ? "
+    },
+    {
+      "kind": "str",
+      "text": "\"👋\""
+    },
+    {
+      "kind": "plain",
+      "text": " : person.avatar}"
+    },
+    {
+      "kind": "tag",
+      "text": "</Text>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n                "
+    },
+    {
+      "kind": "tag",
+      "text": "<Span>"
+    },
+    {
+      "kind": "plain",
+      "text": "{person.name}"
+    },
+    {
+      "kind": "tag",
+      "text": "</Span>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n                "
+    },
+    {
+      "kind": "tag",
+      "text": "<Span>"
+    },
+    {
+      "kind": "plain",
+      "text": "{person.city}"
+    },
+    {
+      "kind": "tag",
+      "text": "</Span>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n              "
+    },
+    {
+      "kind": "tag",
+      "text": "</Column>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n            }}\n          "
+    },
+    {
+      "kind": "tag",
+      "text": "</Box>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n          "
+    },
+    {
+      "kind": "tag",
+      "text": "<Text"
+    },
+    {
+      "kind": "plain",
+      "text": " data-ui="
+    },
+    {
+      "kind": "str",
+      "text": "\"toast\""
+    },
+    {
+      "kind": "plain",
+      "text": " yuai:live="
+    },
+    {
+      "kind": "str",
+      "text": "\"polite\""
+    },
+    {
+      "kind": "tag",
+      "text": ">"
+    },
+    {
+      "kind": "plain",
+      "text": "{scene.greeting}"
+    },
+    {
+      "kind": "tag",
+      "text": "</Text>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n          "
+    },
+    {
+      "kind": "tag",
+      "text": "<Button"
+    },
+    {
+      "kind": "plain",
+      "text": " data-ui="
+    },
+    {
+      "kind": "str",
+      "text": "\"primary\""
+    },
+    {
+      "kind": "plain",
+      "text": " disabled={wave "
+    },
+    {
+      "kind": "kw",
+      "text": "is"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "ty",
+      "text": "Running"
+    },
+    {
+      "kind": "plain",
+      "text": "}\n            onClick={"
+    },
+    {
+      "kind": "fn",
+      "text": "wave"
+    },
+    {
+      "kind": "plain",
+      "text": "(message: "
+    },
+    {
+      "kind": "str",
+      "text": "\"Aloha!\""
+    },
+    {
+      "kind": "plain",
+      "text": ")}"
+    },
+    {
+      "kind": "tag",
+      "text": ">"
+    },
+    {
+      "kind": "str",
+      "text": "\"Wave 👋\""
+    },
+    {
+      "kind": "tag",
+      "text": "</Button>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n        "
+    },
+    {
+      "kind": "tag",
+      "text": "</Column>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n      }}\n    "
+    },
+    {
+      "kind": "tag",
+      "text": "</Column>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n  }\n\n  "
+    },
+    {
+      "kind": "kw",
+      "text": "test"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "str",
+      "text": "\"wave to the globe\""
+    },
+    {
+      "kind": "plain",
+      "text": " {\n    provide "
+    },
+    {
+      "kind": "ty",
+      "text": "VisitorGlobe"
+    },
+    {
+      "kind": "plain",
+      "text": "."
+    },
+    {
+      "kind": "fn",
+      "text": "visitors"
+    },
+    {
+      "kind": "plain",
+      "text": "() {people: [], greeting: "
+    },
+    {
+      "kind": "str",
+      "text": "\"Aloha\""
+    },
+    {
+      "kind": "plain",
+      "text": "}\n    send "
+    },
+    {
+      "kind": "fn",
+      "text": "click"
+    },
+    {
+      "kind": "plain",
+      "text": "() "
+    },
+    {
+      "kind": "tag",
+      "text": "<Button>"
+    },
+    {
+      "kind": "str",
+      "text": "\"Wave 👋\""
+    },
+    {
+      "kind": "tag",
+      "text": "</Button>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n    expect "
+    },
+    {
+      "kind": "ty",
+      "text": "VisitorGlobe"
+    },
+    {
+      "kind": "plain",
+      "text": "."
+    },
+    {
+      "kind": "fn",
+      "text": "wave"
+    },
+    {
+      "kind": "plain",
+      "text": "(message: "
+    },
+    {
+      "kind": "str",
+      "text": "\"Aloha!\""
+    },
+    {
+      "kind": "plain",
+      "text": ")\n  }\n}\n"
+    }
+  ],
+  "CodeSamples.tokens({\"name\":\"brew\"})": [
+    {
+      "kind": "kw",
+      "text": "type"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "ty",
+      "text": "BrewState"
+    },
+    {
+      "kind": "plain",
+      "text": " = "
+    },
+    {
+      "kind": "ty",
+      "text": "Idle"
+    },
+    {
+      "kind": "plain",
+      "text": " | "
+    },
+    {
+      "kind": "ty",
+      "text": "Steeping"
+    },
+    {
+      "kind": "plain",
+      "text": "(seconds: "
+    },
+    {
+      "kind": "ty",
+      "text": "Int"
+    },
+    {
+      "kind": "plain",
+      "text": ", blend: "
+    },
+    {
+      "kind": "ty",
+      "text": "String"
+    },
+    {
+      "kind": "plain",
+      "text": ") | "
+    },
+    {
+      "kind": "ty",
+      "text": "Ready"
+    },
+    {
+      "kind": "plain",
+      "text": "(blend: "
+    },
+    {
+      "kind": "ty",
+      "text": "String"
+    },
+    {
+      "kind": "plain",
+      "text": ")\n\n"
+    },
+    {
+      "kind": "kw",
+      "text": "source"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "ty",
+      "text": "Clock"
+    },
+    {
+      "kind": "plain",
+      "text": " {\n  "
+    },
+    {
+      "kind": "kw",
+      "text": "stream"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "fn",
+      "text": "seconds"
+    },
+    {
+      "kind": "plain",
+      "text": "() : "
+    },
+    {
+      "kind": "ty",
+      "text": "Int"
+    },
+    {
+      "kind": "plain",
+      "text": "\n}\n\n"
+    },
+    {
+      "kind": "kw",
+      "text": "component"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "ty",
+      "text": "Main"
+    },
+    {
+      "kind": "plain",
+      "text": " {\n  "
+    },
+    {
+      "kind": "kw",
+      "text": "signal"
+    },
+    {
+      "kind": "plain",
+      "text": " blend = "
+    },
+    {
+      "kind": "str",
+      "text": "\"Kona\""
+    },
+    {
+      "kind": "plain",
+      "text": "\n  "
+    },
+    {
+      "kind": "kw",
+      "text": "signal"
+    },
+    {
+      "kind": "plain",
+      "text": " duration => blend == "
+    },
+    {
+      "kind": "str",
+      "text": "\"Kona\""
+    },
+    {
+      "kind": "plain",
+      "text": " ? "
+    },
+    {
+      "kind": "num",
+      "text": "180"
+    },
+    {
+      "kind": "plain",
+      "text": " : blend == "
+    },
+    {
+      "kind": "str",
+      "text": "\"Matcha\""
+    },
+    {
+      "kind": "plain",
+      "text": " ? "
+    },
+    {
+      "kind": "num",
+      "text": "90"
+    },
+    {
+      "kind": "plain",
+      "text": " : "
+    },
+    {
+      "kind": "num",
+      "text": "240"
+    },
+    {
+      "kind": "plain",
+      "text": "\n  "
+    },
+    {
+      "kind": "kw",
+      "text": "signal"
+    },
+    {
+      "kind": "plain",
+      "text": " ticks => "
+    },
+    {
+      "kind": "ty",
+      "text": "Clock"
+    },
+    {
+      "kind": "plain",
+      "text": "."
+    },
+    {
+      "kind": "fn",
+      "text": "seconds"
+    },
+    {
+      "kind": "plain",
+      "text": "()\n  "
+    },
+    {
+      "kind": "kw",
+      "text": "signal"
+    },
+    {
+      "kind": "plain",
+      "text": " now => ticks "
+    },
+    {
+      "kind": "kw",
+      "text": "is"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "ty",
+      "text": "Ready"
+    },
+    {
+      "kind": "plain",
+      "text": " ? ticks.value : "
+    },
+    {
+      "kind": "num",
+      "text": "0"
+    },
+    {
+      "kind": "plain",
+      "text": "\n  "
+    },
+    {
+      "kind": "kw",
+      "text": "signal"
+    },
+    {
+      "kind": "plain",
+      "text": " end = "
+    },
+    {
+      "kind": "num",
+      "text": "0"
+    },
+    {
+      "kind": "plain",
+      "text": "\n  "
+    },
+    {
+      "kind": "kw",
+      "text": "signal"
+    },
+    {
+      "kind": "plain",
+      "text": " held = "
+    },
+    {
+      "kind": "num",
+      "text": "0"
+    },
+    {
+      "kind": "plain",
+      "text": "\n  "
+    },
+    {
+      "kind": "kw",
+      "text": "signal"
+    },
+    {
+      "kind": "plain",
+      "text": " left => end "
+    },
+    {
+      "kind": "tag",
+      "text": ">"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "num",
+      "text": "0"
+    },
+    {
+      "kind": "plain",
+      "text": " ? "
+    },
+    {
+      "kind": "fn",
+      "text": "max"
+    },
+    {
+      "kind": "plain",
+      "text": "("
+    },
+    {
+      "kind": "num",
+      "text": "0"
+    },
+    {
+      "kind": "plain",
+      "text": ", end - now) : held "
+    },
+    {
+      "kind": "tag",
+      "text": ">"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "num",
+      "text": "0"
+    },
+    {
+      "kind": "plain",
+      "text": " ? held : duration\n  "
+    },
+    {
+      "kind": "kw",
+      "text": "signal"
+    },
+    {
+      "kind": "plain",
+      "text": " brew => left == "
+    },
+    {
+      "kind": "num",
+      "text": "0"
+    },
+    {
+      "kind": "plain",
+      "text": " ? "
+    },
+    {
+      "kind": "ty",
+      "text": "Ready"
+    },
+    {
+      "kind": "plain",
+      "text": "(blend) : end "
+    },
+    {
+      "kind": "tag",
+      "text": ">"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "num",
+      "text": "0"
+    },
+    {
+      "kind": "plain",
+      "text": " ? "
+    },
+    {
+      "kind": "ty",
+      "text": "Steeping"
+    },
+    {
+      "kind": "plain",
+      "text": "(seconds: left, blend: blend) : "
+    },
+    {
+      "kind": "ty",
+      "text": "Idle"
+    },
+    {
+      "kind": "plain",
+      "text": "\n  "
     },
     {
       "kind": "kw",
@@ -1447,7 +3484,15 @@
     },
     {
       "kind": "plain",
-      "text": " interaction => "
+      "text": " profile => "
+    },
+    {
+      "kind": "str",
+      "text": "\""
+    },
+    {
+      "kind": "interp",
+      "text": "#{"
     },
     {
       "kind": "ty",
@@ -1458,64 +3503,56 @@
       "text": "."
     },
     {
-      "kind": "fn",
-      "text": "supports"
-    },
-    {
-      "kind": "plain",
-      "text": "("
-    },
-    {
-      "kind": "str",
-      "text": "\"hover\""
-    },
-    {
-      "kind": "plain",
-      "text": ") ? "
-    },
-    {
-      "kind": "str",
-      "text": "\"Hover available\""
-    },
-    {
-      "kind": "plain",
-      "text": " : "
-    },
-    {
-      "kind": "str",
-      "text": "\"No hover\""
-    },
-    {
-      "kind": "plain",
-      "text": "\n  "
-    },
-    {
       "kind": "kw",
-      "text": "signal"
+      "text": "port"
     },
     {
-      "kind": "plain",
-      "text": " profile => "
-    },
-    {
-      "kind": "str",
-      "text": "\"#{Target.port} / #{Target.scheme} • #{compact ? \""
-    },
-    {
-      "kind": "plain",
-      "text": "compact"
+      "kind": "interp",
+      "text": "}"
     },
     {
       "kind": "str",
-      "text": "\" : \""
+      "text": " · "
+    },
+    {
+      "kind": "interp",
+      "text": "#{"
+    },
+    {
+      "kind": "ty",
+      "text": "Target"
     },
     {
       "kind": "plain",
-      "text": "wide"
+      "text": ".scheme"
+    },
+    {
+      "kind": "interp",
+      "text": "}"
     },
     {
       "kind": "str",
-      "text": "\"}\""
+      "text": " · "
+    },
+    {
+      "kind": "interp",
+      "text": "#{"
+    },
+    {
+      "kind": "ty",
+      "text": "Target"
+    },
+    {
+      "kind": "plain",
+      "text": ".width"
+    },
+    {
+      "kind": "interp",
+      "text": "}"
+    },
+    {
+      "kind": "str",
+      "text": "\""
     },
     {
       "kind": "plain",
@@ -1527,23 +3564,35 @@
     },
     {
       "kind": "plain",
-      "text": " card {\n    padding: "
+      "text": " tray {\n    gap: "
     },
     {
-      "kind": "num",
-      "text": "1.25"
-    },
-    {
-      "kind": "plain",
-      "text": "rem;\n    gap: "
-    },
-    {
-      "kind": "num",
-      "text": "0.75"
+      "kind": "interp",
+      "text": "#{"
     },
     {
       "kind": "plain",
-      "text": "rem;\n\n    "
+      "text": "compact ? "
+    },
+    {
+      "kind": "num",
+      "text": "10"
+    },
+    {
+      "kind": "plain",
+      "text": " : "
+    },
+    {
+      "kind": "num",
+      "text": "14"
+    },
+    {
+      "kind": "interp",
+      "text": "}"
+    },
+    {
+      "kind": "plain",
+      "text": "px;\n    "
     },
     {
       "kind": "kw",
@@ -1583,43 +3632,11 @@
     },
     {
       "kind": "plain",
-      "text": "   => { corner-radius: "
+      "text": " => { gap: "
     },
     {
       "kind": "num",
       "text": "18"
-    },
-    {
-      "kind": "plain",
-      "text": "px; material: ultra-thin; }\n      "
-    },
-    {
-      "kind": "ty",
-      "text": "Target"
-    },
-    {
-      "kind": "plain",
-      "text": "."
-    },
-    {
-      "kind": "kw",
-      "text": "port"
-    },
-    {
-      "kind": "plain",
-      "text": " == "
-    },
-    {
-      "kind": "str",
-      "text": "\"macos\""
-    },
-    {
-      "kind": "plain",
-      "text": " => { corner-radius: "
-    },
-    {
-      "kind": "num",
-      "text": "10"
     },
     {
       "kind": "plain",
@@ -1647,23 +3664,15 @@
     },
     {
       "kind": "plain",
-      "text": "   => { border-style: single; padding: "
+      "text": " => { gap: "
     },
     {
       "kind": "num",
-      "text": "0"
+      "text": "1"
     },
     {
       "kind": "plain",
-      "text": "; }\n      narrow      => { gap: "
-    },
-    {
-      "kind": "num",
-      "text": "0.4"
-    },
-    {
-      "kind": "plain",
-      "text": "rem; }\n    }\n  }\n\n  "
+      "text": "; }\n    }\n  }\n\n  "
     },
     {
       "kind": "kw",
@@ -1675,7 +3684,23 @@
     },
     {
       "kind": "tag",
-      "text": "<Column::card>"
+      "text": "<Column::tray"
+    },
+    {
+      "kind": "plain",
+      "text": " data-demo="
+    },
+    {
+      "kind": "str",
+      "text": "\"brew\""
+    },
+    {
+      "kind": "plain",
+      "text": " data-blend={blend}"
+    },
+    {
+      "kind": "tag",
+      "text": ">"
     },
     {
       "kind": "plain",
@@ -1715,7 +3740,7 @@
     },
     {
       "kind": "str",
-      "text": "\"ios\""
+      "text": "\"tui\""
     },
     {
       "kind": "plain",
@@ -1727,7 +3752,7 @@
     },
     {
       "kind": "str",
-      "text": "\"iOS material\""
+      "text": "\"~ ISLAND BREW ~\""
     },
     {
       "kind": "tag",
@@ -1755,7 +3780,7 @@
     },
     {
       "kind": "str",
-      "text": "\"tui\""
+      "text": "\"ios\""
     },
     {
       "kind": "plain",
@@ -1767,7 +3792,7 @@
     },
     {
       "kind": "str",
-      "text": "\"Terminal layout\""
+      "text": "\"Brew to go\""
     },
     {
       "kind": "tag",
@@ -1775,7 +3800,7 @@
     },
     {
       "kind": "plain",
-      "text": "\n        _         => "
+      "text": "\n        _ => "
     },
     {
       "kind": "tag",
@@ -1783,7 +3808,7 @@
     },
     {
       "kind": "str",
-      "text": "\"Default layout\""
+      "text": "\"Island brew\""
     },
     {
       "kind": "tag",
@@ -1795,39 +3820,59 @@
     },
     {
       "kind": "tag",
-      "text": "<Text>"
+      "text": "<Row"
     },
     {
       "kind": "plain",
-      "text": "{profile}"
-    },
-    {
-      "kind": "tag",
-      "text": "</Text>"
-    },
-    {
-      "kind": "plain",
-      "text": "\n      "
-    },
-    {
-      "kind": "tag",
-      "text": "<Text>"
-    },
-    {
-      "kind": "plain",
-      "text": "{compact ? "
+      "text": " data-ui="
     },
     {
       "kind": "str",
-      "text": "\"Ferry 08:30\""
+      "text": "\"choices\""
+    },
+    {
+      "kind": "tag",
+      "text": ">"
     },
     {
       "kind": "plain",
-      "text": " : "
+      "text": "\n        "
+    },
+    {
+      "kind": "tag",
+      "text": "<Button"
+    },
+    {
+      "kind": "plain",
+      "text": " data-selected={blend == "
     },
     {
       "kind": "str",
-      "text": "\"Next ferry leaves at 08:30.\""
+      "text": "\"Kona\""
+    },
+    {
+      "kind": "plain",
+      "text": "} onClick={blend = "
+    },
+    {
+      "kind": "str",
+      "text": "\"Kona\""
+    },
+    {
+      "kind": "plain",
+      "text": "; held = "
+    },
+    {
+      "kind": "num",
+      "text": "0"
+    },
+    {
+      "kind": "plain",
+      "text": "; end = "
+    },
+    {
+      "kind": "num",
+      "text": "0"
     },
     {
       "kind": "plain",
@@ -1835,133 +3880,43 @@
     },
     {
       "kind": "tag",
-      "text": "</Text>"
+      "text": ">"
     },
     {
-      "kind": "plain",
-      "text": "\n      "
+      "kind": "str",
+      "text": "\"Kona\""
     },
     {
       "kind": "tag",
-      "text": "<Text>"
+      "text": "</Button>"
     },
     {
       "kind": "plain",
-      "text": "{interaction}"
+      "text": "\n        "
     },
     {
       "kind": "tag",
-      "text": "</Text>"
+      "text": "<Button"
     },
     {
       "kind": "plain",
-      "text": "\n    "
-    },
-    {
-      "kind": "tag",
-      "text": "</Column>"
-    },
-    {
-      "kind": "plain",
-      "text": "\n  }\n\n  "
-    },
-    {
-      "kind": "kw",
-      "text": "test"
-    },
-    {
-      "kind": "plain",
-      "text": " "
+      "text": " data-selected={blend == "
     },
     {
       "kind": "str",
-      "text": "\"a device change updates the derived layout\""
+      "text": "\"Matcha\""
     },
     {
       "kind": "plain",
-      "text": " {\n    "
-    },
-    {
-      "kind": "kw",
-      "text": "render"
-    },
-    {
-      "kind": "plain",
-      "text": " "
-    },
-    {
-      "kind": "kw",
-      "text": "target"
-    },
-    {
-      "kind": "plain",
-      "text": " web\n    expect "
+      "text": "} onClick={blend = "
     },
     {
       "kind": "str",
-      "text": "\"Next ferry leaves at 08:30.\""
+      "text": "\"Matcha\""
     },
     {
       "kind": "plain",
-      "text": "\n    send "
-    },
-    {
-      "kind": "kw",
-      "text": "target"
-    },
-    {
-      "kind": "plain",
-      "text": "(ios)\n    expect "
-    },
-    {
-      "kind": "str",
-      "text": "\"Ferry 08:30\""
-    },
-    {
-      "kind": "plain",
-      "text": "\n    expect "
-    },
-    {
-      "kind": "str",
-      "text": "\"ios / light • compact\""
-    },
-    {
-      "kind": "plain",
-      "text": "\n  }\n}\n"
-    }
-  ],
-  "CodeSamples.tokens({\"name\":\"counter\"})": [
-    {
-      "kind": "kw",
-      "text": "component"
-    },
-    {
-      "kind": "plain",
-      "text": " "
-    },
-    {
-      "kind": "ty",
-      "text": "Counter"
-    },
-    {
-      "kind": "plain",
-      "text": " {\n  "
-    },
-    {
-      "kind": "kw",
-      "text": "state"
-    },
-    {
-      "kind": "plain",
-      "text": " count : "
-    },
-    {
-      "kind": "ty",
-      "text": "Int"
-    },
-    {
-      "kind": "plain",
-      "text": " = "
+      "text": "; held = "
     },
     {
       "kind": "num",
@@ -1969,103 +3924,199 @@
     },
     {
       "kind": "plain",
-      "text": "\n\n  "
+      "text": "; end = "
     },
     {
-      "kind": "kw",
-      "text": "style"
+      "kind": "num",
+      "text": "0"
     },
     {
       "kind": "plain",
-      "text": " "
+      "text": "}"
+    },
+    {
+      "kind": "tag",
+      "text": ">"
+    },
+    {
+      "kind": "str",
+      "text": "\"Matcha\""
+    },
+    {
+      "kind": "tag",
+      "text": "</Button>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n        "
+    },
+    {
+      "kind": "tag",
+      "text": "<Button"
+    },
+    {
+      "kind": "plain",
+      "text": " data-selected={blend == "
+    },
+    {
+      "kind": "str",
+      "text": "\"Hibiscus\""
+    },
+    {
+      "kind": "plain",
+      "text": "} onClick={blend = "
+    },
+    {
+      "kind": "str",
+      "text": "\"Hibiscus\""
+    },
+    {
+      "kind": "plain",
+      "text": "; held = "
+    },
+    {
+      "kind": "num",
+      "text": "0"
+    },
+    {
+      "kind": "plain",
+      "text": "; end = "
+    },
+    {
+      "kind": "num",
+      "text": "0"
+    },
+    {
+      "kind": "plain",
+      "text": "}"
+    },
+    {
+      "kind": "tag",
+      "text": ">"
+    },
+    {
+      "kind": "str",
+      "text": "\"Hibiscus\""
+    },
+    {
+      "kind": "tag",
+      "text": "</Button>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n      "
+    },
+    {
+      "kind": "tag",
+      "text": "</Row>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n      "
+    },
+    {
+      "kind": "tag",
+      "text": "<Text"
+    },
+    {
+      "kind": "plain",
+      "text": " data-ui="
+    },
+    {
+      "kind": "str",
+      "text": "\"clock\""
+    },
+    {
+      "kind": "tag",
+      "text": ">"
+    },
+    {
+      "kind": "str",
+      "text": "\""
+    },
+    {
+      "kind": "interp",
+      "text": "#{"
     },
     {
       "kind": "fn",
-      "text": "badge"
+      "text": "floor"
     },
     {
       "kind": "plain",
-      "text": "(nonzero: "
-    },
-    {
-      "kind": "ty",
-      "text": "Bool"
-    },
-    {
-      "kind": "plain",
-      "text": ") {\n    font-size: "
+      "text": "(left / "
     },
     {
       "kind": "num",
-      "text": "2.5"
-    },
-    {
-      "kind": "plain",
-      "text": "rem;\n    font-weight: bold;\n    color: #{nonzero ? "
-    },
-    {
-      "kind": "str",
-      "text": "\"#22d3c5\""
-    },
-    {
-      "kind": "plain",
-      "text": " : "
-    },
-    {
-      "kind": "str",
-      "text": "\"#f4c258\""
-    },
-    {
-      "kind": "plain",
-      "text": "};\n  }\n\n  "
-    },
-    {
-      "kind": "kw",
-      "text": "fun"
-    },
-    {
-      "kind": "plain",
-      "text": " "
-    },
-    {
-      "kind": "kw",
-      "text": "render"
-    },
-    {
-      "kind": "plain",
-      "text": " {\n    "
-    },
-    {
-      "kind": "tag",
-      "text": "<Column>"
-    },
-    {
-      "kind": "plain",
-      "text": "\n      "
-    },
-    {
-      "kind": "tag",
-      "text": "<Text::badge"
-    },
-    {
-      "kind": "plain",
-      "text": "(count != "
-    },
-    {
-      "kind": "num",
-      "text": "0"
+      "text": "60"
     },
     {
       "kind": "plain",
       "text": ")"
     },
     {
-      "kind": "tag",
-      "text": ">"
+      "kind": "interp",
+      "text": "}"
     },
     {
       "kind": "str",
-      "text": "\"#{count}\""
+      "text": ":"
+    },
+    {
+      "kind": "interp",
+      "text": "#{"
+    },
+    {
+      "kind": "plain",
+      "text": "left % "
+    },
+    {
+      "kind": "num",
+      "text": "60"
+    },
+    {
+      "kind": "plain",
+      "text": " < "
+    },
+    {
+      "kind": "num",
+      "text": "10"
+    },
+    {
+      "kind": "plain",
+      "text": " ? "
+    },
+    {
+      "kind": "str",
+      "text": "\"0\""
+    },
+    {
+      "kind": "plain",
+      "text": " : "
+    },
+    {
+      "kind": "str",
+      "text": "\"\""
+    },
+    {
+      "kind": "interp",
+      "text": "}#{"
+    },
+    {
+      "kind": "plain",
+      "text": "left % "
+    },
+    {
+      "kind": "num",
+      "text": "60"
+    },
+    {
+      "kind": "interp",
+      "text": "}"
+    },
+    {
+      "kind": "str",
+      "text": "\""
     },
     {
       "kind": "tag",
@@ -2073,15 +4124,195 @@
     },
     {
       "kind": "plain",
-      "text": "\n      "
+      "text": "\n      {"
+    },
+    {
+      "kind": "kw",
+      "text": "when"
+    },
+    {
+      "kind": "plain",
+      "text": " brew {\n        "
+    },
+    {
+      "kind": "ty",
+      "text": "Idle"
+    },
+    {
+      "kind": "plain",
+      "text": " => "
     },
     {
       "kind": "tag",
-      "text": "<Row>"
+      "text": "<Text>"
+    },
+    {
+      "kind": "plain",
+      "text": "{held "
+    },
+    {
+      "kind": "tag",
+      "text": ">"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "num",
+      "text": "0"
+    },
+    {
+      "kind": "plain",
+      "text": " ? "
+    },
+    {
+      "kind": "str",
+      "text": "\"Paused\""
+    },
+    {
+      "kind": "plain",
+      "text": " : "
+    },
+    {
+      "kind": "str",
+      "text": "\"Ready to brew\""
+    },
+    {
+      "kind": "plain",
+      "text": "}"
+    },
+    {
+      "kind": "tag",
+      "text": "</Text>"
     },
     {
       "kind": "plain",
       "text": "\n        "
+    },
+    {
+      "kind": "ty",
+      "text": "Steeping"
+    },
+    {
+      "kind": "plain",
+      "text": "(s) => "
+    },
+    {
+      "kind": "tag",
+      "text": "<Text>"
+    },
+    {
+      "kind": "str",
+      "text": "\"Steeping "
+    },
+    {
+      "kind": "interp",
+      "text": "#{"
+    },
+    {
+      "kind": "plain",
+      "text": "s.blend"
+    },
+    {
+      "kind": "interp",
+      "text": "}"
+    },
+    {
+      "kind": "str",
+      "text": "…\""
+    },
+    {
+      "kind": "tag",
+      "text": "</Text>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n        "
+    },
+    {
+      "kind": "ty",
+      "text": "Ready"
+    },
+    {
+      "kind": "plain",
+      "text": "(name) => "
+    },
+    {
+      "kind": "tag",
+      "text": "<Text>"
+    },
+    {
+      "kind": "str",
+      "text": "\"Enjoy your "
+    },
+    {
+      "kind": "interp",
+      "text": "#{"
+    },
+    {
+      "kind": "plain",
+      "text": "name"
+    },
+    {
+      "kind": "interp",
+      "text": "}"
+    },
+    {
+      "kind": "str",
+      "text": "!\""
+    },
+    {
+      "kind": "tag",
+      "text": "</Text>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n      }}\n      "
+    },
+    {
+      "kind": "tag",
+      "text": "<Row"
+    },
+    {
+      "kind": "plain",
+      "text": " data-ui="
+    },
+    {
+      "kind": "str",
+      "text": "\"actions\""
+    },
+    {
+      "kind": "tag",
+      "text": ">"
+    },
+    {
+      "kind": "plain",
+      "text": "\n        {"
+    },
+    {
+      "kind": "kw",
+      "text": "if"
+    },
+    {
+      "kind": "plain",
+      "text": " brew "
+    },
+    {
+      "kind": "kw",
+      "text": "is"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "ty",
+      "text": "Steeping"
+    },
+    {
+      "kind": "plain",
+      "text": " {\n          "
     },
     {
       "kind": "tag",
@@ -2089,11 +4320,11 @@
     },
     {
       "kind": "plain",
-      "text": " onClick={count = count - "
+      "text": " onClick={held = left; end = "
     },
     {
       "kind": "num",
-      "text": "1"
+      "text": "0"
     },
     {
       "kind": "plain",
@@ -2105,7 +4336,7 @@
     },
     {
       "kind": "str",
-      "text": "\"- 1\""
+      "text": "\"Pause\""
     },
     {
       "kind": "tag",
@@ -2113,7 +4344,15 @@
     },
     {
       "kind": "plain",
-      "text": "\n        "
+      "text": "\n        } "
+    },
+    {
+      "kind": "kw",
+      "text": "else"
+    },
+    {
+      "kind": "plain",
+      "text": " {\n          "
     },
     {
       "kind": "tag",
@@ -2121,11 +4360,27 @@
     },
     {
       "kind": "plain",
-      "text": " onClick={count = count + "
+      "text": " onClick={end = now + (held "
+    },
+    {
+      "kind": "tag",
+      "text": ">"
+    },
+    {
+      "kind": "plain",
+      "text": " "
     },
     {
       "kind": "num",
-      "text": "1"
+      "text": "0"
+    },
+    {
+      "kind": "plain",
+      "text": " ? held : duration); held = "
+    },
+    {
+      "kind": "num",
+      "text": "0"
     },
     {
       "kind": "plain",
@@ -2136,8 +4391,40 @@
       "text": ">"
     },
     {
+      "kind": "plain",
+      "text": "\n            {held "
+    },
+    {
+      "kind": "tag",
+      "text": ">"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "num",
+      "text": "0"
+    },
+    {
+      "kind": "plain",
+      "text": " ? "
+    },
+    {
       "kind": "str",
-      "text": "\"+ 1\""
+      "text": "\"Resume\""
+    },
+    {
+      "kind": "plain",
+      "text": " : "
+    },
+    {
+      "kind": "str",
+      "text": "\"Start\""
+    },
+    {
+      "kind": "plain",
+      "text": "}\n          "
     },
     {
       "kind": "tag",
@@ -2145,7 +4432,7 @@
     },
     {
       "kind": "plain",
-      "text": "\n        "
+      "text": "\n        }}\n        "
     },
     {
       "kind": "tag",
@@ -2153,7 +4440,15 @@
     },
     {
       "kind": "plain",
-      "text": " onClick={count = "
+      "text": " onClick={held = "
+    },
+    {
+      "kind": "num",
+      "text": "0"
+    },
+    {
+      "kind": "plain",
+      "text": "; end = "
     },
     {
       "kind": "num",
@@ -2185,6 +4480,58 @@
     },
     {
       "kind": "plain",
+      "text": "\n      "
+    },
+    {
+      "kind": "tag",
+      "text": "<Text"
+    },
+    {
+      "kind": "plain",
+      "text": " data-ui="
+    },
+    {
+      "kind": "str",
+      "text": "\"profile\""
+    },
+    {
+      "kind": "tag",
+      "text": ">"
+    },
+    {
+      "kind": "plain",
+      "text": "{compact ? profile : "
+    },
+    {
+      "kind": "str",
+      "text": "\"Device · "
+    },
+    {
+      "kind": "interp",
+      "text": "#{"
+    },
+    {
+      "kind": "plain",
+      "text": "profile"
+    },
+    {
+      "kind": "interp",
+      "text": "}"
+    },
+    {
+      "kind": "str",
+      "text": "\""
+    },
+    {
+      "kind": "plain",
+      "text": "}"
+    },
+    {
+      "kind": "tag",
+      "text": "</Text>"
+    },
+    {
+      "kind": "plain",
       "text": "\n    "
     },
     {
@@ -2193,10 +4540,458 @@
     },
     {
       "kind": "plain",
+      "text": "\n  }\n\n  "
+    },
+    {
+      "kind": "kw",
+      "text": "test"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "str",
+      "text": "\"a brew survives switching devices\""
+    },
+    {
+      "kind": "plain",
+      "text": " {\n    provide "
+    },
+    {
+      "kind": "ty",
+      "text": "Clock"
+    },
+    {
+      "kind": "plain",
+      "text": "."
+    },
+    {
+      "kind": "fn",
+      "text": "seconds"
+    },
+    {
+      "kind": "plain",
+      "text": "() "
+    },
+    {
+      "kind": "num",
+      "text": "100"
+    },
+    {
+      "kind": "plain",
+      "text": "\n    send "
+    },
+    {
+      "kind": "fn",
+      "text": "click"
+    },
+    {
+      "kind": "plain",
+      "text": "() "
+    },
+    {
+      "kind": "tag",
+      "text": "<Button>"
+    },
+    {
+      "kind": "str",
+      "text": "\"Start\""
+    },
+    {
+      "kind": "tag",
+      "text": "</Button>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n    provide "
+    },
+    {
+      "kind": "ty",
+      "text": "Clock"
+    },
+    {
+      "kind": "plain",
+      "text": "."
+    },
+    {
+      "kind": "fn",
+      "text": "seconds"
+    },
+    {
+      "kind": "plain",
+      "text": "() "
+    },
+    {
+      "kind": "num",
+      "text": "101"
+    },
+    {
+      "kind": "plain",
+      "text": "\n    expect "
+    },
+    {
+      "kind": "str",
+      "text": "\"2:59\""
+    },
+    {
+      "kind": "plain",
+      "text": "\n    send "
+    },
+    {
+      "kind": "kw",
+      "text": "target"
+    },
+    {
+      "kind": "plain",
+      "text": "(ios)\n    expect "
+    },
+    {
+      "kind": "str",
+      "text": "\"2:59\""
+    },
+    {
+      "kind": "plain",
+      "text": "\n    send "
+    },
+    {
+      "kind": "fn",
+      "text": "click"
+    },
+    {
+      "kind": "plain",
+      "text": "() "
+    },
+    {
+      "kind": "tag",
+      "text": "<Button>"
+    },
+    {
+      "kind": "str",
+      "text": "\"Pause\""
+    },
+    {
+      "kind": "tag",
+      "text": "</Button>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n    provide "
+    },
+    {
+      "kind": "ty",
+      "text": "Clock"
+    },
+    {
+      "kind": "plain",
+      "text": "."
+    },
+    {
+      "kind": "fn",
+      "text": "seconds"
+    },
+    {
+      "kind": "plain",
+      "text": "() "
+    },
+    {
+      "kind": "num",
+      "text": "104"
+    },
+    {
+      "kind": "plain",
+      "text": "\n    expect "
+    },
+    {
+      "kind": "str",
+      "text": "\"2:59\""
+    },
+    {
+      "kind": "plain",
+      "text": "\n    send "
+    },
+    {
+      "kind": "fn",
+      "text": "click"
+    },
+    {
+      "kind": "plain",
+      "text": "() "
+    },
+    {
+      "kind": "tag",
+      "text": "<Button>"
+    },
+    {
+      "kind": "str",
+      "text": "\"Resume\""
+    },
+    {
+      "kind": "tag",
+      "text": "</Button>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n    provide "
+    },
+    {
+      "kind": "ty",
+      "text": "Clock"
+    },
+    {
+      "kind": "plain",
+      "text": "."
+    },
+    {
+      "kind": "fn",
+      "text": "seconds"
+    },
+    {
+      "kind": "plain",
+      "text": "() "
+    },
+    {
+      "kind": "num",
+      "text": "283"
+    },
+    {
+      "kind": "plain",
+      "text": "\n    expect "
+    },
+    {
+      "kind": "str",
+      "text": "\"Enjoy your Kona!\""
+    },
+    {
+      "kind": "plain",
       "text": "\n  }\n}\n"
     }
   ],
-  "CodeSamples.tokens({\"name\":\"presence\"})": [
+  "CodeSamples.tokens({\"name\":\"aloha\"})": [
+    {
+      "kind": "kw",
+      "text": "type"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "ty",
+      "text": "Mood"
+    },
+    {
+      "kind": "plain",
+      "text": " = "
+    },
+    {
+      "kind": "ty",
+      "text": "Sunny"
+    },
+    {
+      "kind": "plain",
+      "text": " | "
+    },
+    {
+      "kind": "ty",
+      "text": "Breezy"
+    },
+    {
+      "kind": "plain",
+      "text": " | "
+    },
+    {
+      "kind": "ty",
+      "text": "Stoked"
+    },
+    {
+      "kind": "plain",
+      "text": " | "
+    },
+    {
+      "kind": "ty",
+      "text": "Cozy"
+    },
+    {
+      "kind": "plain",
+      "text": "\n"
+    },
+    {
+      "kind": "kw",
+      "text": "type"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "ty",
+      "text": "Note"
+    },
+    {
+      "kind": "plain",
+      "text": " { id: "
+    },
+    {
+      "kind": "ty",
+      "text": "ID"
+    },
+    {
+      "kind": "plain",
+      "text": ", text: "
+    },
+    {
+      "kind": "ty",
+      "text": "String"
+    },
+    {
+      "kind": "plain",
+      "text": ", face: "
+    },
+    {
+      "kind": "ty",
+      "text": "String"
+    },
+    {
+      "kind": "plain",
+      "text": " }\n\n"
+    },
+    {
+      "kind": "kw",
+      "text": "module"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "ty",
+      "text": "Wall"
+    },
+    {
+      "kind": "plain",
+      "text": " {\n  "
+    },
+    {
+      "kind": "kw",
+      "text": "signal"
+    },
+    {
+      "kind": "plain",
+      "text": " face = "
+    },
+    {
+      "kind": "str",
+      "text": "\"☀️\""
+    },
+    {
+      "kind": "plain",
+      "text": "\n  "
+    },
+    {
+      "kind": "kw",
+      "text": "fun"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "fn",
+      "text": "choose"
+    },
+    {
+      "kind": "plain",
+      "text": "(next: "
+    },
+    {
+      "kind": "ty",
+      "text": "Mood"
+    },
+    {
+      "kind": "plain",
+      "text": ") {\n    face = next "
+    },
+    {
+      "kind": "kw",
+      "text": "is"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "ty",
+      "text": "Sunny"
+    },
+    {
+      "kind": "plain",
+      "text": " ? "
+    },
+    {
+      "kind": "str",
+      "text": "\"☀️\""
+    },
+    {
+      "kind": "plain",
+      "text": " : next "
+    },
+    {
+      "kind": "kw",
+      "text": "is"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "ty",
+      "text": "Breezy"
+    },
+    {
+      "kind": "plain",
+      "text": " ? "
+    },
+    {
+      "kind": "str",
+      "text": "\"🌊\""
+    },
+    {
+      "kind": "plain",
+      "text": " : next "
+    },
+    {
+      "kind": "kw",
+      "text": "is"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "ty",
+      "text": "Stoked"
+    },
+    {
+      "kind": "plain",
+      "text": " ? "
+    },
+    {
+      "kind": "str",
+      "text": "\"🤙\""
+    },
+    {
+      "kind": "plain",
+      "text": " : "
+    },
+    {
+      "kind": "str",
+      "text": "\"🌺\""
+    },
+    {
+      "kind": "plain",
+      "text": "\n  }\n}\n\n"
+    },
     {
       "kind": "kw",
       "text": "source"
@@ -2207,11 +5002,35 @@
     },
     {
       "kind": "ty",
-      "text": "Team"
+      "text": "Community"
     },
     {
       "kind": "plain",
       "text": " {\n  "
+    },
+    {
+      "kind": "kw",
+      "text": "query"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "fn",
+      "text": "welcome"
+    },
+    {
+      "kind": "plain",
+      "text": "() : "
+    },
+    {
+      "kind": "ty",
+      "text": "String"
+    },
+    {
+      "kind": "plain",
+      "text": "\n  "
     },
     {
       "kind": "kw",
@@ -2223,31 +5042,15 @@
     },
     {
       "kind": "fn",
-      "text": "online"
+      "text": "notes"
     },
     {
       "kind": "plain",
-      "text": "(room: "
+      "text": "() : "
     },
     {
       "kind": "ty",
-      "text": "String"
-    },
-    {
-      "kind": "plain",
-      "text": " = "
-    },
-    {
-      "kind": "str",
-      "text": "\"dock\""
-    },
-    {
-      "kind": "plain",
-      "text": ") : "
-    },
-    {
-      "kind": "ty",
-      "text": "Int"
+      "text": "Note"
     },
     {
       "kind": "plain",
@@ -2263,11 +5066,19 @@
     },
     {
       "kind": "fn",
-      "text": "join"
+      "text": "post"
     },
     {
       "kind": "plain",
-      "text": "(room: "
+      "text": "(text: "
+    },
+    {
+      "kind": "ty",
+      "text": "String"
+    },
+    {
+      "kind": "plain",
+      "text": ", face: "
     },
     {
       "kind": "ty",
@@ -2299,7 +5110,7 @@
     },
     {
       "kind": "plain",
-      "text": ")\n    "
+      "text": ") "
     },
     {
       "kind": "kw",
@@ -2307,7 +5118,7 @@
     },
     {
       "kind": "plain",
-      "text": " [online]\n}\n\n"
+      "text": " [welcome]\n}\n\n"
     },
     {
       "kind": "kw",
@@ -2319,7 +5130,7 @@
     },
     {
       "kind": "ty",
-      "text": "Presence"
+      "text": "Main"
     },
     {
       "kind": "plain",
@@ -2331,19 +5142,11 @@
     },
     {
       "kind": "plain",
-      "text": " room : "
-    },
-    {
-      "kind": "ty",
-      "text": "String"
-    },
-    {
-      "kind": "plain",
-      "text": " = "
+      "text": " note = "
     },
     {
       "kind": "str",
-      "text": "\"dock\""
+      "text": "\"\""
     },
     {
       "kind": "plain",
@@ -2355,11 +5158,11 @@
     },
     {
       "kind": "plain",
-      "text": " online => "
+      "text": " title => "
     },
     {
       "kind": "ty",
-      "text": "Team"
+      "text": "Community"
     },
     {
       "kind": "plain",
@@ -2367,11 +5170,11 @@
     },
     {
       "kind": "fn",
-      "text": "online"
+      "text": "welcome"
     },
     {
       "kind": "plain",
-      "text": "(room: room)\n  "
+      "text": "()\n  "
     },
     {
       "kind": "kw",
@@ -2383,7 +5186,7 @@
     },
     {
       "kind": "ty",
-      "text": "Team"
+      "text": "Community"
     },
     {
       "kind": "plain",
@@ -2391,11 +5194,11 @@
     },
     {
       "kind": "fn",
-      "text": "online"
+      "text": "notes"
     },
     {
       "kind": "plain",
-      "text": "(room: room)."
+      "text": "()."
     },
     {
       "kind": "fn",
@@ -2407,7 +5210,7 @@
     },
     {
       "kind": "num",
-      "text": "3"
+      "text": "5"
     },
     {
       "kind": "plain",
@@ -2419,15 +5222,15 @@
     },
     {
       "kind": "plain",
-      "text": " joining = "
+      "text": " post = "
     },
     {
       "kind": "ty",
-      "text": "Team"
+      "text": "Community"
     },
     {
       "kind": "plain",
-      "text": ".join\n\n  "
+      "text": ".post\n\n  "
     },
     {
       "kind": "kw",
@@ -2439,7 +5242,19 @@
     },
     {
       "kind": "tag",
-      "text": "<Column>"
+      "text": "<Column"
+    },
+    {
+      "kind": "plain",
+      "text": " data-demo="
+    },
+    {
+      "kind": "str",
+      "text": "\"aloha\""
+    },
+    {
+      "kind": "tag",
+      "text": ">"
     },
     {
       "kind": "plain",
@@ -2447,187 +5262,15 @@
     },
     {
       "kind": "tag",
-      "text": "<Input"
+      "text": "<Row"
     },
     {
       "kind": "plain",
-      "text": " a11y-label="
+      "text": " data-ui="
     },
     {
       "kind": "str",
-      "text": "\"Room\""
-    },
-    {
-      "kind": "plain",
-      "text": " "
-    },
-    {
-      "kind": "kw",
-      "text": "bind"
-    },
-    {
-      "kind": "plain",
-      "text": "={room} "
-    },
-    {
-      "kind": "tag",
-      "text": "/>"
-    },
-    {
-      "kind": "plain",
-      "text": "\n      {"
-    },
-    {
-      "kind": "kw",
-      "text": "when"
-    },
-    {
-      "kind": "plain",
-      "text": " online {\n        "
-    },
-    {
-      "kind": "ty",
-      "text": "Pending"
-    },
-    {
-      "kind": "plain",
-      "text": " => "
-    },
-    {
-      "kind": "tag",
-      "text": "<Text>"
-    },
-    {
-      "kind": "str",
-      "text": "\"Connecting...\""
-    },
-    {
-      "kind": "tag",
-      "text": "</Text>"
-    },
-    {
-      "kind": "plain",
-      "text": "\n        "
-    },
-    {
-      "kind": "ty",
-      "text": "Failed"
-    },
-    {
-      "kind": "plain",
-      "text": "(err) => "
-    },
-    {
-      "kind": "tag",
-      "text": "<Text>"
-    },
-    {
-      "kind": "plain",
-      "text": "{err}"
-    },
-    {
-      "kind": "tag",
-      "text": "</Text>"
-    },
-    {
-      "kind": "plain",
-      "text": "\n        "
-    },
-    {
-      "kind": "ty",
-      "text": "Stale"
-    },
-    {
-      "kind": "plain",
-      "text": "(n) => "
-    },
-    {
-      "kind": "tag",
-      "text": "<Text>"
-    },
-    {
-      "kind": "str",
-      "text": "\"Updating from #{n}...\""
-    },
-    {
-      "kind": "tag",
-      "text": "</Text>"
-    },
-    {
-      "kind": "plain",
-      "text": "\n        "
-    },
-    {
-      "kind": "ty",
-      "text": "Ready"
-    },
-    {
-      "kind": "plain",
-      "text": "(n) => "
-    },
-    {
-      "kind": "tag",
-      "text": "<Text>"
-    },
-    {
-      "kind": "str",
-      "text": "\"#{n} online\""
-    },
-    {
-      "kind": "tag",
-      "text": "</Text>"
-    },
-    {
-      "kind": "plain",
-      "text": "\n      }}\n      "
-    },
-    {
-      "kind": "tag",
-      "text": "<Button"
-    },
-    {
-      "kind": "plain",
-      "text": " disabled={joining "
-    },
-    {
-      "kind": "kw",
-      "text": "is"
-    },
-    {
-      "kind": "plain",
-      "text": " "
-    },
-    {
-      "kind": "ty",
-      "text": "Running"
-    },
-    {
-      "kind": "plain",
-      "text": " || !(online "
-    },
-    {
-      "kind": "kw",
-      "text": "is"
-    },
-    {
-      "kind": "plain",
-      "text": " "
-    },
-    {
-      "kind": "ty",
-      "text": "Ready"
-    },
-    {
-      "kind": "plain",
-      "text": ")} onClick={"
-    },
-    {
-      "kind": "fn",
-      "text": "joining"
-    },
-    {
-      "kind": "plain",
-      "text": "(room: room)}"
+      "text": "\"heading\""
     },
     {
       "kind": "tag",
@@ -2636,676 +5279,14 @@
     {
       "kind": "plain",
       "text": "\n        "
-    },
-    {
-      "kind": "str",
-      "text": "\"Join\""
-    },
-    {
-      "kind": "plain",
-      "text": "\n      "
-    },
-    {
-      "kind": "tag",
-      "text": "</Button>"
-    },
-    {
-      "kind": "plain",
-      "text": "\n      {"
-    },
-    {
-      "kind": "kw",
-      "text": "when"
-    },
-    {
-      "kind": "plain",
-      "text": " recent {\n        "
-    },
-    {
-      "kind": "ty",
-      "text": "Ready"
-    },
-    {
-      "kind": "plain",
-      "text": "(xs) => "
-    },
-    {
-      "kind": "tag",
-      "text": "<Text>"
-    },
-    {
-      "kind": "str",
-      "text": "\"Recent counts  \""
-    },
-    {
-      "kind": "plain",
-      "text": "{xs."
-    },
-    {
-      "kind": "fn",
-      "text": "join"
-    },
-    {
-      "kind": "plain",
-      "text": "("
-    },
-    {
-      "kind": "str",
-      "text": "\" / \""
-    },
-    {
-      "kind": "plain",
-      "text": ")}"
-    },
-    {
-      "kind": "tag",
-      "text": "</Text>"
-    },
-    {
-      "kind": "plain",
-      "text": "\n      }}\n    "
-    },
-    {
-      "kind": "tag",
-      "text": "</Column>"
-    },
-    {
-      "kind": "plain",
-      "text": "\n  }\n\n  "
-    },
-    {
-      "kind": "kw",
-      "text": "test"
-    },
-    {
-      "kind": "plain",
-      "text": " "
-    },
-    {
-      "kind": "str",
-      "text": "\"accumulate a bounded window and recover\""
-    },
-    {
-      "kind": "plain",
-      "text": " {\n    expect "
-    },
-    {
-      "kind": "ty",
-      "text": "Team"
-    },
-    {
-      "kind": "plain",
-      "text": "."
-    },
-    {
-      "kind": "fn",
-      "text": "online"
-    },
-    {
-      "kind": "plain",
-      "text": "(room: "
-    },
-    {
-      "kind": "str",
-      "text": "\"dock\""
-    },
-    {
-      "kind": "plain",
-      "text": ")\n    expect "
-    },
-    {
-      "kind": "tag",
-      "text": "<Button"
-    },
-    {
-      "kind": "plain",
-      "text": " disabled={"
-    },
-    {
-      "kind": "kw",
-      "text": "true"
-    },
-    {
-      "kind": "plain",
-      "text": "} "
-    },
-    {
-      "kind": "tag",
-      "text": "/>"
-    },
-    {
-      "kind": "plain",
-      "text": "\n    provide "
-    },
-    {
-      "kind": "ty",
-      "text": "Team"
-    },
-    {
-      "kind": "plain",
-      "text": "."
-    },
-    {
-      "kind": "fn",
-      "text": "online"
-    },
-    {
-      "kind": "plain",
-      "text": "(room: "
-    },
-    {
-      "kind": "str",
-      "text": "\"dock\""
-    },
-    {
-      "kind": "plain",
-      "text": ") "
-    },
-    {
-      "kind": "num",
-      "text": "4"
-    },
-    {
-      "kind": "plain",
-      "text": "\n    provide "
-    },
-    {
-      "kind": "ty",
-      "text": "Team"
-    },
-    {
-      "kind": "plain",
-      "text": "."
-    },
-    {
-      "kind": "fn",
-      "text": "online"
-    },
-    {
-      "kind": "plain",
-      "text": "(room: "
-    },
-    {
-      "kind": "str",
-      "text": "\"dock\""
-    },
-    {
-      "kind": "plain",
-      "text": ") "
-    },
-    {
-      "kind": "num",
-      "text": "5"
-    },
-    {
-      "kind": "plain",
-      "text": "\n    expect "
-    },
-    {
-      "kind": "str",
-      "text": "\"4 / 5\""
-    },
-    {
-      "kind": "plain",
-      "text": "\n    expect "
-    },
-    {
-      "kind": "tag",
-      "text": "<Button"
-    },
-    {
-      "kind": "plain",
-      "text": " disabled={"
-    },
-    {
-      "kind": "kw",
-      "text": "false"
-    },
-    {
-      "kind": "plain",
-      "text": "} "
-    },
-    {
-      "kind": "tag",
-      "text": "/>"
-    },
-    {
-      "kind": "plain",
-      "text": "\n    provide "
-    },
-    {
-      "kind": "ty",
-      "text": "Team"
-    },
-    {
-      "kind": "plain",
-      "text": "."
-    },
-    {
-      "kind": "fn",
-      "text": "online"
-    },
-    {
-      "kind": "plain",
-      "text": "(room: "
-    },
-    {
-      "kind": "str",
-      "text": "\"dock\""
-    },
-    {
-      "kind": "plain",
-      "text": ") "
-    },
-    {
-      "kind": "ty",
-      "text": "Failed"
-    },
-    {
-      "kind": "plain",
-      "text": "("
-    },
-    {
-      "kind": "str",
-      "text": "\"Offline\""
-    },
-    {
-      "kind": "plain",
-      "text": ")\n    expect "
-    },
-    {
-      "kind": "str",
-      "text": "\"Offline\""
-    },
-    {
-      "kind": "plain",
-      "text": "\n    provide "
-    },
-    {
-      "kind": "ty",
-      "text": "Team"
-    },
-    {
-      "kind": "plain",
-      "text": "."
-    },
-    {
-      "kind": "fn",
-      "text": "online"
-    },
-    {
-      "kind": "plain",
-      "text": "(room: "
-    },
-    {
-      "kind": "str",
-      "text": "\"dock\""
-    },
-    {
-      "kind": "plain",
-      "text": ") "
-    },
-    {
-      "kind": "num",
-      "text": "6"
-    },
-    {
-      "kind": "plain",
-      "text": "\n    expect "
-    },
-    {
-      "kind": "str",
-      "text": "\"6 online\""
-    },
-    {
-      "kind": "plain",
-      "text": "\n    send "
-    },
-    {
-      "kind": "fn",
-      "text": "input"
-    },
-    {
-      "kind": "plain",
-      "text": "("
-    },
-    {
-      "kind": "str",
-      "text": "\"reef\""
-    },
-    {
-      "kind": "plain",
-      "text": ") "
-    },
-    {
-      "kind": "tag",
-      "text": "<Input"
-    },
-    {
-      "kind": "plain",
-      "text": " value="
-    },
-    {
-      "kind": "str",
-      "text": "\"dock\""
-    },
-    {
-      "kind": "plain",
-      "text": " "
-    },
-    {
-      "kind": "tag",
-      "text": "/>"
-    },
-    {
-      "kind": "plain",
-      "text": "\n    expect_not "
-    },
-    {
-      "kind": "ty",
-      "text": "Team"
-    },
-    {
-      "kind": "plain",
-      "text": "."
-    },
-    {
-      "kind": "fn",
-      "text": "online"
-    },
-    {
-      "kind": "plain",
-      "text": "(room: "
-    },
-    {
-      "kind": "str",
-      "text": "\"dock\""
-    },
-    {
-      "kind": "plain",
-      "text": ")\n    expect "
-    },
-    {
-      "kind": "ty",
-      "text": "Team"
-    },
-    {
-      "kind": "plain",
-      "text": "."
-    },
-    {
-      "kind": "fn",
-      "text": "online"
-    },
-    {
-      "kind": "plain",
-      "text": "(room: "
-    },
-    {
-      "kind": "str",
-      "text": "\"reef\""
-    },
-    {
-      "kind": "plain",
-      "text": ")\n    expect "
-    },
-    {
-      "kind": "str",
-      "text": "\"Connecting...\""
-    },
-    {
-      "kind": "plain",
-      "text": "\n  }\n}\n"
-    }
-  ],
-  "CodeSamples.tokens({\"name\":\"notebook\"})": [
-    {
-      "kind": "kw",
-      "text": "module"
-    },
-    {
-      "kind": "plain",
-      "text": " "
-    },
-    {
-      "kind": "ty",
-      "text": "Notes"
-    },
-    {
-      "kind": "plain",
-      "text": " {\n  "
-    },
-    {
-      "kind": "kw",
-      "text": "signal"
-    },
-    {
-      "kind": "plain",
-      "text": " saved = "
-    },
-    {
-      "kind": "str",
-      "text": "\"Pack fins & mask\""
-    },
-    {
-      "kind": "plain",
-      "text": "\n  "
-    },
-    {
-      "kind": "kw",
-      "text": "fun"
-    },
-    {
-      "kind": "plain",
-      "text": " "
-    },
-    {
-      "kind": "fn",
-      "text": "keep"
-    },
-    {
-      "kind": "plain",
-      "text": "(text: "
-    },
-    {
-      "kind": "ty",
-      "text": "String"
-    },
-    {
-      "kind": "plain",
-      "text": ") { saved = text }\n}\n\n"
-    },
-    {
-      "kind": "kw",
-      "text": "module"
-    },
-    {
-      "kind": "plain",
-      "text": " ui {\n  "
-    },
-    {
-      "kind": "kw",
-      "text": "component"
-    },
-    {
-      "kind": "plain",
-      "text": " "
-    },
-    {
-      "kind": "ty",
-      "text": "Sheet"
-    },
-    {
-      "kind": "plain",
-      "text": " {\n    "
-    },
-    {
-      "kind": "kw",
-      "text": "property"
-    },
-    {
-      "kind": "plain",
-      "text": " title : "
-    },
-    {
-      "kind": "ty",
-      "text": "String"
-    },
-    {
-      "kind": "plain",
-      "text": "\n    "
-    },
-    {
-      "kind": "kw",
-      "text": "property"
-    },
-    {
-      "kind": "plain",
-      "text": " openLabel : "
-    },
-    {
-      "kind": "ty",
-      "text": "String"
-    },
-    {
-      "kind": "plain",
-      "text": " = "
-    },
-    {
-      "kind": "str",
-      "text": "\"Show\""
-    },
-    {
-      "kind": "plain",
-      "text": "\n    "
-    },
-    {
-      "kind": "kw",
-      "text": "signal"
-    },
-    {
-      "kind": "plain",
-      "text": " open : "
-    },
-    {
-      "kind": "ty",
-      "text": "Bool"
-    },
-    {
-      "kind": "plain",
-      "text": " = "
-    },
-    {
-      "kind": "kw",
-      "text": "true"
-    },
-    {
-      "kind": "plain",
-      "text": "\n\n    "
-    },
-    {
-      "kind": "kw",
-      "text": "style"
-    },
-    {
-      "kind": "plain",
-      "text": " "
-    },
-    {
-      "kind": "fn",
-      "text": "box"
-    },
-    {
-      "kind": "plain",
-      "text": "(expanded: "
-    },
-    {
-      "kind": "ty",
-      "text": "Bool"
-    },
-    {
-      "kind": "plain",
-      "text": " = "
-    },
-    {
-      "kind": "kw",
-      "text": "true"
-    },
-    {
-      "kind": "plain",
-      "text": ") {\n      padding: #{expanded ? "
-    },
-    {
-      "kind": "str",
-      "text": "\"1rem\""
-    },
-    {
-      "kind": "plain",
-      "text": " : "
-    },
-    {
-      "kind": "str",
-      "text": "\"0.75rem\""
-    },
-    {
-      "kind": "plain",
-      "text": "};\n      gap: "
-    },
-    {
-      "kind": "num",
-      "text": "0.75"
-    },
-    {
-      "kind": "plain",
-      "text": "rem;\n      border: "
-    },
-    {
-      "kind": "num",
-      "text": "1"
-    },
-    {
-      "kind": "plain",
-      "text": "px solid #a4b9ad;\n    }\n\n    "
-    },
-    {
-      "kind": "kw",
-      "text": "render"
-    },
-    {
-      "kind": "plain",
-      "text": " {\n      "
-    },
-    {
-      "kind": "tag",
-      "text": "<Column::box"
-    },
-    {
-      "kind": "plain",
-      "text": "(open)"
-    },
-    {
-      "kind": "tag",
-      "text": ">"
-    },
-    {
-      "kind": "plain",
-      "text": "\n        "
-    },
-    {
-      "kind": "tag",
-      "text": "<Row>"
-    },
-    {
-      "kind": "plain",
-      "text": "\n          "
     },
     {
       "kind": "tag",
       "text": "<Heading>"
     },
     {
-      "kind": "plain",
-      "text": "{title}"
+      "kind": "str",
+      "text": "\"Aloha wall\""
     },
     {
       "kind": "tag",
@@ -3313,67 +5294,35 @@
     },
     {
       "kind": "plain",
-      "text": "\n          "
-    },
-    {
-      "kind": "tag",
-      "text": "<Button"
-    },
-    {
-      "kind": "plain",
-      "text": " onClick={open = !open}"
-    },
-    {
-      "kind": "tag",
-      "text": ">"
-    },
-    {
-      "kind": "plain",
-      "text": "\n            {open ? "
-    },
-    {
-      "kind": "str",
-      "text": "\"Hide\""
-    },
-    {
-      "kind": "plain",
-      "text": " : openLabel}\n          "
-    },
-    {
-      "kind": "tag",
-      "text": "</Button>"
-    },
-    {
-      "kind": "plain",
-      "text": "\n        "
-    },
-    {
-      "kind": "tag",
-      "text": "</Row>"
-    },
-    {
-      "kind": "plain",
       "text": "\n        {"
     },
     {
       "kind": "kw",
-      "text": "if"
+      "text": "when"
     },
     {
       "kind": "plain",
-      "text": " open { "
+      "text": " title { "
     },
     {
-      "kind": "tag",
-      "text": "<slot"
+      "kind": "ty",
+      "text": "Ready"
     },
     {
       "kind": "plain",
-      "text": " "
+      "text": "(t) => "
     },
     {
       "kind": "tag",
-      "text": "/>"
+      "text": "<Text>"
+    },
+    {
+      "kind": "plain",
+      "text": "{t}"
+    },
+    {
+      "kind": "tag",
+      "text": "</Text>"
     },
     {
       "kind": "plain",
@@ -3381,79 +5330,7 @@
     },
     {
       "kind": "tag",
-      "text": "</Column>"
-    },
-    {
-      "kind": "plain",
-      "text": "\n    }\n  }\n}\n\n"
-    },
-    {
-      "kind": "kw",
-      "text": "use"
-    },
-    {
-      "kind": "plain",
-      "text": " ui::"
-    },
-    {
-      "kind": "ty",
-      "text": "Sheet"
-    },
-    {
-      "kind": "plain",
-      "text": "\n\n"
-    },
-    {
-      "kind": "kw",
-      "text": "component"
-    },
-    {
-      "kind": "plain",
-      "text": " "
-    },
-    {
-      "kind": "ty",
-      "text": "Notebook"
-    },
-    {
-      "kind": "plain",
-      "text": " {\n  "
-    },
-    {
-      "kind": "kw",
-      "text": "signal"
-    },
-    {
-      "kind": "plain",
-      "text": " note : "
-    },
-    {
-      "kind": "ty",
-      "text": "String"
-    },
-    {
-      "kind": "plain",
-      "text": " = "
-    },
-    {
-      "kind": "str",
-      "text": "\"Pack fins & mask\""
-    },
-    {
-      "kind": "plain",
-      "text": "\n\n  "
-    },
-    {
-      "kind": "kw",
-      "text": "render"
-    },
-    {
-      "kind": "plain",
-      "text": " {\n    "
-    },
-    {
-      "kind": "tag",
-      "text": "<Column>"
+      "text": "</Row>"
     },
     {
       "kind": "plain",
@@ -3461,15 +5338,15 @@
     },
     {
       "kind": "tag",
-      "text": "<Sheet"
+      "text": "<Row"
     },
     {
       "kind": "plain",
-      "text": " title="
+      "text": " data-ui="
     },
     {
       "kind": "str",
-      "text": "\"Packing\""
+      "text": "\"choices\""
     },
     {
       "kind": "tag",
@@ -3481,15 +5358,31 @@
     },
     {
       "kind": "tag",
-      "text": "<Form"
+      "text": "<MoodChip"
     },
     {
       "kind": "plain",
-      "text": " onSubmit={"
+      "text": " choice={"
     },
     {
       "kind": "ty",
-      "text": "Notes"
+      "text": "Sunny"
+    },
+    {
+      "kind": "plain",
+      "text": "} icon="
+    },
+    {
+      "kind": "str",
+      "text": "\"☀️\""
+    },
+    {
+      "kind": "plain",
+      "text": " onPick={m => "
+    },
+    {
+      "kind": "ty",
+      "text": "Wall"
     },
     {
       "kind": "plain",
@@ -3497,11 +5390,11 @@
     },
     {
       "kind": "fn",
-      "text": "keep"
+      "text": "choose"
     },
     {
       "kind": "plain",
-      "text": "(note)}"
+      "text": "(m)}"
     },
     {
       "kind": "tag",
@@ -3513,27 +5406,395 @@
     },
     {
       "kind": "tag",
+      "text": "<Slot"
+    },
+    {
+      "kind": "plain",
+      "text": " name="
+    },
+    {
+      "kind": "str",
+      "text": "\"icon\""
+    },
+    {
+      "kind": "tag",
+      "text": ">"
+    },
+    {
+      "kind": "str",
+      "text": "\"☀️\""
+    },
+    {
+      "kind": "tag",
+      "text": "</Slot>"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "str",
+      "text": "\"Sunny\""
+    },
+    {
+      "kind": "plain",
+      "text": "\n        "
+    },
+    {
+      "kind": "tag",
+      "text": "</MoodChip>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n        "
+    },
+    {
+      "kind": "tag",
+      "text": "<MoodChip"
+    },
+    {
+      "kind": "plain",
+      "text": " choice={"
+    },
+    {
+      "kind": "ty",
+      "text": "Breezy"
+    },
+    {
+      "kind": "plain",
+      "text": "} icon="
+    },
+    {
+      "kind": "str",
+      "text": "\"🌊\""
+    },
+    {
+      "kind": "plain",
+      "text": " onPick={m => "
+    },
+    {
+      "kind": "ty",
+      "text": "Wall"
+    },
+    {
+      "kind": "plain",
+      "text": "."
+    },
+    {
+      "kind": "fn",
+      "text": "choose"
+    },
+    {
+      "kind": "plain",
+      "text": "(m)}"
+    },
+    {
+      "kind": "tag",
+      "text": ">"
+    },
+    {
+      "kind": "plain",
+      "text": "\n          "
+    },
+    {
+      "kind": "tag",
+      "text": "<Slot"
+    },
+    {
+      "kind": "plain",
+      "text": " name="
+    },
+    {
+      "kind": "str",
+      "text": "\"icon\""
+    },
+    {
+      "kind": "tag",
+      "text": ">"
+    },
+    {
+      "kind": "str",
+      "text": "\"🌊\""
+    },
+    {
+      "kind": "tag",
+      "text": "</Slot>"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "str",
+      "text": "\"Breezy\""
+    },
+    {
+      "kind": "plain",
+      "text": "\n        "
+    },
+    {
+      "kind": "tag",
+      "text": "</MoodChip>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n        "
+    },
+    {
+      "kind": "tag",
+      "text": "<MoodChip"
+    },
+    {
+      "kind": "plain",
+      "text": " choice={"
+    },
+    {
+      "kind": "ty",
+      "text": "Stoked"
+    },
+    {
+      "kind": "plain",
+      "text": "} icon="
+    },
+    {
+      "kind": "str",
+      "text": "\"🤙\""
+    },
+    {
+      "kind": "plain",
+      "text": " onPick={m => "
+    },
+    {
+      "kind": "ty",
+      "text": "Wall"
+    },
+    {
+      "kind": "plain",
+      "text": "."
+    },
+    {
+      "kind": "fn",
+      "text": "choose"
+    },
+    {
+      "kind": "plain",
+      "text": "(m)}"
+    },
+    {
+      "kind": "tag",
+      "text": ">"
+    },
+    {
+      "kind": "plain",
+      "text": "\n          "
+    },
+    {
+      "kind": "tag",
+      "text": "<Slot"
+    },
+    {
+      "kind": "plain",
+      "text": " name="
+    },
+    {
+      "kind": "str",
+      "text": "\"icon\""
+    },
+    {
+      "kind": "tag",
+      "text": ">"
+    },
+    {
+      "kind": "str",
+      "text": "\"🤙\""
+    },
+    {
+      "kind": "tag",
+      "text": "</Slot>"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "str",
+      "text": "\"Stoked\""
+    },
+    {
+      "kind": "plain",
+      "text": "\n        "
+    },
+    {
+      "kind": "tag",
+      "text": "</MoodChip>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n        "
+    },
+    {
+      "kind": "tag",
+      "text": "<MoodChip"
+    },
+    {
+      "kind": "plain",
+      "text": " choice={"
+    },
+    {
+      "kind": "ty",
+      "text": "Cozy"
+    },
+    {
+      "kind": "plain",
+      "text": "} icon="
+    },
+    {
+      "kind": "str",
+      "text": "\"🌺\""
+    },
+    {
+      "kind": "plain",
+      "text": " onPick={m => "
+    },
+    {
+      "kind": "ty",
+      "text": "Wall"
+    },
+    {
+      "kind": "plain",
+      "text": "."
+    },
+    {
+      "kind": "fn",
+      "text": "choose"
+    },
+    {
+      "kind": "plain",
+      "text": "(m)}"
+    },
+    {
+      "kind": "tag",
+      "text": ">"
+    },
+    {
+      "kind": "plain",
+      "text": "\n          "
+    },
+    {
+      "kind": "tag",
+      "text": "<Slot"
+    },
+    {
+      "kind": "plain",
+      "text": " name="
+    },
+    {
+      "kind": "str",
+      "text": "\"icon\""
+    },
+    {
+      "kind": "tag",
+      "text": ">"
+    },
+    {
+      "kind": "str",
+      "text": "\"🌺\""
+    },
+    {
+      "kind": "tag",
+      "text": "</Slot>"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "str",
+      "text": "\"Cozy\""
+    },
+    {
+      "kind": "plain",
+      "text": "\n        "
+    },
+    {
+      "kind": "tag",
+      "text": "</MoodChip>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n      "
+    },
+    {
+      "kind": "tag",
+      "text": "</Row>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n      "
+    },
+    {
+      "kind": "tag",
+      "text": "<Form"
+    },
+    {
+      "kind": "plain",
+      "text": " data-ui="
+    },
+    {
+      "kind": "str",
+      "text": "\"composer\""
+    },
+    {
+      "kind": "plain",
+      "text": " onSubmit={"
+    },
+    {
+      "kind": "fn",
+      "text": "post"
+    },
+    {
+      "kind": "plain",
+      "text": "(text: note."
+    },
+    {
+      "kind": "fn",
+      "text": "trim"
+    },
+    {
+      "kind": "plain",
+      "text": "(), face: "
+    },
+    {
+      "kind": "ty",
+      "text": "Wall"
+    },
+    {
+      "kind": "plain",
+      "text": ".face); note = "
+    },
+    {
+      "kind": "str",
+      "text": "\"\""
+    },
+    {
+      "kind": "plain",
+      "text": "}"
+    },
+    {
+      "kind": "tag",
+      "text": ">"
+    },
+    {
+      "kind": "plain",
+      "text": "\n        "
+    },
+    {
+      "kind": "tag",
       "text": "<Input"
     },
     {
       "kind": "plain",
-      "text": " yuai:label="
-    },
-    {
-      "kind": "str",
-      "text": "\"Packing note\""
-    },
-    {
-      "kind": "plain",
-      "text": " yuai:hint="
-    },
-    {
-      "kind": "str",
-      "text": "\"Press Keep to save\""
-    },
-    {
-      "kind": "plain",
-      "text": "\n            "
+      "text": " "
     },
     {
       "kind": "kw",
@@ -3541,7 +5802,23 @@
     },
     {
       "kind": "plain",
-      "text": "={note} "
+      "text": "={note} yuai:label="
+    },
+    {
+      "kind": "str",
+      "text": "\"Note\""
+    },
+    {
+      "kind": "plain",
+      "text": " placeholder="
+    },
+    {
+      "kind": "str",
+      "text": "\"Leave a little kindness…\""
+    },
+    {
+      "kind": "plain",
+      "text": " "
     },
     {
       "kind": "tag",
@@ -3549,7 +5826,7 @@
     },
     {
       "kind": "plain",
-      "text": "\n          "
+      "text": "\n        "
     },
     {
       "kind": "tag",
@@ -3572,12 +5849,48 @@
       "text": "\"submit\""
     },
     {
+      "kind": "plain",
+      "text": " disabled={note."
+    },
+    {
+      "kind": "fn",
+      "text": "trim"
+    },
+    {
+      "kind": "plain",
+      "text": "() == "
+    },
+    {
+      "kind": "str",
+      "text": "\"\""
+    },
+    {
+      "kind": "plain",
+      "text": " || post "
+    },
+    {
+      "kind": "kw",
+      "text": "is"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "ty",
+      "text": "Running"
+    },
+    {
+      "kind": "plain",
+      "text": "}"
+    },
+    {
       "kind": "tag",
       "text": ">"
     },
     {
       "kind": "str",
-      "text": "\"Keep\""
+      "text": "\"Post\""
     },
     {
       "kind": "tag",
@@ -3585,7 +5898,7 @@
     },
     {
       "kind": "plain",
-      "text": "\n        "
+      "text": "\n      "
     },
     {
       "kind": "tag",
@@ -3593,71 +5906,119 @@
     },
     {
       "kind": "plain",
-      "text": "\n      "
+      "text": "\n      {"
     },
     {
-      "kind": "tag",
-      "text": "</Sheet>"
-    },
-    {
-      "kind": "plain",
-      "text": "\n      "
-    },
-    {
-      "kind": "tag",
-      "text": "<Sheet"
+      "kind": "kw",
+      "text": "when"
     },
     {
       "kind": "plain",
-      "text": " title="
-    },
-    {
-      "kind": "str",
-      "text": "\"Saved note\""
-    },
-    {
-      "kind": "plain",
-      "text": " openLabel="
-    },
-    {
-      "kind": "str",
-      "text": "\"Read\""
-    },
-    {
-      "kind": "tag",
-      "text": ">"
-    },
-    {
-      "kind": "plain",
-      "text": "\n        "
-    },
-    {
-      "kind": "tag",
-      "text": "<Text"
-    },
-    {
-      "kind": "plain",
-      "text": " yuai:live="
-    },
-    {
-      "kind": "str",
-      "text": "\"polite\""
-    },
-    {
-      "kind": "tag",
-      "text": ">"
-    },
-    {
-      "kind": "plain",
-      "text": "{"
+      "text": " recent {\n        "
     },
     {
       "kind": "ty",
-      "text": "Notes"
+      "text": "Ready"
     },
     {
       "kind": "plain",
-      "text": ".saved}"
+      "text": "(notes) => "
+    },
+    {
+      "kind": "tag",
+      "text": "<Column"
+    },
+    {
+      "kind": "plain",
+      "text": " data-ui="
+    },
+    {
+      "kind": "str",
+      "text": "\"rows\""
+    },
+    {
+      "kind": "tag",
+      "text": ">"
+    },
+    {
+      "kind": "plain",
+      "text": "\n          {"
+    },
+    {
+      "kind": "kw",
+      "text": "for"
+    },
+    {
+      "kind": "plain",
+      "text": " entry "
+    },
+    {
+      "kind": "kw",
+      "text": "of"
+    },
+    {
+      "kind": "plain",
+      "text": " notes."
+    },
+    {
+      "kind": "fn",
+      "text": "reverse"
+    },
+    {
+      "kind": "plain",
+      "text": "() "
+    },
+    {
+      "kind": "kw",
+      "text": "key"
+    },
+    {
+      "kind": "plain",
+      "text": " entry.id {\n            "
+    },
+    {
+      "kind": "tag",
+      "text": "<Row"
+    },
+    {
+      "kind": "plain",
+      "text": " data-ui="
+    },
+    {
+      "kind": "str",
+      "text": "\"note\""
+    },
+    {
+      "kind": "tag",
+      "text": ">"
+    },
+    {
+      "kind": "plain",
+      "text": "\n              "
+    },
+    {
+      "kind": "tag",
+      "text": "<Span>"
+    },
+    {
+      "kind": "plain",
+      "text": "{entry.face}"
+    },
+    {
+      "kind": "tag",
+      "text": "</Span>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n              "
+    },
+    {
+      "kind": "tag",
+      "text": "<Text>"
+    },
+    {
+      "kind": "plain",
+      "text": "{entry.text}"
     },
     {
       "kind": "tag",
@@ -3665,15 +6026,15 @@
     },
     {
       "kind": "plain",
-      "text": "\n      "
+      "text": "\n            "
     },
     {
       "kind": "tag",
-      "text": "</Sheet>"
+      "text": "</Row>"
     },
     {
       "kind": "plain",
-      "text": "\n    "
+      "text": "\n          }}\n        "
     },
     {
       "kind": "tag",
@@ -3681,7 +6042,15 @@
     },
     {
       "kind": "plain",
-      "text": "\n  }\n}\n\n"
+      "text": "\n      }}\n    "
+    },
+    {
+      "kind": "tag",
+      "text": "</Column>"
+    },
+    {
+      "kind": "plain",
+      "text": "\n  }\n  "
     },
     {
       "kind": "kw",
@@ -3693,35 +6062,35 @@
     },
     {
       "kind": "str",
-      "text": "\"keep the draft in the shared module\""
+      "text": "\"share a mood with the composer\""
     },
     {
       "kind": "plain",
-      "text": " {\n  "
+      "text": " {\n    send "
     },
     {
-      "kind": "kw",
-      "text": "render"
+      "kind": "fn",
+      "text": "click"
     },
     {
       "kind": "plain",
-      "text": " "
+      "text": "() "
     },
     {
       "kind": "tag",
-      "text": "<Notebook"
+      "text": "<Button>"
     },
     {
-      "kind": "plain",
-      "text": " "
+      "kind": "str",
+      "text": "\"Breezy\""
     },
     {
       "kind": "tag",
-      "text": "/>"
+      "text": "</Button>"
     },
     {
       "kind": "plain",
-      "text": "\n  send "
+      "text": "\n    send "
     },
     {
       "kind": "fn",
@@ -3733,7 +6102,7 @@
     },
     {
       "kind": "str",
-      "text": "\"Pack a map\""
+      "text": "\"Mahalo!\""
     },
     {
       "kind": "plain",
@@ -3753,15 +6122,7 @@
     },
     {
       "kind": "plain",
-      "text": "\n  expect "
-    },
-    {
-      "kind": "str",
-      "text": "\"Pack fins & mask\""
-    },
-    {
-      "kind": "plain",
-      "text": "\n  send "
+      "text": "\n    send "
     },
     {
       "kind": "fn",
@@ -3785,81 +6146,39 @@
     },
     {
       "kind": "plain",
-      "text": "\n  expect "
+      "text": "\n    expect "
+    },
+    {
+      "kind": "ty",
+      "text": "Community"
+    },
+    {
+      "kind": "plain",
+      "text": "."
+    },
+    {
+      "kind": "fn",
+      "text": "post"
+    },
+    {
+      "kind": "plain",
+      "text": "(text: "
     },
     {
       "kind": "str",
-      "text": "\"Pack a map\""
+      "text": "\"Mahalo!\""
     },
     {
       "kind": "plain",
-      "text": "\n}\n"
-    }
-  ],
-  "CodeSamples.tokens({\"name\":\"errors\"})": [
+      "text": ", face: "
+    },
     {
-      "kind": "kw",
-      "text": "type"
+      "kind": "str",
+      "text": "\"🌊\""
     },
     {
       "kind": "plain",
-      "text": " "
-    },
-    {
-      "kind": "ty",
-      "text": "LoadError"
-    },
-    {
-      "kind": "plain",
-      "text": " =\n  | "
-    },
-    {
-      "kind": "ty",
-      "text": "Offline"
-    },
-    {
-      "kind": "plain",
-      "text": "\n  | "
-    },
-    {
-      "kind": "ty",
-      "text": "Unauthorized"
-    },
-    {
-      "kind": "plain",
-      "text": "(reason: "
-    },
-    {
-      "kind": "ty",
-      "text": "String"
-    },
-    {
-      "kind": "plain",
-      "text": ")\n  | "
-    },
-    {
-      "kind": "ty",
-      "text": "Http"
-    },
-    {
-      "kind": "plain",
-      "text": "(code: "
-    },
-    {
-      "kind": "ty",
-      "text": "Int"
-    },
-    {
-      "kind": "plain",
-      "text": ", message: "
-    },
-    {
-      "kind": "ty",
-      "text": "String"
-    },
-    {
-      "kind": "plain",
-      "text": ")\n\n"
+      "text": ")\n  }\n}\n\n"
     },
     {
       "kind": "kw",
@@ -3871,7 +6190,7 @@
     },
     {
       "kind": "ty",
-      "text": "ErrorCard"
+      "text": "MoodChip"
     },
     {
       "kind": "plain",
@@ -3879,51 +6198,59 @@
     },
     {
       "kind": "kw",
-      "text": "signal"
+      "text": "property"
     },
     {
       "kind": "plain",
-      "text": " err: "
+      "text": " choice: "
     },
     {
       "kind": "ty",
-      "text": "LoadError"
+      "text": "Mood"
     },
     {
       "kind": "plain",
-      "text": " = "
-    },
-    {
-      "kind": "ty",
-      "text": "Offline"
-    },
-    {
-      "kind": "plain",
-      "text": "\n\n  "
+      "text": "\n  "
     },
     {
       "kind": "kw",
-      "text": "style"
+      "text": "property"
     },
     {
       "kind": "plain",
-      "text": " card { gap: "
+      "text": " icon: "
     },
     {
-      "kind": "num",
-      "text": "12"
-    },
-    {
-      "kind": "plain",
-      "text": "px; padding: "
-    },
-    {
-      "kind": "num",
-      "text": "16"
+      "kind": "ty",
+      "text": "String"
     },
     {
       "kind": "plain",
-      "text": "px; }\n\n  "
+      "text": "\n  "
+    },
+    {
+      "kind": "kw",
+      "text": "event"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "fn",
+      "text": "pick"
+    },
+    {
+      "kind": "plain",
+      "text": "(value: "
+    },
+    {
+      "kind": "ty",
+      "text": "Mood"
+    },
+    {
+      "kind": "plain",
+      "text": ")\n  "
     },
     {
       "kind": "kw",
@@ -3935,7 +6262,39 @@
     },
     {
       "kind": "tag",
-      "text": "<Column::card>"
+      "text": "<Button"
+    },
+    {
+      "kind": "plain",
+      "text": " data-selected={icon == "
+    },
+    {
+      "kind": "ty",
+      "text": "Wall"
+    },
+    {
+      "kind": "plain",
+      "text": ".face} onClick={"
+    },
+    {
+      "kind": "kw",
+      "text": "emit"
+    },
+    {
+      "kind": "plain",
+      "text": " "
+    },
+    {
+      "kind": "fn",
+      "text": "pick"
+    },
+    {
+      "kind": "plain",
+      "text": "(choice)}"
+    },
+    {
+      "kind": "tag",
+      "text": ">"
     },
     {
       "kind": "plain",
@@ -3943,255 +6302,23 @@
     },
     {
       "kind": "tag",
-      "text": "<Heading>"
+      "text": "<slot"
+    },
+    {
+      "kind": "plain",
+      "text": " name="
     },
     {
       "kind": "str",
-      "text": "\"Trip sync — “#{err is Offline ? \""
-    },
-    {
-      "kind": "plain",
-      "text": "offline"
-    },
-    {
-      "kind": "str",
-      "text": "\" : \""
-    },
-    {
-      "kind": "plain",
-      "text": "online"
-    },
-    {
-      "kind": "str",
-      "text": "\"}”\""
-    },
-    {
-      "kind": "tag",
-      "text": "</Heading>"
-    },
-    {
-      "kind": "plain",
-      "text": "\n      {"
-    },
-    {
-      "kind": "kw",
-      "text": "when"
-    },
-    {
-      "kind": "plain",
-      "text": " err {\n        "
-    },
-    {
-      "kind": "ty",
-      "text": "Offline"
-    },
-    {
-      "kind": "plain",
-      "text": " => "
-    },
-    {
-      "kind": "tag",
-      "text": "<Text>"
-    },
-    {
-      "kind": "str",
-      "text": "\"No connection\""
-    },
-    {
-      "kind": "tag",
-      "text": "</Text>"
-    },
-    {
-      "kind": "plain",
-      "text": "\n        "
-    },
-    {
-      "kind": "ty",
-      "text": "Unauthorized"
-    },
-    {
-      "kind": "plain",
-      "text": "(reason) => "
-    },
-    {
-      "kind": "tag",
-      "text": "<Text>"
-    },
-    {
-      "kind": "str",
-      "text": "\"Session #{reason}\""
-    },
-    {
-      "kind": "tag",
-      "text": "</Text>"
-    },
-    {
-      "kind": "plain",
-      "text": "\n        "
-    },
-    {
-      "kind": "ty",
-      "text": "Http"
-    },
-    {
-      "kind": "plain",
-      "text": "(info) => "
-    },
-    {
-      "kind": "tag",
-      "text": "<Text>"
-    },
-    {
-      "kind": "str",
-      "text": "\"#{info.code} • #{info.message}\""
-    },
-    {
-      "kind": "tag",
-      "text": "</Text>"
-    },
-    {
-      "kind": "plain",
-      "text": "\n      }}\n      {"
-    },
-    {
-      "kind": "kw",
-      "text": "if"
-    },
-    {
-      "kind": "plain",
-      "text": " err "
-    },
-    {
-      "kind": "kw",
-      "text": "is"
+      "text": "\"icon\""
     },
     {
       "kind": "plain",
       "text": " "
     },
     {
-      "kind": "ty",
-      "text": "Unauthorized"
-    },
-    {
-      "kind": "plain",
-      "text": " {\n        "
-    },
-    {
       "kind": "tag",
-      "text": "<Text>"
-    },
-    {
-      "kind": "str",
-      "text": "\"Sign in again\""
-    },
-    {
-      "kind": "tag",
-      "text": "</Text>"
-    },
-    {
-      "kind": "plain",
-      "text": "\n      } "
-    },
-    {
-      "kind": "kw",
-      "text": "else"
-    },
-    {
-      "kind": "plain",
-      "text": " "
-    },
-    {
-      "kind": "kw",
-      "text": "if"
-    },
-    {
-      "kind": "plain",
-      "text": " err "
-    },
-    {
-      "kind": "kw",
-      "text": "is"
-    },
-    {
-      "kind": "plain",
-      "text": " "
-    },
-    {
-      "kind": "ty",
-      "text": "Http"
-    },
-    {
-      "kind": "plain",
-      "text": " {\n        "
-    },
-    {
-      "kind": "tag",
-      "text": "<Text>"
-    },
-    {
-      "kind": "str",
-      "text": "\"Retry later\""
-    },
-    {
-      "kind": "tag",
-      "text": "</Text>"
-    },
-    {
-      "kind": "plain",
-      "text": "\n      } "
-    },
-    {
-      "kind": "kw",
-      "text": "else"
-    },
-    {
-      "kind": "plain",
-      "text": " {\n        "
-    },
-    {
-      "kind": "tag",
-      "text": "<Text>"
-    },
-    {
-      "kind": "str",
-      "text": "\"Check the network\""
-    },
-    {
-      "kind": "tag",
-      "text": "</Text>"
-    },
-    {
-      "kind": "plain",
-      "text": "\n      }}\n      "
-    },
-    {
-      "kind": "tag",
-      "text": "<Button"
-    },
-    {
-      "kind": "plain",
-      "text": " onClick={err = "
-    },
-    {
-      "kind": "ty",
-      "text": "Offline"
-    },
-    {
-      "kind": "plain",
-      "text": "}"
-    },
-    {
-      "kind": "tag",
-      "text": ">"
-    },
-    {
-      "kind": "str",
-      "text": "\"Disconnect\""
-    },
-    {
-      "kind": "tag",
-      "text": "</Button>"
+      "text": "/>"
     },
     {
       "kind": "plain",
@@ -4199,87 +6326,15 @@
     },
     {
       "kind": "tag",
-      "text": "<Button"
+      "text": "<slot"
     },
     {
       "kind": "plain",
-      "text": " onClick={err = "
-    },
-    {
-      "kind": "ty",
-      "text": "Unauthorized"
-    },
-    {
-      "kind": "plain",
-      "text": "("
-    },
-    {
-      "kind": "str",
-      "text": "\"expired\""
-    },
-    {
-      "kind": "plain",
-      "text": ")}"
+      "text": " "
     },
     {
       "kind": "tag",
-      "text": ">"
-    },
-    {
-      "kind": "str",
-      "text": "\"Expire session\""
-    },
-    {
-      "kind": "tag",
-      "text": "</Button>"
-    },
-    {
-      "kind": "plain",
-      "text": "\n      "
-    },
-    {
-      "kind": "tag",
-      "text": "<Button"
-    },
-    {
-      "kind": "plain",
-      "text": " onClick={err = "
-    },
-    {
-      "kind": "ty",
-      "text": "Http"
-    },
-    {
-      "kind": "plain",
-      "text": "(code: "
-    },
-    {
-      "kind": "num",
-      "text": "503"
-    },
-    {
-      "kind": "plain",
-      "text": ", message: "
-    },
-    {
-      "kind": "str",
-      "text": "\"busy\""
-    },
-    {
-      "kind": "plain",
-      "text": ")}"
-    },
-    {
-      "kind": "tag",
-      "text": ">"
-    },
-    {
-      "kind": "str",
-      "text": "\"Server busy\""
-    },
-    {
-      "kind": "tag",
-      "text": "</Button>"
+      "text": "/>"
     },
     {
       "kind": "plain",
@@ -4287,148 +6342,11 @@
     },
     {
       "kind": "tag",
-      "text": "</Column>"
-    },
-    {
-      "kind": "plain",
-      "text": "\n  }\n\n  "
-    },
-    {
-      "kind": "kw",
-      "text": "test"
-    },
-    {
-      "kind": "plain",
-      "text": " "
-    },
-    {
-      "kind": "str",
-      "text": "\"choose a recovery action\""
-    },
-    {
-      "kind": "plain",
-      "text": " {\n    expect "
-    },
-    {
-      "kind": "str",
-      "text": "\"Check the network\""
-    },
-    {
-      "kind": "plain",
-      "text": "\n    send "
-    },
-    {
-      "kind": "fn",
-      "text": "click"
-    },
-    {
-      "kind": "plain",
-      "text": "() "
-    },
-    {
-      "kind": "tag",
-      "text": "<Button>"
-    },
-    {
-      "kind": "str",
-      "text": "\"Expire session\""
-    },
-    {
-      "kind": "tag",
       "text": "</Button>"
-    },
-    {
-      "kind": "plain",
-      "text": "\n    expect "
-    },
-    {
-      "kind": "str",
-      "text": "\"Session expired\""
-    },
-    {
-      "kind": "plain",
-      "text": "\n    expect "
-    },
-    {
-      "kind": "str",
-      "text": "\"Sign in again\""
-    },
-    {
-      "kind": "plain",
-      "text": "\n    send "
-    },
-    {
-      "kind": "fn",
-      "text": "click"
-    },
-    {
-      "kind": "plain",
-      "text": "() "
-    },
-    {
-      "kind": "tag",
-      "text": "<Button>"
-    },
-    {
-      "kind": "str",
-      "text": "\"Server busy\""
-    },
-    {
-      "kind": "tag",
-      "text": "</Button>"
-    },
-    {
-      "kind": "plain",
-      "text": "\n    expect "
-    },
-    {
-      "kind": "str",
-      "text": "\"503 • busy\""
-    },
-    {
-      "kind": "plain",
-      "text": "\n    expect "
-    },
-    {
-      "kind": "str",
-      "text": "\"Retry later\""
-    },
-    {
-      "kind": "plain",
-      "text": "\n    send "
-    },
-    {
-      "kind": "fn",
-      "text": "click"
-    },
-    {
-      "kind": "plain",
-      "text": "() "
-    },
-    {
-      "kind": "tag",
-      "text": "<Button>"
-    },
-    {
-      "kind": "str",
-      "text": "\"Disconnect\""
-    },
-    {
-      "kind": "tag",
-      "text": "</Button>"
-    },
-    {
-      "kind": "plain",
-      "text": "\n    expect "
-    },
-    {
-      "kind": "str",
-      "text": "\"No connection\""
     },
     {
       "kind": "plain",
       "text": "\n  }\n}\n"
     }
-  ],
-  "adaptiveBundle": "DQxBZGFwdGl2ZUNhcmQBBm5hcnJvdwsDBm1vYmlsZQaABQMGQ29sdW1uB0hlYWRpbmcEVGV4dAIDZ2FwB3BhZGRpbmcAAAAAAAAAAAAAAQxBZGFwdGl2ZUNhcmQAAAMHY29tcGFjdANBbnkBByoEZm9ybQAEBm1vYmlsZQ8qBXdpZHRoAAKAChIYC2ludGVyYWN0aW9uA0FueQEGAAQFaG92ZXIrGgUABA9Ib3ZlciBhdmFpbGFibGUbBgAECE5vIGhvdmVyB3Byb2ZpbGUDQW55AQoqBHBvcnQABAMgLyAqBnNjaGVtZQAEBSDigKIgAQdjb21wYWN0GggABAdjb21wYWN0GwkABAR3aWRlGQUAAAEEY2FyZBN5LUFkYXB0aXZlQ2FyZC1jYXJkAAIHcGFkZGluZwAHMS4yNXJlbQNnYXAABzAuNzVyZW0EAQNpb3MCDWNvcm5lci1yYWRpdXMABDE4cHgIbWF0ZXJpYWwACnVsdHJhLXRoaW4BBW1hY29zAQ1jb3JuZXItcmFkaXVzAAQxMHB4AQN0dWkCDGJvcmRlci1zdHlsZQAGc2luZ2xlB3BhZGRpbmcAATAIBm5hcnJvdwEDZ2FwAAYwLjRyZW0AAQIGQ29sdW1uAQRjYXJkAAAAAAQEAwEDaW9zAQIHSGVhZGluZwAAAAABAAxpT1MgbWF0ZXJpYWwBA3R1aQECB0hlYWRpbmcAAAAAAQAPVGVybWluYWwgbGF5b3V0AAECB0hlYWRpbmcAAAAAAQAORGVmYXVsdCBsYXlvdXQCBFRleHQAAAAAAQEBAQdwcm9maWxlAgRUZXh0AAAAAAEBBQEHY29tcGFjdBoEAAQLRmVycnkgMDg6MzAbBQAEG05leHQgZmVycnkgbGVhdmVzIGF0IDA4OjMwLgIEVGV4dAAAAAABAQEBC2ludGVyYWN0aW9uAQEMQWRhcHRpdmVDYXJkKmEgZGV2aWNlIGNoYW5nZSB1cGRhdGVzIHRoZSBkZXJpdmVkIGxheW91dAUADEFkYXB0aXZlQ2FyZAAAAAABA3dlYgAABxtOZXh0IGZlcnJ5IGxlYXZlcyBhdCAwODozMC4DA2lvcwAHC0ZlcnJ5IDA4OjMwBxdpb3MgLyBsaWdodCDigKIgY29tcGFjdA=="
+  ]
 }

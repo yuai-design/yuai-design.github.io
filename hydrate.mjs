@@ -1,21 +1,7 @@
 import initWasm, { YuaiVm } from "./wasm/yuai.js?v=a4c18e1b";
 import { applyPatches, bindEvents } from "./dom.mjs?v=e4e1145a";
 
-const ISLANDS = {
-  honolulu: { label: "Honolulu, Oʻahu", region: "HAWAIʻI  •  LIVE OPEN-METEO", lat: 21.3069, lon: -157.8583 },
-  "bora-bora": { label: "Bora Bora", region: "FRENCH POLYNESIA  •  LIVE OPEN-METEO", lat: -16.5004, lon: -151.7415 },
-  apia: { label: "Apia, Upolu", region: "SĀMOA  •  LIVE OPEN-METEO", lat: -13.8333, lon: -171.7667 },
-  suva: { label: "Suva, Viti Levu", region: "FIJI  •  LIVE OPEN-METEO", lat: -18.1416, lon: 178.4419 },
-};
-
-function describeWeatherCode(code) {
-  if (code === 0) return "Clear Tropical Skies";
-  if (code <= 3) return "Partly Cloudy Trade Winds";
-  if (code <= 48) return "Coastal Mist";
-  if (code <= 67) return "Warm Island Showers";
-  if (code <= 82) return "Passing Reef Squalls";
-  return "Tropical Storm";
-}
+import { mountDemo } from "./playground/runtime.mjs?v=266ab98f";
 
 function decodeBase64(b64) {
   const bin = atob(b64.trim());
@@ -45,156 +31,64 @@ async function hydrateStaticSite() {
 
   const vm = YuaiVm.restore(bundleBytes, snapBytes);
 
-  // In-memory state for the live TodoList.yuai and Presence.yuai playground tabs
-  const demoTodos = (catalogData["DemoTodos.list"] || []).map((t) => ({ ...t }));
-  const roomCounts = { dock: 4, reef: 2, studio: 7 };
-  const activeStreams = new Map();
+  const host = document.getElementById("demo-host");
+  const sessions = new Map();
+  let current;
 
-  // One independent VM for the exact AdaptiveCard sample. Changing its target
-  // must not change the surrounding website’s profile or remount the card.
-  let card;
-  const sources = {
-    CardPreview: {
-      queries: {
-        renderCard({ port }) {
-          if (!card) {
-            card = new YuaiVm(decodeBase64(catalogData.adaptiveBundle));
-            card.take_initial_output();
-          }
-          const profiles = {
-            web: { form: "desktop", width: 1280, scheme: "light", capabilities: ["hover"] },
-            ios: { form: "mobile", width: 390, scheme: "light", capabilities: ["touch"] },
-            tui: { form: "terminal", width: 80, scheme: "dark", capabilities: [] },
-          };
-          card.set_target(JSON.stringify({ port, ...profiles[port] }));
-          if (port === "tui") return { heading: "", text: card.render_tui(false).trim() };
-
-          // Keep the sample's node IDs separate from the homepage event tree.
-          const template = document.createElement("template");
-          template.innerHTML = card.render_html();
-          const heading = template.content.querySelector("h1").textContent;
-          const lines = Array.from(template.content.querySelectorAll("p"), p => p.textContent);
-          return { heading, text: lines.join(" · ") };
-        },
-      },
-    },
-    PacificWeather: {
-      queries: {
-        async current({ island = "honolulu" }) {
-          const meta = ISLANDS[island] || ISLANDS.honolulu;
-          const url = `https://api.open-meteo.com/v1/forecast?latitude=${meta.lat}&longitude=${meta.lon}&current=temperature_2m,wind_speed_10m,weather_code`;
-          const res = await fetch(url);
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          const json = await res.json();
-          const cur = json.current || {};
-          if (![cur.temperature_2m, cur.wind_speed_10m, cur.weather_code].every(Number.isFinite)) {
-            throw Error("Incomplete weather observation");
-          }
-          return {
-            island: meta.label,
-            region: meta.region,
-            tempC: cur.temperature_2m,
-            windKmh: cur.wind_speed_10m,
-            condition: describeWeatherCode(cur.weather_code),
-          };
-        },
-      },
-    },
-    DemoTodos: {
-      queries: {
-        list({ filter = "" }) {
-          const q = String(filter).toLowerCase().trim();
-          if (!q) return demoTodos.map((t) => ({ ...t }));
-          return demoTodos
-            .filter((t) => t.title.toLowerCase().includes(q))
-            .map((t) => ({ ...t }));
-        },
-      },
-      commands: {
-        toggle({ id }) {
-          const found = demoTodos.find((t) => String(t.id) === String(id));
-          if (!found) throw Error("Unknown task");
-          found.done = !found.done;
-          return { ...found };
-        },
-      },
-    },
-    Team: {
-      streams: {
-        online({ room = "dock" }, demandId) {
-          const key = String(room || "dock");
-          if (!(key in roomCounts)) roomCounts[key] = 3;
-          if (!activeStreams.has(demandId)) {
-            let dir = 1;
-            const timer = setInterval(() => {
-              roomCounts[key] = Math.max(1, roomCounts[key] + dir);
-              dir = -dir;
-              dispatch({ type: "data_result", demand_id: demandId, ok: true, value: roomCounts[key] });
-            }, 3200);
-            activeStreams.set(demandId, () => clearInterval(timer));
-          }
-          return roomCounts[key];
-        },
-      },
-      commands: {
-        join({ room = "dock" }) {
-          const key = String(room || "dock");
-          roomCounts[key] = (roomCounts[key] ?? 3) + 1;
-          return null;
-        },
-      },
-    },
-    CodeSamples: {
-      queries: {
-        tokens({ name = "" }) {
-          const key = `CodeSamples.tokens(${JSON.stringify({ name })})`;
-          return catalogData[key] || [];
-        },
-      },
-    },
-  };
-
-  // Only this demo's effects are bound here. A generation token prevents an
-  // old request from overwriting a newer subscription to the same island.
-  const requests = new Map();
-  function dispatch(event, depth = 0) {
-    if (depth >= 32) throw Error("Playground effects did not settle");
-    const out = JSON.parse(vm.dispatch(JSON.stringify(event)));
-    applyPatches(rootEl, out.patches);
-    if (out.listeners.length || out.routes.length) throw Error("Unexpected playground effect");
-    for (const op of [...out.commands, ...out.demands]) {
-      if (op.op === "unsubscribe") {
-        requests.delete(op.demand_id);
-        activeStreams.get(op.demand_id)?.();
-        activeStreams.delete(op.demand_id);
-        continue;
+  function createSession(name) {
+    const preview = document.createElement("div");
+    const terminal = document.createElement("pre");
+    terminal.className = "pg-tui";
+    const session = mountDemo(new YuaiVm(decodeBase64(catalogData.bundles[name])), preview, terminal);
+    const nodes = [preview, terminal];
+    if (name === "brew") {
+      const switcher = document.createElement("div");
+      switcher.className = "demo-switch";
+      for (const [id, label] of [["web", "Web"], ["ios", "iOS"], ["tui", "Terminal"]]) {
+        const button = document.createElement("button");
+        button.textContent = label;
+        button.setAttribute("aria-pressed", String(id === "web"));
+        button.onclick = () => {
+          session.target(id);
+          for (const option of switcher.children) option.setAttribute("aria-pressed", String(option === button));
+        };
+        switcher.append(button);
       }
-      resolve(op, depth).catch(err => console.error("[yuai effect]", err));
+      nodes.unshift(switcher);
     }
+    return { session, nodes };
   }
 
-  async function resolve(op, depth) {
-    const write = op.command_id !== undefined;
-    const id = op.demand_id;
-    if (!write) requests.set(id, op);
-    const source = sources[op.source];
-    const fn = write ? source?.commands?.[op.command]
-      : source?.streams?.[op.query] || source?.queries?.[op.query];
-    const reply = write ? { type: "command_result", command_id: op.command_id }
-      : { type: "data_result", demand_id: id };
-    try {
-      if (!fn) throw Error("Unbound playground operation");
-      reply.value = await fn(op.args || {}, id);
-      reply.ok = true;
-    } catch (error) {
-      reply.ok = false;
-      reply.value = String(error);
+  function showDemo() {
+    const name = host.dataset.sample;
+    if (current === name) return;
+    // Retain local drafts and timers, but leave the globe when it is hidden.
+    if (current === "visitors") {
+      sessions.get(current).session.destroy();
+      sessions.delete(current);
     }
-    if (!write && requests.get(id) !== op) return;
-    if (!write) requests.delete(id);
-    dispatch(reply, depth + 1);
+    current = name;
+    if (!sessions.has(name)) sessions.set(name, createSession(name));
+    host.replaceChildren(...sessions.get(name).nodes);
+    rootEl.querySelector(".y-Playground-codePane").scrollTop = 0;
+    rootEl.querySelector(".y-Playground-code").scrollLeft = 0;
   }
 
+  // The sample and page use independent node-ID spaces.
+  for (const type of ["click", "input", "change", "submit", "keydown", "focusin", "focusout", "mouseover", "mouseout"]) {
+    host.addEventListener(type, event => event.stopPropagation());
+  }
+  function dispatch(event) {
+    const batch = JSON.parse(vm.dispatch(JSON.stringify(event)));
+    applyPatches(rootEl, batch.patches);
+    for (const demand of batch.demands) {
+      if (demand.op === "unsubscribe") continue;
+      const key = `CodeSamples.tokens(${JSON.stringify(demand.args)})`;
+      dispatch({ type: "data_result", demand_id: demand.demand_id, ok: true, value: catalogData[key] });
+    }
+    showDemo();
+  }
+  showDemo();
   bindEvents(rootEl, dispatch);
   rootEl.setAttribute("data-yuai-hydrated", "true");
 }

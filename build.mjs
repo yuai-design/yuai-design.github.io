@@ -5,7 +5,7 @@ import { verifySite, verifySamples } from "./verify.mjs";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync, readdirSync } from "node:fs";
-import { relative } from "node:path";
+import { relative, dirname, join } from "node:path";
 
 const [, , cli, stage] = process.argv;
 await verifySamples(cli, stage);
@@ -18,12 +18,15 @@ const theme = read("theme.css").replace(
 );
 writeFileSync("theme.css", theme);
 
-// Include the runtime dependencies in the importing module's cache key.
-const host = read("hydrate.mjs").replace(
-  /from "(\.\/(?:dom\.mjs|wasm\/yuai\.js))(?:\?v=[a-f0-9]+)?"/g,
-  (_, file) => `from "${file}?v=${hash(file)}"`
-);
-writeFileSync("hydrate.mjs", host);
+// Fingerprint local dependencies from leaves to entry points. Both pages
+// import the same host and the editor must fetch the matching compiler.
+function fingerprint(path) {
+  const source = read(path).replace(
+    /"(\.{1,2}\/[-\w./]+\.(?:m?js|css|json|wasm))(?:\?v=[a-f0-9]+)?"/g,
+    (_, file) => `"${file}?v=${hash(join(dirname(path), file))}"`
+  );
+  writeFileSync(path, source);
+}
 
 async function samples(path, data, files) {
   for (const [name, file] of Object.entries(files)) {
@@ -53,7 +56,8 @@ function build(input, output, data, title, description, hydrate = false) {
   const stylesheet = relative(output, "theme.css");
   const html = read(path).replace('href="./app.css"',
     `href="${stylesheet}?v=${hash("theme.css")}" />\n  <link rel="stylesheet" href="./app.css?v=${hash(output + "/app.css")}"`);
-  writeFileSync(path, hydrate ? html.replace('src="./hydrate.mjs"',
+  writeFileSync(path, hydrate ? html.replace("</head>",
+    `<link rel="stylesheet" href="./playground/demos.css?v=${hash("playground/demos.css")}" /></head>`).replace('src="./hydrate.mjs"',
     `src="./hydrate.mjs?v=${hash("hydrate.mjs")}&amp;bundle=${hash("app.ybc")}&amp;data=${hash(data)}&amp;wasm=${hash("wasm/yuai_bg.wasm")}"`) : enhanceDocs(html, output));
 }
 
@@ -84,34 +88,26 @@ function enhanceDocs(html, output) {
     `<script defer src="${relative(output, "docs.js")}?v=${hash("docs.js")}"></script></head>`);
 }
 
-const catalog = JSON.parse(read("site/data.json"));
-// Ship the tested bytecode beside the tokenized source for the profile switcher.
-catalog.adaptiveBundle = readFileSync(stage + "/AdaptiveCard.ybc").toString("base64");
-await samples("site/data.json", catalog, {
-  "island-weather": "IslandWeather.yuai",
-  presence: "Presence.yuai",
-  "todo-list": "TodoList.yuai",
-  notebook: "NotebookDemo.yuai",
-  "adaptive-card": "AdaptiveCard.yuai",
-  errors: "LoadError.yuai",
-});
-// Export raw verified demo sources for the full editable /playground/ IDE.
-const playgroundDemos = [
-  ["island-weather", "IslandWeather.yuai", "Queries"],
-  ["presence", "Presence.yuai", "Streams"],
-  ["todo-list", "TodoList.yuai", "Commands"],
-  ["notebook", "NotebookDemo.yuai", "Modules"],
-  ["adaptive-card", "AdaptiveCard.yuai", "Targets"],
-  ["errors", "LoadError.yuai", "Unions"],
-  ["form-fields", "FormFields.yuai", "Inputs"],
-].map(([id, file, label]) => ({
-  id,
-  file,
-  label,
-  source: read(`samples/${file.slice(0, -5)}/${file}`).trim(),
+// Both Playground surfaces use the same tested sources and VM host.
+const demoFiles = ["Tasks", "Visitors", "Brew", "Aloha"];
+const catalog = { bundles: Object.fromEntries(demoFiles.map(name => [
+  name.toLowerCase(), readFileSync(stage + "/" + name + ".ybc").toString("base64"),
+])) };
+await samples("site/data.json", catalog, Object.fromEntries(
+  demoFiles.map(name => [name.toLowerCase(), name + ".yuai"])
+));
+const playgroundDemos = [...demoFiles, "FormFields"].map(name => ({
+  id: name === "FormFields" ? "form-fields" : name.toLowerCase(),
+  file: name + ".yuai",
+  label: name,
+  source: read(`samples/${name}/${name}.yuai`).trim(),
 }));
 mkdirSync("playground", { recursive: true });
 writeFileSync("playground/demos.json", JSON.stringify(playgroundDemos, null, 2));
+fingerprint("playground/runtime.mjs");
+fingerprint("playground/playground.mjs");
+fingerprint("playground/index.html");
+fingerprint("hydrate.mjs");
 build("site/Main.yuai", ".", "site/data.json", "Yuai — A meta language for UI",
   "Run one Yuai bundle across the web, native apps and terminals. Try live target profiles and connect your application through typed sources.", true);
 

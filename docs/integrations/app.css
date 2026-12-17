@@ -101,6 +101,10 @@
   color: #f4c258;
   font-weight: bold;
 }
+.y-Interpolation-tok {
+  color: #ff9bb5;
+  font-weight: bold;
+}
 .y-Type-tok {
   color: #22d3c5;
   font-weight: bold;

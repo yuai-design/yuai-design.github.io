@@ -1,0 +1,49 @@
+type Visitor {
+  id: ID, name: String, city: String
+  avatar: String, spot: String, waving: Bool
+}
+type Gathering { people: List(Visitor), greeting: String }
+
+source VisitorGlobe {
+  stream visitors() : Gathering
+  command wave(message: String) : Result(Unit, String)
+}
+
+component Main {
+  signal globe => VisitorGlobe.visitors()
+  signal wave = VisitorGlobe.wave
+
+  render {
+    <Column data-demo="visitors">
+      {when globe {
+        Pending => <Text>"Finding friends…"</Text>
+        Failed(e) => <Text>{e}</Text>
+        Ready(scene) => <Column data-ui="gathering">
+          <Row data-ui="heading">
+            <Heading>"Across the Pacific"</Heading>
+            <Text>"#{scene.people.len} here"</Text>
+          </Row>
+          <Box data-ui="globe">
+            {for person of scene.people key person.id {
+              <Column data-ui="pin" data-spot={person.spot}
+                data-waving={person.waving}>
+                <Text>{person.waving ? "👋" : person.avatar}</Text>
+                <Span>{person.name}</Span>
+                <Span>{person.city}</Span>
+              </Column>
+            }}
+          </Box>
+          <Text data-ui="toast" yuai:live="polite">{scene.greeting}</Text>
+          <Button data-ui="primary" disabled={wave is Running}
+            onClick={wave(message: "Aloha!")}>"Wave 👋"</Button>
+        </Column>
+      }}
+    </Column>
+  }
+
+  test "wave to the globe" {
+    provide VisitorGlobe.visitors() {people: [], greeting: "Aloha"}
+    send click() <Button>"Wave 👋"</Button>
+    expect VisitorGlobe.wave(message: "Aloha!")
+  }
+}

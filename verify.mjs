@@ -5,6 +5,7 @@ import { readFileSync, readdirSync, existsSync, statSync, mkdtempSync, rmSync } 
 import { resolve, dirname, join } from "node:path";
 import assert from "node:assert/strict";
 import { initSync, YuaiVm, bundle_manifest } from "./wasm/yuai.js";
+import * as editor from "./wasm-playground/yuai.js";
 import { resolveStep } from "./samples/bindings/resolve.mjs";
 import { draw } from "./samples/bindings/draw.mjs";
 import { languages } from "./languages.mjs";
@@ -153,8 +154,11 @@ export function verifySite() {
     assert.deepEqual(targets(turn), [docs[i-1] ?? resolve("index.html"), docs[i+1] ?? resolve("index.html")], file);
   }
   execFileSync(process.execPath, ["--check", "docs.js"]);
-  execFileSync(process.execPath, ["--check", "playground/playground.mjs"]);
-  const standalonePages = new Set([resolve("playground/index.html")]);
+  for (const module of ["hydrate", "playground/playground", "playground/runtime", "playground/visitors"]) {
+    execFileSync(process.execPath, ["--check", module + ".mjs"]);
+  }
+  const editorPage = resolve("playground/index.html");
+  pages.set(editorPage, read(editorPage));
   let links = 0;
   for (const [file, html] of pages) {
     for (const [,ref] of html.matchAll(/<(?:a|link|img|script)\b[^>]*?\s(?:href|src)="([^"]*)"/g)) {
@@ -164,29 +168,49 @@ export function verifySite() {
       let dest = local ? resolve(local.startsWith("/") ? "." : dirname(file), local.replace(/^\//, "")) : file;
       assert(existsSync(dest), `${file}: missing ${ref}`);
       if (statSync(dest).isDirectory()) dest = join(dest, "index.html");
-      if (dest.endsWith(".html")) assert(pages.has(dest) || standalonePages.has(dest), `${file}: unknown page ${ref}`);
+      if (dest.endsWith(".html")) assert(pages.has(dest), `${file}: unknown page ${ref}`);
       if (id) assert(pages.get(dest)?.includes(` id="${id}"`), `${file}: missing fragment ${ref}`);
       links++;
     }
   }
   const bytes = readFileSync("app.ybc");
   for (const file of pages.keys()) {
+    if (file === editorPage) continue;
     const bundle = readFileSync(join(dirname(file), "app.ybc"));
     assert.equal(JSON.parse(bundle_manifest(bundle)).version, 13, file);
   }
-  // Exercise the packaged Playground sample, including the switch back to web.
-  const card = new YuaiVm(Buffer.from(JSON.parse(read("site/data.json")).adaptiveBundle, "base64"));
-  try {
-    card.take_initial_output();
-    for (const [port, form, width, scheme] of [
-      ["ios", "mobile", 390, "light"], ["tui", "terminal", 80, "dark"], ["web", "desktop", 1280, "light"],
-    ]) {
-      card.set_target(JSON.stringify({ port, form, width, scheme, capabilities: [] }));
-      const output = port === "tui" ? card.render_tui(false) : card.render_html();
-      assert(output.includes({ios: "iOS material", tui: "Terminal layout", web: "Default layout"}[port]));
-      assert(output.includes(port === "web" ? "Next ferry leaves at 08:30." : "Ferry 08:30"));
+  const catalog = JSON.parse(read("site/data.json"));
+  editor.initSync({ module: readFileSync("wasm-playground/yuai_bg.wasm") });
+  const demos = JSON.parse(read("playground/demos.json"));
+  assert.deepEqual(demos.map(d => d.id), ["tasks", "visitors", "brew", "aloha", "form-fields"]);
+  for (const {id, file, source} of demos) {
+    const full = read("samples/" + file.slice(0, -5) + "/" + file);
+    assert.equal(source, full.trim());
+    assert(editor.compile_source(source).length > 0, file);
+    if (id === "form-fields") continue;
+    const tokens = catalog[`CodeSamples.tokens(${JSON.stringify({name: id})})`];
+    assert.equal(tokens.map(t => t.text).join("").trim(), source);
+    assert.deepEqual(JSON.parse(editor.tokenize_yuai_json(full)), tokens, file + " compiler tokenizer mismatch");
+    if (id === "brew") {
+      // Check both style and string interpolation, including nested quotes.
+      assert(tokens.some((t, i) => t.kind === "interp" && t.text === "#{" && tokens[i+1]?.text.includes("compact")));
+      assert(tokens.some(t => t.kind === "interp" && t.text === "}"));
+      assert(tokens.some(t => t.kind === "fn" && t.text === "floor"));
+      assert(tokens.some(t => t.kind === "str" && t.text === '"0"'));
     }
-  } finally { card.free(); }
+    const sample = new YuaiVm(Buffer.from(catalog.bundles[id], "base64"));
+    try {
+      assert(sample.render_html().includes(`data-demo="${id}"`));
+      if (id === "brew") {
+        for (const [port, form, width, label] of [
+          ["ios", "mobile", 390, "Brew to go"], ["tui", "terminal", 80, "ISLAND BREW"], ["web", "desktop", 1280, "Island brew"],
+        ]) {
+          sample.set_target(JSON.stringify({port, form, width, scheme: "light", capabilities: []}));
+          assert(sample.render_tui(false).includes(label));
+        }
+      }
+    } finally { sample.free(); }
+  }
   const snapshot = read("index.html").match(/id="yuai-snapshot"[^>]*>([^<]+)/)[1];
   const vm = YuaiVm.restore(bytes, Buffer.from(snapshot, "base64"));
   try {
