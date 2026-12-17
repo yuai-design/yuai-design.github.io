@@ -331,47 +331,62 @@ export function bundle_manifest(bundle_bytes) {
  * (`{ ok, diagnostics: [{ severity, code, line, col, message, prop_name?, missing_on?, supported_on? }] }`).
  * @param {string} source
  * @param {string | null} [targets_json]
+ * @param {string | null} [ports_json]
  * @returns {string}
  */
-export function check_source_json(source, targets_json) {
-    let deferred3_0;
-    let deferred3_1;
+export function check_source_json(source, targets_json, ports_json) {
+    let deferred4_0;
+    let deferred4_1;
+    try {
+        const retptr = wasm.__wbindgen_add_to_stack_pointer(-16) >>> 0;
+        let ptr0, len0, ptr1, len1, ptr2, len2;
+        try {
+            ptr0 = passStringToWasm0(source, wasm.__wbindgen_export, wasm.__wbindgen_export4);
+            len0 = WASM_VECTOR_LEN;
+            ptr1 = isLikeNone(targets_json) ? 0 : passStringToWasm0(targets_json, wasm.__wbindgen_export, wasm.__wbindgen_export4);
+            len1 = WASM_VECTOR_LEN;
+            ptr2 = isLikeNone(ports_json) ? 0 : passStringToWasm0(ports_json, wasm.__wbindgen_export, wasm.__wbindgen_export4);
+            len2 = WASM_VECTOR_LEN;
+        } catch (e) {
+            if (ptr2) { wasm.__wbindgen_export2(ptr2, len2 * 1, 1); }
+            if (ptr1) { wasm.__wbindgen_export2(ptr1, len1 * 1, 1); }
+            if (ptr0) { wasm.__wbindgen_export2(ptr0, len0 * 1, 1); }
+            throw e;
+        }
+        wasm.check_source_json(retptr, ptr0, len0, ptr1, len1, ptr2, len2);
+        var r0 = getDataViewMemory0().getInt32(retptr + 4 * 0, true);
+        var r1 = getDataViewMemory0().getInt32(retptr + 4 * 1, true);
+        deferred4_0 = r0;
+        deferred4_1 = r1;
+        return getStringFromWasm0(r0, r1);
+    } finally {
+        wasm.__wbindgen_add_to_stack_pointer(16);
+        wasm.__wbindgen_export2(deferred4_0, deferred4_1, 1);
+    }
+}
+
+/**
+ * Compile `.yuai` source directly to `.ybc` bundle bytes (enabled with `--features wasm-compiler`).
+ * Optional `ports_json` accepts a `.port.json` object or JSON array of port/pack manifests.
+ * @param {string} source
+ * @param {string | null} [ports_json]
+ * @returns {Uint8Array}
+ */
+export function compile_source(source, ports_json) {
     try {
         const retptr = wasm.__wbindgen_add_to_stack_pointer(-16) >>> 0;
         let ptr0, len0, ptr1, len1;
         try {
             ptr0 = passStringToWasm0(source, wasm.__wbindgen_export, wasm.__wbindgen_export4);
             len0 = WASM_VECTOR_LEN;
-            ptr1 = isLikeNone(targets_json) ? 0 : passStringToWasm0(targets_json, wasm.__wbindgen_export, wasm.__wbindgen_export4);
+            ptr1 = isLikeNone(ports_json) ? 0 : passStringToWasm0(ports_json, wasm.__wbindgen_export, wasm.__wbindgen_export4);
             len1 = WASM_VECTOR_LEN;
         } catch (e) {
             if (ptr1) { wasm.__wbindgen_export2(ptr1, len1 * 1, 1); }
             if (ptr0) { wasm.__wbindgen_export2(ptr0, len0 * 1, 1); }
             throw e;
         }
-        wasm.check_source_json(retptr, ptr0, len0, ptr1, len1);
-        var r0 = getDataViewMemory0().getInt32(retptr + 4 * 0, true);
-        var r1 = getDataViewMemory0().getInt32(retptr + 4 * 1, true);
-        deferred3_0 = r0;
-        deferred3_1 = r1;
-        return getStringFromWasm0(r0, r1);
-    } finally {
-        wasm.__wbindgen_add_to_stack_pointer(16);
-        wasm.__wbindgen_export2(deferred3_0, deferred3_1, 1);
-    }
-}
-
-/**
- * Compile `.yuai` source directly to `.ybc` bundle bytes (enabled with `--features wasm-compiler`).
- * @param {string} source
- * @returns {Uint8Array}
- */
-export function compile_source(source) {
-    try {
-        const retptr = wasm.__wbindgen_add_to_stack_pointer(-16) >>> 0;
-        const ptr0 = passStringToWasm0(source, wasm.__wbindgen_export, wasm.__wbindgen_export4);
-        const len0 = WASM_VECTOR_LEN;
-        wasm.compile_source(retptr, ptr0, len0);
+        wasm.compile_source(retptr, ptr0, len0, ptr1, len1);
         var r0 = getDataViewMemory0().getInt32(retptr + 4 * 0, true);
         var r1 = getDataViewMemory0().getInt32(retptr + 4 * 1, true);
         var r2 = getDataViewMemory0().getInt32(retptr + 4 * 2, true);
@@ -379,9 +394,9 @@ export function compile_source(source) {
         if (r3) {
             throw takeFromExternrefTable0(r2);
         }
-        var v2 = getArrayU8FromWasm0(r0, r1).slice();
+        var v3 = getArrayU8FromWasm0(r0, r1).slice();
         wasm.__wbindgen_export2(r0, r1 * 1, 1);
-        return v2;
+        return v3;
     } finally {
         wasm.__wbindgen_add_to_stack_pointer(16);
     }

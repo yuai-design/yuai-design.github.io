@@ -16,6 +16,7 @@ cp "$YUAI_CORE/target/wasm-runtime/"{yuai.js,yuai_bg.wasm} wasm/
 cp "$YUAI_CORE/target/wasm-playground/"{yuai.js,yuai_bg.wasm} wasm-playground/
 cp "$YUAI_TARGET_WEB/src/dom.mjs" dom.mjs
 cp "$YUAI_PACK_THREEJS/src/index.mjs" playground/three-pack.mjs
+cp "$YUAI_PACK_THREEJS/threejs.port.json" playground/threejs.port.json
 
 # Yuai recursively loads the entry directory. Keep the guide out of the live VM.
 stage="$(mktemp -d)"

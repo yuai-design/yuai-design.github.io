@@ -1,39 +1,11 @@
-// Three.js WebGL 3D scene pack widgets (`@yuai-design/pack-threejs`)
-widget Scene {
-  property orbit: Bool = true
-  property autoRotate: Float = 0.12
-}
-widget AmbientLight {
-  property color: String = "#ffffff"
-  property intensity: Float = 0.8
-}
-widget DirectionalLight {
-  property color: String = "#fff6e0"
-  property intensity: Float = 1.35
-  property x: Float = 3.0
-  property y: Float = 2.0
-  property z: Float = 4.0
-}
-widget Sphere {
-  property radius: Float = 1.0
-  property ocean: String = "#398ea1"
-  property oceanDeep: String = "#143554"
-  property land: String = "#9fd8aa"
-  property graticule: Bool = true
-}
-widget Anchor {
-  property lat: Float = 0.0
-  property lon: Float = 0.0
-  property self: Bool = false
-  property rimCluster: Bool = true
-}
+use threejs::{Scene, AmbientLight, DirectionalLight, Sphere, Anchor}
 
 type Visitor {
   id: ID, avatar: String, lat: Float, lon: Float
   self: Bool, waving: Bool
 }
 type Gathering {
-  visitors: List(Visitor)
+  map: String, visitors: List(Visitor)
 }
 
 source VisitorGlobe {
@@ -58,20 +30,24 @@ component Main {
             <Heading>"Aloha, world!"</Heading>
             <Text>"#{scene.visitors.len} connected"</Text>
           </Row>
-          <Scene orbit={true} autoRotate={0.12}>
-            <AmbientLight color={dark ? "#b7d8e8" : "#d9f2ff"} intensity={dark ? 0.65 : 0.9} />
-            <DirectionalLight color="#fff6e0" intensity={dark ? 1.15 : 1.4} x={3.2} y={2.4} z={3.8} />
-            <Sphere radius={1.0}
-              ocean={dark ? "#2b7788" : "#5bc4c7"}
-              oceanDeep={dark ? "#112b46" : "#2e7b90"}
-              land={dark ? "#7fbe9b" : "#cde8b6"}
-              graticule={true} />
-            {for person of scene.visitors key person.id {
-              <Anchor lat={person.lat} lon={person.lon} self={person.self} rimCluster={true}>
+          {when target {
+            Target.pack == "threejs" => <Scene orbit={true} autoRotate={0.12}>
+              <AmbientLight color={dark ? "#b7d8e8" : "#d9f2ff"} intensity={dark ? 0.65 : 0.9} />
+              <DirectionalLight color="#fff6e0" intensity={dark ? 1.15 : 1.4} x={3.2} y={2.4} z={3.8} />
+              <Sphere radius={1.0} texture={scene.map} roughness={0.72} />
+              <Sphere radius={1.035} color="#9ce9ea" opacity={0.14} backSide={true} />
+              {for person of scene.visitors key person.id {
+                <Anchor lat={person.lat} lon={person.lon} self={person.self} rimCluster={true}>
+                  <Pin person={person} onPick={nextEmoji()} />
+                </Anchor>
+              }}
+            </Scene>
+            _ => <Row data-ui="choices">
+              {for person of scene.visitors key person.id {
                 <Pin person={person} onPick={nextEmoji()} />
-              </Anchor>
-            }}
-          </Scene>
+              }}
+            </Row>
+          }}
           <Text data-ui="toast">"Drag to spin · Click your emoji to change it"</Text>
           <Button data-ui="primary" disabled={wave is Running}
             onClick={wave()}>"Wave 👋"</Button>
@@ -82,6 +58,7 @@ component Main {
 
   test "wave to the globe" {
     provide VisitorGlobe.visitors() {
+      map: "",
       visitors: [
         { id: "p1", avatar: "🦊", lat: 49.28, lon: -123.12, self: false, waving: false },
         { id: "p2", avatar: "🦉", lat: 60.17, lon: 24.94, self: false, waving: false },

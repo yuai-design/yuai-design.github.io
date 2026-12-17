@@ -4,8 +4,8 @@ import initWasm, {
   check_source_json,
   compile_source,
   tokenize_yuai_json,
-} from "../wasm-playground/yuai.js?v=2429086a";
-import { mountDemo } from "./runtime.mjs?v=120f7767";
+} from "../wasm-playground/yuai.js?v=ac59ad66";
+import { mountDemo } from "./runtime.mjs?v=01d5a1bb";
 
 const BLANK_DEMO = {
   id: "blank",
@@ -111,7 +111,7 @@ async function main() {
 
   let demos = [BLANK_DEMO];
   try {
-    const res = await fetch("./demos.json?v=e670724a");
+    const res = await fetch("./demos.json?v=1928016e");
     if (res.ok) {
       demos = [...(await res.json()), BLANK_DEMO];
     }
@@ -130,7 +130,8 @@ async function main() {
   let session;
   let lastDiagnostics = [];
 
-  await initWasm({ module_or_path: "../wasm-playground/yuai_bg.wasm?v=070da3f3" });
+  await initWasm({ module_or_path: "../wasm-playground/yuai_bg.wasm?v=7430e1b7" });
+  const extraPortsJson = await fetch("./threejs.port.json?v=7d6ac683").then((r) => (r.ok ? r.text() : "")).catch(() => "");
 
   function updateGutter(code, diagnostics) {
     const lines = code.split("\n").length;
@@ -205,7 +206,7 @@ async function main() {
   }
 
   function compileAndRun(code) {
-    const check = JSON.parse(check_source_json(code, JSON.stringify(["web", "ios", "tui"])));
+    const check = JSON.parse(check_source_json(code, JSON.stringify(["web", "ios", "tui"]), extraPortsJson));
     lastDiagnostics = check.diagnostics || [];
     renderHighlight(code, lastDiagnostics);
     renderProblems(lastDiagnostics);
@@ -224,7 +225,7 @@ async function main() {
     previewFrame.classList.remove("is-stale");
 
     try {
-      const bytes = compile_source(code);
+      const bytes = compile_source(code, extraPortsJson);
       liveCss.textContent = bundle_css(bytes);
       session?.destroy();
       session = null;

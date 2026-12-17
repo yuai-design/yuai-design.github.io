@@ -1,7 +1,7 @@
 import initWasm, { YuaiVm } from "./wasm/yuai.js?v=a4c18e1b";
-import { applyPatches, bindEvents } from "./dom.mjs?v=e4e1145a";
+import { applyPatches, bindEvents } from "./dom.mjs?v=6e80581d";
 
-import { mountDemo } from "./playground/runtime.mjs?v=120f7767";
+import { mountDemo } from "./playground/runtime.mjs?v=01d5a1bb";
 
 function decodeBase64(b64) {
   const bin = atob(b64.trim());

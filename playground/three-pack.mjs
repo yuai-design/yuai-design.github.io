@@ -32,61 +32,6 @@ function readProp(el, name, fallback) {
   return attr;
 }
 
-/** Bake an equirectangular CanvasTexture with ocean gradient, Natural Earth land polygons, and optional graticule. */
-function bakeEarthTexture(THREE, { ocean, oceanDeep, land, graticule, landRings }) {
-  const w = 1024;
-  const h = 512;
-  const canvas = document.createElement("canvas");
-  canvas.width = w;
-  canvas.height = h;
-  const ctx = canvas.getContext("2d");
-
-  const grad = ctx.createLinearGradient(0, 0, 0, h);
-  grad.addColorStop(0, oceanDeep);
-  grad.addColorStop(0.5, ocean);
-  grad.addColorStop(1, oceanDeep);
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, w, h);
-
-  if (Array.isArray(landRings) && landRings.length > 0) {
-    ctx.fillStyle = land;
-    ctx.beginPath();
-    for (const ring of landRings) {
-      for (let i = 0; i < ring.length; i += 2) {
-        const x = ((ring[i] + 180) / 360) * w;
-        const y = ((90 - ring[i + 1]) / 180) * h;
-        if (i === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      ctx.closePath();
-    }
-    ctx.fill();
-  }
-
-  if (graticule) {
-    ctx.strokeStyle = "rgba(255, 255, 255, 0.22)";
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    for (let lon = -150; lon <= 180; lon += 30) {
-      const x = ((lon + 180) / 360) * w;
-      ctx.moveTo(x, 0);
-      ctx.lineTo(x, h);
-    }
-    for (let lat = -60; lat <= 60; lat += 30) {
-      const y = ((90 - lat) / 180) * h;
-      ctx.moveTo(0, y);
-      ctx.lineTo(w, y);
-    }
-    ctx.stroke();
-  }
-
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 4;
-  tex.needsUpdate = true;
-  return tex;
-}
-
 /** Group projected anchors so back-hemisphere anchors cluster neatly along the sphere rim. */
 export function clusterRimAnchors(items, angleThreshold = 0.62) {
   const groups = [];
@@ -105,11 +50,11 @@ export function clusterRimAnchors(items, angleThreshold = 0.62) {
 }
 
 /**
- * Mount a live Three.js WebGL scene onto a Yuai `<Scene>` DOM element.
+ * Mount a live Three.js WebGL scene onto a Yuai `<threejs-scene>` / `<Scene>` DOM element.
  * Declarative `<AmbientLight>`, `<DirectionalLight>`, `<Sphere>`, `<BoxMesh>`,
  * and `<Anchor>` children are reconciled on every `sync()` call.
  */
-export function mountThreeScene(element, { THREE, landRings = null, loadLand = null } = {}) {
+export function mountThreeScene(element, { THREE } = {}) {
   if (!THREE) throw new Error("mountThreeScene requires { THREE }");
 
   const overlay = document.createElement("canvas");
@@ -135,6 +80,8 @@ export function mountThreeScene(element, { THREE, landRings = null, loadLand = n
   const rootGroup = new THREE.Group();
   scene.add(rootGroup);
 
+  const textureLoader = new THREE.TextureLoader();
+  const textureCache = new Map();
   const camera = new THREE.PerspectiveCamera(38, 1.32, 0.1, 100);
   const still = globalThis.matchMedia?.("(prefers-reduced-motion: reduce)") ?? { matches: false };
   const events = new AbortController();
@@ -153,7 +100,6 @@ export function mountThreeScene(element, { THREE, landRings = null, loadLand = n
   let selfCoords = "";
   let anchors = [];
   let sphereRadius = 1.0;
-  let loadedLand = landRings;
   let sceneKey = "";
   let frame = 0;
   let previous = 0;
@@ -164,15 +110,18 @@ export function mountThreeScene(element, { THREE, landRings = null, loadLand = n
   let h = 0;
   let projectedRadius = 100;
 
-  if (!loadedLand && typeof loadLand === "function") {
-    Promise.resolve(loadLand())
-      .then((rings) => {
-        if (events.signal.aborted) return;
-        loadedLand = rings;
-        sceneKey = "";
-        sync();
-      })
-      .catch(() => {});
+  function loadTexture(url) {
+    if (!url) return null;
+    let tex = textureCache.get(url);
+    if (!tex) {
+      tex = textureLoader.load(url, () => {
+        dirty = true;
+      });
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = 4;
+      textureCache.set(url, tex);
+    }
+    return tex;
   }
 
   function clearGroup(group) {
@@ -181,10 +130,7 @@ export function mountThreeScene(element, { THREE, landRings = null, loadLand = n
       child.geometry?.dispose?.();
       if (child.material) {
         const mats = Array.isArray(child.material) ? child.material : [child.material];
-        for (const m of mats) {
-          m.map?.dispose?.();
-          m.dispose?.();
-        }
+        for (const m of mats) m.dispose?.();
       }
     }
   }
@@ -201,7 +147,8 @@ export function mountThreeScene(element, { THREE, landRings = null, loadLand = n
 
     const descriptors = [];
     for (const child of element.children) {
-      const tag = child.tagName.toLowerCase();
+      const rawTag = child.tagName.toLowerCase();
+      const tag = rawTag.startsWith("threejs-") ? rawTag.slice(8) : rawTag;
       if (tag === "ambientlight") {
         descriptors.push({
           tag,
@@ -221,11 +168,16 @@ export function mountThreeScene(element, { THREE, landRings = null, loadLand = n
         descriptors.push({
           tag,
           radius: readProp(child, "radius", 1.0),
-          ocean: readProp(child, "ocean", "#398ea1"),
-          oceanDeep: readProp(child, "oceanDeep", "#143554"),
-          land: readProp(child, "land", "#9fd8aa"),
-          graticule: readProp(child, "graticule", true),
-          atmosphere: readProp(child, "atmosphere", "#9ce9ea"),
+          color: readProp(child, "color", "#ffffff"),
+          texture: readProp(child, "texture", ""),
+          roughness: readProp(child, "roughness", 0.72),
+          metalness: readProp(child, "metalness", 0.06),
+          opacity: readProp(child, "opacity", 1.0),
+          backSide: readProp(child, "backSide", false),
+          wireframe: readProp(child, "wireframe", false),
+          x: readProp(child, "x", 0),
+          y: readProp(child, "y", 0),
+          z: readProp(child, "z", 0),
         });
       } else if (tag === "boxmesh") {
         descriptors.push({
@@ -234,6 +186,7 @@ export function mountThreeScene(element, { THREE, landRings = null, loadLand = n
           height: readProp(child, "height", 1),
           depth: readProp(child, "depth", 1),
           color: readProp(child, "color", "#e2725b"),
+          texture: readProp(child, "texture", ""),
           x: readProp(child, "x", 0),
           y: readProp(child, "y", 0),
           z: readProp(child, "z", 0),
@@ -241,12 +194,13 @@ export function mountThreeScene(element, { THREE, landRings = null, loadLand = n
       }
     }
 
-    const nextKey = JSON.stringify({ descriptors, hasLand: Boolean(loadedLand) });
+    const nextKey = JSON.stringify(descriptors);
     if (nextKey === sceneKey) return;
     sceneKey = nextKey;
 
     clearGroup(rootGroup);
     sphereRadius = 1.0;
+    let foundPrimarySphere = false;
 
     for (const d of descriptors) {
       if (d.tag === "ambientlight") {
@@ -256,32 +210,44 @@ export function mountThreeScene(element, { THREE, landRings = null, loadLand = n
         light.position.set(d.x, d.y, d.z);
         rootGroup.add(light);
       } else if (d.tag === "sphere") {
-        sphereRadius = d.radius;
+        if (!foundPrimarySphere && !d.backSide) {
+          sphereRadius = d.radius;
+          foundPrimarySphere = true;
+        }
         const geo = new THREE.SphereGeometry(d.radius, 64, 48);
-        const tex = bakeEarthTexture(THREE, { ...d, landRings: loadedLand });
-        const mat = new THREE.MeshStandardMaterial({
-          map: tex,
-          roughness: 0.72,
-          metalness: 0.06,
-        });
+        const map = loadTexture(d.texture);
+        const transparent = d.opacity < 1;
+        const mat = d.backSide
+          ? new THREE.MeshBasicMaterial({
+              color: d.color,
+              map,
+              transparent,
+              opacity: d.opacity,
+              side: THREE.BackSide,
+              wireframe: d.wireframe,
+            })
+          : new THREE.MeshStandardMaterial({
+              color: d.color,
+              map,
+              roughness: d.roughness,
+              metalness: d.metalness,
+              transparent,
+              opacity: d.opacity,
+              wireframe: d.wireframe,
+            });
         const mesh = new THREE.Mesh(geo, mat);
         // Align equirectangular prime meridian (lon=0) with +Z (matching latLonToVec3).
         mesh.rotation.y = -PI / 2;
+        mesh.position.set(d.x, d.y, d.z);
         rootGroup.add(mesh);
-
-        if (d.atmosphere) {
-          const haloGeo = new THREE.SphereGeometry(d.radius * 1.035, 48, 32);
-          const haloMat = new THREE.MeshBasicMaterial({
-            color: d.atmosphere,
-            transparent: true,
-            opacity: 0.14,
-            side: THREE.BackSide,
-          });
-          rootGroup.add(new THREE.Mesh(haloGeo, haloMat));
-        }
       } else if (d.tag === "boxmesh") {
         const geo = new THREE.BoxGeometry(d.width, d.height, d.depth);
-        const mat = new THREE.MeshStandardMaterial({ color: d.color, roughness: 0.5, metalness: 0.1 });
+        const mat = new THREE.MeshStandardMaterial({
+          color: d.color,
+          map: loadTexture(d.texture),
+          roughness: 0.5,
+          metalness: 0.1,
+        });
         const mesh = new THREE.Mesh(geo, mat);
         mesh.position.set(d.x, d.y, d.z);
         rootGroup.add(mesh);
@@ -291,7 +257,7 @@ export function mountThreeScene(element, { THREE, landRings = null, loadLand = n
 
   function sync() {
     rebuildSceneObjects();
-    anchors = Array.from(element.querySelectorAll("anchor"), (anchorEl) => {
+    anchors = Array.from(element.querySelectorAll("threejs-anchor, anchor"), (anchorEl) => {
       const lat = readProp(anchorEl, "lat", 0);
       const lon = readProp(anchorEl, "lon", 0);
       const r = readProp(anchorEl, "radius", sphereRadius * 1.01);
@@ -512,7 +478,7 @@ export function mountThreeScene(element, { THREE, landRings = null, loadLand = n
   listen("pointerup", release);
   listen("pointercancel", release);
   listen("click", (e) => {
-    const anchorEl = e.target.closest("anchor");
+    const anchorEl = e.target.closest("threejs-anchor, anchor");
     if (!anchorEl || (moved && e.detail)) return;
     const lat = readProp(anchorEl, "lat", 0);
     const lon = readProp(anchorEl, "lon", 0);
@@ -543,6 +509,8 @@ export function mountThreeScene(element, { THREE, landRings = null, loadLand = n
       resize.disconnect();
       cancelAnimationFrame(frame);
       clearGroup(rootGroup);
+      for (const tex of textureCache.values()) tex.dispose?.();
+      textureCache.clear();
       renderer?.dispose?.();
       glCanvas?.remove();
       overlay.remove();

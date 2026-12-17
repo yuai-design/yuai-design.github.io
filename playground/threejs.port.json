@@ -1,0 +1,91 @@
+{
+  "name": "threejs",
+  "form": "desktop",
+  "styles": ["width", "height", "aspect-ratio", "border-radius"],
+  "events": ["click", "select"],
+  "components": [
+    {
+      "name": "Scene",
+      "doc": "Interactive Three.js WebGL 3D scene with orbit camera and inertia",
+      "properties": [
+        { "name": "orbit", "ty": "Bool", "default": true },
+        { "name": "autoRotate", "ty": "Float", "default": 0.12 },
+        { "name": "distance", "ty": "Float", "default": 2.95 },
+        { "name": "fov", "ty": "Float", "default": 38.0 }
+      ],
+      "events": [],
+      "slots": { "default": true, "named": [] }
+    },
+    {
+      "name": "AmbientLight",
+      "doc": "Uniform ambient scene light",
+      "properties": [
+        { "name": "color", "ty": "String", "default": "#ffffff" },
+        { "name": "intensity", "ty": "Float", "default": 0.8 }
+      ],
+      "events": [],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "DirectionalLight",
+      "doc": "Directional key light positioned at (x, y, z)",
+      "properties": [
+        { "name": "color", "ty": "String", "default": "#fff6e0" },
+        { "name": "intensity", "ty": "Float", "default": 1.35 },
+        { "name": "x", "ty": "Float", "default": 3.0 },
+        { "name": "y", "ty": "Float", "default": 2.0 },
+        { "name": "z", "ty": "Float", "default": 4.0 }
+      ],
+      "events": [],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "Sphere",
+      "doc": "Generic 3D sphere mesh with optional color, texture URL/data URI, PBR roughness/metalness, opacity, and backSide culling",
+      "properties": [
+        { "name": "radius", "ty": "Float", "default": 1.0 },
+        { "name": "color", "ty": "String", "default": "#ffffff" },
+        { "name": "texture", "ty": "String", "default": "" },
+        { "name": "roughness", "ty": "Float", "default": 0.72 },
+        { "name": "metalness", "ty": "Float", "default": 0.06 },
+        { "name": "opacity", "ty": "Float", "default": 1.0 },
+        { "name": "backSide", "ty": "Bool", "default": false },
+        { "name": "wireframe", "ty": "Bool", "default": false },
+        { "name": "x", "ty": "Float", "default": 0.0 },
+        { "name": "y", "ty": "Float", "default": 0.0 },
+        { "name": "z", "ty": "Float", "default": 0.0 }
+      ],
+      "events": [],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "BoxMesh",
+      "doc": "Generic 3D box mesh positioned at (x, y, z)",
+      "properties": [
+        { "name": "width", "ty": "Float", "default": 1.0 },
+        { "name": "height", "ty": "Float", "default": 1.0 },
+        { "name": "depth", "ty": "Float", "default": 1.0 },
+        { "name": "color", "ty": "String", "default": "#e2725b" },
+        { "name": "texture", "ty": "String", "default": "" },
+        { "name": "x", "ty": "Float", "default": 0.0 },
+        { "name": "y", "ty": "Float", "default": 0.0 },
+        { "name": "z", "ty": "Float", "default": 0.0 }
+      ],
+      "events": [],
+      "slots": { "default": false, "named": [] }
+    },
+    {
+      "name": "Anchor",
+      "doc": "3D spherical (lat, lon) anchor that projects Yuai UI children over the WebGL canvas, optionally clustering far-hemisphere anchors along the rim",
+      "properties": [
+        { "name": "lat", "ty": "Float", "default": 0.0 },
+        { "name": "lon", "ty": "Float", "default": 0.0 },
+        { "name": "radius", "ty": "Float", "default": 1.01 },
+        { "name": "self", "ty": "Bool", "default": false },
+        { "name": "rimCluster", "ty": "Bool", "default": true }
+      ],
+      "events": [],
+      "slots": { "default": true, "named": [] }
+    }
+  ]
+}

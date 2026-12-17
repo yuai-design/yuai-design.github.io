@@ -1,12 +1,12 @@
 import * as THREE from "./vendor/three.module.min.js?v=55a51b90";
-import { mountThreeScene } from "./three-pack.mjs?v=6164d6cf";
-import { applyPatches, bindEvents } from "../dom.mjs?v=e4e1145a";
-import { visitorGlobe } from "./visitors.mjs?v=f4d37b00";
+import { mountThreeScene } from "./three-pack.mjs?v=9bd031ce";
+import { applyPatches, bindEvents } from "../dom.mjs?v=6e80581d";
+import { visitorGlobe } from "./visitors.mjs?v=10840c55";
 
 const profiles = {
-  web: { form: "desktop", width: 1280, capabilities: ["hover", "pointer", "rich_layout"] },
-  ios: { form: "mobile", width: 393, capabilities: ["touch", "safe_area", "rich_layout"] },
-  tui: { form: "terminal", width: 80, capabilities: ["keyboard"] },
+  web: { form: "desktop", width: 1280, capabilities: ["hover", "pointer", "rich_layout"], packs: ["threejs"] },
+  ios: { form: "mobile", width: 393, capabilities: ["touch", "safe_area", "rich_layout"], packs: ["threejs"] },
+  tui: { form: "terminal", width: 80, capabilities: ["keyboard"], packs: [] },
 };
 
 function createMockSources() {
@@ -105,12 +105,11 @@ export function mountDemo(vm, root, port = "web") {
   const queue = [];
   let busy = false, mounted = false;
   let threeScene;
-  const loadLand = () => import("./land.mjs?v=4f9d7245").then(m => m.default);
   function syncThree() {
-    const element = root.querySelector("scene");
+    const element = root.querySelector("threejs-scene, scene");
     if (threeScene?.element !== element) {
       threeScene?.destroy();
-      threeScene = element ? mountThreeScene(element, { THREE, loadLand }) : null;
+      threeScene = element ? mountThreeScene(element, { THREE }) : null;
     }
     threeScene?.sync();
   }

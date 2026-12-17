@@ -52,10 +52,71 @@ async function lookupGeo(signal) {
   return null;
 }
 
+let cachedMapLight = null;
+let cachedMapDark = null;
+
+function renderEarthMap(rings, dark) {
+  const w = 1024;
+  const h = 512;
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  const grad = ctx.createLinearGradient(0, 0, 0, h);
+  grad.addColorStop(0, dark ? "#112b46" : "#2e7b90");
+  grad.addColorStop(0.5, dark ? "#2b7788" : "#5bc4c7");
+  grad.addColorStop(1, dark ? "#112b46" : "#2e7b90");
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, w, h);
+
+  if (Array.isArray(rings)) {
+    ctx.fillStyle = dark ? "#7fbe9b" : "#cde8b6";
+    ctx.beginPath();
+    for (const ring of rings) {
+      for (let i = 0; i < ring.length; i += 2) {
+        const x = ((ring[i] + 180) / 360) * w;
+        const y = ((90 - ring[i + 1]) / 180) * h;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+    }
+    ctx.fill();
+  }
+
+  ctx.strokeStyle = "rgba(255, 255, 255, 0.22)";
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  for (let lon = -150; lon <= 180; lon += 30) {
+    const x = ((lon + 180) / 360) * w;
+    ctx.moveTo(x, 0);
+    ctx.lineTo(x, h);
+  }
+  for (let lat = -60; lat <= 60; lat += 30) {
+    const y = ((90 - lat) / 180) * h;
+    ctx.moveTo(0, y);
+    ctx.lineTo(w, y);
+  }
+  ctx.stroke();
+  return canvas.toDataURL("image/png");
+}
+
+async function getEarthMap(dark) {
+  if (dark && cachedMapDark) return cachedMapDark;
+  if (!dark && cachedMapLight) return cachedMapLight;
+  const { default: rings } = await import("./land.mjs?v=4f9d7245");
+  const url = renderEarthMap(rings, dark);
+  if (dark) cachedMapDark = url;
+  else cachedMapLight = url;
+  return url;
+}
+
 export function visitorGlobe(update) {
   const id = crypto.randomUUID?.() ?? Math.random().toString(36).slice(2);
   const ambientIds = new Set(AMBIENT.map(a => a.id));
   const used = new Set();
+  const scheme = matchMedia("(prefers-color-scheme: dark)");
+  let globeMap = scheme.matches ? (cachedMapDark ?? "") : (cachedMapLight ?? "");
   function nextUnique(exclude) {
     const emoji = pickEmoji(used, exclude);
     used.add(emoji);
@@ -81,6 +142,7 @@ export function visitorGlobe(update) {
 
   function scene() {
     return {
+      map: globeMap,
       visitors: [...people].map(([key, person]) => ({ id: key, ...person })),
     };
   }
@@ -176,6 +238,15 @@ export function visitorGlobe(update) {
   }
 
   const signal = lifetime.signal;
+  function refreshMap() {
+    getEarthMap(scheme.matches).then(url => {
+      if (signal.aborted || globeMap === url) return;
+      globeMap = url;
+      update(scene());
+    }).catch(() => {});
+  }
+  refreshMap();
+  scheme.addEventListener("change", refreshMap, { signal });
   if (!cachedGeo()) {
     lookupGeo(signal).then(geo => {
       if (!geo || signal.aborted) return;
