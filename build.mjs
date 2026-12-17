@@ -97,13 +97,13 @@ await samples("site/data.json", catalog, {
 });
 // Export raw verified demo sources for the full editable /playground/ IDE.
 const playgroundDemos = [
-  ["island-weather", "IslandWeather.yuai", "Island Weather"],
-  ["presence", "Presence.yuai", "Live Presence"],
-  ["todo-list", "TodoList.yuai", "Todo List"],
-  ["notebook", "NotebookDemo.yuai", "Notebook"],
-  ["adaptive-card", "AdaptiveCard.yuai", "Adaptive Card"],
-  ["errors", "LoadError.yuai", "LoadError Union"],
-  ["form-fields", "FormFields.yuai", "Input Bindings"],
+  ["island-weather", "IslandWeather.yuai", "Queries"],
+  ["presence", "Presence.yuai", "Streams"],
+  ["todo-list", "TodoList.yuai", "Commands"],
+  ["notebook", "NotebookDemo.yuai", "Modules"],
+  ["adaptive-card", "AdaptiveCard.yuai", "Targets"],
+  ["errors", "LoadError.yuai", "Unions"],
+  ["form-fields", "FormFields.yuai", "Inputs"],
 ].map(([id, file, label]) => ({
   id,
   file,

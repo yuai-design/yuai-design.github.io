@@ -131,12 +131,12 @@ component Playground {
               <Span::dot("#22d3c5") />
             </Row>
             <Row::tabs>
-              <Button::fileTab(activeTab == "island-weather") onClick={activeTab = "island-weather"}>"IslandWeather.yuai"</Button>
-              <Button::fileTab(activeTab == "presence") onClick={activeTab = "presence"}>"Presence.yuai"</Button>
-              <Button::fileTab(activeTab == "todo-list") onClick={activeTab = "todo-list"}>"TodoList.yuai"</Button>
-              <Button::fileTab(activeTab == "notebook") onClick={activeTab = "notebook"}>"NotebookDemo.yuai"</Button>
-              <Button::fileTab(activeTab == "adaptive-card") onClick={activeTab = "adaptive-card"}>"AdaptiveCard.yuai"</Button>
-              <Button::fileTab(activeTab == "errors") onClick={activeTab = "errors"}>"LoadError.yuai"</Button>
+              <Button::fileTab(activeTab == "island-weather") onClick={activeTab = "island-weather"}>"Queries"</Button>
+              <Button::fileTab(activeTab == "presence") onClick={activeTab = "presence"}>"Streams"</Button>
+              <Button::fileTab(activeTab == "todo-list") onClick={activeTab = "todo-list"}>"Commands"</Button>
+              <Button::fileTab(activeTab == "notebook") onClick={activeTab = "notebook"}>"Modules"</Button>
+              <Button::fileTab(activeTab == "adaptive-card") onClick={activeTab = "adaptive-card"}>"Targets"</Button>
+              <Button::fileTab(activeTab == "errors") onClick={activeTab = "errors"}>"Unions"</Button>
             </Row>
           </Row>
           <Link::openPlayground href="./playground/?demo=#{activeTab}">"Edit in Playground ↗"</Link>
