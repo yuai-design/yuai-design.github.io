@@ -10,9 +10,9 @@ const profiles = {
 
 function createMockSources() {
   const tasks = [
-    { id: "1", title: "Catch the sunrise", done: true },
-    { id: "2", title: "Pack a picnic", done: false },
-    { id: "3", title: "Find the tide pools", done: false },
+    { id: "1", title: "Catch the sunrise", priority: "normal", done: true },
+    { id: "2", title: "Pack a picnic", priority: "high", done: false },
+    { id: "3", title: "Find the tide pools", priority: "normal", done: false },
   ];
   let nextId = 4;
   const notes = [
@@ -61,7 +61,7 @@ function createMockSources() {
       const index = tasks.findIndex(t => t.id === args.id);
       switch (source + "." + command) {
         case "Tasks.add":
-          if (args.title) tasks.push({ id: String(nextId++), title: args.title, done: false });
+          if (args.title) tasks.push({ id: String(nextId++), title: args.title, priority: args.priority || "normal", done: false });
           break;
         case "Tasks.toggle":
           if (index >= 0) tasks[index].done = !tasks[index].done;

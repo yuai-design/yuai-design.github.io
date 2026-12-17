@@ -1,10 +1,10 @@
-type Task { id: ID, title: String, done: Bool }
+type Task { id: ID, title: String, priority: String, done: Bool }
 type Filter = All | Active | Done
 type Board { items: List(Task), active: Int }
 
 source Tasks {
   query list() : Board
-  command add(title: String) : Result(Unit, String) invalidates [list]
+  command add(title: String, priority: String) : Result(Unit, String) invalidates [list]
   command toggle(id: ID) : Result(Unit, String) invalidates [list]
   command rename(id: ID, title: String) : Result(Unit, String) invalidates [list]
   command remove(id: ID) : Result(Unit, String) invalidates [list]
@@ -13,7 +13,9 @@ source Tasks {
 
 component Main {
   signal draft = ""
+  signal priority = "normal"
   signal filter: Filter = All
+  signal highOnly = false
   signal board => Tasks.list()
   signal add = Tasks.add
   signal canAdd => draft.trim() != "" && !(add is Running)
@@ -26,22 +28,33 @@ component Main {
           Ready(b) => <Text>"#{b.active} active · #{b.items.len} total"</Text>
         }}
       </Row>
-      <Form data-ui="composer" onSubmit={if canAdd { add(title: draft.trim()); draft = "" }}>
+      <Form data-ui="composer" onSubmit={if canAdd { add(title: draft.trim(), priority: priority); draft = "" }}>
         <Input bind={draft} yuai:label="New task" placeholder="What’s next?" />
+        <Select bind={priority} yuai:label="Priority">
+          <Option value="normal">"Normal"</Option>
+          <Option value="high">"High"</Option>
+          <Option value="low">"Low"</Option>
+        </Select>
         <Button type="submit" disabled={!canAdd}>"Add"</Button>
       </Form>
-      <Row data-ui="choices">
-        <Button data-selected={filter is All} onClick={filter = All}>"All"</Button>
-        <Button data-selected={filter is Active} onClick={filter = Active}>"Active"</Button>
-        <Button data-selected={filter is Done} onClick={filter = Done}>"Done"</Button>
+      <Row data-ui="toolbar">
+        <Row data-ui="choices">
+          <Button data-selected={filter is All} onClick={filter = All}>"All"</Button>
+          <Button data-selected={filter is Active} onClick={filter = Active}>"Active"</Button>
+          <Button data-selected={filter is Done} onClick={filter = Done}>"Done"</Button>
+        </Row>
+        <Row data-ui="switch">
+          <Toggle bind={highOnly} yuai:label="High priority only" />
+          <Span>"High only"</Span>
+        </Row>
       </Row>
       {when board {
         Pending => <Text>"Unpacking…"</Text>
         Failed(e) => <Text>{e}</Text>
         Ready(b) => <Column data-ui="rows">
           {for item of b.items key item.id {
-            {if filter is All || (filter is Done) == item.done {
-              <TaskRow task={item} filtered={!(filter is All)} />
+            {if (filter is All || (filter is Done) == item.done) && (!highOnly || item.priority == "high") {
+              <TaskRow task={item} filtered={!(filter is All) || highOnly} />
             }}
           }}
           {if b.items.len == 0 || (filter is Active && b.active == 0) || (filter is Done && b.active == b.items.len) {
@@ -55,8 +68,10 @@ component Main {
   test "add a plan" {
     provide Tasks.list() {items: [], active: 0}
     send input("Hike") <Input />
+    send change("high") <Select />
     send submit() <Form />
-    expect Tasks.add(title: "Hike")
+    expect Tasks.add(title: "Hike", priority: "high")
+    send change(true) <Toggle />
   }
 }
 
@@ -79,9 +94,12 @@ component TaskRow {
       </Form>
     } else {
       <Row data-ui="task" data-done={task.done}>
-        <Button disabled={toggle is Running} onClick={toggle(id: task.id)}>
-          {task.done ? "✓" : "○"} <Span>{task.title}</Span>
-        </Button>
+        <Checkbox checked={task.done} disabled={toggle is Running}
+          yuai:label="Complete #{task.title}" onChange={toggle(id: task.id)} />
+        <Span data-ui="title">{task.title}</Span>
+        {if task.priority == "high" {
+          <Span data-ui="badge">"High"</Span>
+        }}
         <Button yuai:label="Move up" onClick={move(id: task.id, step: -1, filtered: filtered)}>"↑"</Button>
         <Button yuai:label="Move down" onClick={move(id: task.id, step: 1, filtered: filtered)}>"↓"</Button>
         <Button yuai:label="Delete" onClick={remove(id: task.id)}>"×"</Button>
@@ -90,8 +108,10 @@ component TaskRow {
     }}
   }
 
-  test "rename a task without changing its ID" {
-    render(task: {id: "7", title: "Sunrise", done: false})
+  test "toggle and rename a task" {
+    render(task: {id: "7", title: "Sunrise", priority: "high", done: false})
+    send change(true) <Checkbox />
+    expect Tasks.toggle(id: "7")
     send click() <Button>"✎"</Button>
     send input("Sunset") <Input />
     send submit() <Form />

@@ -182,12 +182,11 @@ export function verifySite() {
   const catalog = JSON.parse(read("site/data.json"));
   editor.initSync({ module: readFileSync("wasm-playground/yuai_bg.wasm") });
   const demos = JSON.parse(read("playground/demos.json"));
-  assert.deepEqual(demos.map(d => d.id), ["tasks", "visitors", "brew", "aloha", "form-fields"]);
+  assert.deepEqual(demos.map(d => d.id), ["tasks", "visitors", "brew", "aloha"]);
   for (const {id, file, source} of demos) {
     const full = read("samples/" + file.slice(0, -5) + "/" + file);
     assert.equal(source, full.trim());
     assert(editor.compile_source(source).length > 0, file);
-    if (id === "form-fields") continue;
     const tokens = catalog[`CodeSamples.tokens(${JSON.stringify({name: id})})`];
     assert.equal(tokens.map(t => t.text).join("").trim(), source);
     assert.deepEqual(JSON.parse(editor.tokenize_yuai_json(full)), tokens, file + " compiler tokenizer mismatch");

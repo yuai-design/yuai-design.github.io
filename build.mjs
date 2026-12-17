@@ -96,8 +96,8 @@ const catalog = { bundles: Object.fromEntries(demoFiles.map(name => [
 await samples("site/data.json", catalog, Object.fromEntries(
   demoFiles.map(name => [name.toLowerCase(), name + ".yuai"])
 ));
-const playgroundDemos = [...demoFiles, "FormFields"].map(name => ({
-  id: name === "FormFields" ? "form-fields" : name.toLowerCase(),
+const playgroundDemos = demoFiles.map(name => ({
+  id: name.toLowerCase(),
   file: name + ".yuai",
   label: name,
   source: read(`samples/${name}/${name}.yuai`).trim(),
