@@ -263,12 +263,32 @@ async function main() {
     }
   });
 
+  function setTarget(target) {
+    activeTarget = target;
+    for (const b of targetBtns) b.classList.toggle("is-active", b.dataset.target === activeTarget);
+    session?.target(activeTarget);
+    previewFrame.classList.toggle("is-ios", activeTarget === "ios");
+    previewFrame.classList.toggle("is-tui", activeTarget === "tui");
+  }
+
+  function syncTargetAvailability(demoId) {
+    const tuiDisabled = demoId === "visitors";
+    for (const b of targetBtns) {
+      if (b.dataset.target === "tui") {
+        b.disabled = tuiDisabled;
+        b.title = tuiDisabled ? "TUI mode is not available for the Visitors globe" : "";
+      }
+    }
+    if (tuiDisabled && activeTarget === "tui") setTarget("web");
+  }
+
   function loadDemoById(id) {
     clearTimeout(debounceTimer);
     const demo = demos.find((d) => d.id === id) || demos[0];
     demoSelect.value = demo.id;
     fileLabel.textContent = demo.file;
     codeInput.value = demo.source;
+    syncTargetAvailability(demo.id);
     compileAndRun(demo.source);
   }
 
@@ -282,11 +302,8 @@ async function main() {
 
   for (const btn of targetBtns) {
     btn.addEventListener("click", () => {
-      activeTarget = btn.dataset.target;
-      for (const b of targetBtns) b.classList.toggle("is-active", b === btn);
-      session?.target(activeTarget);
-      previewFrame.classList.toggle("is-ios", activeTarget === "ios");
-      previewFrame.classList.toggle("is-tui", activeTarget === "tui");
+      if (btn.disabled) return;
+      setTarget(btn.dataset.target);
     });
   }
 

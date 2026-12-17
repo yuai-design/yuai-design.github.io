@@ -113,6 +113,11 @@ html, body {
   color: #fffaf0;
 }
 
+.pg-seg-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
 .pg-pill {
   background: var(--surface-alt);
   color: var(--ink);
