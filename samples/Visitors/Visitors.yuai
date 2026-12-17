@@ -1,14 +1,14 @@
 type Visitor {
-  id: ID, avatar: String, lat: Float, lon: Float, self: Bool
+  id: ID, avatar: String, lat: Float, lon: Float
+  self: Bool, waving: Bool
 }
 type Gathering {
-  visitors: List(Visitor), greeting: String
-  sender: String, recipient: String
+  visitors: List(Visitor)
 }
 
 source VisitorGlobe {
   stream visitors() : Gathering
-  command wave(message: String) : Result(Unit, String)
+  command wave() : Result(Unit, String)
   command nextEmoji() : Result(Unit, String)
 }
 
@@ -27,16 +27,14 @@ component Main {
             <Heading>"Aloha, world!"</Heading>
             <Text>"#{scene.visitors.len} connected"</Text>
           </Row>
-          <Box data-ui="globe" data-projection="orthographic"
-            data-rim="cluster" data-arc="great-circle"
-            data-from={scene.sender} data-to={scene.recipient}>
+          <Box data-ui="globe" data-projection="orthographic" data-rim="cluster">
             {for person of scene.visitors key person.id {
               <Pin person={person} onPick={nextEmoji()} />
             }}
           </Box>
-          <Text data-ui="toast" yuai:live="polite">{scene.greeting}</Text>
+          <Text data-ui="toast">"Drag to spin · Click your emoji to change it"</Text>
           <Button data-ui="primary" disabled={wave is Running}
-            onClick={wave(message: "Aloha!")}>"Wave 👋"</Button>
+            onClick={wave()}>"Wave 👋"</Button>
         </Column>
       }}
     </Column>
@@ -45,18 +43,17 @@ component Main {
   test "wave to the globe" {
     provide VisitorGlobe.visitors() {
       visitors: [
-        { id: "vancouver", avatar: "🦊", lat: 49.28, lon: -123.12, self: false },
-        { id: "helsinki", avatar: "🦉", lat: 60.17, lon: 24.94, self: false },
-        { id: "manila", avatar: "🦋", lat: 14.60, lon: 120.98, self: false },
-        { id: "me", avatar: "🐢", lat: -10.0, lon: 169.0, self: true }
-      ],
-      greeting: "Aloha", sender: "", recipient: ""
+        { id: "p1", avatar: "🦊", lat: 49.28, lon: -123.12, self: false, waving: false },
+        { id: "p2", avatar: "🦉", lat: 60.17, lon: 24.94, self: false, waving: false },
+        { id: "p3", avatar: "🦋", lat: 14.60, lon: 120.98, self: false, waving: false },
+        { id: "me", avatar: "🐢", lat: -10.0, lon: 169.0, self: true, waving: false }
+      ]
     }
     expect "4 connected"
     send click() <Button>"🐢"</Button>
     expect VisitorGlobe.nextEmoji()
     send click() <Button>"Wave 👋"</Button>
-    expect VisitorGlobe.wave(message: "Aloha!")
+    expect VisitorGlobe.wave()
   }
 }
 
@@ -67,6 +64,7 @@ component Pin {
   render {
     {if person.self {
       <Button data-ui="pin" data-person={person.id} data-self="true"
+        data-waving={person.waving ? "true" : "false"}
         data-lat={person.lat} data-lon={person.lon}
         yuai:label="Change your emoji"
         onClick={emit pick()}>
@@ -74,6 +72,7 @@ component Pin {
       </Button>
     } else {
       <Button data-ui="pin" data-person={person.id}
+        data-waving={person.waving ? "true" : "false"}
         data-lat={person.lat} data-lon={person.lon}
         yuai:label="Rotate to visitor">
         <Span>{person.avatar}</Span>

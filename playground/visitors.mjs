@@ -5,6 +5,12 @@ const EMOJIS = [
   "🌞", "🌺", "🍍", "🥭", "🥥", "🌴", "🌈", "⭐",
 ];
 
+const AMBIENT = [
+  { id: "vancouver", lat: 49.28, lon: -123.12 },
+  { id: "helsinki", lat: 60.17, lon: 24.94 },
+  { id: "manila", lat: 14.60, lon: 120.98 },
+];
+
 function pickEmoji(used, exclude) {
   const pool = EMOJIS.filter(e => !used.has(e) && e !== exclude);
   const source = pool.length ? pool : EMOJIS.filter(e => e !== exclude);
@@ -48,7 +54,7 @@ async function lookupGeo(signal) {
 
 export function visitorGlobe(update) {
   const id = crypto.randomUUID?.() ?? Math.random().toString(36).slice(2);
-  const guides = ["vancouver", "helsinki", "manila"];
+  const ambientIds = new Set(AMBIENT.map(a => a.id));
   const used = new Set();
   function nextUnique(exclude) {
     const emoji = pickEmoji(used, exclude);
@@ -57,43 +63,46 @@ export function visitorGlobe(update) {
   }
   const initialGeo = cachedGeo() ?? { lat: -10, lon: 169 };
   const people = new Map([
-    ["vancouver", { avatar: nextUnique(), lat: 49.28, lon: -123.12, self: false }],
-    ["helsinki", { avatar: nextUnique(), lat: 60.17, lon: 24.94, self: false }],
-    ["manila", { avatar: nextUnique(), lat: 14.60, lon: 120.98, self: false }],
-    [id, { avatar: nextUnique(), lat: initialGeo.lat, lon: initialGeo.lon, self: true }],
+    ...AMBIENT.map(a => [a.id, { avatar: nextUnique(), lat: a.lat, lon: a.lon, self: false, waving: false }]),
+    [id, { avatar: nextUnique(), lat: initialGeo.lat, lon: initialGeo.lon, self: true, waving: false }],
   ]);
   const positions = [[-34, 151], [-23, -46], [1, 37], [35, -95], [40, 75]];
   const peers = new Map();
   const channels = new Set();
   const lifetime = new AbortController();
   const timers = new Set();
-  const resting = "Drag to spin · Click your emoji to change it";
-  let greeting = resting;
-  let toast, sender = "", recipient = "";
+  const waveTimers = new Map();
+
   function later(fn, delay) {
     const timer = setTimeout(() => { timers.delete(timer); fn(); }, delay);
     timers.add(timer);
     return timer;
   }
+
   function scene() {
     return {
-      greeting, sender, recipient,
       visitors: [...people].map(([key, person]) => ({ id: key, ...person })),
     };
   }
-  function wave(from, to, message) {
-    sender = from;
-    recipient = to;
-    greeting = message;
+
+  function triggerWave(key) {
+    const person = people.get(key);
+    if (!person) return;
+    const prev = waveTimers.get(key);
+    if (prev) { clearTimeout(prev); timers.delete(prev); }
+    person.waving = true;
     update(scene());
-    clearTimeout(toast);
-    timers.delete(toast);
-    toast = later(() => {
-      greeting = resting;
-      sender = recipient = "";
-      update(scene());
-    }, 3800);
+    const timer = later(() => {
+      waveTimers.delete(key);
+      const current = people.get(key);
+      if (current) {
+        current.waving = false;
+        update(scene());
+      }
+    }, 1500);
+    waveTimers.set(key, timer);
   }
+
   let local;
   function send(type) {
     const self = people.get(id);
@@ -105,9 +114,10 @@ export function visitorGlobe(update) {
       } catch { channels.delete(channel); }
     }
   }
+
   function receive(packet) {
     const key = packet?.id;
-    if (lifetime.signal.aborted || typeof key !== "string" || key === id || guides.includes(key) ||
+    if (lifetime.signal.aborted || typeof key !== "string" || key === id || ambientIds.has(key) ||
         key.length < 6 || key.length > 64 || !["hello", "here", "wave", "bye"].includes(packet.type)) return;
     if (packet.type === "bye") {
       peers.delete(key);
@@ -126,7 +136,7 @@ export function visitorGlobe(update) {
       const lat = hasCoords ? Number(packet.lat) : fallbackLat;
       const lon = hasCoords ? Number(packet.lon) : fallbackLon;
       const taken = new Set([...people.values()].map(p => p.avatar));
-      people.set(key, { avatar: validAvatar ?? pickEmoji(taken), lat, lon, self: false });
+      people.set(key, { avatar: validAvatar ?? pickEmoji(taken), lat, lon, self: false, waving: false });
     } else {
       const person = people.get(key);
       if (validAvatar && person.avatar !== validAvatar) {
@@ -141,9 +151,10 @@ export function visitorGlobe(update) {
     }
     peers.get(key).seen = Date.now();
     if (packet.type === "hello") send("here");
-    if (packet.type === "wave") wave(key, id, people.get(key).avatar + " waves hello! 👋");
+    if (packet.type === "wave") triggerWave(key);
     else if (changed) update(scene());
   }
+
   try {
     local = new BroadcastChannel("yuai-visitor-globe-v1");
     local.onmessage = e => receive(e.data);
@@ -163,6 +174,7 @@ export function visitorGlobe(update) {
     };
     if (channel.readyState === "open") send("hello");
   }
+
   const signal = lifetime.signal;
   if (!cachedGeo()) {
     lookupGeo(signal).then(geo => {
@@ -175,21 +187,57 @@ export function visitorGlobe(update) {
       update(scene());
     });
   }
+
   const adapter = globalThis.yuaiVisitorRTC;
   if (adapter) Promise.resolve().then(() => adapter.connect({ id, signal, onChannel })).catch(() => {});
+
   const beat = setInterval(() => {
     send("here");
     for (const [peerId, peer] of peers) if (Date.now() - peer.seen > 45000) receive({ type: "bye", id: peerId });
   }, 12000);
-  let next = 0;
 
-  const waves = setInterval(() => {
-    if (document.hidden || greeting !== resting) return;
-    const from = guides[next++ % guides.length];
-    wave(from, guides[next % guides.length], "A wave around the world 👋");
-  }, 24000);
+  // Ambient visitors randomly wave and occasionally come and go.
+  function scheduleRandomWave() {
+    later(() => {
+      if (signal.aborted) return;
+      if (!document.hidden) {
+        const present = AMBIENT.filter(a => people.has(a.id));
+        if (present.length) {
+          const who = present[Math.floor(Math.random() * present.length)];
+          triggerWave(who.id);
+        }
+      }
+      scheduleRandomWave();
+    }, 4500 + Math.random() * 6500);
+  }
+  scheduleRandomWave();
+
+  function schedulePresenceDrift() {
+    later(() => {
+      if (signal.aborted) return;
+      if (!document.hidden) {
+        const absent = AMBIENT.filter(a => !people.has(a.id));
+        const present = AMBIENT.filter(a => people.has(a.id));
+        if (absent.length && (present.length <= 1 || Math.random() < 0.65)) {
+          const who = absent[Math.floor(Math.random() * absent.length)];
+          const taken = new Set([...people.values()].map(p => p.avatar));
+          people.set(who.id, { avatar: pickEmoji(taken), lat: who.lat, lon: who.lon, self: false, waving: false });
+          update(scene());
+          later(() => { if (!signal.aborted && people.has(who.id)) triggerWave(who.id); }, 600);
+        } else if (present.length > 2) {
+          const who = present[Math.floor(Math.random() * present.length)];
+          people.delete(who.id);
+          update(scene());
+        }
+      }
+      schedulePresenceDrift();
+    }, 18000 + Math.random() * 16000);
+  }
+  schedulePresenceDrift();
+
   window.addEventListener("pagehide", () => send("bye"), { signal });
   window.addEventListener("pageshow", () => send("hello"), { signal });
+
   return {
     scene,
     nextEmoji() {
@@ -201,10 +249,8 @@ export function visitorGlobe(update) {
       update(scene());
     },
     wave() {
-      const from = guides[next++ % guides.length];
-      wave(id, from, "You sent a wave! 👋");
+      triggerWave(id);
       send("wave");
-      later(() => wave(from, id, people.get(from).avatar + " waves back! 👋"), 1650);
     },
     close() {
       lifetime.abort();
@@ -213,7 +259,6 @@ export function visitorGlobe(update) {
       for (const channel of channels) channel.close();
       for (const timer of timers) clearTimeout(timer);
       clearInterval(beat);
-      clearInterval(waves);
     },
   };
 }

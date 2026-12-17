@@ -76,8 +76,8 @@
 [data-ui=pin]:hover, [data-ui=pin]:focus-visible { outline: 2px solid #ffae78; }
 [data-ui=toast] { font-size: .86rem; text-align: center; color: var(--lagoon-ink); }
 @media (prefers-reduced-motion: no-preference) {
-  [data-waving=true] > span:first-child { animation: hello .48s ease-in-out 3; }
-  [data-waving=true]::before { content:""; position:absolute; inset:0; border:2px solid #ffba62; border-radius:inherit; animation: ripple 1.3s ease-out; }
+  :is([data-waving=true],[data-rim-waving=true]) > span:first-child { animation: hello .48s ease-in-out 3; }
+  :is([data-waving=true],[data-rim-waving=true])::before { content:""; position:absolute; inset:0; border:2px solid #ffba62; border-radius:inherit; animation: ripple 1.3s ease-out; }
   @keyframes hello { 30% { transform: rotate(-20deg) } 70% { transform: rotate(20deg) } }
   @keyframes ripple { to { transform: scale(1.65); opacity: 0 } }
 }

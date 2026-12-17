@@ -20,15 +20,6 @@ async function coastlines() {
   });
 }
 
-function greatCircle(a, b) {
-  const angle = Math.acos(clamp(a.reduce((sum, v, i) => sum + v*b[i], 0), 1));
-  if (sin(angle) < 1e-6) return [];
-  return Array.from({ length: 81 }, (_, i) => {
-    const t = i/80, scale = (1 + .14*sin(PI*t)) / sin(angle);
-    return a.map((v,j) => scale*(v*sin(angle*(1-t)) + b[j]*sin(angle*t)));
-  });
-}
-
 export function mountGlobe(element) {
   const canvas = document.createElement("canvas");
   canvas.setAttribute("aria-hidden", "true");
@@ -38,7 +29,7 @@ export function mountGlobe(element) {
   const still = matchMedia("(prefers-reduced-motion: reduce)");
   const events = new AbortController();
   let yaw = PI, pitch = 18*rad, vx = 0, vy = 0, drag, focus, moved, userMoved = false, selfCoords = "";
-  let pins = [], route = [], waveStart = 0, waveKey = "";
+  let pins = [];
   let frame, previous = 0, idle = 0, dirty = true, visible = false;
   let w, h, radius, project;
   coastlines().then(() => { dirty = true; }).catch(() => {}); // Grid remains usable offline.
@@ -59,14 +50,6 @@ export function mountGlobe(element) {
           idle = performance.now() + 4200;
         }
       }
-    }
-    const { from, to } = element.dataset;
-    const key = JSON.stringify([from,to]);
-    if (key !== waveKey) {
-      waveKey = key;
-      const a = pins.find(p => p.person === from), b = pins.find(p => p.person === to);
-      route = a && b ? greatCircle(a.point, b.point) : [];
-      waveStart = performance.now();
     }
     dirty = true;
   }
@@ -130,28 +113,7 @@ export function mountGlobe(element) {
     circle(0,0,r,"#9ce9eab0",false);
   }
 
-  function wave(t) {
-    if (!route.length || t >= 1 || still.matches) return;
-    const end = Math.min(80, Math.floor(104*t));
-    let pen = false;
-    ctx.beginPath();
-    for (let i = Math.max(0,end-60); i <= end; i++) {
-      const [x,y,z] = project(route[i]);
-      const seen = z >= 0 || hypot(x,y) >= radius;
-      if (seen) pen ? ctx.lineTo(x,y) : ctx.moveTo(x,y);
-      pen = seen;
-    }
-    ctx.strokeStyle = "#ffe49c";
-    ctx.lineWidth = 2;
-    ctx.stroke();
-    if (pen) {
-      const [x,y] = project(route[end]);
-      circle(x,y,4,"#fff6d7");
-      circle(x,y,6 + 18*((t*3)%1),"#ffdb88",false);
-    }
-  }
-
-  function layout(waving) {
+  function layout() {
     const groups = [];
     for (const pin of pins) {
       const [x,y,z] = project(pin.point), angle = atan2(y,x);
@@ -171,7 +133,7 @@ export function mountGlobe(element) {
         button.setAttribute("aria-label", label);
       }
       const attrs = { side: back ? "back" : "front", extra: members.length > 1 ? "+"+(members.length-1) : "",
-        waving: String(waving && members.some(p => p.person === element.dataset.from)) };
+        rimWaving: String(members.length > 1 && members.some(p => p.button.dataset.waving === "true")) };
       for (const [k,v] of Object.entries(attrs)) if (button.dataset[k] !== v) button.dataset[k] = v;
       const width = button.offsetWidth, height = button.offsetHeight;
       const anchorX = back ? radius*cos(angle) : x, anchorY = back ? radius*sin(angle) : y;
@@ -199,13 +161,10 @@ export function mountGlobe(element) {
   function draw(now) {
     frame = requestAnimationFrame(draw);
     const dt = Math.min(.05,(now-previous)/1000);
-    const t = (now-waveStart)/1500;
-    const waving = route.length > 0 && t < 1;
-    if (!visible || (!dirty && !focus && !waving && !route.length &&
+    if (!visible || (!dirty && !focus &&
         (drag || still.matches || (now < idle && !vx && !vy) || dt < .032))) return;
     previous = now;
     dirty = false;
-    if (!waving) route = [];
     if (focus) {
       const k = still.matches ? 1 : 1-exp(-8*dt);
       yaw += wrap(focus.lon-yaw)*k;
@@ -232,8 +191,7 @@ export function mountGlobe(element) {
       return [radius*(a*x-b*z), radius*(d*depth-c*y), c*depth+d*y];
     };
     sphere();
-    wave(t);
-    layout(waving);
+    layout();
   }
   const listen = (type, fn) => element.addEventListener(type,fn,{signal:events.signal});
   listen("pointerdown", e => {

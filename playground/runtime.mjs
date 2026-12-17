@@ -1,6 +1,6 @@
-import { mountGlobe } from "./globe.mjs?v=027cd3a9";
+import { mountGlobe } from "./globe.mjs?v=a2fff4ba";
 import { applyPatches, bindEvents } from "../dom.mjs?v=e4e1145a";
-import { visitorGlobe } from "./visitors.mjs?v=5d84dbb7";
+import { visitorGlobe } from "./visitors.mjs?v=f4d37b00";
 
 const profiles = {
   web: { form: "desktop", width: 1280, capabilities: ["hover", "pointer", "rich_layout"] },

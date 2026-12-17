@@ -5,7 +5,7 @@ import initWasm, {
   compile_source,
   tokenize_yuai_json,
 } from "../wasm-playground/yuai.js?v=2429086a";
-import { mountDemo } from "./runtime.mjs?v=3a691aa5";
+import { mountDemo } from "./runtime.mjs?v=90804d4f";
 
 const BLANK_DEMO = {
   id: "blank",
@@ -111,7 +111,7 @@ async function main() {
 
   let demos = [BLANK_DEMO];
   try {
-    const res = await fetch("./demos.json?v=fcb027a5");
+    const res = await fetch("./demos.json?v=93885c5d");
     if (res.ok) {
       demos = [...(await res.json()), BLANK_DEMO];
     }
