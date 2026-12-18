@@ -11,7 +11,7 @@ component Streams {
       <Text>"Enter reef. The new argument creates a new demand. When the last reader leaves dock, the VM emits "<Term>"Unsubscribe"</Term>" and evicts the stream’s cached value and views. Stop the old listener. Returning to dock starts in "<Term>"Pending"</Term>" with an empty window until a new reading arrives."</Text>
       <Heading>"Subscribe only while open"</Heading>
       <Text>"In LivePanel the summary is always visible. The count is read only inside "<Term>"if open"</Term>". Press Visitors to start the feed, press it again to stop, then reopen it. The test checks that the previous count stays off screen."</Text>
-      <CodeWindow filename="LivePanel.yuai" sample="panel" />
+      <CodeWindow filename="LivePanel.yuai" sample="livePanel" />
       <Heading>"Refresh a query on demand"</Heading>
       <Text>"Use "<Term>"onClick={summary.refresh()}"</Term>" to request the same query with its current arguments. If a result is available, "<Term>"Stale(old)"</Term>" keeps it visible until the answer arrives. This button needs no write command or invalidation rule."</Text>
       <Text>"Each refresh carries a new "<Term>"seq"</Term>" for its demand. Return it with the result so a slower earlier reply cannot replace a newer one."</Text>

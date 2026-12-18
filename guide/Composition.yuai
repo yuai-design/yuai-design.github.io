@@ -11,6 +11,9 @@ component Composition {
       <Text>"In a renderer that forwards submit, enter Maps and press Keep. Main copies note into saved. Type another word without submitting. Preview still shows Maps. Closing the editor removes its form while Main keeps both strings. The CLI dev preview forwards click and input only."</Text>
       <Link href="../reactivity/">"Choose where the draft should live →"</Link>
       <Link href="../controls/">"Look up named slots, child events and shortcuts →"</Link>
+      <Heading>"Keep a native choice inside a component"</Heading>
+      <Text>"A caller can write "<Term>"<Card::outer>"</Term>" even when Card returns a different root for each target. The style travels to the selected root and the slot retains the caller’s scope. Choose a style that works on each possible root."</Text>
+      <Link href="../surfaces/">"Build and test a native card with a shared action →"</Link>
     </Reader>
   }
 }

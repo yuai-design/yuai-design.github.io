@@ -2,15 +2,18 @@ component Manifests {
   render {
     <Reader>
       <Text>"A port declares a base renderer. A pack adds a library to compatible ports. An adapter in module std is ordinary Yuai that delegates to that renderer. Here a small screen driver owns Picture and an optional meters library owns Gauge."</Text>
+      <Heading>"Keep behavior on the component"</Heading>
+      <Text>"Strip all styles from the manifest’s example. Its data, state, structure, interactions and accessibility must survive. Put sheet detents and keyboard behavior in properties. Reserve style groups for appearance and spatial layout. Keep application defaults in an explicit adapter so a direct native binding stays 1-to-1."</Text>
+      <Link href="../style-rules/">"Check property boundaries and cross-target aliases →"</Link>
       <Heading>"Declare the platform"</Heading>
       <CodeWindow filename="screen.port.yuai" sample="port" />
       <Text>"Use global property and global event for shared inputs. Component properties without defaults are required. Declare slot default, slot none or named slots. List only the native properties and events that the driver can satisfy. Document component behavior with doc. The normalizes map records intended substitutions."</Text>
       <Text>"Use style_type to name a grammar. Choose any, string, color, dimension with allowed units, number with bounds such as number(0..1), or alternatives such as solid | dashed. Compose style_group declarations with styles, add component-specific rules and exclude properties with omit_styles."</Text>
       <Heading>"Add a library"</Heading>
       <CodeWindow filename="meters.pack.yuai" sample="pack" />
-      <Text>"A pack can use the base surface group. Use "<Term>"for [ios, macos]"</Term>" when the same library supports two bases. Export the dependency first. Run "<Term>"yuai to-json ./screen.port.yuai -o screen.port.json"</Term>" and "<Term>"yuai to-json ./meters.pack.yuai -p screen.port.yuai -o meters.pack.json"</Term>"."</Text>
+      <Text>"A pack can use the base surface group. Use "<Term>"for [ios, macos]"</Term>" when the same library supports two bases. Port authors can build the maintainer utility in the core checkout with "<Term>"cargo build --features internal-tools --bin yuai-internal"</Term>". Add target/debug to PATH and export the dependency first. Run "<Term>"yuai-internal to-json screen/screen.port.yuai -o screen.port.json"</Term>" and "<Term>"yuai-internal to-json meters/meters.pack.yuai -p screen/screen.port.yuai -o meters.pack.json"</Term>"."</Text>
       <Heading>"Load both files"</Heading>
-      <Text>"Place manifests in a sibling bindings/screen directory outside your application. Save this configuration beside Screen.yuai. Keep each example in its own project."</Text>
+      <Text>"Run the exports from bindings with each source in its own subdirectory, screen or meters. This keeps recursive compilation from folding the pack into the base. Save this configuration beside Screen.yuai. Keep each example in its own project."</Text>
       <CodeWindow filename="yuai.toml" sample="screen.toml" />
       <CodeWindow filename="Screen.yuai" sample="screen" />
       <Text>"Run "<Term>"yuai check ./Screen.yuai --targets web,screen"</Term>". Compare the text fallback with a host target whose port is screen and packs contains meters. The host implements Picture and Gauge and advertises the meter capability. Removing the runtime pack must select the 75% text branch."</Text>

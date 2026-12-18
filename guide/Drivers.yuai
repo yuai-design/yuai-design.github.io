@@ -2,6 +2,8 @@ component Drivers {
   render {
     <Reader>
       <Text>"For local execution, start with the matching host from Provider recipes. Load the same SharedTask.ybc, find Finish, press it once and confirm Reopen. Keep the VM alive across frames. Your toolkit owns controls, focus and resources."</Text>
+      <Text>"Direct native bindings have a strict 1-to-1 contract. Toolkit defaults belong to the native widget. Put shared spacing and decoration in a component you control, and keep the driver free of implicit margins and chrome."</Text>
+      <Link href="../target/">"Check manifest coverage and driver behavior →"</Link>
       <Link href="../providers/">"Get the provider constructors →"</Link>
       <Link href="../bridge/">"Hydrate any of the eight clients from a server →"</Link>
       <Row id="jump" yuai:role="navigation" yuai:label="On this page">

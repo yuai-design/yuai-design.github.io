@@ -5,7 +5,7 @@ import initWasm, {
   compile_source,
   tokenize_yuai_json,
 } from "../wasm-playground/yuai.js?v=ac59ad66";
-import { mountDemo } from "./runtime.mjs?v=53e02e71";
+import { mountDemo } from "./runtime.mjs?v=4f6450f3";
 
 const BLANK_DEMO = {
   id: "blank",
@@ -130,7 +130,7 @@ async function main() {
   let session;
   let lastDiagnostics = [];
 
-  await initWasm({ module_or_path: "../wasm-playground/yuai_bg.wasm?v=821bb216" });
+  await initWasm({ module_or_path: "../wasm-playground/yuai_bg.wasm?v=9ffeb09e" });
   const extraPortsJson = await fetch("./threejs.port.json?v=7d6ac683").then((r) => (r.ok ? r.text() : "")).catch(() => "");
 
   function updateGutter(code, diagnostics) {

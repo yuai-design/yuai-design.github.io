@@ -23,7 +23,12 @@ component Target {
       <Link href="../drivers/#web">"Connect the scene to the DOM renderer →"</Link>
       <Link href="../manifests/">"Publish a port or pack →"</Link>
       <Text>"Use Bytes for small inline data, or map a Handle to a host-owned buffer. Define who invalidates each version and releases the resource."</Text>
+      <Heading>"Keep native bindings 1-to-1"</Heading>
+      <Text>"Mount the declared native widget with its native defaults. Forward the specified properties, events, slots and styles. Avoid injecting margins, styles, title bars or other chrome. If your application wants every card padded, put that policy in a shared Card component."</Text>
+      <Link href="../surfaces/">"Follow a caller style into the selected native root →"</Link>
       <Heading>"Prove conformance"</Heading>
+      <Text>"The strict audit verifies 100% component coverage across ten manifests. The eight ports are web, gpui, ios, macos, android, gtk4, winui and tui. The two packs are material3 and adwaita. The audit compares declarations with driver source and checks for prohibited patterns. It reports style keys separately. Run interaction and visual checks on each device as well."</Text>
+      <Link href="https://github.com/yuai-design/yuai/blob/main/scripts/conformance.sh">"Review the ten strict checks ↗"</Link>
       <Text>"Run the same recording through a patch driver and a tree reader. Compare text and property values after every dispatch. Reorder keyed rows with focus in one field. Verify focus, moved identity, unsubscribe and teardown. Repeat after a snapshot restore and on an unsupported target."</Text>
       <Link href="https://github.com/yuai-design/yuai-target-web/blob/main/src/dom.mjs">"Inspect the DOM implementation ↗"</Link>
     </Reader>

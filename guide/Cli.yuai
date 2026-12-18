@@ -12,11 +12,10 @@ component Cli {
       <Text>"A file build reads the entry directory and its descendants. In the entry file’s outer module, the compiler prefers the first Main or App, then the first component. Keep unrelated examples in separate directories. Nested directories form module paths such as travel::icons."</Text>
       <Text>"Use a qualified name, import a group with use travel::{MapKey, Compass}, or import every member with use travel::*. A missing named import is an error. When checking a subset of targets, the compiler prunes inactive target branches."</Text>
       <Text>"The compiler searches upward from the entry for yuai.toml. Paths are relative to that file. Top-level targets and ports accept arrays of quoted names and paths. A composed [targets.name] section declares a base path and an optional packs array. The section name is a check target alias. Verify configuration paths when a port is missing, because discovery can skip an unreadable or invalid configuration."</Text>
-      <Text>"Pass repeated -p or --port-manifest arguments to compile, check and to-json for explicit definitions, base first. Use project configuration for complete bundles containing executable std adapters. The four built-in check profiles are web, ios, macos and tui."</Text>
+      <Text>"Pass repeated -p or --port-manifest arguments to compile and check for explicit definitions, base first. Use project configuration for complete bundles containing executable std adapters. The four built-in check profiles are web, ios, macos and tui."</Text>
       <Link href="../manifests/">"Copy a project configuration →"</Link>
-      <Heading>"Build and inspect"</Heading>
-      <Text><Term>"compile INPUT [-o DIR]"</Term>" writes stem.ybc, stem.css and stem.manifest.json beside the entry by default. "<Term>"inspect BUNDLE"</Term>" reads a .ybc or full bundle JSON and prints its summary."</Text>
-      <Text><Term>"to-json INPUT [-o FILE] [--port-only]"</Term>" exports source, bytecode or full bundle JSON. Omitting -o writes to stdout. The port-only flag selects the first declared port or pack."</Text>
+      <Heading>"Build and generate bindings"</Heading>
+      <Text><Term>"compile INPUT [-o DIR]"</Term>" writes stem.ybc, stem.css and stem.manifest.json beside the entry by default."</Text>
       <Text><Term>"spec INPUT [-o FILE]"</Term>" emits Contract Spec v2. "<Term>"codegen INPUT --plugin EXE [-o FILE]"</Term>" runs the external generator. Both accept application source or .ybc."</Text>
       <Heading>"Check the target, then compile"</Heading>
       <Text>"From the folder containing SharedTask.yuai and data.json, check the component against three sets of capabilities. Compile it once and render the resulting bytecode in the terminal."</Text>
@@ -32,7 +31,7 @@ component Cli {
       <Heading>"Reload an edited component"</Heading>
       <Text>"Run "<Term>"yuai dev ./SharedTask.yuai -d data.json --port 3000"</Term>". The server checks the entry directory and its descendants for changes to the most recent "<Term>".yuai"</Term>" modification time, skipping hidden directories, "<Term>"target"</Term>" and "<Term>"node_modules"</Term>". Edit a child component while a draft is open. After compilation the server tries to restore the VM snapshot. If restoration fails it initializes a fresh view. A successful restore can still display the previous markup until the next change to a signal. If a saved label looks stale, edit the draft again. Restart after changing fixture data."</Text>
       <Heading>"Editor tools"</Heading>
-      <Text><Term>"tokenize INPUT --lang yuai"</Term>" returns kind and text pairs. sh, bash, shell and terminal select the shell tokenizer. Other values select Yuai. "<Term>"lsp --targets web,tui"</Term>" serves the Language Server Protocol over stdio."</Text>
+      <Text><Term>"lsp --targets web,tui"</Term>" serves the Language Server Protocol over stdio."</Text>
       <Link href="../tooling/">"Interpret diagnostics and preview a fix →"</Link>
       <Link href="../editors/">"Connect the language server →"</Link>
     </Reader>

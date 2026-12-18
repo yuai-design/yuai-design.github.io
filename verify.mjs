@@ -39,12 +39,23 @@ export async function verifySamples(cli, stage) {
     if (!dir.isDirectory() || dir.name === "bindings") continue;
     const file = `samples/${dir.name}/${dir.name}.yuai`;
     run("check", file, "--targets", "web,ios,macos,tui");
+    if (dir.name === "Issue") run("check", file, "--targets", "web,ios,android");
     if (dir.name === "Banner") run("check", file, "--targets", "web,gtk4");
     if (dir.name === "Chart") run("check", file, "--targets", "web,garnet");
     if (dir.name === "Screen") run("check", file, "--targets", "web,screen");
     if (dir.name === "Meter") run("check", file, "--targets", "web,dashboard");
-    run("render", file);
+    const html = run("render", file);
+    if (dir.name === "Issue") {
+      assert.match(html, /class="y-Main-layout"/);
+      assert.match(html, /<hr\b/);
+    }
     run("compile", file, "-o", stage);
+    if (dir.name === "Priority") {
+      const css = read(join(stage, "Priority.css"));
+      for (const key of ["--y-flag--background", "--y-flag--r0--background"]) {
+        assert(css.includes("var(" + key + ")") && html.includes(key + ":"), key);
+      }
+    }
     const binary = join(stage, dir.name + ".ybc");
     assert.equal(JSON.parse(bundle_manifest(readFileSync(binary))).version, 13, file);
     const result = run("test", file);
@@ -83,11 +94,11 @@ export async function verifySamples(cli, stage) {
     } finally { vm.free(); }
   }
   for (const manifest of ["screen.port", "meters.pack"]) {
-    const path = "samples/bindings/screen/" + manifest + ".yuai";
+    const path = `samples/bindings/${manifest.split(".")[0]}/${manifest}.yuai`;
     run("check", path, "--targets", "web,ios,macos,tui");
     run("test", path);
-    const exported = JSON.parse(run("to-json", path, ...(manifest === "meters.pack"
-      ? ["-p", "samples/bindings/screen/screen.port.yuai"] : [])));
+    const exported = JSON.parse(execFileSync(join(dirname(cli), "yuai-internal"), ["to-json", path, ...(manifest === "meters.pack"
+      ? ["-p", "samples/bindings/screen/screen.port.yuai"] : [])]));
     assert.equal(exported.ports[0].name, manifest.split(".")[0]);
   }
   const task = new YuaiVm(readFileSync(join(stage, "SharedTask.ybc")));
@@ -146,6 +157,10 @@ export function verifySite() {
   const docs = [...pages.keys()].slice(1);
   for (const [i, file] of docs.entries()) {
     const html = pages.get(file);
+    assert.doesNotMatch(html.replace(/<[^>]+>/g, ""), /\byuai (?:inspect|to-json|tokenize|gen-driver|conformance)\b/, file);
+    for (const [, sample, body] of html.matchAll(/data-sample="([^"]+)"[^>]*>([\s\S]*?)<\/pre>/g)) {
+      assert(body.includes("-tok"), file + " missing " + sample);
+    }
     const targets = part => [...part.matchAll(/<a\b[^>]*? href="([^"]+)"/g)].map(([,href]) =>
       resolve(dirname(file), href.split("#")[0], "index.html"));
     const menu = html.split('aria-label="Documentation"')[1].split('<details class="docs-drawer">')[0];

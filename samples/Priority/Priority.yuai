@@ -1,0 +1,27 @@
+component Main {
+  signal urgent = false
+
+  style flag(active: Bool) {
+    background: #{active ? "#702020" : "#192033"};
+    color: #ffffff;
+    when target {
+      Target.scheme == "light" => {
+        background: #{active ? "#ffe1de" : "#edf2ff"};
+        color: #141a25;
+      }
+    }
+  }
+
+  render {
+    <Button::flag(urgent) onClick={urgent = !urgent}>
+      {urgent ? "Urgent · Clear priority" : "Mark urgent"}
+    </Button>
+  }
+
+  test "priority is visible without color" {
+    send click() <Button />
+    expect "Urgent · Clear priority"
+    send click() <Button />
+    expect "Mark urgent"
+  }
+}

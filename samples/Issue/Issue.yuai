@@ -1,0 +1,66 @@
+component AppShell {
+  property title: String
+  render {
+    {when target {
+      Target.port == "ios" => <ios::NavigationStack title={title}>
+        <slot />
+      </ios::NavigationStack>
+      _ => <Column><Heading>{title}</Heading><slot /></Column>
+    }}
+  }
+}
+
+component Card {
+  render {
+    {when target {
+      Target.pack == "material3" => <material3::Card><slot /></material3::Card>
+      Target.port == "ios" => <ios::VStack alignment="leading"><slot /></ios::VStack>
+      _ => <Column><slot /></Column>
+    }}
+  }
+}
+
+component ActionButton {
+  property label: String
+  event activate()
+  render {
+    {when target {
+      Target.port == "ios" => <ios::Button title={label} onAction={emit activate()} />
+      Target.pack == "material3" => <material3::Button label={label} onClick={emit activate()} />
+      _ => <Button onClick={emit activate()}>{label}</Button>
+    }}
+  }
+}
+
+component Main {
+  signal assigned = false
+  style layout { padding: 16px; }
+  render {
+    <AppShell title="My issues">
+      <Card::layout>
+        <Heading>"ENG-101 · Restore draft after reconnect"</Heading>
+        <Divider />
+        <Text>{assigned ? "Assigned to me" : "Unassigned"}</Text>
+        <ActionButton label={assigned ? "Release" : "Assign to me"}
+          onActivate={assigned = !assigned} />
+      </Card>
+    </AppShell>
+  }
+
+  test "assign from the shared view" {
+    render target web
+    send click() <Button />
+    expect "Assigned to me"
+    send target(ios)
+    expect <ios::Button title="Release" />
+    send action() <ios::Button />
+    expect "Unassigned"
+  }
+
+  test "assign from a Material card" {
+    render target android packs [material3]
+    expect <material3::Card />
+    send click() <material3::Button />
+    expect "Assigned to me"
+  }
+}

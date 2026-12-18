@@ -3,6 +3,8 @@ component Start {
     <Reader>
       <Text>"Build a button that marks a packing task complete. Run it locally and follow a click from the button to the updated view."</Text>
       <Text>"Yuai describes the interface and its data needs. The compiler turns that description into a bundle. A virtual machine (VM) reads it and produces a tree, then smaller updates called patches. A source answers requests for data. A target draws controls and sends input back."</Text>
+      <Text>"You decide where native controls meet shared code. A screen can use one ActionButton everywhere while its implementation speaks SwiftUI on iOS and Material 3 on Android."</Text>
+      <Link href="./multi-target/">"See the same issue tracker on three targets →"</Link>
       <Link href="./integrations/">"Already have an app? Choose a language and renderer →"</Link>
       <Heading>"Install the CLI"</Heading>
       <Text>"For a tagged release, look for an archive matching your machine on GitHub Releases. When no matching build is available, install from source with Rust and Cargo using the commands below."</Text>

@@ -36,7 +36,7 @@ async function samples(path, data, files) {
     if (lang === "sh") execFileSync("bash", ["-n", input]);
     if (lang === "json") JSON.parse(read(input));
     if (lang === "yuai") {
-      data[key] = JSON.parse(execFileSync(cli, ["tokenize", input, "--lang", "yuai"]));
+      data[key] = JSON.parse(execFileSync(join(dirname(cli), "yuai-internal"), ["tokenize", input, "--lang", "yuai"]));
     } else {
       data[key] = await highlightCode(read(input), lang);
       if (file.startsWith("bindings/tasks.") && data[key].every(token => token.kind === "plain")) {
@@ -117,11 +117,11 @@ const fixtures = stage + "/data.json";
 await samples(fixtures, await exampleTokens(), {
   ...snippets,
   "screen.toml": "Screen/yuai.toml", "chart.toml": "Chart/yuai.toml",
-  screen: "Screen.yuai", port: "bindings/screen/screen.port.yuai", pack: "bindings/screen/meters.pack.yuai",
+  screen: "Screen.yuai", port: "bindings/screen/screen.port.yuai", pack: "bindings/meters/meters.pack.yuai",
   meter: "Meter.yuai", errors: "LoadError.yuai", workspace: "Workspace.yuai", memory: "Memory.yuai", panel: "Panel.yuai", chart: "Chart.yuai",
   forecast: "IslandWeather.yuai", refresh: "Refresh.yuai", collect: "Collect.yuai", metrics: "Metrics.yuai", patch: "patch.json",
   fields: "FormFields.yuai", scaffold: "scaffold.sh", targets: "targets.sh",
-  reading: "Reading.yuai", panel: "LivePanel.yuai", filter: "Filter.yuai", signals: "Signals.yuai", navigation: "Navigation.yuai",
+  reading: "Reading.yuai", livePanel: "LivePanel.yuai", filter: "Filter.yuai", signals: "Signals.yuai", navigation: "Navigation.yuai",
   card: "TaskCard.yuai", queue: "Queue.yuai", banner: "Banner.yuai", "banner.toml": "Banner/yuai.toml",
   notebook: "Notebook.yuai",
   modules: "Modules.yuai",
@@ -131,6 +131,7 @@ await samples(fixtures, await exampleTokens(), {
   tools: "tools.sh",
   todo: "TodoList.yuai",
   host: "build-host.sh",
+  issue: "Issue.yuai", "issue.toml": "Issue/yuai.toml", priority: "Priority.yuai",
   adaptive: "AdaptiveCard.yuai",
   counter: "Counter.yuai",
   install: "install.sh", task: "Task.yuai", preview: "preview.sh", shared: "SharedTask.yuai",

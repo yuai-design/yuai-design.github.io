@@ -15,7 +15,7 @@ component Providers {
       <Heading>"Check the contract"</Heading>
       <Text>"In Rust, "<Term>"validate_sources(&bundle, &sources)"</Term>" lists missing registrations. "<Term>"YuaiHost::new_checked(bundle, route, target, sources)"</Term>" checks before creating the VM. Use "<Term>"generate_rust_traits(&spec)"</Term>" to produce record types and source traits from a contract spec."</Text>
       <Text>"In TypeScript, inspect "<Term>"validateSources(manifest, sources)"</Term>" for "<Term>"ok"</Term>" and "<Term>"missing"</Term>", or use "<Term>"createHost(bundleBytes, sources, { strict: true })"</Term>" to throw on missing bindings. "<Term>"generateTypeScriptSources(spec)"</Term>" produces typed interfaces. Registration checks cover operation names. Validate payloads at the provider boundary."</Text>
-      <Text>"The TypeScript package currently exposes the session, validation and generation helpers in "<Term>"src/index.mjs"</Term>" ahead of its bundled type declarations. If your editor reports a missing member, check the installed runtime and declarations together."</Text>
+      <Text>"The TypeScript package declares YuaiHost, YuaiSession, validateSources and generateTypeScriptSources in "<Term>"src/index.d.ts"</Term>". Keep those declarations paired with the same release of src/index.mjs."</Text>
       <Text>"With the generator from your binding on PATH, compare its output to the handwritten provider. Match the operation names and argument types before adding storage."</Text>
       <LanguageSamples group="generate" />
       <Link href="../codegen/">"Build a generator →"</Link>

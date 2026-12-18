@@ -2,7 +2,7 @@
 export const tracks = {
   Learn: [
     ["Start", "", "Getting started", "Meet the VM and run your first component."],
-    ["MultiTarget", "multi-target", "One app, many targets", "Run the same bundle on web and terminal, then follow a task across hosts."],
+    ["MultiTarget", "multi-target", "One app, many targets", "Choose your own abstractions over native controls and follow one issue tracker across web, iOS and Android."],
     ["Connected", "connected", "A connected app", "Bind a real task provider and follow a button event."],
     ["Deployment", "deployment", "Where to run the VM", "Choose local execution, SSR, remote sessions or takeover."],
   ],

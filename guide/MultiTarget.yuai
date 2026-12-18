@@ -1,14 +1,24 @@
 component MultiTarget {
   render {
     <Reader>
+      <Heading>"User-owned abstractions over full native surfaces"</Heading>
+      <Text>"In React Native or Flutter, you typically start with a shared component API the framework designs. That common denominator is convenient until your design calls for a particular native behavior. Both frameworks offer escape hatches. In Yuai, each platform’s own vocabulary is available directly in the same language. You decide which parts deserve a shared API."</Text>
+      <Text>"Consider an issue tracker. Assigning an issue means the same thing everywhere. A SwiftUI button reports an action and a Material button reports a click. Give the screen a single activate event. Only the button needs to know the difference."</Text>
+      <Link href="../surfaces/">"Build AppShell, Card and ActionButton with slots and events →"</Link>
+      <Heading>"Trace a real issue from list to detail"</Heading>
+      <Text>"The Linear-style showcase compiles one main.ybc for the web, iOS with SwiftUI and Android with Jetpack Compose. Open Main and follow search, statusFilter and urgentOnly into Tracker.issues. The query stays the same as the surrounding navigation changes."</Text>
+      <Text>"Look for ios::NavigationStack and the optional material3::TopAppBar. Then follow selectedId into the detail panel. IssueDetail owns the actions for changing status and posting comments. Adding a filter to the shared query does not require three screens."</Text>
+      <Link href="https://github.com/yuai-design/yuai-showcase/blob/main/linear/app/main.yuai">"Read the Linear-style tracker source ↗"</Link>
+      <Text>"From yuai-showcase/linear, with the SwiftUI and Compose repositories alongside yuai-showcase, run "<Term>"yuai check app/main.yuai --targets web,ios,android"</Term>", then "<Term>"yuai test app/main.yuai"</Term>" and "<Term>"yuai compile app/main.yuai -o dist"</Term>". Each host loads dist/main.ybc and supplies the Tracker operations."</Text>
+      <Link href="https://github.com/yuai-design/yuai-showcase/tree/main/linear">"Open the web, iOS and Android host instructions ↗"</Link>
+      <Heading>"Try a smaller example locally"</Heading>
       <Text>"A ferry departure can be a sentence in a desktop browser, a short label on a phone or a line of terminal text. The bundle carries all three choices. The host tells the VM about the device, and a renderer turns the selected tree into controls."</Text>
-      <Heading>"Run one bundle three ways"</Heading>
       <Text>"Save AdaptiveCard.yuai in its own directory. Compile it once, then run these commands there. The first two renders produce HTML. The third prints terminal text."</Text>
       <Link href="../adaptation/">"Get the AdaptiveCard component →"</Link>
       <CodeWindow filename="Terminal" sample="targets" />
       <Text>"The first render says “Next ferry leaves at 08:30.” The second says “Ferry 08:30” because the screen is narrow. It still uses the web port. The third selects “Terminal layout” because "<Term>"Target.port"</Term>" is "<Term>"\"tui\""</Term>". Width controls the wording while the port controls the heading."</Text>
       <Link href="../../playground/?demo=brew">"Switch profiles on a running brew timer →"</Link>
-      <Heading>"Follow a task across three clients"</Heading>
+      <Heading>"Follow a separate task board across three clients"</Heading>
       <Text>"The Yuai showcase runs one board against a shared task provider. Clone the showcase beside "<Term>"yuai"</Term>", "<Term>"yuai-bridge"</Term>", "<Term>"yuai-target-htmx"</Term>" and "<Term>"yuai-target-ratatui"</Term>". Run "<Term>"cargo test --locked"</Term>" in yuai-showcase. The integration test exercises these paths in sequence."</Text>
       <Link href="https://github.com/yuai-design/yuai-showcase/blob/main/app/main.yuai">"Read the board component ↗"</Link>
       <Text>"On the web, the server renders the initial board and sends a signed handoff. A restored VM accepts a draft through "<Term>"bind={draft}"</Term>" without a bridge request. Pressing Add calls the remote command and refreshes the list."</Text>

@@ -63,12 +63,12 @@ component Pipeline {
           <Text>"Choose from 13 source SDKs. Typing a draft can stay on the device. Press Add and the Source Bridge sends the command to your application."</Text>
         </Box>
         <Box>
-          <Text::point>"Pick the controls."</Text>
-          <Text>"Use the same task list on SwiftUI and Compose. Adapt to the screen with Target.width and reach for native controls or a library pack when a platform needs its own treatment."</Text>
+          <Text::point>"Design your own shared controls."</Text>
+          <Text>"Keep one issue list. Give it a SwiftUI navigation stack on iOS and a Material toolbar on Android. You choose what to share, down to a single button."</Text>
         </Box>
       </Column>
       <Row::actions>
-        <Link::start href="./docs/multi-target/">"Explore the task board →"</Link>
+        <Link::start href="./docs/multi-target/">"Explore the issue tracker →"</Link>
         <Link href="./docs/integrations/">"Explore integrations →"</Link>
       </Row>
     </Box>

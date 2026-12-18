@@ -8,7 +8,7 @@ YUAI_PACK_THREEJS="${YUAI_PACK_THREEJS:-$SITE_DIR/../yuai-pack-threejs}"
 cd "$SITE_DIR"
 
 echo "==> Preparing Yuai and browser runtime"
-(cd "$YUAI_CORE" && cargo build -q --bin yuai)
+(cd "$YUAI_CORE" && cargo build -q --features internal-tools --bin yuai --bin yuai-internal)
 (cd "$YUAI_CORE" && wasm-pack build . --target web --out-dir target/wasm-runtime --no-default-features --features wasm)
 (cd "$YUAI_CORE" && wasm-pack build . --target web --out-dir target/wasm-playground --no-default-features --features wasm-compiler)
 mkdir -p wasm wasm-playground
