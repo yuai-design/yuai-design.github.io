@@ -1,3 +1,5 @@
+use std.*
+
 component Target {
   render {
     <Reader>
@@ -15,10 +17,10 @@ component Target {
       <Link href="../wire/">"Look up all thirteen patch shapes →"</Link>
       <Heading>"Support custom controls"</Heading>
       <CodeWindow filename="Meter.yuai" sample="meter" />
-      <Text>"The dashboard port declares a native Meter component. Register a renderer for "<Term>"dashboard::Meter"</Term>" that reads percent and forwards the numeric change event. Main owns the signal and chooses a native control or text with "<Term>"when target"</Term>"."</Text>
+      <Text>"The dashboard port declares a native Meter component. Register a renderer for "<Term>"dashboard.Meter"</Term>" that reads percent and forwards the numeric change event. Main owns the signal and chooses a native control or text with "<Term>"when target"</Term>"."</Text>
       <Text>"Run "<Term>"yuai test ./Meter.yuai"</Term>". The test changes the level on dashboard and switches to web. The same value appears as text. To distribute the control, put the port in a manifest or declare an optional library in a pack."</Text>
       <Heading>"Mount a 3D scene"</Heading>
-      <Text>"The WebGL package "<Term>"@yuai-design/pack-threejs"</Term>" is an example of a renderer extension. Import its controls with "<Term>"use threejs::{Scene, AmbientLight, DirectionalLight, Sphere, Anchor}"</Term>". Put lights and a sphere inside Scene. Give the sphere a color or texture, then place a child label in an Anchor using latitude and longitude."</Text>
+      <Text>"The WebGL package "<Term>"@yuai-design/pack-threejs"</Term>" is an example of a renderer extension. Import its controls with "<Term>"use threejs.{Scene, AmbientLight, DirectionalLight, Sphere, Anchor}"</Term>". Put lights and a sphere inside Scene. Give the sphere a color or texture, then place a child label in an Anchor using latitude and longitude."</Text>
       <Text>"The package ships a port manifest. Check the scene with "<Term>"yuai check Scene.yuai -p threejs.port.json --targets threejs"</Term>" using the manifest from the package. The plain web profile alone does not declare these controls."</Text>
       <Link href="../drivers/#web">"Connect the scene to the DOM renderer →"</Link>
       <Link href="../manifests/">"Publish a port or pack →"</Link>

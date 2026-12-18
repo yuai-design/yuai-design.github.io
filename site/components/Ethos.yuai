@@ -1,3 +1,5 @@
+use std.{Column, Heading, Text, Span}
+
 component Ethos {
   style section {
     padding: 3rem 0;

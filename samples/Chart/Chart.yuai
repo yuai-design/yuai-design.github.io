@@ -1,3 +1,5 @@
+use std.{Column, Heading, Text}
+
 source Telemetry {
   query history(pid: Int) : Any
 }
@@ -21,7 +23,7 @@ component History {
     {when history {
       Pending => <Text>"Loading..."</Text>
       Ready(rows) => {when target {
-        Target.pack == "garnet_charts" => <garnet_charts::TimeSeriesChart series={rows} unit="%" />
+        Target.pack == "garnet_charts" => <garnet_charts.TimeSeriesChart series={rows} unit="%" />
       }}
       Failed(err) => <Text>{err}</Text>
     }}

@@ -1,3 +1,5 @@
+use std.{Column, Heading, Text, Button}
+
 source Board {
   query summary() : String
   stream visitors() : Int

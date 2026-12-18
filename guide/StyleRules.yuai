@@ -1,3 +1,5 @@
+use std.*
+
 component StyleRules {
   render {
     <Reader>
@@ -22,7 +24,7 @@ component StyleRules {
       <Link href="../adaptation/">"Compare matching rules in styles and render →"</Link>
       <Heading>"Check a component’s style schema"</Heading>
       <Text>"Check portable style names against the selected profiles (padding, gap, border, color, background, font-family, font-weight, font-size, line-height, text-align, text-decoration, display, flex-direction, align-items, justify-content, overflow, width and height). Each target's "<Term>".port.yuai"</Term>" manifest defines exact "<Term>"style_type"</Term>" value grammars and reusable "<Term>"style_group"</Term>" blocks per component."</Text>
-      <Text>"Because schemas are scoped to real platform components and units, "<Term>"yuai check"</Term>" catches both property mismatches (E0105 — e.g. "<Term>"object-fit"</Term>" is valid on "<Term>"web::img"</Term>" and "<Term>"gpui::img"</Term>", not "<Term>"web::div"</Term>") and value mismatches (E0106 — e.g. "<Term>"border-style: dotted"</Term>" on "<Term>"gpui"</Term>", "<Term>"padding: 2rem"</Term>" on "<Term>"gtk4"</Term>" or "<Term>"android"</Term>", or "<Term>"opacity: 1.5"</Term>" against "<Term>"number(0..1)"</Term>")."</Text>
+      <Text>"Because schemas are scoped to real platform components and units, "<Term>"yuai check"</Term>" catches both property mismatches (E0105 — e.g. "<Term>"object-fit"</Term>" is valid on "<Term>"web.img"</Term>" and "<Term>"gpui.img"</Term>", not "<Term>"web.div"</Term>") and value mismatches (E0106 — e.g. "<Term>"border-style: dotted"</Term>" on "<Term>"gpui"</Term>", "<Term>"padding: 2rem"</Term>" on "<Term>"gtk4"</Term>" or "<Term>"android"</Term>", or "<Term>"opacity: 1.5"</Term>" against "<Term>"number(0..1)"</Term>")."</Text>
       <Text>"Manifests describe platform-specific vocabulary: CSS units and custom properties on Web; "<Term>"pt"</Term>" points, materials and window-material on SwiftUI (iOS/macOS); "<Term>"dp"</Term>"/"<Term>"sp"</Term>" modifiers and elevations on Compose (Android); GtkCssProvider properties on GTK4; Mica/Acrylic backdrops on WinUI 3; Taffy/GPUI flexbox and grid on GPUI; GPU surfaces on Garnet; and "<Term>"cells"</Term>"/"<Term>"%"</Term>" with box borders on Ratatui."</Text>
       <Heading>"Understand the web output"</Heading>
       <Text>"The HTML driver maps corner-radius to border-radius and uses scoped selectors and custom properties. Mobile ends at 639px, tablet spans 640–1023px and desktop begins at 1024px. Scheme, width, hover and coarse touch pointers can become media queries."</Text>

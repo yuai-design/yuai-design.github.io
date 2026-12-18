@@ -8,6 +8,110 @@
   "CodeSamples.tokens({\"name\":\"tasks\"})": [
     {
       "kind": "kw",
+      "text": "use"
+    },
+    {
+      "kind": "plain",
+      "text": " std.{"
+    },
+    {
+      "kind": "ty",
+      "text": "Column"
+    },
+    {
+      "kind": "plain",
+      "text": ", "
+    },
+    {
+      "kind": "ty",
+      "text": "Row"
+    },
+    {
+      "kind": "plain",
+      "text": ", "
+    },
+    {
+      "kind": "ty",
+      "text": "Heading"
+    },
+    {
+      "kind": "plain",
+      "text": ", "
+    },
+    {
+      "kind": "ty",
+      "text": "Text"
+    },
+    {
+      "kind": "plain",
+      "text": ", "
+    },
+    {
+      "kind": "ty",
+      "text": "Span"
+    },
+    {
+      "kind": "plain",
+      "text": ", "
+    },
+    {
+      "kind": "ty",
+      "text": "Button"
+    },
+    {
+      "kind": "plain",
+      "text": ", "
+    },
+    {
+      "kind": "ty",
+      "text": "Input"
+    },
+    {
+      "kind": "plain",
+      "text": ", "
+    },
+    {
+      "kind": "ty",
+      "text": "Select"
+    },
+    {
+      "kind": "plain",
+      "text": ", "
+    },
+    {
+      "kind": "ty",
+      "text": "Option"
+    },
+    {
+      "kind": "plain",
+      "text": ", "
+    },
+    {
+      "kind": "ty",
+      "text": "Checkbox"
+    },
+    {
+      "kind": "plain",
+      "text": ", "
+    },
+    {
+      "kind": "ty",
+      "text": "Toggle"
+    },
+    {
+      "kind": "plain",
+      "text": ", "
+    },
+    {
+      "kind": "ty",
+      "text": "Form"
+    },
+    {
+      "kind": "plain",
+      "text": "}\n\n"
+    },
+    {
+      "kind": "kw",
       "text": "type"
     },
     {
@@ -2742,7 +2846,63 @@
     },
     {
       "kind": "plain",
-      "text": " threejs::{"
+      "text": " std.{"
+    },
+    {
+      "kind": "ty",
+      "text": "Column"
+    },
+    {
+      "kind": "plain",
+      "text": ", "
+    },
+    {
+      "kind": "ty",
+      "text": "Row"
+    },
+    {
+      "kind": "plain",
+      "text": ", "
+    },
+    {
+      "kind": "ty",
+      "text": "Heading"
+    },
+    {
+      "kind": "plain",
+      "text": ", "
+    },
+    {
+      "kind": "ty",
+      "text": "Text"
+    },
+    {
+      "kind": "plain",
+      "text": ", "
+    },
+    {
+      "kind": "ty",
+      "text": "Span"
+    },
+    {
+      "kind": "plain",
+      "text": ", "
+    },
+    {
+      "kind": "ty",
+      "text": "Button"
+    },
+    {
+      "kind": "plain",
+      "text": "}\n"
+    },
+    {
+      "kind": "kw",
+      "text": "use"
+    },
+    {
+      "kind": "plain",
+      "text": " threejs.{"
     },
     {
       "kind": "ty",
@@ -4310,6 +4470,54 @@
     }
   ],
   "CodeSamples.tokens({\"name\":\"brew\"})": [
+    {
+      "kind": "kw",
+      "text": "use"
+    },
+    {
+      "kind": "plain",
+      "text": " std.{"
+    },
+    {
+      "kind": "ty",
+      "text": "Column"
+    },
+    {
+      "kind": "plain",
+      "text": ", "
+    },
+    {
+      "kind": "ty",
+      "text": "Row"
+    },
+    {
+      "kind": "plain",
+      "text": ", "
+    },
+    {
+      "kind": "ty",
+      "text": "Heading"
+    },
+    {
+      "kind": "plain",
+      "text": ", "
+    },
+    {
+      "kind": "ty",
+      "text": "Text"
+    },
+    {
+      "kind": "plain",
+      "text": ", "
+    },
+    {
+      "kind": "ty",
+      "text": "Button"
+    },
+    {
+      "kind": "plain",
+      "text": "}\n\n"
+    },
     {
       "kind": "kw",
       "text": "type"
@@ -6088,6 +6296,78 @@
     }
   ],
   "CodeSamples.tokens({\"name\":\"aloha\"})": [
+    {
+      "kind": "kw",
+      "text": "use"
+    },
+    {
+      "kind": "plain",
+      "text": " std.{"
+    },
+    {
+      "kind": "ty",
+      "text": "Column"
+    },
+    {
+      "kind": "plain",
+      "text": ", "
+    },
+    {
+      "kind": "ty",
+      "text": "Row"
+    },
+    {
+      "kind": "plain",
+      "text": ", "
+    },
+    {
+      "kind": "ty",
+      "text": "Heading"
+    },
+    {
+      "kind": "plain",
+      "text": ", "
+    },
+    {
+      "kind": "ty",
+      "text": "Text"
+    },
+    {
+      "kind": "plain",
+      "text": ", "
+    },
+    {
+      "kind": "ty",
+      "text": "Span"
+    },
+    {
+      "kind": "plain",
+      "text": ", "
+    },
+    {
+      "kind": "ty",
+      "text": "Button"
+    },
+    {
+      "kind": "plain",
+      "text": ", "
+    },
+    {
+      "kind": "ty",
+      "text": "Input"
+    },
+    {
+      "kind": "plain",
+      "text": ", "
+    },
+    {
+      "kind": "ty",
+      "text": "Form"
+    },
+    {
+      "kind": "plain",
+      "text": "}\n\n"
+    },
     {
       "kind": "kw",
       "text": "type"

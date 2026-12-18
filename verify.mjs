@@ -1,3 +1,4 @@
+import { BLANK_DEMO } from "./playground/blank.mjs";
 import { fileURLToPath } from "node:url";
 import { tmpdir } from "node:os";
 import { execFileSync } from "node:child_process";
@@ -218,12 +219,40 @@ export function verifySite() {
   const catalog = JSON.parse(read("site/data.json"));
   editor.initSync({ module: readFileSync("wasm-playground/yuai_bg.wasm") });
   const demos = JSON.parse(read("playground/demos.json"));
-  const extraPorts = read("playground/threejs.port.json");
+  const extraPorts = read("playground/ports.json");
   assert.deepEqual(demos.map(d => d.id), ["tasks", "visitors", "brew", "aloha"]);
-  for (const {id, file, source} of demos) {
+  for (const tag of ["std.Column::shell", "ios.NavigationStack::shell", "web.div::hero"]) {
+    const text = `<${tag}>`;
+    assert.deepEqual(JSON.parse(editor.tokenize_yuai_json(text)), [{ kind: "tag", text }]);
+  }
+  for (const [target, names, tag] of [
+    ["web", "{div, section}", "div"],
+    ["ios", "{NavigationStack, Section}", "NavigationStack"],
+    ["tui", "Table", "Table"],
+  ]) {
+    const source = `use ${target}.${names}\ncomponent Main { render { <${tag} /> } }`;
+    const check = JSON.parse(editor.check_source_json(source, JSON.stringify([target]), extraPorts));
+    assert(check.ok, source + JSON.stringify(check.diagnostics));
+    assert(editor.compile_source(source, extraPorts).length > 0, source);
+  }
+  for (const [name, qualified] of [["Button", "std.Button"], ["div", "web.div"]]) {
+    const source = `component Main { render { <${name} /> } }`;
+    const result = JSON.parse(editor.check_source_json(source, '["web"]', extraPorts));
+    assert(!result.ok && result.diagnostics.some(d => d.message.includes(qualified)), name);
+  }
+  for (const {id, file, source} of [...demos, BLANK_DEMO]) {
+    const check = JSON.parse(editor.check_source_json(source, '["web","ios","tui"]', extraPorts));
+    assert(check.ok, file + JSON.stringify(check.diagnostics));
+    assert.deepEqual(check.diagnostics, [], file);
+    const preview = new editor.YuaiVm(editor.compile_source(source, extraPorts));
+    try {
+      const html = preview.render_html();
+      assert(html.includes(id === "blank" ? "Aloha (0)" :
+        id === "visitors" ? 'data-ui="visitors"' : `data-demo="${id}"`), file);
+    } finally { preview.free(); }
+    if (id === "blank") continue;
     const full = read("samples/" + file.slice(0, -5) + "/" + file);
     assert.equal(source, full.trim());
-    assert(editor.compile_source(source, extraPorts).length > 0, file);
     const tokens = catalog[`CodeSamples.tokens(${JSON.stringify({name: id})})`];
     assert.equal(tokens.map(t => t.text).join("").trim(), source);
     assert.deepEqual(JSON.parse(editor.tokenize_yuai_json(full)), tokens, file + " compiler tokenizer mismatch");
@@ -254,6 +283,7 @@ export function verifySite() {
       }
     } finally { sample.free(); }
   }
+  console.log("Verified 5 Playground demos, target imports, qualified tag highlighting and missing import diagnostics");
   const snapshot = read("index.html").match(/id="yuai-snapshot"[^>]*>([^<]+)/)[1];
   const vm = YuaiVm.restore(bytes, Buffer.from(snapshot, "base64"));
   try {

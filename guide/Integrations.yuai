@@ -1,3 +1,5 @@
+use std.*
+
 component Integrations {
   style pair {
     gap: 0.4rem;

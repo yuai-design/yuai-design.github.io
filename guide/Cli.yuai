@@ -1,3 +1,5 @@
+use std.*
+
 component Cli {
   render {
     <Reader>
@@ -9,8 +11,8 @@ component Cli {
       <Text><Term>"yuai new notes --source ts --target web"</Term>" writes "<Term>"yuai.toml"</Term>", "<Term>"app/main.yuai"</Term>" and a README with SDK links. Use a new directory because existing files with these names can be overwritten. The default choices are Rust and web. The scaffold supplies a notes component and test. It leaves SDK installation and hosting to you."</Text>
       <Text>"Use "<Term>"yuai new --help"</Term>" for SDK names. For example, "<Term>"ratatui"</Term>" names a renderer and "<Term>"tui"</Term>" names its runtime port. Use port IDs when checking compatibility and in "<Term>"Target.port"</Term>" predicates."</Text>
       <Heading>"Project discovery"</Heading>
-      <Text>"A file build reads the entry directory and its descendants. In the entry file’s outer module, the compiler prefers the first Main or App, then the first component. Keep unrelated examples in separate directories. Nested directories form module paths such as travel::icons."</Text>
-      <Text>"Use a qualified name, import a group with use travel::{MapKey, Compass}, or import every member with use travel::*. A missing named import is an error. When checking a subset of targets, the compiler prunes inactive target branches."</Text>
+      <Text>"A file build reads the entry directory and its descendants. In the entry file’s outer module, the compiler prefers the first Main or App, then the first component. Keep unrelated examples in separate directories. Nested directories form module paths such as travel.icons."</Text>
+      <Text>"Use a qualified name, import a group with use travel.{MapKey, Compass}, or import every member with use travel.*. A missing named import is an error. When checking a subset of targets, the compiler prunes inactive target branches."</Text>
       <Text>"The compiler searches upward from the entry for yuai.toml. Paths are relative to that file. Top-level targets and ports accept arrays of quoted names and paths. A composed [targets.name] section declares a base path and an optional packs array. The section name is a check target alias. Verify configuration paths when a port is missing, because discovery can skip an unreadable or invalid configuration."</Text>
       <Text>"Pass repeated -p or --port-manifest arguments to compile and check for explicit definitions, base first. Use project configuration for complete bundles containing executable std adapters. The four built-in check profiles are web, ios, macos and tui."</Text>
       <Link href="../manifests/">"Copy a project configuration →"</Link>

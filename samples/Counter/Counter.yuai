@@ -1,3 +1,5 @@
+use std.{Column, Row, Text, Button}
+
 component Counter {
   signal count : Int = 0
 

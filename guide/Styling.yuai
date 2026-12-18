@@ -1,7 +1,10 @@
+use std.*
+
 component Styling {
   render {
     <Reader>
       <Text>"A sync button needs to show whether updates are enabled and fit the available space. Keep the interaction in one place and let the style respond to the live signal and device."</Text>
+      <Text>"Use a dot for a namespace and reserve "<Term>"::"</Term>" for applying styles. In "<Term>"<std.Column::shell>"</Term>", Column comes from std and shell is the style. The same rule gives "<Term>"<ios.NavigationStack::shell>"</Term>" and "<Term>"<web.div::hero>"</Term>". After "<Term>"use std.Row"</Term>", write "<Term>"<Row::bar>"</Term>"."</Text>
       <CodeWindow filename="Status.yuai" sample="status" />
       <Heading>"Bind a value"</Heading>
       <Text><Term>"::base::pill(live)"</Term>" layers a shared appearance and a parameterized style. Press the button to change live. The color and label update together. Try "<Term>"::pill(live, 18)"</Term>" to override the default size."</Text>

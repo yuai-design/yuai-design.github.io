@@ -1,3 +1,5 @@
+use std.Text
+
 port dashboard {
   form: desktop
   provides primitives { Text }
@@ -14,16 +16,16 @@ component Main {
   render {
     {when target {
       Target.port == "dashboard" =>
-        <dashboard::Meter percent={level} onChange={v => level = v} />
+        <dashboard.Meter percent={level} onChange={v => level = v} />
       _ => <Text>"#{level}%"</Text>
     }}
   }
 
   test "a native edit survives a switch to text" {
     render target dashboard
-    expect <dashboard::Meter percent={75} />
-    send change(90) <dashboard::Meter />
-    expect <dashboard::Meter percent={90} />
+    expect <dashboard.Meter percent={75} />
+    send change(90) <dashboard.Meter />
+    expect <dashboard.Meter percent={90} />
     send target(web)
     expect "90%"
   }

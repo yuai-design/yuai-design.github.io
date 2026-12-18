@@ -1,3 +1,5 @@
+use std.*
+
 component Bridge {
   render {
     <Reader>

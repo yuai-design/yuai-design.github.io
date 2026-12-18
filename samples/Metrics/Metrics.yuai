@@ -1,3 +1,5 @@
+use std.{Column, Text, VirtualList}
+
 source Telemetry {
   stream cpu() : Int
   stream fibers() : Any

@@ -1,3 +1,5 @@
+use std.*
+
 component Inputs {
   render {
     <Reader>
@@ -6,7 +8,7 @@ component Inputs {
       <Heading>"Match the event to the control"</Heading>
       <Text>"For "<Term>"Input"</Term>", "<Term>"bind={draft}"</Term>" expands to "<Term>"value={draft}"</Term>" and "<Term>"onInput={v => draft = v}"</Term>". A "<Term>"Select"</Term>" also reads "<Term>"value"</Term>" and writes the selected value on "<Term>"change"</Term>"."</Text>
       <Text><Term>"Checkbox"</Term>" and "<Term>"Toggle"</Term>" read "<Term>"checked"</Term>". Their change handlers expect a Boolean. The renderer needs to forward the checked flag, since the string "<Term>"\"false\""</Term>" would still be a nonempty string."</Text>
-      <Text>"The compiler accepts a single identifier inside the braces. Use explicit properties and handlers for conversions, validation or a custom component. For multiline input, use "<Term>"<Textarea bind={draft} />"</Term>". It uses the same value and input pair as Input. Check multiline editing on each renderer."</Text>
+      <Text>"The compiler accepts a single identifier inside the braces. Use explicit properties and handlers for conversions, validation or a custom component. For multiline input, use "<Term>"<std.Textarea bind={draft} />"</Term>". It uses the same value and input pair as Input. Check multiline editing on each renderer."</Text>
       <Heading>"Test the whole edit"</Heading>
       <Text>"Run "<Term>"yuai test ./FormFields.yuai"</Term>". The test sends one text edit and three changes, then checks the summary. The CLI dev preview forwards click and input. Use this test or a renderer that also forwards change for the other three controls."</Text>
       <Link href="../reactivity/">"Review writable and derived signals →"</Link>

@@ -1,3 +1,5 @@
+use std.{Row, Link}
+
 component Navbar {
   style nav {
     align-items: center;

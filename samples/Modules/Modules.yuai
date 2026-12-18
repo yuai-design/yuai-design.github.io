@@ -1,18 +1,19 @@
-use travel::{MapKey, Compass}
-use notes::Caption
+use std.Column
+use travel.{MapKey, Compass}
+use notes.Caption
 
 module travel {
   component MapKey {
-    render { <Text>"Trail map"</Text> }
+    render { <std.Text>"Trail map"</std.Text> }
   }
   component Compass {
-    render { <Text>"North up"</Text> }
+    render { <std.Text>"North up"</std.Text> }
   }
 }
 
 module notes {
   component Caption {
-    render { <Text>"Updated today"</Text> }
+    render { <std.Text>"Updated today"</std.Text> }
   }
 }
 
@@ -22,7 +23,7 @@ component Main {
       <MapKey />
       <Compass />
       <Caption />
-      <travel::Compass />
+      <travel.Compass />
     </Column>
   }
 }

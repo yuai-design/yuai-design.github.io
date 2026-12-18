@@ -1,3 +1,5 @@
+use std.Button
+
 component Main {
   signal urgent = false
 

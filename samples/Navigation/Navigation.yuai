@@ -1,3 +1,5 @@
+use std.{Column, Text, Button}
+
 component Main {
   render {
     <Column>

@@ -1,3 +1,5 @@
+use std.{Column, Text, Button, Input, Form}
+
 module Notes {
   signal saved = "Pack fins & mask"
   fun keep(text: String) { saved = text }
@@ -16,20 +18,20 @@ module ui {
     }
 
     render {
-      <Column::box(open)>
-        <Row>
-          <Heading>{title}</Heading>
-          <Button onClick={open = !open}>
+      <std.Column::box(open)>
+        <std.Row>
+          <std.Heading>{title}</std.Heading>
+          <std.Button onClick={open = !open}>
             {open ? "Hide" : openLabel}
-          </Button>
-        </Row>
+          </std.Button>
+        </std.Row>
         {if open { <slot /> }}
-      </Column>
+      </std.Column>
     }
   }
 }
 
-use ui::Sheet
+use ui.Sheet
 
 component Notebook {
   signal note : String = "Pack fins & mask"

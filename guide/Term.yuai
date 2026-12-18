@@ -1,3 +1,5 @@
+use std.*
+
 component Term {
   style inline {
     font-family: ui-monospace, SFMono-Regular, monospace;

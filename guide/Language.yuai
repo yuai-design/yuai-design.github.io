@@ -1,7 +1,10 @@
+use std.*
+
 component Language {
   render {
     <Reader>
       <Text>"A search field can show a hint, a result or a count. Use a branch to choose which elements appear and an expression to choose the words inside one element."</Text>
+      <Text>"A component name must resolve in the current scope. Local declarations are in scope. For other components, qualify the name or import it. If the compiler reports an undefined Button, write "<Term>"<std.Button>"</Term>" or add "<Term>"use std.Button"</Term>". For an HTML div, use "<Term>"<web.div>"</Term>" or "<Term>"use web.div"</Term>"."</Text>
       <CodeWindow filename="Filter.yuai" sample="filter" />
       <Text>"The search field updates "<Term>"filter"</Term>" on every edit. Try each branch by changing the text."</Text>
       <Link href="../inputs/">"See how bind connects the field to filter →"</Link>

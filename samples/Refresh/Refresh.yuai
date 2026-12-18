@@ -1,3 +1,5 @@
+use std.Button
+
 source Inbox {
   command refresh(): Result(Int, String)
 }

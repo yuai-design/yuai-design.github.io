@@ -1,4 +1,5 @@
-use threejs::{Scene, AmbientLight, DirectionalLight, Sphere, Anchor}
+use std.{Column, Row, Heading, Text, Span, Button}
+use threejs.{Scene, AmbientLight, DirectionalLight, Sphere, Anchor}
 
 type Visitor {
   id: ID, avatar: String, lat: Float, lon: Float

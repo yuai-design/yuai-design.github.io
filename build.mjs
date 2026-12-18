@@ -104,6 +104,20 @@ const playgroundDemos = demoFiles.map(name => ({
 }));
 mkdirSync("playground", { recursive: true });
 writeFileSync("playground/demos.json", JSON.stringify(playgroundDemos, null, 2));
+// The compiler resolves target imports from port definitions. Keep executable
+// std adapters out of the editor so they cannot shadow portable primitives.
+const editorPorts = [JSON.parse(read("playground/threejs.port.json"))];
+for (const [name, dir] of [
+  ["web", process.env.YUAI_TARGET_WEB || "../yuai-target-web"],
+  ["ios", "../yuai-target-swiftui"],
+  ["tui", "../yuai-target-ratatui"],
+]) {
+  const { ports } = JSON.parse(read(join(dir, name + ".port.json")));
+  const port = ports.find(port => port.name === name);
+  if (!port) throw Error("Missing Playground port " + name);
+  editorPorts.push(port);
+}
+writeFileSync("playground/ports.json", JSON.stringify(editorPorts) + "\n");
 fingerprint("playground/three-pack.mjs");
 fingerprint("playground/runtime.mjs");
 fingerprint("playground/playground.mjs");

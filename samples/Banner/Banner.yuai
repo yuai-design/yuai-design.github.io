@@ -1,16 +1,18 @@
+use std.Text
+
 component Notice {
   render {
     {when target {
-      Target.pack == "adwaita" => <adwaita::Banner title="Syncing" />
+      Target.pack == "adwaita" => <adwaita.Banner title="Syncing" />
       _ => <Text>"Syncing"</Text>
     }}
   }
 
   test "keep the message without the pack" {
     render target gtk4 packs [adwaita]
-    expect <adwaita::Banner title="Syncing" />
+    expect <adwaita.Banner title="Syncing" />
     send target(gtk4)
-    expect_not <adwaita::Banner />
+    expect_not <adwaita.Banner />
     expect <Text>"Syncing"</Text>
   }
 }

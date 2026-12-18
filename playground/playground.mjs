@@ -6,32 +6,7 @@ import initWasm, {
   tokenize_yuai_json,
 } from "../wasm-playground/yuai.js?v=ac59ad66";
 import { mountDemo } from "./runtime.mjs?v=4f6450f3";
-
-const BLANK_DEMO = {
-  id: "blank",
-  file: "Counter.yuai",
-  label: "Blank Starter",
-  source: `component Main {
-  signal count = 0
-  signal label = "Aloha"
-
-  style card {
-    padding: 16px;
-    gap: 12px;
-  }
-
-  render {
-    <Column::card>
-      <Heading>"#{label} (#{count})"</Heading>
-      <Input bind={label} placeholder="Greeting..." />
-      <Row>
-        <Button onClick={count = count + 1}>"Increment"</Button>
-        <Button onClick={count = 0}>"Reset"</Button>
-      </Row>
-    </Column>
-  }
-}`,
-};
+import { BLANK_DEMO } from "./blank.mjs?v=6caab5be";
 
 function escapeHtml(s) {
   return s
@@ -111,7 +86,7 @@ async function main() {
 
   let demos = [BLANK_DEMO];
   try {
-    const res = await fetch("./demos.json?v=059298b3");
+    const res = await fetch("./demos.json?v=4c8c13b0");
     if (res.ok) {
       demos = [...(await res.json()), BLANK_DEMO];
     }
@@ -130,8 +105,8 @@ async function main() {
   let session;
   let lastDiagnostics = [];
 
-  await initWasm({ module_or_path: "../wasm-playground/yuai_bg.wasm?v=9ffeb09e" });
-  const extraPortsJson = await fetch("./threejs.port.json?v=7d6ac683").then((r) => (r.ok ? r.text() : "")).catch(() => "");
+  await initWasm({ module_or_path: "../wasm-playground/yuai_bg.wasm?v=c4cc081d" });
+  const extraPortsJson = await fetch("./ports.json?v=457c078f").then((r) => (r.ok ? r.text() : "")).catch(() => "");
 
   function updateGutter(code, diagnostics) {
     const lines = code.split("\n").length;

@@ -1,11 +1,15 @@
+use std.{Heading, Text, Button, Divider}
+
 component AppShell {
   property title: String
   render {
     {when target {
-      Target.port == "ios" => <ios::NavigationStack title={title}>
+      Target.port == "ios" => <ios.NavigationStack title={title}>
         <slot />
-      </ios::NavigationStack>
-      _ => <Column><Heading>{title}</Heading><slot /></Column>
+      </ios.NavigationStack>
+      Target.port == "android" => <android.Column><Heading>{title}</Heading><slot /></android.Column>
+      Target.port == "web" => <web.div><Heading>{title}</Heading><slot /></web.div>
+      _ => <std.Column><Heading>{title}</Heading><slot /></std.Column>
     }}
   }
 }
@@ -13,9 +17,11 @@ component AppShell {
 component Card {
   render {
     {when target {
-      Target.pack == "material3" => <material3::Card><slot /></material3::Card>
-      Target.port == "ios" => <ios::VStack alignment="leading"><slot /></ios::VStack>
-      _ => <Column><slot /></Column>
+      Target.pack == "material3" => <material3.Card><slot /></material3.Card>
+      Target.port == "ios" => <ios.VStack alignment="leading"><slot /></ios.VStack>
+      Target.port == "android" => <android.Column><slot /></android.Column>
+      Target.port == "web" => <web.div><slot /></web.div>
+      _ => <std.Column><slot /></std.Column>
     }}
   }
 }
@@ -25,8 +31,8 @@ component ActionButton {
   event activate()
   render {
     {when target {
-      Target.port == "ios" => <ios::Button title={label} onAction={emit activate()} />
-      Target.pack == "material3" => <material3::Button label={label} onClick={emit activate()} />
+      Target.port == "ios" => <ios.Button title={label} onAction={emit activate()} />
+      Target.pack == "material3" => <material3.Button label={label} onClick={emit activate()} />
       _ => <Button onClick={emit activate()}>{label}</Button>
     }}
   }
@@ -52,15 +58,15 @@ component Main {
     send click() <Button />
     expect "Assigned to me"
     send target(ios)
-    expect <ios::Button title="Release" />
-    send action() <ios::Button />
+    expect <ios.Button title="Release" />
+    send action() <ios.Button />
     expect "Unassigned"
   }
 
   test "assign from a Material card" {
     render target android packs [material3]
-    expect <material3::Card />
-    send click() <material3::Button />
+    expect <material3.Card />
+    send click() <material3.Button />
     expect "Assigned to me"
   }
 }

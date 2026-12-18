@@ -1,4 +1,5 @@
-use syntax::Token
+use std.*
+use syntax.Token
 
 component CodeWindow {
   property filename : String

@@ -1,3 +1,5 @@
+use std.{Column, Heading, Text}
+
 type Forecast {
   island: String
   tempC: Float

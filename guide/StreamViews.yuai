@@ -1,3 +1,5 @@
+use std.*
+
 component StreamViews {
   render {
     <Reader>

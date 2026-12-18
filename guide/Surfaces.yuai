@@ -1,24 +1,27 @@
+use std.*
+
 component Surfaces {
   render {
     <Reader>
       <Text>"You can name a native control anywhere you can name a portable one. The prefix tells the compiler which manifest to check. A strict 1-to-1 driver maps that name to the corresponding native component and preserves its defaults. The driver adds no hidden styles, margins or chrome. A native control can still supply its own padding or title bar."</Text>
-      <Text>"Use ios::* and macos::* for SwiftUI, android::* for Compose and material3::* for its optional Material library. Desktop choices include gtk4::* with adwaita::*, winui::* and gpui::*. Use web::* for HTML, tui::* for terminal widgets and garnet::* for scene controls. Each namespace exposes the toolkit declared by its manifest. A pack must also be active in the host."</Text>
+      <Text>"Use ios.* and macos.* for SwiftUI, android.* for Compose and material3.* for its optional Material library. Desktop choices include gtk4.* with adwaita.*, winui.* and gpui.*. Use web.* for HTML, tui.* for terminal widgets and garnet.* for scene controls. Each namespace exposes the toolkit declared by its manifest. A pack must also be active in the host."</Text>
+      <Text>"Choosing a target does not import its components. Write "<Term>"<ios.NavigationStack>"</Term>" or add "<Term>"use ios.{NavigationStack, Section}"</Term>" to use the short names. The same applies to lowercase HTML tags with "<Term>"use web.{div, section}"</Term>" and to packs with "<Term>"use threejs.*"</Term>". An import makes names available in source. The host still needs to activate the pack."</Text>
       <Heading>"Contain the differences"</Heading>
       <Text>"Start at Main below. It owns assignment state and asks for a title, a card and an action. It never reads Target. AppShell chooses navigation, Card chooses a container, and ActionButton translates native events into activate. Only those three implementations know which controls are available."</Text>
       <CodeWindow filename="Issue.yuai" sample="issue" />
       <Text>"The caller supplies the content through "<Term>"<slot />"</Term>". Its expressions still read Main’s signals. The caller’s "<Term>"<Card::layout>"</Term>" forwards padding to the root selected inside when target. There is no extra layout box. To change Android’s card, edit just that branch. To add a second action, reuse ActionButton in Main."</Text>
       <Heading>"Check the native branches"</Heading>
-      <Text>"Use the two files in samples/Issue in the website checkout. Clone yuai-target-swiftui and yuai-target-compose beside that checkout, or adjust these relative paths. The web fallback uses built-in controls."</Text>
+      <Text>"Use the two files in samples/Issue in the website checkout. Clone yuai-target-swiftui and yuai-target-compose beside that checkout, or adjust these relative paths. The web branch uses web.div and the Android branch uses android.Column when Material is unavailable."</Text>
       <Link href="https://github.com/yuai-design/yuai-design.github.io/tree/main/samples/Issue">"Get the checked Issue project ↗"</Link>
       <CodeWindow filename="yuai.toml" sample="issue.toml" />
-      <Text>"From that directory run "<Term>"yuai check Issue.yuai --targets web,ios,android"</Term>" and "<Term>"yuai test Issue.yuai"</Term>". The first test changes the target after assignment and releases the issue through a SwiftUI action. The second activates the Material pack explicitly. A host that omits the pack falls back to the portable controls."</Text>
+      <Text>"From that directory run "<Term>"yuai check Issue.yuai --targets web,ios,android"</Term>" and "<Term>"yuai test Issue.yuai"</Term>". The first test changes the target after assignment and releases the issue through a SwiftUI action. The second activates the Material pack explicitly. A host that omits the pack uses the base layout and standard button."</Text>
       <Link href="../style-rules/">"Separate control behavior from appearance →"</Link>
       <Text>"A button can adapt through styling. A chart may require a library the device does not have. Decide which controls the screen can assume and which need an alternative."</Text>
       <Heading>"Start with a primitive"</Heading>
-      <Text>"Text, Column and Button are built into the language. A driver decides how to draw them. Use these for the parts of the screen that should remain available everywhere."</Text>
+      <Text>"Import "<Term>"use std.{Text, Column, Button}"</Term>" to use these portable controls by their short names. A driver decides how to draw them. Use these for the parts of the screen that should remain available everywhere."</Text>
       <Heading>"Choose an adapter or a native control"</Heading>
-      <Text>"For a map illustration, try "<Term>"std::Image"</Term>". Load the target manifests in yuai.toml and check the properties they expose. Each target supplies its own adapter body."</Text>
-      <Text>"For a browser-specific attribute, use "<Term>"<web::img src=\"map.png\" />"</Term>" inside a "<Term>"Target.port == \"web\""</Term>" branch. The manifest defines the native properties and events. Supply a text alternative for other ports."</Text>
+      <Text>"For a map illustration, try "<Term>"std.Image"</Term>". Load the target manifests in yuai.toml and check the properties they expose. Each target supplies its own adapter body."</Text>
+      <Text>"For a browser-specific attribute, use "<Term>"<web.img src=\"map.png\" />"</Term>" inside a "<Term>"Target.port == \"web\""</Term>" branch. The manifest defines the native properties and events. Supply a text alternative for other ports."</Text>
       <Heading>"Request a chart only when available"</Heading>
       <CodeWindow filename="Chart.yuai" sample="chart" />
       <Text>"The "<Term>"Target.pack == \"garnet_charts\""</Term>" branch mounts History only when garnet_charts is active. Keeping the query signal in History avoids an unnecessary subscription on other targets. The inner guard tells the compiler where the native chart is available. A host without the pack still shows CPU usage and the fallback. The driver must implement TimeSeriesChart and agree with the provider on how to interpret series."</Text>

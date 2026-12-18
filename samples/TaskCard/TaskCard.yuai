@@ -1,3 +1,5 @@
+use std.{Column, Text, Button}
+
 component TaskCard {
   property id: Int
   event finish(id: Int)

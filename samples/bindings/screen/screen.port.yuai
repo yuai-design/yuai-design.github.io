@@ -22,8 +22,8 @@ module std {
     property alt: String = ""
     render {
       {when target {
-        Target.port == "screen" => <screen::Picture uri={src} label={alt} />
-        _ => <Text>{alt}</Text>
+        Target.port == "screen" => <screen.Picture uri={src} label={alt} />
+        _ => <std.Text>{alt}</std.Text>
       }}
     }
   }

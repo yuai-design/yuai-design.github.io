@@ -1,3 +1,5 @@
+use std.{Column, Text, Button}
+
 component Task {
   signal done = false
   signal action => done ? "Reopen" : "Finish"

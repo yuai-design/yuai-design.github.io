@@ -1,3 +1,5 @@
+use std.Button
+
 component Reading {
   property active: Bool = true
   property secs: Int = 5

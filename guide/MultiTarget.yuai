@@ -1,3 +1,5 @@
+use std.*
+
 component MultiTarget {
   render {
     <Reader>
@@ -7,7 +9,7 @@ component MultiTarget {
       <Link href="../surfaces/">"Build AppShell, Card and ActionButton with slots and events →"</Link>
       <Heading>"Trace a real issue from list to detail"</Heading>
       <Text>"The Linear-style showcase compiles one main.ybc for the web, iOS with SwiftUI and Android with Jetpack Compose. Open Main and follow search, statusFilter and urgentOnly into Tracker.issues. The query stays the same as the surrounding navigation changes."</Text>
-      <Text>"Look for ios::NavigationStack and the optional material3::TopAppBar. Then follow selectedId into the detail panel. IssueDetail owns the actions for changing status and posting comments. Adding a filter to the shared query does not require three screens."</Text>
+      <Text>"Look for ios.NavigationStack and the optional material3.TopAppBar. Then follow selectedId into the detail panel. IssueDetail owns the actions for changing status and posting comments. Adding a filter to the shared query does not require three screens."</Text>
       <Link href="https://github.com/yuai-design/yuai-showcase/blob/main/linear/app/main.yuai">"Read the Linear-style tracker source ↗"</Link>
       <Text>"From yuai-showcase/linear, with the SwiftUI and Compose repositories alongside yuai-showcase, run "<Term>"yuai check app/main.yuai --targets web,ios,android"</Term>", then "<Term>"yuai test app/main.yuai"</Term>" and "<Term>"yuai compile app/main.yuai -o dist"</Term>". Each host loads dist/main.ybc and supplies the Tracker operations."</Text>
       <Link href="https://github.com/yuai-design/yuai-showcase/tree/main/linear">"Open the web, iOS and Android host instructions ↗"</Link>

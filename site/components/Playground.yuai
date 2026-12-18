@@ -1,5 +1,6 @@
+use std.{Box, Column, Row, Span, Code, Link, Button}
 use CodeSamples
-use syntax::Token
+use syntax.Token
 component Playground {
   signal activeTab : String = "tasks"
 

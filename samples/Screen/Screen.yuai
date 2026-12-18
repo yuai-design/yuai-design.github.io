@@ -1,12 +1,14 @@
+use std.{Column, Text}
+
 component Main {
   render {
     <Column>
       {when target {
-        Target.port == "screen" => <std::Image src="dock.png" alt="Dock" />
+        Target.port == "screen" => <std.Image src="dock.png" alt="Dock" />
         _ => <Text>"Dock"</Text>
       }}
       {when target {
-        Target.pack == "meters" => <meters::Gauge value={0.75} />
+        Target.pack == "meters" => <meters.Gauge value={0.75} />
         _ => <Text>"75%"</Text>
       }}
     </Column>
@@ -14,15 +16,15 @@ component Main {
 }
 
 test "the standard image delegates to the screen library" {
-  render <std::Image src="dock.png" alt="Dock" /> target screen
-  expect <screen::Picture uri="dock.png" label="Dock" />
+  render <std.Image src="dock.png" alt="Dock" /> target screen
+  expect <screen.Picture uri="dock.png" label="Dock" />
 }
 
 test "switch the optional gauge on" {
   render <Main /> target screen
   expect "75%"
-  expect_not <meters::Gauge />
+  expect_not <meters.Gauge />
   send target(screen, packs: [meters])
-  expect <meters::Gauge value={0.75} />
+  expect <meters.Gauge value={0.75} />
   expect_not "75%"
 }

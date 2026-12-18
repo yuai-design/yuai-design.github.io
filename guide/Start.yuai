@@ -1,3 +1,5 @@
+use std.*
+
 component Start {
   render {
     <Reader>
@@ -12,6 +14,7 @@ component Start {
       <CodeWindow filename="Terminal" sample="install" />
       <Heading>"Write your first component"</Heading>
       <Text>"In an empty directory, save this as Task.yuai. The compiler reads the other Yuai files in the directory and its subdirectories too, so keep unrelated examples in separate folders."</Text>
+      <Text>"No components are imported automatically. The first line brings Column, Text and Button into scope from the standard library. You can also write "<Term>"<std.Button>"</Term>" directly without an import."</Text>
       <CodeWindow filename="Task.yuai" sample="task" />
       <Text>"Find the button in "<Term>"render { ... }"</Term>". Its click handler flips "<Term>"done"</Term>". Follow that name back to the label and the style to see what will change."</Text>
       <Link href="./reactivity/">"Learn how signals connect a click to the view →"</Link>
