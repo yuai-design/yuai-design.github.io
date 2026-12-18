@@ -108,7 +108,7 @@ li p + p { margin-top: .45rem; }
   content: "";
   width: 1.3em;
   height: 1.3em;
-  background: url(mark.svg?v=24e7f2b9) center/contain no-repeat;
+  background: url(mark.svg?v=67783a33) center/contain no-repeat;
 }
 .y-Hero-banner {
   background: var(--island) right center/53% auto no-repeat;

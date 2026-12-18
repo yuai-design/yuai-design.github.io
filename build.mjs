@@ -54,8 +54,10 @@ function build(input, output, data, title, description, hydrate = false) {
 
   const path = output + "/index.html";
   const stylesheet = relative(output, "theme.css");
+  const iconSvg = relative(output, "mark.svg");
+  const iconPng = relative(output, "logo.png");
   const html = read(path).replace('href="./app.css"',
-    `href="${stylesheet}?v=${hash("theme.css")}" />\n  <link rel="stylesheet" href="./app.css?v=${hash(output + "/app.css")}"`);
+    `href="${stylesheet}?v=${hash("theme.css")}" />\n  <link rel="icon" type="image/svg+xml" href="${iconSvg}?v=${hash("mark.svg")}" />\n  <link rel="apple-touch-icon" href="${iconPng}?v=${hash("logo.png")}" />\n  <link rel="stylesheet" href="./app.css?v=${hash(output + "/app.css")}"`);
   writeFileSync(path, hydrate ? html.replace("</head>",
     `<link rel="stylesheet" href="./playground/demos.css?v=${hash("playground/demos.css")}" /></head>`).replace('src="./hydrate.mjs"',
     `src="./hydrate.mjs?v=${hash("hydrate.mjs")}&amp;bundle=${hash("app.ybc")}&amp;data=${hash(data)}&amp;wasm=${hash("wasm/yuai_bg.wasm")}"`) : enhanceDocs(html, output));
