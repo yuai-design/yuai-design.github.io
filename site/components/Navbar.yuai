@@ -39,7 +39,7 @@ component Navbar {
         <Link href="#live-demo">"Playground"</Link>
         <Link href="#why">"Why Yuai"</Link>
         <Link::docs href="./docs/">"Docs"</Link>
-        <Link::github href="https://github.com/yuai-design">"GitHub ↗"</Link>
+        <Link::github href="https://github.com/yuai-design/yuai">"GitHub ↗"</Link>
       </Row>
     </Row>
   }
