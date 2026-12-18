@@ -1,4 +1,4 @@
-use std.{Column, Text, Button, Input, Form}
+use generic.{Column, Text, Button, Input, Form}
 
 module Notes {
   signal saved = "Pack fins & mask"
@@ -18,15 +18,15 @@ module ui {
     }
 
     render {
-      <std.Column::box(open)>
-        <std.Row>
-          <std.Heading>{title}</std.Heading>
-          <std.Button onClick={open = !open}>
+      <generic.Column::box(open)>
+        <generic.Row>
+          <generic.Heading>{title}</generic.Heading>
+          <generic.Button onClick={open = !open}>
             {open ? "Hide" : openLabel}
-          </std.Button>
-        </std.Row>
+          </generic.Button>
+        </generic.Row>
         {if open { <slot /> }}
-      </std.Column>
+      </generic.Column>
     }
   }
 }

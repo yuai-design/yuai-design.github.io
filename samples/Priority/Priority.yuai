@@ -1,4 +1,4 @@
-use std.Button
+use generic.Button
 
 component Main {
   signal urgent = false

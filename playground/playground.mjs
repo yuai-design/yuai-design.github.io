@@ -6,7 +6,7 @@ import initWasm, {
   tokenize_yuai_json,
 } from "../wasm-playground/yuai.js?v=ac59ad66";
 import { mountDemo } from "./runtime.mjs?v=4f6450f3";
-import { BLANK_DEMO } from "./blank.mjs?v=6caab5be";
+import { BLANK_DEMO } from "./blank.mjs?v=50c71cf7";
 
 function escapeHtml(s) {
   return s
@@ -86,7 +86,7 @@ async function main() {
 
   let demos = [BLANK_DEMO];
   try {
-    const res = await fetch("./demos.json?v=4c8c13b0");
+    const res = await fetch("./demos.json?v=0f289780");
     if (res.ok) {
       demos = [...(await res.json()), BLANK_DEMO];
     }
@@ -105,7 +105,7 @@ async function main() {
   let session;
   let lastDiagnostics = [];
 
-  await initWasm({ module_or_path: "../wasm-playground/yuai_bg.wasm?v=c4cc081d" });
+  await initWasm({ module_or_path: "../wasm-playground/yuai_bg.wasm?v=990e308f" });
   const extraPortsJson = await fetch("./ports.json?v=457c078f").then((r) => (r.ok ? r.text() : "")).catch(() => "");
 
   function updateGutter(code, diagnostics) {

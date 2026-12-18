@@ -1,4 +1,4 @@
-use std.{Column, Text, Button, Input}
+use generic.{Column, Text, Button, Input}
 
 component Filter {
   signal filter : String = ""

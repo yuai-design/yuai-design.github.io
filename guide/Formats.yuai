@@ -1,4 +1,4 @@
-use std.*
+use generic.*
 
 component Formats {
   render {
@@ -11,7 +11,7 @@ component Formats {
       <Text>"The maintainer build includes a separate utility. "<Term>"yuai-internal to-json SharedTask.ybc -o task.json"</Term>" exports the full structured bundle. Use the compiled input when you want exactly the program that shipped. Source export compiles the entry directory recursively. Lossless describes the compiled representation. Formatting and comments from the source are not reconstructed."</Text>
       <Text>"Rust can decode Bundle::from_json or Bundle::from_bytes and serialize with to_json_pretty or to_bytes. The C and Wasm initializers consume binary bundle bytes. Check the version and pin compatible runtime and compiler revisions before deployment."</Text>
       <Heading>"Exchange a target"</Heading>
-      <Text>"Our .port.json and .pack.json companions are complete bundles. They retain executable adapters. For a schema-only consumer use "<Term>"yuai-internal to-json screen/screen.port.yuai --port-only"</Term>". It selects the first port or pack definition. Keep a full export for use with std."</Text>
+      <Text>"Our .port.json and .pack.json companions are complete bundles. They retain executable adapters. For a schema-only consumer use "<Term>"yuai-internal to-json screen/screen.port.yuai --port-only"</Term>". It selects the first port or pack definition. Keep a full export to use the generic adapters."</Text>
       <Heading>"Exchange a contract"</Heading>
       <Text><Term>"yuai spec SharedTask.ybc"</Term>" projects Contract Spec v2 for binding generators. The static builder names this app.spec.json. Its version is independent of the bundle version."</Text>
       <Heading>"Move state"</Heading>

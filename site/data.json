@@ -12,7 +12,7 @@
     },
     {
       "kind": "plain",
-      "text": " std.{"
+      "text": " generic.{"
     },
     {
       "kind": "ty",
@@ -2846,7 +2846,7 @@
     },
     {
       "kind": "plain",
-      "text": " std.{"
+      "text": " generic.{"
     },
     {
       "kind": "ty",
@@ -4476,7 +4476,7 @@
     },
     {
       "kind": "plain",
-      "text": " std.{"
+      "text": " generic.{"
     },
     {
       "kind": "ty",
@@ -6302,7 +6302,7 @@
     },
     {
       "kind": "plain",
-      "text": " std.{"
+      "text": " generic.{"
     },
     {
       "kind": "ty",

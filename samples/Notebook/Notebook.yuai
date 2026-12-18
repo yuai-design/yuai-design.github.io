@@ -1,4 +1,4 @@
-use std.{Column, Heading, Text, Button, Input, Form}
+use generic.{Column, Heading, Text, Button, Input, Form}
 
 component Sheet {
   property title : String

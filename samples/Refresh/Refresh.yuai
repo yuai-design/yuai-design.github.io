@@ -1,4 +1,4 @@
-use std.Button
+use generic.Button
 
 source Inbox {
   command refresh(): Result(Int, String)

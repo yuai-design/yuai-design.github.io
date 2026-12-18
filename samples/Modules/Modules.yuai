@@ -1,19 +1,19 @@
-use std.Column
+use generic.Column
 use travel.{MapKey, Compass}
 use notes.Caption
 
 module travel {
   component MapKey {
-    render { <std.Text>"Trail map"</std.Text> }
+    render { <generic.Text>"Trail map"</generic.Text> }
   }
   component Compass {
-    render { <std.Text>"North up"</std.Text> }
+    render { <generic.Text>"North up"</generic.Text> }
   }
 }
 
 module notes {
   component Caption {
-    render { <std.Text>"Updated today"</std.Text> }
+    render { <generic.Text>"Updated today"</generic.Text> }
   }
 }
 

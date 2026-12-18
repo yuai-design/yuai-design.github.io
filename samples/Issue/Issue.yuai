@@ -1,4 +1,4 @@
-use std.{Heading, Text, Button, Divider}
+use generic.{Heading, Text, Button, Divider}
 
 component AppShell {
   property title: String
@@ -9,7 +9,7 @@ component AppShell {
       </ios.NavigationStack>
       Target.port == "android" => <android.Column><Heading>{title}</Heading><slot /></android.Column>
       Target.port == "web" => <web.div><Heading>{title}</Heading><slot /></web.div>
-      _ => <std.Column><Heading>{title}</Heading><slot /></std.Column>
+      _ => <generic.Column><Heading>{title}</Heading><slot /></generic.Column>
     }}
   }
 }
@@ -21,7 +21,7 @@ component Card {
       Target.port == "ios" => <ios.VStack alignment="leading"><slot /></ios.VStack>
       Target.port == "android" => <android.Column><slot /></android.Column>
       Target.port == "web" => <web.div><slot /></web.div>
-      _ => <std.Column><slot /></std.Column>
+      _ => <generic.Column><slot /></generic.Column>
     }}
   }
 }

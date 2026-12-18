@@ -18,7 +18,7 @@ export const tracks = {
     ["Streams", "streams", "Streams", "Share subscriptions and accumulate incremental data."],
     ["Styling", "styling", "Styles and themes", "Layer styles, pass parameters and reuse theme tokens."],
     ["Adaptation", "adaptation", "Target adaptation", "Adjust a layout to the device, window and input capabilities."],
-    ["Surfaces", "surfaces", "Native surfaces", "Choose primitives, standard adapters, native bindings and packs."],
+    ["Surfaces", "surfaces", "Native surfaces", "Choose primitives, generic adapters, native bindings and packs."],
     ["Testing", "testing", "Testing", "Test one component through its props, slots, events and source requests."],
   ],
   Integrate: [
@@ -38,7 +38,7 @@ export const tracks = {
     ["Binding", "binding", "Build a source binding", "Implement an event loop and resolve host effects."],
     ["Plugin", "codegen", "Write a generator", "Generate code from Contract Spec v2 over stdin and stdout."],
     ["Target", "target", "Build a renderer", "Apply patches, preserve identity and map controls."],
-    ["Manifests", "manifests", "Ports and packs", "Declare a native component, standard adapter and optional library."],
+    ["Manifests", "manifests", "Ports and packs", "Declare a native component, generic adapter and optional library."],
     ["Semantics", "protocols", "Semantic protocols", "Translate Yuai semantics into platform behavior."],
   ],
   Reference: [

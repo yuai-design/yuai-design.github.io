@@ -1,4 +1,4 @@
-use std.{Box, Column, Text, Button}
+use generic.{Box, Column, Text, Button}
 
 type TaskData {
   id: ID

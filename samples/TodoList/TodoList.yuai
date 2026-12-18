@@ -1,4 +1,4 @@
-use std.{Column, Span, Input, List, Item}
+use generic.{Column, Span, Input, List, Item}
 
 type Todo {
   id: ID

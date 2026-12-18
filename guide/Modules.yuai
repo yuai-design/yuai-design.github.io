@@ -1,13 +1,13 @@
-use std.*
+use generic.*
 
 component Modules {
   render {
     <Reader>
       <Text>"Give a map key and compass a shared namespace. Start in an empty directory with one file named Main.yuai."</Text>
-      <Text>"A dot separates the namespace from the component. Use "<Term>"<std.Column>"</Term>" directly, import one name with "<Term>"use std.Column"</Term>", choose several with "<Term>"use std.{Column, Row, Text}"</Term>" or import the whole namespace with "<Term>"use std.*"</Term>". Each module can choose its own imports."</Text>
+      <Text>"A dot separates the namespace from the component. Use "<Term>"<generic.Column>"</Term>" directly, import one name with "<Term>"use generic.Column"</Term>", choose several with "<Term>"use generic.{Column, Row, Text}"</Term>" or import the whole namespace with "<Term>"use generic.*"</Term>". Each module can choose its own imports."</Text>
       <CodeWindow filename="Main.yuai" sample="modules" />
       <Heading>"Read a qualified name"</Heading>
-      <Text>"The travel module owns two components. The grouped "<Term>"use"</Term>" brings both into scope. The last line calls "<Term>"<travel.Compass />"</Term>" by its full name. The nested modules use "<Term>"<std.Text>"</Term>" directly. Render with "<Term>"yuai render ./Main.yuai"</Term>" and look for North up twice."</Text>
+      <Text>"The travel module owns two components. The grouped "<Term>"use"</Term>" brings both into scope. The last line calls "<Term>"<travel.Compass />"</Term>" by its full name. The nested modules use "<Term>"<generic.Text>"</Term>" directly. Render with "<Term>"yuai render ./Main.yuai"</Term>" and look for North up twice."</Text>
       <Heading>"Give the module a directory"</Heading>
       <Text>"Move just the MapKey definition to "<Term>"travel/Key.yuai"</Term>" and Compass to "<Term>"travel/Compass.yuai"</Term>". Remove the inline travel block. Leave the imports and notes module in Main.yuai. Render again. The directory supplies the same namespace, so all four lines stay in order."</Text>
       <Heading>"Resolve a name collision"</Heading>

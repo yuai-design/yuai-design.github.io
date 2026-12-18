@@ -1,4 +1,4 @@
-use std.*
+use generic.*
 
 component TestSteps {
   render {
@@ -10,7 +10,7 @@ component TestSteps {
       <Heading>"provide"</Heading>
       <Text>"Answer a request using its source, operation and named arguments. "<Term>"provide Tasks.current() Failed(\"Offline\")"</Term>" fails a read. For a command returning Result, supply the success value directly or wrap the error in "<Term>"Failed(...)"</Term>". The compiler checks declared argument and result types. Supply complete records when answering a request."</Text>
       <Text>"A query accepts one answer, including a failure. Wait for a new subscription or refresh before answering again. A successful command can invalidate an active query. Check for that request before supplying new data. A failed command does not trigger that refresh."</Text>
-      <Text>"These control patterns assume "<Term>"use std.{Button, Input, Form}"</Term>" in the test file. Use a qualified name such as "<Term>"<ios.Button />"</Term>" to select a native control."</Text>
+      <Text>"These control patterns assume "<Term>"use generic.{Button, Input, Form}"</Term>" in the test file. Use a qualified name such as "<Term>"<ios.Button />"</Term>" to select a native control."</Text>
       <Heading>"send"</Heading>
       <Text>"Use "<Term>"send click() <Button />"</Term>", "<Term>"send input(\"Maps\") <Input />"</Term>" or "<Term>"send submit() <Form />"</Term>" for a bound control. A child’s public event can also drive a parent binding, as in "<Term>"send pick(\"Heap\") <Panel title=\"Heap\" />"</Term>". The event arguments are positional."</Text>
       <Text>"Host inputs take no node pattern. Use "<Term>"send route(\"/history\")"</Term>" to simulate external navigation, "<Term>"send shortcut(\"mod+k\")"</Term>" for one active shortcut listener or "<Term>"send target(gtk4, packs: [adwaita])"</Term>" to change the profile."</Text>
@@ -38,9 +38,9 @@ component TestSteps {
       <Heading>"Test shared module signals"</Heading>
       <Text>"Use a top-level block to exercise a module action through its consumers. Here a click in Main changes the badge, and the same total survives a route change. A direct read of a private signal is outside the test language."</Text>
       <CodeWindow filename="Workspace.yuai" sample="workspace" />
-      <Text>"A top-level helper test can run "<Term>"expect formatKb(8192) == \"8 KB\""</Term>" without mounting anything. For an imported library, mount its public component directly. The Screen example renders "<Term>"<std.Image src=\"dock.png\" alt=\"Dock\" />"</Term>" on the screen target and checks the resulting native Picture."</Text>
+      <Text>"A top-level helper test can run "<Term>"expect formatKb(8192) == \"8 KB\""</Term>" without mounting anything. For an imported library, mount its public component directly. The Screen example renders "<Term>"<generic.Image src=\"dock.png\" alt=\"Dock\" />"</Term>" on the screen target and checks the resulting native Picture."</Text>
       <Link href="../values/">"Run the module helper test in Memory →"</Link>
-      <Link href="../manifests/">"Test a standard adapter and a library pack in Screen →"</Link>
+      <Link href="../manifests/">"Test a generic adapter and a library pack in Screen →"</Link>
       <Link href="../rendering/">"Preview one render with a fixture →"</Link>
     </Reader>
   }

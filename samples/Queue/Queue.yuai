@@ -1,4 +1,4 @@
-use std.{Column, Text, Button}
+use generic.{Column, Text, Button}
 
 type Task { id: Int title: String }
 source Tasks {

@@ -91,7 +91,7 @@ export async function verifySamples(cli, stage) {
         port, packs: [pack], form: "desktop", scheme: "dark", width: 1024,
       }));
       assert(batch.includes(marker), name + " pack did not activate");
-      if (name === "Screen") assert(batch.includes("Picture"), "std adapter missing");
+      if (name === "Screen") assert(batch.includes("Picture"), "generic adapter missing");
     } finally { vm.free(); }
   }
   for (const manifest of ["screen.port", "meters.pack"]) {
@@ -221,7 +221,7 @@ export function verifySite() {
   const demos = JSON.parse(read("playground/demos.json"));
   const extraPorts = read("playground/ports.json");
   assert.deepEqual(demos.map(d => d.id), ["tasks", "visitors", "brew", "aloha"]);
-  for (const tag of ["std.Column::shell", "ios.NavigationStack::shell", "web.div::hero"]) {
+  for (const tag of ["generic.Column::shell", "ios.NavigationStack::shell", "web.div::hero"]) {
     const text = `<${tag}>`;
     assert.deepEqual(JSON.parse(editor.tokenize_yuai_json(text)), [{ kind: "tag", text }]);
   }
@@ -235,10 +235,13 @@ export function verifySite() {
     assert(check.ok, source + JSON.stringify(check.diagnostics));
     assert(editor.compile_source(source, extraPorts).length > 0, source);
   }
-  for (const [name, qualified] of [["Button", "std.Button"], ["div", "web.div"]]) {
+  for (const [name, hint] of [
+    ["Button", "qualify it as `<generic.Button>` or import it with `use generic.Button` (or `use generic.*`)"],
+    ["div", "web.div"],
+  ]) {
     const source = `component Main { render { <${name} /> } }`;
     const result = JSON.parse(editor.check_source_json(source, '["web"]', extraPorts));
-    assert(!result.ok && result.diagnostics.some(d => d.message.includes(qualified)), name);
+    assert(!result.ok && result.diagnostics.some(d => d.message.includes(hint)), name);
   }
   for (const {id, file, source} of [...demos, BLANK_DEMO]) {
     const check = JSON.parse(editor.check_source_json(source, '["web","ios","tui"]', extraPorts));

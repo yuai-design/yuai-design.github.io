@@ -1,4 +1,4 @@
-use std.{Column, Heading, Text, Button, Layer, Host, ScrollView}
+use generic.{Column, Heading, Text, Button, Layer, Host, ScrollView}
 
 component Panel {
   property title : String

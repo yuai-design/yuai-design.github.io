@@ -1,4 +1,4 @@
-use std.{Box, Column, Row, Heading, Text, Span, Link}
+use generic.{Box, Column, Row, Heading, Text, Span, Link}
 
 component Pipeline {
   style story {

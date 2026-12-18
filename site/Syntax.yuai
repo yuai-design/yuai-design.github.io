@@ -8,7 +8,7 @@ module syntax {
     }
 
     render {
-      <std.Span::tok>{text}</std.Span>
+      <generic.Span::tok>{text}</generic.Span>
     }
   }
 
@@ -21,7 +21,7 @@ module syntax {
     }
 
     render {
-      <std.Span::tok>{text}</std.Span>
+      <generic.Span::tok>{text}</generic.Span>
     }
   }
 
@@ -34,7 +34,7 @@ module syntax {
     }
 
     render {
-      <std.Span::tok>{text}</std.Span>
+      <generic.Span::tok>{text}</generic.Span>
     }
   }
 
@@ -46,7 +46,7 @@ module syntax {
     }
 
     render {
-      <std.Span::tok>{text}</std.Span>
+      <generic.Span::tok>{text}</generic.Span>
     }
   }
 
@@ -58,7 +58,7 @@ module syntax {
     }
 
     render {
-      <std.Span::tok>{text}</std.Span>
+      <generic.Span::tok>{text}</generic.Span>
     }
   }
 
@@ -70,7 +70,7 @@ module syntax {
     }
 
     render {
-      <std.Span::tok>{text}</std.Span>
+      <generic.Span::tok>{text}</generic.Span>
     }
   }
 
@@ -83,7 +83,7 @@ module syntax {
     }
 
     render {
-      <std.Span::tok>{text}</std.Span>
+      <generic.Span::tok>{text}</generic.Span>
     }
   }
 
@@ -95,7 +95,7 @@ module syntax {
     }
 
     render {
-      <std.Span::tok>{text}</std.Span>
+      <generic.Span::tok>{text}</generic.Span>
     }
   }
 
@@ -107,7 +107,7 @@ module syntax {
     }
 
     render {
-      <std.Span::tok>{text}</std.Span>
+      <generic.Span::tok>{text}</generic.Span>
     }
   }
 
@@ -119,7 +119,7 @@ module syntax {
     }
 
     render {
-      <std.Span::tok>{text}</std.Span>
+      <generic.Span::tok>{text}</generic.Span>
     }
   }
 

@@ -1,4 +1,4 @@
-use std.*
+use generic.*
 
 component Surfaces {
   render {
@@ -14,13 +14,13 @@ component Surfaces {
       <Text>"Use the two files in samples/Issue in the website checkout. Clone yuai-target-swiftui and yuai-target-compose beside that checkout, or adjust these relative paths. The web branch uses web.div and the Android branch uses android.Column when Material is unavailable."</Text>
       <Link href="https://github.com/yuai-design/yuai-design.github.io/tree/main/samples/Issue">"Get the checked Issue project ↗"</Link>
       <CodeWindow filename="yuai.toml" sample="issue.toml" />
-      <Text>"From that directory run "<Term>"yuai check Issue.yuai --targets web,ios,android"</Term>" and "<Term>"yuai test Issue.yuai"</Term>". The first test changes the target after assignment and releases the issue through a SwiftUI action. The second activates the Material pack explicitly. A host that omits the pack uses the base layout and standard button."</Text>
+      <Text>"From that directory run "<Term>"yuai check Issue.yuai --targets web,ios,android"</Term>" and "<Term>"yuai test Issue.yuai"</Term>". The first test changes the target after assignment and releases the issue through a SwiftUI action. The second activates the Material pack explicitly. A host that omits the pack uses the base layout and portable button."</Text>
       <Link href="../style-rules/">"Separate control behavior from appearance →"</Link>
       <Text>"A button can adapt through styling. A chart may require a library the device does not have. Decide which controls the screen can assume and which need an alternative."</Text>
       <Heading>"Start with a primitive"</Heading>
-      <Text>"Import "<Term>"use std.{Text, Column, Button}"</Term>" to use these portable controls by their short names. A driver decides how to draw them. Use these for the parts of the screen that should remain available everywhere."</Text>
+      <Text>"Import "<Term>"use generic.{Text, Column, Button}"</Term>" to use these portable controls by their short names. A driver decides how to draw them. Use these for the parts of the screen that should remain available everywhere."</Text>
       <Heading>"Choose an adapter or a native control"</Heading>
-      <Text>"For a map illustration, try "<Term>"std.Image"</Term>". Load the target manifests in yuai.toml and check the properties they expose. Each target supplies its own adapter body."</Text>
+      <Text>"For a map illustration, try "<Term>"generic.Image"</Term>". Load the target manifests in yuai.toml and check the properties they expose. Each target supplies its own adapter body."</Text>
       <Text>"For a browser-specific attribute, use "<Term>"<web.img src=\"map.png\" />"</Term>" inside a "<Term>"Target.port == \"web\""</Term>" branch. The manifest defines the native properties and events. Supply a text alternative for other ports."</Text>
       <Heading>"Request a chart only when available"</Heading>
       <CodeWindow filename="Chart.yuai" sample="chart" />

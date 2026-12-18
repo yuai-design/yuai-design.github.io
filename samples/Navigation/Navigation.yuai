@@ -1,4 +1,4 @@
-use std.{Column, Text, Button}
+use generic.{Column, Text, Button}
 
 component Main {
   render {

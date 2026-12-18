@@ -2,7 +2,7 @@ export const BLANK_DEMO = {
   id: "blank",
   file: "Counter.yuai",
   label: "Blank Starter",
-  source: `use std.{Column, Row, Heading, Button, Input}
+  source: `use generic.{Column, Row, Heading, Button, Input}
 
 component Main {
   signal count = 0

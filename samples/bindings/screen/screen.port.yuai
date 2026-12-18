@@ -16,14 +16,14 @@ port screen {
   }
 }
 
-module std {
+module generic {
   component Image {
     property src: String
     property alt: String = ""
     render {
       {when target {
         Target.port == "screen" => <screen.Picture uri={src} label={alt} />
-        _ => <std.Text>{alt}</std.Text>
+        _ => <generic.Text>{alt}</generic.Text>
       }}
     }
   }

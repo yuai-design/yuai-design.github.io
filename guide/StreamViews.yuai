@@ -1,4 +1,4 @@
-use std.*
+use generic.*
 
 component StreamViews {
   render {

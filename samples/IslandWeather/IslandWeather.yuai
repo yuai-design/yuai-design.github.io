@@ -1,4 +1,4 @@
-use std.{Column, Heading, Text}
+use generic.{Column, Heading, Text}
 
 type Forecast {
   island: String

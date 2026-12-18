@@ -10,7 +10,7 @@ Run `./build.sh` with Node.js, Cargo, wasm-pack and the wasm32-unknown-unknown R
 - [yuai-target-gtk4](https://github.com/yuai-design/yuai-target-gtk4) supplies the GTK4 port and Adwaita pack used by the Banner tests.
 - [yuai-target-garnet](https://github.com/yuai-design/yuai-target-garnet) supplies the actual chart contract. The sample configuration resolves its sibling path relative to samples/Chart.
 
-Use dot paths for namespaces and imports, such as `<std.Column::shell>` and `use std.{Column, Text}`. Reserve `::` for styles. Each module must import or qualify standard library and target components.
+Use dot paths for namespaces and imports, such as `<generic.Column::shell>` and `use generic.{Column, Text}`. Reserve `::` for styles. Each module must import or qualify portable and target-specific components.
 
 Edit the homepage in site/ and chapters in guide/. Register each chapter once in chapters.mjs. Its group, position, title, URL and description determine the generated sidebar, heading, previous and next links, and metadata. Keep published slugs stable. The build stages one chapter with the shared reader and code window. Only the homepage hydrates.
 

@@ -1,10 +1,10 @@
-use std.{Column, Text}
+use generic.{Column, Text}
 
 component Main {
   render {
     <Column>
       {when target {
-        Target.port == "screen" => <std.Image src="dock.png" alt="Dock" />
+        Target.port == "screen" => <generic.Image src="dock.png" alt="Dock" />
         _ => <Text>"Dock"</Text>
       }}
       {when target {
@@ -16,7 +16,7 @@ component Main {
 }
 
 test "the standard image delegates to the screen library" {
-  render <std.Image src="dock.png" alt="Dock" /> target screen
+  render <generic.Image src="dock.png" alt="Dock" /> target screen
   expect <screen.Picture uri="dock.png" label="Dock" />
 }
 
