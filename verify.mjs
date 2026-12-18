@@ -87,11 +87,19 @@ export async function verifySamples(cli, stage) {
     const vm = new YuaiVm(readFileSync(join(stage, name + ".ybc")));
     try {
       assert(!vm.take_initial_output().includes(marker));
-      const batch = vm.set_target(JSON.stringify({
-        port, packs: [pack], form: "desktop", scheme: "dark", width: 1024,
-      }));
+      const profile = { port, packs: [pack], form: "desktop", scheme: "dark", width: 1024 };
+      if (name === "Screen") profile.version = "1.0";
+      const batch = vm.set_target(JSON.stringify(profile));
       assert(batch.includes(marker), name + " pack did not activate");
-      if (name === "Screen") assert(batch.includes("Picture"), "generic adapter missing");
+      if (name === "Screen") {
+        const picture = output => JSON.parse(output).patches.find(p => p.node?.tag === "Picture").node;
+        const plain = picture(batch);
+        assert.equal(plain.props.zoomable, false);
+        assert.equal(plain.style_props["photo--corner-radius"], undefined);
+        const modern = picture(vm.set_target(JSON.stringify({ ...profile, version: "2.0" })));
+        assert.equal(modern.props.zoomable, true);
+        assert.equal(modern.style_props["photo--corner-radius"], "8px");
+      }
     } finally { vm.free(); }
   }
   for (const manifest of ["screen.port", "meters.pack"]) {
@@ -100,7 +108,14 @@ export async function verifySamples(cli, stage) {
     run("test", path);
     const exported = JSON.parse(execFileSync(join(dirname(cli), "yuai-internal"), ["to-json", path, ...(manifest === "meters.pack"
       ? ["-p", "samples/bindings/screen/screen.port.yuai"] : [])]));
-    assert.equal(exported.ports[0].name, manifest.split(".")[0]);
+    const port = exported.ports[0];
+    assert.equal(port.name, manifest.split(".")[0]);
+    if (port.name === "screen") {
+      assert.equal(port.default_version, "1.0");
+      const picture = port.components.find(c => c.name === "Picture");
+      assert.equal(picture.properties.find(p => p.name === "zoomable").availability.since, "2.0");
+      assert.equal(port.style_availability["surface::corner-radius"].since, "2.0");
+    }
   }
   const task = new YuaiVm(readFileSync(join(stage, "SharedTask.ybc")));
   try {

@@ -19,6 +19,14 @@ component Cli {
       <Heading>"Build and generate bindings"</Heading>
       <Text><Term>"compile INPUT [-o DIR]"</Term>" writes stem.ybc, stem.css and stem.manifest.json beside the entry by default."</Text>
       <Text><Term>"spec INPUT [-o FILE]"</Term>" emits Contract Spec v2. "<Term>"codegen INPUT --plugin EXE [-o FILE]"</Term>" runs the external generator. Both accept application source or .ybc."</Text>
+      <Heading>"Find the minimum deployment version"</Heading>
+      <Text>"If your app supports iOS 16 and later, Yuai checks iOS APIs against 16 even when you build on a newer device. APIs already available at that minimum need no version guard or extra Yuai configuration."</Text>
+      <Text>"Yuai looks in the directory containing "<Term>"yuai.toml"</Term>" and its immediate subdirectories. Without a project file it starts in the entry directory. On Apple platforms it reads "<Term>"Package.swift"</Term>" platforms such as "<Term>".iOS(.v17)"</Term>" and "<Term>".macOS(.v14)"</Term>", the "<Term>"IPHONEOS_DEPLOYMENT_TARGET"</Term>" and "<Term>"MACOSX_DEPLOYMENT_TARGET"</Term>" settings in "<Term>"*.xcodeproj/project.pbxproj"</Term>", or "<Term>"MinimumOSVersion"</Term>" in an iOS Info.plist."</Text>
+      <Text>"For Android it reads minSdk in build.gradle or build.gradle.kts. For GTK4 it looks for gtk4 features such as "<Term>"v4_10"</Term>" in Cargo.toml. For WinUI it reads TargetPlatformMinVersion in a .csproj file."</Text>
+      <Text>"If detection finds no minimum, Yuai uses the loaded manifest’s "<Term>"default_version"</Term>" when present. Examples include iOS 17.0, macOS 14.0, Android 26 and WinUI 1.5."</Text>
+      <Text>"To override detection in yuai.toml, put "<Term>"min_version = \"16.0\""</Term>" under "<Term>"[targets.ios]"</Term>". Set a library minimum separately with "<Term>"min_version = \"1.4\""</Term>" under "<Term>"[packs.adwaita]"</Term>". For one check, the CLI takes precedence. Quote the list so the shell passes the comparison signs through."</Text>
+      <Text><Term>"yuai check app/main.yuai --targets 'ios>=16.0,gtk4>=4.10'"</Term></Text>
+      <Link href="../adaptation/">"Keep older devices working with a version guard →"</Link>
       <Heading>"Check the target, then compile"</Heading>
       <Text>"From the folder containing SharedTask.yuai and data.json, check the component against three sets of capabilities. Compile it once and render the resulting bytecode in the terminal."</Text>
       <CodeWindow filename="Terminal" sample="render" />

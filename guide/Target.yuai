@@ -7,6 +7,9 @@ component Target {
       <Heading>"Build a baseline"</Heading>
       <Text>"On replace_root clear old registrations, mount each node recursively and index it by ID. A text node needs an updatable text surface. An element needs a tag factory, children and event registrations. Keep the emitted node ID with the control. Only forward events the node declares."</Text>
       <Text>"For a declarative toolkit, read yuai_vm_tree_json after dispatch and rebuild from nodes. Preserve identity by ID. This path also supplies resolved theme, styles and style_states. A patch-only client needs those tables separately."</Text>
+      <Heading>"Report installed versions"</Heading>
+      <Text>"Supply the running platform’s version in "<Term>"Target.version"</Term>" (an optional string) and active library versions in "<Term>"Target.pack_versions"</Term>" (a map from pack names to strings). For example, a GTK4 driver can join the major, minor and micro versions returned by GTK and report Adwaita separately under "<Term>"adwaita"</Term>". This lets a single bundle choose a newer branch on devices that support it."</Text>
+      <Link href="../adaptation/">"Choose a fallback for older devices →"</Link>
       <Heading>"Draw a text control"</Heading>
       <Text>"For a small tree reader, turn each button into a numbered action. Call draw(tree.nodes, send) with the parsed tree JSON and a function that dispatches an event to the host. Print text. Invoke actions[0]() to press Finish. Resolve the write and refresh, fetch a new tree and draw again. Discard old actions after each draw."</Text>
       <CodeWindow filename="draw.mjs" sample="draw.mjs" />

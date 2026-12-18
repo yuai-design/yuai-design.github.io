@@ -105,8 +105,8 @@ async function main() {
   let session;
   let lastDiagnostics = [];
 
-  await initWasm({ module_or_path: "../wasm-playground/yuai_bg.wasm?v=990e308f" });
-  const extraPortsJson = await fetch("./ports.json?v=457c078f").then((r) => (r.ok ? r.text() : "")).catch(() => "");
+  await initWasm({ module_or_path: "../wasm-playground/yuai_bg.wasm?v=a5cb68ae" });
+  const extraPortsJson = await fetch("./ports.json?v=da1a3600").then((r) => (r.ok ? r.text() : "")).catch(() => "");
 
   function updateGutter(code, diagnostics) {
     const lines = code.split("\n").length;

@@ -11,6 +11,9 @@ component Manifests {
       <CodeWindow filename="screen.port.yuai" sample="port" />
       <Text>"Use global property and global event for shared inputs. Component properties without defaults are required. Declare slot default, slot none or named slots. List only the native properties and events that the driver can satisfy. Document component behavior with doc. The normalizes map records intended substitutions."</Text>
       <Text>"Use style_type to name a grammar. Choose any, string, color, dimension with allowed units, number with bounds such as number(0..1), or alternatives such as solid | dashed. Compose style_group declarations with styles, add component-specific rules and exclude properties with omit_styles."</Text>
+      <Heading>"Declare when an API is available"</Heading>
+      <Text>"Screen defaults to version 1.0. Picture works there, but zoom and rounded corners require 2.0. Place "<Term>"@available(since: 2.0)"</Term>" or its shorthand "<Term>"@available(2.0)"</Term>" immediately before the affected declaration. You can mark a whole component, a property, an event, a style property or a style group."</Text>
+      <Text>"For an API with a replacement, record each milestone in one annotation. For example, "<Term>"@available(since: 13.0, deprecated: 16.0, removed: 18.0, note: \"Use NavigationStack\")"</Term>" warns at 16 and rejects use from 18 onward. "<Term>"yuai-internal to-json"</Term>" preserves availability metadata in the exported .port.json, including separate maps for styles and style groups."</Text>
       <Heading>"Add a library"</Heading>
       <CodeWindow filename="meters.pack.yuai" sample="pack" />
       <Text>"A pack can use the base surface group. Use "<Term>"for [ios, macos]"</Term>" when the same library supports two bases. Port authors can build the maintainer utility in the core checkout with "<Term>"cargo build --features internal-tools --bin yuai-internal"</Term>". Add target/debug to PATH and export the dependency first. Run "<Term>"yuai-internal to-json screen/screen.port.yuai -o screen.port.json"</Term>" and "<Term>"yuai-internal to-json meters/meters.pack.yuai -p screen/screen.port.yuai -o meters.pack.json"</Term>"."</Text>
@@ -18,6 +21,8 @@ component Manifests {
       <Text>"Run the exports from bindings with each source in its own subdirectory, screen or meters. This keeps recursive compilation from folding the pack into the base. Save this configuration beside Screen.yuai. Keep each example in its own project."</Text>
       <CodeWindow filename="yuai.toml" sample="screen.toml" />
       <CodeWindow filename="Screen.yuai" sample="screen" />
+      <Text>"On Screen 1.0 the generic image adapter draws a plain Picture. On 2.0 the first render arm enables zoom and the matching style arm rounds the corners. Both versions keep the padding. The optional gauge depends on the meters pack independently of the screen version."</Text>
+      <Link href="../adaptation/">"Handle availability diagnostics →"</Link>
       <Text>"Run "<Term>"yuai check ./Screen.yuai --targets web,screen"</Term>". Compare the text fallback with a host target whose port is screen and packs contains meters. The host implements Picture and Gauge and advertises the meter capability. Removing the runtime pack must select the 75% text branch."</Text>
       <Heading>"Use the real Garnet pack"</Heading>
       <Text>"The Chart project in the website repository expects yuai-target-garnet beside the website checkout. This configuration points to its real manifests. Adjust paths relative to your own yuai.toml."</Text>

@@ -1,17 +1,25 @@
 port screen {
   form: desktop
+  default_version: 1.0
   capabilities: [pointer]
   protocols: [a11y, tooltip]
   global property id: String = null
   global event click()
   style_type Length = dimension(px, %)
-  style_group surface { padding: Length; color: color; }
+  style_group surface {
+    padding: Length;
+    color: color;
+    @available(2.0)
+    corner-radius: Length;
+  }
   provides primitives { Column, Text }
   normalizes { Heading => Text }
   provides component Picture {
     styles: [surface]
     property uri: String
     property label: String = ""
+    @available(since: 2.0)
+    property zoomable: Bool = false
     slot none
   }
 }

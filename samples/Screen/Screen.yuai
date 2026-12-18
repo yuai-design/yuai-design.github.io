@@ -1,10 +1,18 @@
 use generic.{Column, Text}
 
 component Main {
+  style photo {
+    padding: 4px;
+    when target {
+      screen >= 2.0 => { corner-radius: 8px; }
+    }
+  }
+
   render {
     <Column>
       {when target {
-        Target.port == "screen" => <generic.Image src="dock.png" alt="Dock" />
+        screen >= 2.0 => <screen.Picture::photo uri="dock.png" label="Dock" zoomable={true} />
+        Target.port == "screen" => <generic.Image::photo src="dock.png" alt="Dock" />
         _ => <Text>"Dock"</Text>
       }}
       {when target {

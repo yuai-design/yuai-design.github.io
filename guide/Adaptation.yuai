@@ -11,6 +11,12 @@ component Adaptation {
       <Heading>"Layer rules or choose one branch"</Heading>
       <Text>"Name the reusable condition "<Term>"target narrow"</Term>" to use it inside "<Term>"when target"</Term>". In a style, matching rules apply in order. A narrow iOS card gets both the material and the smaller gap. A theme can use the same predicates to override tokens."</Text>
       <Text>"In render, only the first matching arm wins. The iOS heading replaces the default heading. Keep a final "<Term>"_"</Term>" arm for other platforms."</Text>
+      <Heading>"Use a newer API on supported devices"</Heading>
+      <Text>"Suppose your minimum is iOS 16 and a view requires 17. Put the view in the "<Term>"ios >= 17.0"</Term>" arm of "<Term>"when target"</Term>". Follow it with an "<Term>"ios"</Term>" fallback and then "<Term>"_"</Term>" for other platforms. Yuai checks the first arm with a minimum of 17. The other arms keep their original minimum."</Text>
+      <Text>"At runtime the host supplies the installed version. Read "<Term>"Target.version"</Term>" to display it. Use "<Term>"ios < 18.0"</Term>" to select an older implementation or "<Term>"pack(adwaita >= 1.4)"</Term>" for a library feature."</Text>
+      <Text><Term>"E0107"</Term>" means an API needs a newer version. Guard the use or raise the deployment minimum if you can drop older devices. "<Term>"W0109"</Term>" warns that the API is deprecated. "<Term>"E0108"</Term>" means it has been removed at the checked version. Use the replacement suggested by the manifest when provided."</Text>
+      <Link href="../cli/">"Find or override the deployment minimum →"</Link>
+      <Link href="../manifests/">"See a guarded picture and its port declaration →"</Link>
       <Heading>"Change devices without remounting"</Heading>
       <Text>"Run "<Term>"yuai test ./AdaptiveCard.yuai"</Term>". The test sends "<Term>"target(ios)"</Term>" to the mounted card. Look for the shorter label and the updated profile. In a host, dispatch "<Term>"target_changed"</Term>" when the device profile changes."</Text>
       <Link href="../wire/">"Inspect the target change event →"</Link>
